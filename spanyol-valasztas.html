@@ -720,7 +720,7 @@ function duel(pL,pR,sL,sR,src){if(!$("dpL"))return;$("dpL").textContent=pL==null
 /* ---------- élő adatok betöltése ---------- */
 const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json","assets/data/es-elo.json"];
 function load(){let i=0;(function next(){if(i>=SRC.length)return;fetch(SRC[i++]+"?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!j||!j.st)throw 0;E=j;turnout();results();paintMap();}).catch(next);})();}
-function loop(){load();const n=new Date();setTimeout(loop,n>NYIT-36e5&&n<NAPV?10000:600000);}
+function loop(){load();const n=new Date();setTimeout(loop,n>NYIT-36e5&&n<NAPV?45000:600000);}
 loop();paintState();prep();
 
 /* ---------- kutatások és becslés ---------- */
