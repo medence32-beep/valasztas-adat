@@ -1061,6 +1061,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=t
 <script>
 (function(){const pg=document.querySelector(".pg"),kl=document.querySelector(".koal");if(!pg||!kl||pg.children.length<2)return;
 const right=pg.children[1],col=document.createElement("div");col.className="pgr";pg.insertBefore(col,right);col.appendChild(right);col.appendChild(kl);})();
+(function(){const mp=document.querySelector(".mapw");const ms=mp&&mp.closest("section");const ks=[...document.querySelectorAll("section")].find(x=>/Hogyan áll a verseny/.test(x.textContent)&&!x.querySelector(".mapw"));if(ms&&ks)ms.after(ks);})();
 </script>
 <button class="esfab" id="esfab" type="button" aria-controls="esnews" aria-expanded="false"><span class="esfl" aria-hidden="true"><i></i><i></i><i></i></span>Hírfolyam <b id="esfab-n"></b></button>
 <div class="esback" id="esback"></div>
