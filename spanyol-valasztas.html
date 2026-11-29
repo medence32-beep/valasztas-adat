@@ -732,7 +732,19 @@ function drawDuel(){if(!$("dpL"))return;const m=DM||'e',D=m==='k'?DK:DE;
 
 /* ---------- élő adatok betöltése ---------- */
 const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json","assets/data/es-elo.json"];
-function load(){let i=0;(function next(){if(i>=SRC.length)return;fetch(SRC[i++]+"?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!j||!j.st)throw 0;E=j;turnout();results();paintMap();}).catch(next);})();}
+/* A raw.githubusercontent kb. 5 percig gyorsítótáraz, ezért elsősorban a GitHub API-ból olvasunk
+   (az mindig a legfrissebb változatot adja). Az API óránként 60 lekérést enged egy látogatónak:
+   a keretet egyenletesen osztjuk el, a változatlan (304) válasz nem számít bele; ha elfogy, marad a raw. */
+const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/es-elo.json?ref=elo";
+let AET="",AMAR=60,ARESET=0,ALAST=0;
+function apply(j){if(!j||!j.st)throw 0;if(E&&E.upd&&j.upd&&j.upd<E.upd)return;E=j;turnout();results();paintMap();}
+function loadRaw(){let i=0;(function next(){if(i>=SRC.length)return;fetch(SRC[i++]+"?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(apply).catch(next);})();}
+function load(){const now=Date.now()/1000,koz=AMAR>0?Math.max(14,(ARESET-now)/AMAR):1e9;
+  if(AMAR<=0&&now>ARESET)AMAR=1;
+  if(now-ALAST<koz||AMAR<=0){loadRaw();return;}
+  ALAST=now;const h={"Accept":"application/vnd.github.raw+json"};if(AET)h["If-None-Match"]=AET;
+  fetch(API,{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining"),t=r.headers.get("x-ratelimit-reset");if(m!=null)AMAR=+m;if(t)ARESET=+t;
+    if(r.status===304)return null;if(!r.ok)throw 0;AET=r.headers.get("etag")||"";return r.json();}).then(j=>{if(j)apply(j);}).catch(()=>loadRaw());}
 function loop(){load();const n=new Date();setTimeout(loop,n>NYIT-36e5&&n<NAPV?15000:600000);}
 loop();paintState();prep();
 
