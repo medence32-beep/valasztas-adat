@@ -251,7 +251,7 @@
 .rr .pn .jn{display:block;font-style:normal;font:600 11px var(--f-body);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .pn>span{min-width:0}
 
 .duel .wrap{padding-top:6px}
-.dk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dk{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.dkr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .h2s{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
 .hc{position:relative;overflow:hidden;display:grid;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1px solid var(--line);min-width:0}
 .hc.l{grid-template-columns:120px minmax(0,1fr) auto;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 26%,var(--card)),var(--card) 70%)}
@@ -378,7 +378,7 @@ img.fej{background:transparent!important;object-fit:cover}
 </div></section>
 
 <section class="sec2 duel"><div class="wrap">
-  <div class="dk"><span class="kicker">A miniszterelnöki székért</span><small class="rn" id="dsrc">A kutatások átlaga · becsült mandátumok</small></div>
+  <div class="dk"><span class="kicker">A miniszterelnöki székért</span><div class="dkr"><small class="rn" id="dsrc">A kutatások átlaga · becsült mandátumok</small><div class="seg" id="dseg" role="group" aria-label="Nézet"><button type="button" class="on" data-d="k">Kutatási átlag</button><button type="button" data-d="e">Eredmény</button></div></div></div>
   <div class="h2s">
     <div class="hc l" style="--c:#E30613"><img class="ph" src="assets/es/sanchez.webp" alt="Pedro Sánchez Pérez-Castejón" width="120" height="120"><div class="hi"><img class="lgo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Logo_PSOE_41_Congreso.svg/250px-Logo_PSOE_41_Congreso.svg.png" alt="PSOE"><b>Pedro Sánchez Pérez-Castejón</b><small>Miniszterelnök · Partido Socialista Obrero Español</small></div><div class="hn"><b id="dpL">–</b><small id="dsL">–</small></div></div>
     <div class="vs">VS</div>
@@ -711,11 +711,22 @@ function alertBox(m){const t=document.createElement("div");t.textContent=m;t.sty
 if($("shimg")){$("shimg").onclick=shareImg;$("shx").onclick=()=>{$("shm").hidden=true;};$("shm").addEventListener("click",e=>{if(e.target===$("shm"))$("shm").hidden=true;});}
 
 /* ---------- párbaj: Sánchez (PSOE) – Feijóo (PP) ---------- */
-function duel(pL,pR,sL,sR,src){if(!$("dpL"))return;$("dpL").textContent=pL==null?'–':f1(pL)+'%';$("dpR").textContent=pR==null?'–':f1(pR)+'%';
-  $("dsL").textContent=sL==null?'':(src==='k'?'~':'')+Math.round(sL)+' mandátum';$("dsR").textContent=sR==null?'':(src==='k'?'~':'')+Math.round(sR)+' mandátum';
-  $("dbL").style.width=(pL||0)+'%';$("dbR").style.width=(pR||0)+'%';
-  $("dsrc").textContent=src==='k'?'A kutatások átlaga (utolsó 14 nap) · becsült mandátumok':(E.st==='vege'?'Előzetes végeredmény':'Részeredmény · '+f1(E.rp||0)+'% feldolgozva');
-  $("dlL").textContent=src==='k'?'Kutatási átlag':'Szavazatarány';$("dlR").textContent='176 mandátum kell a többséghez';}
+let DK=null,DE=null,DM=null;/* DK: kutatási átlag, DE: élő eredmény, DM: a látogató választása */
+function duel(pL,pR,sL,sR,src){if(src==='k')DK=[pL,pR,sL,sR];else DE=[pL,pR,sL,sR];drawDuel();}
+function drawDuel(){if(!$("dpL"))return;const m=DM||(DE?'e':'k'),D=m==='k'?DK:DE;
+  $("dseg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.d===m));
+  if(!D){["dpL","dpR"].forEach(i=>$(i).textContent='–');["dsL","dsR"].forEach(i=>$(i).textContent=m==='e'?'Még nincs eredmény':'');$("dbL").style.width=$("dbR").style.width='0%';
+    $("dsrc").textContent=m==='e'?'Az első eredmények 21:00 után érkeznek':'A kutatások átlaga (utolsó 14 nap) · becsült mandátumok';$("dlL").textContent='';$("dlR").textContent='176 mandátum kell a többséghez';return;}
+  const [pL,pR,sL,sR]=D;
+  if(m==='k'){$("dpL").textContent=pL==null?'–':f1(pL)+'%';$("dpR").textContent=pR==null?'–':f1(pR)+'%';
+    $("dsL").textContent=sL==null?'':'~'+Math.round(sL)+' mandátum';$("dsR").textContent=sR==null?'':'~'+Math.round(sR)+' mandátum';
+    $("dbL").style.width=(pL||0)+'%';$("dbR").style.width=(pR||0)+'%';}
+  else{$("dpL").textContent=sL==null?'–':Math.round(sL);$("dpR").textContent=sR==null?'–':Math.round(sR);
+    $("dsL").textContent='mandátum'+(pL==null?'':' · '+f1(pL)+'%');$("dsR").textContent='mandátum'+(pR==null?'':' · '+f1(pR)+'%');
+    $("dbL").style.width=((sL||0)/350*100)+'%';$("dbR").style.width=((sR||0)/350*100)+'%';}
+  $("dsrc").textContent=m==='k'?'A kutatások átlaga (utolsó 14 nap) · becsült mandátumok':(E.st==='vege'?'Előzetes végeredmény':'Részeredmény · '+f1(E.rp||0)+'% feldolgozva');
+  $("dlL").textContent=m==='k'?'Kutatási átlag':'Jelenlegi mandátumok';$("dlR").textContent='176 mandátum kell a többséghez';}
+(function(){const g=$("dseg");if(g)g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;DM=b.dataset.d;drawDuel();});})();
 
 /* ---------- élő adatok betöltése ---------- */
 const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json","assets/data/es-elo.json"];
@@ -728,7 +739,7 @@ fetch("assets/data/kutatas/es.json?_="+Math.floor(Date.now()/6e5)).then(r=>r.ok?
   if(!$("vavg")){if(!K||!K.polls||!K.polls.length||!$("kx"))return;K.parties.forEach(([n,c])=>{if(c)COL[n]=c;});const P=K.polls,last=new Date(P[0].d+"T12:00:00"),seen={},u=[];
     P.forEach(p=>{if(last-new Date(p.d+"T12:00:00")>14*864e5||seen[p.f])return;seen[p.f]=1;u.push(p);});
     const A=(n,f)=>{const v=u.map(p=>p[f]&&p[f][n]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
-    if(!(E&&E.nat&&E.nat.length))duel(A("PSOE","v"),A("PP","v"),A("PSOE","m"),A("PP","m"),'k');
+    duel(A("PSOE","v"),A("PP","v"),A("PSOE","m"),A("PP","m"),'k');
     const av=K.parties.map(([n])=>{const v=u.map(p=>p.v[n]).filter(x=>x!=null);return {n,a:v.length?v.reduce((a,b)=>a+b,0)/v.length:null};}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a).slice(0,4),mx=av[0].a;
     $("kx").innerHTML=av.map(x=>'<div style="--c:'+cl(x.n)+'"><span class="pn">'+lgo(x.n)+esc(x.n)+'</span><em style="width:'+(x.a/mx*100)+'%"></em><span>'+f1(x.a)+'%</span></div>').join("");return;}
   if(!K||!K.polls||!K.polls.length){$("vavg").innerHTML='<p class="muted">A kutatások hamarosan érkeznek.</p>';$("blk").innerHTML='<p class="muted">Nincs még elég adat.</p>';return;}
