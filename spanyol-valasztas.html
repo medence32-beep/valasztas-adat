@@ -612,7 +612,7 @@ $("kclr")&&$("kclr").addEventListener("click",()=>{KS.clear();document.querySele
 
 /* ---------- előkészített állapot: a 2023-as pártok, üres értékekkel; a koalícióépítő a 2023-as mandátumokkal ---------- */
 function prep(){if(E.nat&&E.nat.length)return;
-  $("res").innerHTML='<div class="rr rh"><span></span><span></span><span class="v">%</span><span class="s">hely</span></div>'+Object.entries(R23).filter(([p])=>p!=="UPN").map(([p,o])=>'<div class="rr pre" style="--c:'+cl(p)+'">'+pcell(p)+'<span class="tr"><em style="width:'+(o[0]/34*100)+'%"></em></span><span class="v">–<small>'+f1(o[0])+'</small></span><span class="s"><b>–</b><small>'+o[1]+'</small></span></div>').join("")+
+  $("res").innerHTML='<div class="rr rh"><span></span><span></span><span class="v">%</span><span class="s">hely</span></div>'+Object.entries(R23).map(([p,o])=>'<div class="rr pre" style="--c:'+cl(p)+'">'+pcell(p)+'<span class="tr"><em style="width:'+(o[0]/34*100)+'%"></em></span><span class="v">–<small>'+f1(o[0])+'</small></span><span class="s"><b>–</b><small>'+o[1]+'</small></span></div>').join("")+
     '<p class="rn">Az értékek az urnazárás után, a feldolgozással együtt töltődnek fel. Kis számokkal és halvány oszlopokkal: a 2023-as eredmény.</p>';
   const p23=Object.entries(R23).map(([n,o])=>({n,m:o[1],c:cl(n)}));hemi($("hemi2"),p23.map(x=>({...x,c:"color-mix(in srgb,"+x.c+" 28%,var(--bg2))"})));sbar($("sbar2"),p23);
   $("slg2").innerHTML='<span class="muted">Halványan: a 2023-as parlament. Az új mandátumok a számlálás alatt rajzolódnak ki.</span>';
