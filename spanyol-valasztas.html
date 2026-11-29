@@ -650,7 +650,7 @@ function ticker(nat,rp,upd,st,demo){if(!nat||!nat.length)return;let el=$("tkr");
   const maj=s.find(r=>(r[3]||0)>=176);if(maj&&!TK.m){TK.m=1;TK.log.unshift(tm+" – "+maj[0]+": megvan az abszolút többség (176)");szol(maj[0]+": abszolút többség",maj[0]+" "+(maj[3]||0)+" mandátummal egyedül is megvan a 176.");}
   el.innerHTML='<div class="tkw"><b class="tkl"><i></i>'+(st==="vege"?"VÉGE":"ÉLŐ")+(demo?" · bemutató":"")+'</b><span class="tkp"><b>'+f1(rp)+'%</b> feldolgozva</span>'+
     s.slice(0,6).map(r=>'<span class="tks" style="--c:'+cl(r[0])+'">'+lgs(r[0])+'<b>'+(r[3]||0)+'</b><small>'+f1(r[2])+'%</small></span>').join("")+
-    '<span class="tkm"></span><span class="tkt">'+tm+'</span></div>';}
+    '</div>';}
 (async()=>{const q=new URLSearchParams(location.search).get("demo");if(!q||!(window.crypto&&crypto.subtle))return;
   const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q)))].map(x=>x.toString(16).padStart(2,"0")).join("");
   if(h!=="19a2d798ab5244c05b7ebb0113d2e26aff89abe1027e58c8b8933ef9ae01dd17")return;let k=0;const B=[["PSOE",33,130],["PP",31,124],["Vox",15,60],["Frente Amplio",6,12],["ERC",2.2,8],["Junts",1.6,6],["EH Bildu",1.4,6],["PNV",1.1,5]];
