@@ -542,7 +542,7 @@ hemi($("hemi2"),[]);
 
 /* ---------- részvétel ---------- */
 function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.textContent=phase()==="elott"?"Még nincs adat":"–";e.classList.add("wait");$(d).textContent="";return;}
-    e.innerHTML=f2(v).replace(",","<i>,</i>")+"<u>%</u>";e.classList.remove("wait");const x=v-P23[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x));$(d).className="dl "+(x>=0?"up":"dn");};
+    e.innerHTML=f2(v).replace(",","<i>,</i>")+"<u>%</u>";e.classList.remove("wait");const x=v-P23[k],pm=(E.partm||{})[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x))+(pm!=null&&pm<99.5?" · a körzetek "+f1(pm)+"%-a alapján":"");$(d).className="dl "+(x>=0?"up":"dn");};
   set("14","t14","d14");set("18","t18","d18");set("vege","tv","dv");
   const W=320,H=130,L=34,R=22,T=10,Bm=24,X=h=>L+(h-9)/(11)*(W-L-R),Y=v=>T+(1-v/80)*(H-T-Bm);
   const pts=(o)=>[[9,0]].concat([["14",14],["18",18],["vege",20]].filter(a=>o[a[0]]!=null).map(a=>[a[1],o[a[0]]]));
@@ -887,7 +887,7 @@ function indulok(t){let ps=(t&&t.v&&Object.keys(t.v).length?Object.keys(t.v):Obj
   const v23=p=>t&&t.v?(p==="Frente Amplio"?t.v.Sumar:t.v[p]):null;
   return '<h4 class="indh">Pártok és jelöltek 2026</h4><div class="ind">'+ps.map(p=>'<div>'+pcell(p)+'<small>'+(v23(p)!=null?'2023: '+f1(v23(p))+'%'+(p==="Frente Amplio"?' (Sumar)':''):(p==='Podemos'?'2023: a Sumar listáján':'új lista'))+'</small></div>').join('')+'</div>';}
 /* részvétel tartományra/településre: a = {"14":..,"18":..}, b = 2023 azonos órában */
-function tpLine(a,b){if(!a)return '';const k=["18","14"].find(h=>a[h]!=null);if(!k)return '';const d=b&&b[k]!=null?a[k]-b[k]:null;return '<div style="margin-top:6px"><small>Részvétel '+k+':00-kor: <b>'+f2(a[k])+'%</b></small>'+(d!=null?'<br><small>2023-ban ugyanekkor: '+f2(b[k])+'% <b style="color:var(--'+(d>=0?'good':'bad')+')">'+(d>=0?'▲ +':'▼ −')+f2(Math.abs(d))+'</b></small>':'')+'</div>';}
+function tpLine(a,b,m){if(!a)return '';const k=["18","14"].find(h=>a[h]!=null);if(!k)return '';const d=b&&b[k]!=null?a[k]-b[k]:null,pm=m&&m[k];return '<div style="margin-top:6px"><small>Részvétel '+k+':00-kor: <b>'+f2(a[k])+'%</b>'+(pm!=null&&pm<99.5?' (körzetek '+f1(pm)+'%-a)':'')+'</small>'+(d!=null?'<br><small>2023-ban ugyanekkor: '+f2(b[k])+'% <b style="color:var(--'+(d>=0?'good':'bad')+')">'+(d>=0?'▲ +':'▼ −')+f2(Math.abs(d))+'</b></small>':'')+'</div>';}
 function tpBlock(a,b){if(!a||!["14","18"].some(h=>a[h]!=null))return '';return '<div class="mst">'+["14","18"].filter(h=>a[h]!=null).map(h=>{const d=b&&b[h]!=null?a[h]-b[h]:null;return '<span><small>Részvétel '+h+':00</small><b>'+f2(a[h])+'%</b>'+(d!=null?'<small class="'+(d>=0?'up':'dn')+'">2023 ugyanekkor: '+f2(b[h])+'% · '+(d>=0?'▲ +':'▼ −')+f2(Math.abs(d))+'</small>':'')+'</span>';}).join('')+'</div>';}
 function chips(r){return '<div class="chips">'+r.map(x=>'<span style="--c:'+cl(x[0])+'"><i></i>'+esc(x[0])+' '+(typeof x[1]==="number"&&x[1]%1?f1(x[1])+"%":x[1])+'</span>').join("")+'</div>';}
 function tipHTML(o){if(o.t==="m"){const m=o.o,r=(E.mun||{})[m.id],pv=mpv(m);
@@ -896,7 +896,7 @@ function tipHTML(o){if(o.t==="m"){const m=o.o,r=(E.mun||{})[m.id],pv=mpv(m);
     return '<b>'+esc(m.n)+'</b><small>'+esc(pname(pv))+' tartomány</small>'+(r&&r.r?'<div style="margin-top:6px">'+(r.rp!=null?'<small>'+f1(r.rp)+'% feldolgozva</small>':'')+chips(r.r.slice(0,4))+'</div>':(r&&r.a?tpLine(r.a,r.a23):'<div style="margin-top:6px"><small>Még nincs adat</small></div>'));}
   const id=o.id,t=TP[id],lv=(E.prov||{})[id];
   if(MODE==="p23"&&t)return '<b>'+esc(t.n)+'</b><small>2023: '+t.s+' mandátum · első: '+esc(t.w)+' ('+f1(t.p)+'%)</small>'+vbars(t);
-  return '<b>'+esc(pname(id))+'</b><small>'+(t?t.s26+' mandátum 2026-ban':'')+'</small>'+(lv&&lv.r?chips(lv.r.slice(0,5)):(lv&&lv.part?tpLine(lv.part,lv.p23):'')||'<div style="margin-top:6px"><small>Még nincs adat</small></div>');}
+  return '<b>'+esc(pname(id))+'</b><small>'+(t?t.s26+' mandátum 2026-ban':'')+'</small>'+(lv&&lv.r?chips(lv.r.slice(0,5)):(lv&&lv.part?tpLine(lv.part,lv.p23,lv.pm):'')||'<div style="margin-top:6px"><small>Még nincs adat</small></div>');}
 let DKEY="";
 function detail(o){const key=MODE+"|"+(o.t==="m"?"m"+o.o.id:"p"+o.id),isNew=key!==DKEY;DKEY=key;SEL=o;let h="";
   if(o.t==="m"){const m=o.o,pv=mpv(m),t=TP&&TP[pv],r=(E.mun||{})[m.id];
