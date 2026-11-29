@@ -495,7 +495,7 @@ img.fej{background:transparent!important;object-fit:cover}
 "use strict";
 const V=window.VALASZTAS,$=id=>document.getElementById(id);V.themeBtn($("theme"));
 const esc=x=>String(x).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-const f1=x=>(Math.round(x*10)/10).toFixed(1).replace(".",","),f2=x=>(Math.round(x*100)/100).toFixed(2).replace(".",",");
+const f1=x=>(Math.round(x*100)/100).toFixed(2).replace(".",","),f2=x=>(Math.round(x*100)/100).toFixed(2).replace(".",",");
 const fi=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MS=["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];const ds=s=>{const x=new Date(s+"T12:00:00");return x.getFullYear()+". "+MS[x.getMonth()]+" "+x.getDate()+".";};
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
@@ -1053,7 +1053,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=t
 #res .rr .tr{height:6px!important}
 #res .rr .v,#res .rr .s{font-size:11.5px!important}
 #res .rr .v small,#res .rr .s small{font-size:9.5px!important;margin-top:0!important}
-#res .vsz{display:none!important}#res .rr .v small,#res .rr .s small{display:inline!important;margin-left:4px!important}#res .rr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 6.4em 4.4em!important;min-height:0!important}#res .pn .jn{display:none!important}#res .pn>span{display:flex;align-items:center;gap:6px;min-width:0}
+#res #res .vsz{display:block!important;font-size:11px;margin-top:1px}#res .rr .v small,#res .rr .s small{display:inline!important;margin-left:4px!important}#res .rr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 6.4em 4.4em!important;min-height:0!important}#res .pn .jn{display:none!important}#res .pn>span{display:flex;align-items:center;gap:6px;min-width:0}
 .pg{align-items:start!important}
 .pgr{display:flex;flex-direction:column;gap:16px;min-width:0}
 .pgr>.card{margin:0!important}
@@ -1111,7 +1111,7 @@ const LK="vm-es-hirlog",SK="vm-es-hirlatott";
 function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function hhmm(iso){try{return new Date(iso).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
-const nf1=v=>Number(v).toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf1=v=>Number(v).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const nf2=v=>Number(v).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const P23L={"14":40.48,"18":53.12,"vege":70.38};
 window.esHirek=function(E){
