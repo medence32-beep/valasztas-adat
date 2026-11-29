@@ -345,7 +345,7 @@ img.fej{background:transparent!important;object-fit:cover}
 .exr>*{grid-area:auto!important}.exr{padding:2px 0!important;font-size:12px!important}.exr .tr{height:8px!important}.exr b{font-size:12px!important}.exr .tr em{background:linear-gradient(90deg,var(--c) 0 var(--lo),color-mix(in srgb,var(--c) 45%,transparent) var(--lo) 100%)!important}.exitc .rn{font-size:11px;margin-top:6px}#exit{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}#exit .rn{grid-column:1/-1}#exit .exr:nth-child(2){border-top:0}.exr{padding:1px 0!important;font-size:11.5px!important}.exr .tr{height:6px!important}@media(max-width:640px){#exit{grid-template-columns:1fr}}
 .exn{display:flex;align-items:center;gap:6px;min-width:0;font:700 13px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exn i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
 .exr .tr{height:8px!important}.exr b{font-size:12.5px!important}
-.exitc .rn{font-size:11px;margin:6px 0 0}.exhero{margin:0!important}.exhero #exit{grid-template-columns:1fr!important}.exhero .exr{grid-template-columns:7.2em minmax(0,1fr) 4.2em!important}.exhero #exit .rn{display:none}.exr .tr{height:6px!important}.exr{padding:1px 0!important;font-size:11.5px!important}.exr b{font-size:11.5px!important}.exn{font-size:12px!important}
+.exitc .rn{font-size:11px;margin:6px 0 0}.exhero{margin:0!important}.exhero #exit{grid-template-columns:1fr!important}.exhero .exr{grid-template-columns:8.4em minmax(0,1fr) 4.2em!important}.exhero #exit .rn{display:none}.exr .tr{height:6px!important}.exr{padding:1px 0!important;font-size:11.5px!important}.exr b{font-size:11.5px!important}.exn{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -1047,7 +1047,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=t
 <div class="esback" id="esback"></div>
 <aside class="esnews" id="esnews" aria-label="Hírfolyam">
   <div class="esnh"><span class="esfl" aria-hidden="true"><i></i><i></i><i></i></span><div><h3>Hírfolyam</h3><small>Spanyol választás 2026 · percről percre</small></div><button class="esx" id="esx" type="button" aria-label="Hírfolyam bezárása">✕</button></div>
-  <div class="eslg"><span class="kp">Részvétel</span><span class="kx">Exit poll</span><span class="kr">Eredmény</span><span class="km">Fordulat</span></div>
+  <div class="eslg"><span class="hfp">Részvétel</span><span class="hfx">Exit poll</span><span class="hfr">Eredmény</span><span class="hfm">Fordulat</span></div>
   <ul class="esnl" id="esnl"></ul>
   <p class="esft">Automatikusan, a spanyol Belügyminisztérium adataiból · voksmero.hu</p>
 </aside>
@@ -1069,14 +1069,14 @@ document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=t
 .esx:hover{color:var(--ink);border-color:var(--ink3)}
 .eslg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 20px 14px;border-bottom:1px solid var(--line);font:600 11px var(--f-body);color:var(--ink3)}
 .eslg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--k)}
-.kp{--k:#F2B84B}.kx{--k:#9B7BFF}.kr{--k:#34C778}.km{--k:#FF5C50}
-.esnl{list-style:none;margin:0;padding:16px 20px 8px 20px;overflow:auto;flex:1;position:relative}
+.hfp{--k:#F2B84B}.hfx{--k:#9B7BFF}.hfr{--k:#34C778}.hfm{--k:#FF5C50}
+.esnl{list-style:none;margin:0;padding:16px 20px 8px 20px;overflow-y:auto;overflow-x:hidden;flex:1;position:relative}.esnl li,.esnl .hfc,.esnl b,.esnl span,.esnl time{text-align:left}.esnl .hfc{display:block}
 .esnl li{position:relative;padding:0 0 18px 26px}
 .esnl li::before{content:"";position:absolute;left:5px;top:16px;bottom:0;width:2px;background:var(--line)}
 .esnl li:last-child::before{display:none}
 .esnl li::after{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:var(--k,#8892a6);box-shadow:0 0 0 4px var(--card)}
-.esnl .esc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.esnl li.uj .esc{border-color:color-mix(in srgb,var(--k) 55%,var(--line))}
+.esnl .hfc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.esnl li.uj .hfc{border-color:color-mix(in srgb,var(--k) 55%,var(--line))}
 .esnl time{display:flex;align-items:center;gap:8px;font:700 11px var(--f-mono);color:var(--ink3);margin-bottom:4px}
 .esnl time em{font:800 10px var(--f-body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
 .esnl li.uj time::after{content:"új";margin-left:auto;font:800 10px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:#0A1630;background:var(--k);border-radius:5px;padding:1px 6px}
@@ -1113,8 +1113,8 @@ window.esHirek=function(E){
   const all=ev.concat(log).sort((a,b)=>b.o-a.o);
   const latott=ls(SK,[]),open=document.getElementById("esnews").classList.contains("open");
   const uj=all.filter(e=>!latott.includes(e.id));
-  const TIP={p:["kp","Részvétel"],x:["kx","Exit poll"],r:["kr","Eredmény"],m:["km","Fordulat"],v:["km","Végeredmény"]};
-  document.getElementById("esnl").innerHTML=all.length?all.map(e=>{const t=TIP[e.id[0]]||["",""];return '<li class="'+t[0]+(latott.includes(e.id)?'':' uj')+'"><div class="esc"><time>'+e.t+'<em>'+t[1]+'</em></time><b>'+e.h.replace(/</g,"&lt;")+'</b><span>'+e.s.replace(/</g,"&lt;")+'</span></div></li>';}).join(""):'<li><div class="esc"><span>Még nincs hír.</span></div></li>';
+  const TIP={p:["hfp","Részvétel"],x:["hfx","Exit poll"],r:["hfr","Eredmény"],m:["hfm","Fordulat"],v:["hfm","Végeredmény"]};
+  document.getElementById("esnl").innerHTML=all.length?all.map(e=>{const t=TIP[e.id[0]]||["",""];return '<li class="'+t[0]+(latott.includes(e.id)?'':' uj')+'"><div class="hfc"><time>'+e.t+'<em>'+t[1]+'</em></time><b>'+e.h.replace(/</g,"&lt;")+'</b><span>'+e.s.replace(/</g,"&lt;")+'</span></div></li>';}).join(""):'<li><div class="hfc"><span>Még nincs hír.</span></div></li>';
   const fab=document.getElementById("esfab");document.getElementById("esfab-n").textContent=uj.length;fab.classList.toggle("has",uj.length>0&&!open);
   window._esAll=all;
 };
