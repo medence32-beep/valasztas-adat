@@ -338,14 +338,14 @@ img.fej{background:transparent!important;object-fit:cover}
 .shb img{width:100%;height:auto;border-radius:10px;display:block}.sha{display:flex;gap:8px;flex-wrap:wrap}
 #mode button[hidden]{display:none}
 #det p.chg{font-size:15px;color:var(--ink)}
-@media(max-width:760px){#ertb.on{border-color:var(--acc);color:var(--acc)}
+@media(max-width:760px){#ertb.on{border-color:var(--acc);color:var(--acc)}}
 /* exit poll: tömör sorok (párt · sáv · tartomány) */
 .exitc{padding:12px 14px!important}.exitc .kh h3{margin-bottom:6px!important}
 .exr{grid-template-columns:8.6em minmax(0,1fr) 4.6em!important;grid-template-areas:none!important;row-gap:0!important;gap:8px!important;padding:3px 0!important;font-size:13px!important}
 .exr>*{grid-area:auto!important}.exr{padding:2px 0!important;font-size:12px!important}.exr .tr{height:8px!important}.exr b{font-size:12px!important}.exr .tr em{background:linear-gradient(90deg,var(--c) 0 var(--lo),color-mix(in srgb,var(--c) 45%,transparent) var(--lo) 100%)!important}.exitc .rn{font-size:11px;margin-top:6px}#exit{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}#exit .rn{grid-column:1/-1}#exit .exr:nth-child(2){border-top:0}.exr{padding:1px 0!important;font-size:11.5px!important}.exr .tr{height:6px!important}@media(max-width:640px){#exit{grid-template-columns:1fr}}
 .exn{display:flex;align-items:center;gap:6px;min-width:0;font:700 13px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exn i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
 .exr .tr{height:8px!important}.exr b{font-size:12.5px!important}
-.exitc .rn{font-size:12px;margin:6px 0 0}
+.exitc .rn{font-size:11px;margin:6px 0 0}.exr .tr{height:6px!important}.exr{padding:1px 0!important;font-size:11.5px!important}.exr b{font-size:11.5px!important}.exn{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -556,7 +556,7 @@ turnout();
 /* ---------- eredmények ---------- */
 function results(){const nat=E.nat||[];const rp=E.rp||0;$("rpl").textContent=f1(rp)+"% feldolgozva";$("rpb").style.width=Math.min(100,rp)+"%";
   if(E.upd){const d=new Date(E.upd);$("rupd").textContent="Frissítve: "+hm(d)+" (magyar idő) · forrás: spanyol Belügyminisztérium";$("upd").textContent="Utolsó adat: "+hm(d)+" · az oldal magától frissül.";}
-  exitp();esHirek();
+  exitp();esHirek(E);
   if(!nat.length){prep();paintState();return;}$("cntl").textContent=E.st==="vege"?"Végeredmény":"Számlálás";
   const mx=Math.max(...nat.map(r=>r[2]));
   const dd=(x,d,u)=>x==null?'':'<small class="'+(x>=0?'up':'dn')+'">'+(x>=0?'+':'−')+(d?f1(Math.abs(x)):Math.abs(x))+(u||'')+'</small>';
@@ -1081,8 +1081,8 @@ function hhmm(iso){try{return new Date(iso).toLocaleTimeString("hu-HU",{hour:"2-
 const nf1=v=>Number(v).toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1});
 const nf2=v=>Number(v).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const P23L={"14":40.48,"18":53.12,"vege":70.38};
-window.esHirek=function(){
-  if(typeof E==="undefined"||!E)return;
+window.esHirek=function(E){
+  if(!E)return;window._esE=E;
   const ev=[],part=E.part||{},pm=E.partm||{};
   ["14","18"].forEach(h=>{if(part[h]!=null){const d=part[h]-P23L[h];ev.push({id:"p"+h,t:h+":00",o:h==="14"?14:18,h:"Részvétel "+h+":00-kor: "+nf2(part[h])+"%",s:"2023-ban ugyanekkor "+nf2(P23L[h])+"% volt ("+(d>=0?"+":"−")+nf2(Math.abs(d))+" pont)."+(pm[h]!=null&&pm[h]<99.5?" A körzetek "+nf1(pm[h])+"%-a alapján.":"")});}});
   (E.exit||[]).forEach((x,i)=>{const m=Object.entries(x.m||{}).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])).slice(0,4);ev.push({id:"x"+i+(x.f||""),t:x.t||"20:00",o:20,h:"Exit poll – "+(x.f||""),s:m.map(([p,[a,b]])=>p+" "+(a===b?a:a+"–"+b)).join(", ")+" mandátum (becslés)."});});
@@ -1105,7 +1105,7 @@ window.esHirek=function(){
   window._esAll=all;
 };
 function nyit(o){const n=document.getElementById("esnews");n.classList.toggle("open",o);document.getElementById("esback").classList.toggle("open",o);document.getElementById("esfab").setAttribute("aria-expanded",o);
-  if(!o&&window._esAll){ss(SK,window._esAll.map(e=>e.id));window.esHirek();}else if(o){document.getElementById("esfab").classList.remove("has");}}
+  if(!o&&window._esAll){ss(SK,window._esAll.map(e=>e.id));window.esHirek(window._esE);}else if(o){document.getElementById("esfab").classList.remove("has");}}
 document.getElementById("esfab").onclick=()=>nyit(true);
 document.getElementById("esx").onclick=()=>nyit(false);
 document.getElementById("esback").onclick=()=>nyit(false);
