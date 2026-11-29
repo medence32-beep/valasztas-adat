@@ -640,7 +640,14 @@ render();
       const tot=c.reduce((a,x)=>a+x[1],0);H.push({k:"cv",t:d.upd,tag:"Eredmény",title:"Zöld-foki-szigetek: "+c[0][0]+" nyert "+pf(c[0][1]/tot*100)+"-kal",sub:(d.allapot||"Eredmény")+(d.feld!=null?", "+d.feld+"% feldolgozva":"")});}).catch(()=>{});
   const NAP=fetch("assets/data/naptar.json?v=1").then(r=>r.json()).then(j=>{const td=new Date().toLocaleDateString("sv-SE",tz);const tm=new Date(Date.now()+864e5).toLocaleDateString("sv-SE",tz);
       (j.v||[]).filter(e=>!e.h&&(e.d===td||e.d===tm)).forEach(e=>H.push({k:e.k.toLowerCase(),t:Date.parse(td+"T05:00:00Z"),tag:"Választás",title:(e.d===td?"Ma":"Holnap")+" választ: "+nm(e.k),sub:String(e.t||"választás").replace(/\s*\(.*\)\s*$/,"")}));}).catch(()=>{});
-  Promise.all(KUT.concat([US,CV,NAP])).then(()=>{const per={},out=[];H.sort((a,b)=>b.t-a.t).forEach(x=>{per[x.k]=(per[x.k]||0)+1;if(per[x.k]<=2&&out.length<7)out.push(x);});
+  const ESR=fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/es-elo.json?ref=elo",{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"})
+      .then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json",{cache:"no-store"}).then(r=>r.json()))
+      .then(d=>{const N=(d&&d.nat)||[];if(!N.length||!(d.rp>0)||!d.upd)return;const g=n=>N.find(r=>r[0]===n),pp=g("PP"),vx=g("Vox"),w=N.slice().sort((a,b)=>(b[3]||0)-(a[3]||0))[0];
+        const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2}),jobb=(pp?pp[3]:0)+(vx?vx[3]:0);
+        H.push({k:"es",t:Date.parse(d.upd),tag:d.st==="vege"?"Eldőlt":"Eredmény",es:1,
+          title:"Spanyolország: "+(w[0]==="PP"?"a PP":w[0])+" nyerte a választást"+(w[0]==="PP"&&jobb>=176?", a Voxszal kormányt alakíthat":""),
+          sub:w[0]+" "+f2(w[2])+"% ("+w[3]+" mandátum)"+(w[0]==="PP"&&vx?" · PP + Vox: "+jobb+" (176 kell)":"")+" · "+f2(d.rp)+"% feldolgozva"});}).catch(()=>{});
+  Promise.all(KUT.concat([US,CV,NAP,ESR])).then(()=>{if(H.some(x=>x.es))for(let i=H.length-1;i>=0;i--)if(H[i].k==="es"&&!H[i].es)H.splice(i,1);const per={},out=[];H.sort((a,b)=>b.t-a.t).forEach(x=>{per[x.k]=(per[x.k]||0)+1;if(per[x.k]<=2&&out.length<7)out.push(x);});
     if(!out.length){$("nl").innerHTML="";return;}
     $("nl").innerHTML=out.map(x=>'<li><a href="'+href(x.k)+'"><time>'+rel(x.t)+'</time><span><b>'+esc(x.title)+'</b><small><img src="https://flagcdn.com/w40/'+x.k+'.png" alt=""><span class="tg'+(x.tag==="Eldőlt"||x.tag==="Eredmény"?" h":x.tag==="Kutatás"?" k":"")+'">'+esc(x.tag)+'</span>'+(x.sub?'· '+esc(x.sub):'')+'</small></span></a></li>').join("");});
   /* következő választások */
