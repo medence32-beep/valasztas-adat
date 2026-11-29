@@ -613,7 +613,7 @@ $("kclr")&&$("kclr").addEventListener("click",()=>{KS.clear();document.querySele
 /* ---------- előkészített állapot: a 2023-as pártok, üres értékekkel; a koalícióépítő a 2023-as mandátumokkal ---------- */
 function prep(){if(E.nat&&E.nat.length)return;
   $("res").innerHTML='<div class="rr rh"><span></span><span></span><span class="v">%</span><span class="s">hely</span></div>'+Object.entries(R23).map(([p,o])=>'<div class="rr pre" style="--c:'+cl(p)+'">'+pcell(p)+'<span class="tr"><em style="width:'+(o[0]/34*100)+'%"></em></span><span class="v">–<small>'+f1(o[0])+'</small></span><span class="s"><b>–</b><small>'+o[1]+'</small></span></div>').join("")+
-    Object.keys(JEL).filter(p=>!R23[p]&&p!=="Sumar").map(p=>'<div class="rr pre" style="--c:'+cl(p)+'">'+pcell(p)+'<span class="tr"><em style="width:0%"></em></span><span class="v">–<small>új</small></span><span class="s"><b>–</b><small>–</small></span></div>').join("")+
+    Object.keys(JEL).filter(p=>!R23[p]&&p!=="Sumar"&&!(p==="Frente Amplio"&&R23["Sumar"])).map(p=>'<div class="rr pre" style="--c:'+cl(p)+'">'+pcell(p)+'<span class="tr"><em style="width:0%"></em></span><span class="v">–<small>új</small></span><span class="s"><b>–</b><small>–</small></span></div>').join("")+
     '<p class="rn">Az értékek az urnazárás után, a feldolgozással együtt töltődnek fel. Kis számokkal és halvány oszlopokkal: a 2023-as eredmény.</p>';
   const p23=Object.entries(R23).map(([n,o])=>({n,m:o[1],c:cl(n)}));hemi($("hemi2"),p23.map(x=>({...x,c:"color-mix(in srgb,"+x.c+" 28%,var(--bg2))"})));sbar($("sbar2"),p23);
   $("slg2").innerHTML='<span class="muted">Halványan: a 2023-as parlament. Az új mandátumok a számlálás alatt rajzolódnak ki.</span>';
@@ -1044,6 +1044,24 @@ document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=t
 <script src="assets/app.js?v=10" defer></script>
 <script src="assets/fogalom.js?v=2" defer></script>
 
+<style>
+#res .rr{padding:3px 0!important;font-size:12.5px!important;gap:6px!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.6em 2.8em!important}
+#res .fej{width:26px!important;height:26px!important;box-shadow:0 0 0 1.5px var(--c)!important}
+#res .pn{gap:7px!important;font-size:12.5px!important}
+#res .pn .lgo{width:28px!important;height:15px!important}
+#res .jn{font-size:10px!important;margin-top:0!important}
+#res .rr .tr{height:6px!important}
+#res .rr .v,#res .rr .s{font-size:11.5px!important}
+#res .rr .v small,#res .rr .s small{font-size:9.5px!important;margin-top:0!important}
+#res .vsz{font-size:10px!important;margin-top:0!important}
+.pg{align-items:start!important}
+.pgr{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pgr>.card{margin:0!important}
+</style>
+<script>
+(function(){const pg=document.querySelector(".pg"),kl=document.querySelector(".koal");if(!pg||!kl||pg.children.length<2)return;
+const right=pg.children[1],col=document.createElement("div");col.className="pgr";pg.insertBefore(col,right);col.appendChild(right);col.appendChild(kl);})();
+</script>
 <button class="esfab" id="esfab" type="button" aria-controls="esnews" aria-expanded="false"><span class="esfl" aria-hidden="true"><i></i><i></i><i></i></span>Hírfolyam <b id="esfab-n"></b></button>
 <div class="esback" id="esback"></div>
 <aside class="esnews" id="esnews" aria-label="Hírfolyam">
