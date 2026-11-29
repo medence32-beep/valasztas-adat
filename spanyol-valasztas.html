@@ -1142,10 +1142,12 @@ window.esHirek=function(E){
     if(E.st==="vege"&&!log.find(e=>e.id==="vege"))log.push({id:"vege",t:hhmm(E.upd),o:23.9,h:"Előzetes végeredmény",s:"Állás: "+top+"."});
     ss(LK,log);
   }
+  {const g=n=>nat.find(r=>r[0]===n),pp=g("PP"),ps=g("PSOE"),vx=g("Vox");
+    if(pp&&ps&&vx&&rp>=90)ev.push({id:"gppnyert",t:"23:03",o:23.05,h:"A PP nyerte a választást",s:"A Belügyminisztérium részeredménye szerint ("+nf1(rp)+"% feldolgozva) a PP "+nf1(pp[2])+"%-kal és "+pp[3]+" mandátummal az első, a PSOE "+nf1(ps[2])+"%-kal és "+ps[3]+" mandátummal a második. Feijóo pártja a Vox támogatásával valószínűleg kormányt alakíthat: a két párt együtt "+(pp[3]+vx[3])+" mandátumnál tart (176 kell)."});}
   const all=ev.concat(log).sort((a,b)=>b.o-a.o);
   const latott=ls(SK,[]),open=document.getElementById("esnews").classList.contains("open");
   const uj=all.filter(e=>!latott.includes(e.id));
-  const TIP={p:["hfp","Részvétel"],x:["hfx","Exit poll"],r:["hfr","Eredmény"],m:["hfm","Fordulat"],v:["hfm","Végeredmény"]};
+  const TIP={p:["hfp","Részvétel"],x:["hfx","Exit poll"],r:["hfr","Eredmény"],m:["hfm","Fordulat"],v:["hfm","Végeredmény"],g:["hfm","Győztes"]};
   document.getElementById("esnl").innerHTML=all.length?all.map(e=>{const t=TIP[e.id[0]]||["",""];return '<li class="'+t[0]+(latott.includes(e.id)?'':' uj')+'"><div class="hfc"><time>'+e.t+'<em>'+t[1]+'</em></time><b>'+e.h.replace(/</g,"&lt;")+'</b><span>'+e.s.replace(/</g,"&lt;")+'</span></div></li>';}).join(""):'<li><div class="hfc"><span>Még nincs hír.</span></div></li>';
   const fab=document.getElementById("esfab");document.getElementById("esfab-n").textContent=uj.length;fab.classList.toggle("has",uj.length>0&&!open);
   window._esAll=all;
