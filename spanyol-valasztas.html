@@ -541,7 +541,7 @@ function sbar(el,parts){el.innerHTML=parts.slice().sort((a,b)=>oi(a.n)-oi(b.n)).
 hemi($("hemi2"),[]);
 
 /* ---------- részvétel ---------- */
-function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.textContent=phase()==="elott"?"Még nincs adat":"";e.classList.add("wait");$(d).textContent="";return;}
+function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.textContent=phase()==="elott"?"Még nincs adat":"\u00a0";e.classList.add("wait");$(d).textContent="";return;}
     e.innerHTML=f2(v).replace(",","<i>,</i>")+"<u>%</u>";e.classList.remove("wait");const x=v-P23[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x));$(d).className="dl "+(x>=0?"up":"dn");};
   set("14","t14","d14");set("18","t18","d18");set("vege","tv","dv");
   const W=320,H=130,L=34,R=22,T=10,Bm=24,X=h=>L+(h-9)/(11)*(W-L-R),Y=v=>T+(1-v/80)*(H-T-Bm);
