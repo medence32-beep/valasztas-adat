@@ -621,7 +621,7 @@ function prep(){if(E.nat&&E.nat.length)return;
 /* exit poll: mandátumsávok */
 function exitp(){const X=E.exit;if(!X||!X.length)return;const x=X[X.length-1],m=x.m||{};const xc=$("exitc"),cd=$("cdn");if(xc&&cd&&!xc.dataset.mv){cd.parentNode.insertBefore(xc,cd);cd.style.display="none";xc.dataset.mv="1";xc.classList.add("exhero");}$("exsrc").textContent=(x.f||"")+(x.t?" · "+x.t:"");
   const rows=Object.entries(m).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])),mx=Math.max(...rows.map(r=>r[1][1]),1);
-  $("exit").innerHTML=rows.map(([p,[lo,hi]])=>'<div class="exr" style="--c:'+cl(p)+'"><span class="exn"><i></i>'+esc(p==="UPN"?"UPN-PP":p)+'</span><span class="tr"><em style="left:0;width:'+Math.max(1.5,hi/mx*100)+'%;--lo:'+(hi?lo/hi*100:100)+'%"></em>'+(R23[p]?'<u style="left:'+(R23[p][1]/mx*100)+'%" title="2023: '+R23[p][1]+'"></u>':'')+'</span><b>'+(lo===hi?lo:lo+'–'+hi)+'</b></div>').join("")+
+  $("exit").innerHTML=rows.map(([p,[lo,hi]])=>'<div class="exr" style="--c:'+cl(p)+'"><span class="exn"><i></i>'+esc(p)+'</span><span class="tr"><em style="left:0;width:'+Math.max(1.5,hi/mx*100)+'%;--lo:'+(hi?lo/hi*100:100)+'%"></em>'+(R23[p]?'<u style="left:'+(R23[p][1]/mx*100)+'%" title="2023: '+R23[p][1]+'"></u>':'')+'</span><b>'+(lo===hi?lo:lo+'–'+hi)+'</b></div>').join("")+
     '<p class="rn">Becsült mandátumsávok; a halvány függőleges vonal a 2023-as eredmény. Az exit poll nem eredmény – a számlálás akár jelentősen eltérhet tőle.</p>';}
 
 /* ---------- élő ticker a fejléc alatt (számlálás közben; ?demo-val kipróbálható) ---------- */
@@ -1098,7 +1098,7 @@ window.esHirek=function(E){
   if(!E)return;window._esE=E;
   const ev=[],part=E.part||{},pm=E.partm||{};
   ["14","18"].forEach(h=>{if(part[h]!=null){const d=part[h]-P23L[h];ev.push({id:"p"+h,t:h+":00",o:h==="14"?14:18,h:"Részvétel "+h+":00-kor: "+nf2(part[h])+"%",s:"2023-ban ugyanekkor "+nf2(P23L[h])+"% volt ("+(d>=0?"+":"−")+nf2(Math.abs(d))+" pont)."+(pm[h]!=null&&pm[h]<99.5?" A körzetek "+nf1(pm[h])+"%-a alapján.":"")});}});
-  (E.exit||[]).forEach((x,i)=>{const m=Object.entries(x.m||{}).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])).slice(0,4);ev.push({id:"x"+i+(x.f||""),t:x.t||"20:00",o:20,h:"Exit poll – "+(x.f||""),s:m.map(([p,[a,b]])=>(p==="UPN"?"UPN-PP":p)+" "+(a===b?a:a+"–"+b)).join(", ")+" mandátum (becslés)."});});
+  (E.exit||[]).forEach((x,i)=>{const m=Object.entries(x.m||{}).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])).slice(0,4);ev.push({id:"x"+i+(x.f||""),t:x.t||"20:00",o:20,h:"Exit poll – "+(x.f||""),s:m.map(([p,[a,b]])=>p+" "+(a===b?a:a+"–"+b)).join(", ")+" mandátum (becslés)."});});
   // eredmény-mérföldkövek: megőrizzük őket, hogy a hírfolyam visszamenőleg is látszódjon
   let log=ls(LK,[]);const rp=+E.rp||0,nat=E.nat||[];
   if(rp>0&&nat.length){
