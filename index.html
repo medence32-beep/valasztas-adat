@@ -601,7 +601,7 @@ render();
   const tz={timeZone:"Europe/Budapest"};try{$("npdate").textContent=new Date().toLocaleDateString("hu-HU",Object.assign({year:"numeric",month:"long",day:"numeric",weekday:"long"},tz));}catch(e){}
   /* főcikk */
   const E=new Date("2026-11-29T20:00:00+01:00");
-  function cd(){const t=E-new Date(),el=$("ldcd");if(!el)return;if(t<=0){el.innerHTML="";$("ldd").textContent="ma";$("ldst").textContent="Választás napja";return;}
+  function cd(){const t=E-new Date(),el=$("ldcd");if(!el)return;if(t<=0){el.innerHTML="";if($("ldd"))$("ldd").textContent="ma";if(!/Eredmény|Végeredmény/.test($("ldst").textContent))$("ldst").textContent="Választás napja";return;}
     const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);$("ldd").textContent=d>1?d+" nap múlva":d===1?"holnap":"ma";
     el.innerHTML='<span><b>'+d+'</b><small>nap</small></span><span><b>'+h+'</b><small>óra</small></span><span><b>'+String(m).padStart(2,"0")+'</b><small>perc</small></span>';}
   cd();setInterval(cd,30000);
@@ -612,6 +612,20 @@ render();
     const R=Object.keys(PC).map(n=>({n,v:avg(n,"v"),m:avg(n,"m")})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v).slice(0,5);const mx=Math.max(...R.map(x=>x.v));
     $("ldpb").innerHTML=R.map(x=>'<div class="pr"><span>'+esc(x.n)+'</span><span class="br"><i style="width:'+(x.v/mx*100).toFixed(1)+'%;background:'+PC[x.n]+'"></i></span><b>'+x.v.toFixed(1).replace(".",",")+'%</b><small>'+(x.m!=null?"~"+Math.round(x.m)+" hely":"")+'</small></div>').join("");
     $("ldsrc").textContent=use.length+" közvélemény-kutatás átlaga · utolsó mérés: "+last.toLocaleDateString("hu-HU",{month:"long",day:"numeric"})+" · a helyek becsült mandátumszámok";}).catch(()=>{});
+  /* a választás után a főcikk az élő eredményt mutatja (Belügyminisztérium), nem a kutatásokat */
+  function ered(d){const N=(d&&d.nat)||[];if(!N.length||!(d.rp>0))return;const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const S=N.slice().sort((a,b)=>(b[3]||0)-(a[3]||0)||b[2]-a[2]),w=S[0],R=N.slice().sort((a,b)=>b[2]-a[2]).slice(0,5),mx=R[0][2],g=n=>(N.find(r=>r[0]===n)||[])[3]||0,jobb=g("PP")+g("Vox");
+    const vege=d.st==="vege"||d.rp>=99.95,NEV={PP:"A Néppárt (PP)",PSOE:"A Szocialista Párt (PSOE)"};
+    $("ldst").textContent=vege?"Végeredmény":"Eredmény";$("ldcd").innerHTML="";
+    $("h-lead").innerHTML='<a href="spanyol-valasztas" style="color:inherit;text-decoration:none">'+esc((w[0]==="PP"?"A PP":w[0])+" nyerte a spanyol választást")+'</a>';
+    const dek=document.querySelector(".lead .dek");if(dek)dek.textContent=(NEV[w[0]]||w[0])+" lett az első "+f2(w[2])+"%-kal és "+w[3]+" mandátummal."+(w[0]==="PP"&&jobb>=176?" Feijóo pártja a Vox támogatásával valószínűleg kormányt alakíthat: a két párt együtt "+jobb+" mandátumnál tart (176 kell).":" A többséghez 176 mandátum kell.");
+    $("ldpb").innerHTML=R.map(x=>'<div class="pr"><span>'+esc(x[0])+'</span><span class="br"><i style="width:'+(x[2]/mx*100).toFixed(1)+'%;background:'+(PC[x[0]]||"#9AA4B8")+'"></i></span><b>'+f2(x[2])+'%</b><small>'+(x[3]||0)+' hely</small></div>').join("");
+    const t=d.upd?new Date(d.upd).toLocaleTimeString("hu-HU",Object.assign({hour:"2-digit",minute:"2-digit"},tz)):"";
+    $("ldsrc").textContent="A Belügyminisztérium "+(vege?"előzetes végeredménye":"részeredménye")+" · "+f2(d.rp)+"% feldolgozva"+(t?" · frissítve "+t:"");
+    const go=document.querySelector(".lead .go a[href='spanyol-valasztas']");if(go)go.textContent="Eredmények, térkép →";}
+  if(Date.now()>E.getTime())fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/es-elo.json?ref=elo",{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"})
+    .then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json",{cache:"no-store"}).then(r=>r.json()))
+    .then(d=>setTimeout(()=>ered(d),300)).catch(()=>{});
   /* legfrissebb hírek – mindenhonnan: amerikai döntések, friss közvélemény-kutatások, eredmények, választásnapok */
   const rel=t=>{const s=(Date.now()-t)/1000;if(s<3600)return Math.max(1,Math.round(s/60))+" perce";if(s<86400)return Math.round(s/3600)+" órája";return new Date(t).toLocaleDateString("hu-HU",{month:"short",day:"numeric"}).replace(/\s/g,"");};
   const pf=x=>String(Math.round(x*10)/10).replace(".",",")+"%",href=k=>k==="es"?"spanyol-valasztas":k==="us"?"eredmenyek":k==="cv"?"zold-foki-szigetek-valasztas":(V&&V.READY&&V.READY[k.toUpperCase()]?V.READY[k.toUpperCase()].href:"orszag?k="+k);
