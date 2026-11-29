@@ -723,11 +723,11 @@ function drawDuel(){if(!$("dpL"))return;const m=DM||'e',D=m==='k'?DK:DE;
   if(m==='k'){$("dpL").textContent=pL==null?'–':f1(pL)+'%';$("dpR").textContent=pR==null?'–':f1(pR)+'%';
     $("dsL").textContent=sL==null?'':'~'+Math.round(sL)+' mandátum';$("dsR").textContent=sR==null?'':'~'+Math.round(sR)+' mandátum';
     $("dbL").style.width=(pL||0)+'%';$("dbR").style.width=(pR||0)+'%';}
-  else{$("dpL").textContent=sL==null?'–':Math.round(sL);$("dpR").textContent=sR==null?'–':Math.round(sR);
-    $("dsL").textContent='mandátum'+(pL==null?'':' · '+f1(pL)+'%');$("dsR").textContent='mandátum'+(pR==null?'':' · '+f1(pR)+'%');
-    $("dbL").style.width=((sL||0)/350*100)+'%';$("dbR").style.width=((sR||0)/350*100)+'%';}
+  else{$("dpL").textContent=pL==null?'–':f2(pL)+'%';$("dpR").textContent=pR==null?'–':f2(pR)+'%';
+    $("dsL").textContent=sL==null?'':Math.round(sL)+' mandátum';$("dsR").textContent=sR==null?'':Math.round(sR)+' mandátum';
+    $("dbL").style.width=(pL||0)+'%';$("dbR").style.width=(pR||0)+'%';}
   $("dsrc").textContent=m==='k'?'A kutatások átlaga (utolsó 14 nap) · becsült mandátumok':(E.st==='vege'?'Előzetes végeredmény':'Részeredmény · '+f1(E.rp||0)+'% feldolgozva');
-  $("dlL").textContent=m==='k'?'Kutatási átlag':'Jelenlegi mandátumok';$("dlR").textContent='176 mandátum kell a többséghez';}
+  $("dlL").textContent=m==='k'?'Kutatási átlag':'Jelenlegi állás';$("dlR").textContent='176 mandátum kell a többséghez';}
 (function(){const g=$("dseg");if(g)g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;DM=b.dataset.d;drawDuel();});})();
 
 /* ---------- élő adatok betöltése ---------- */
