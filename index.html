@@ -606,14 +606,14 @@ render();
     el.innerHTML='<span><b>'+d+'</b><small>nap</small></span><span><b>'+h+'</b><small>óra</small></span><span><b>'+String(m).padStart(2,"0")+'</b><small>perc</small></span>';}
   cd();setInterval(cd,30000);
   const PC={PP:"#1D84CE",PSOE:"#E30613",Vox:"#63BE21","Frente Amplio":"#E51C55",Podemos:"#6B2E68",SALF:"#8E9AAF"};
-  fetch("assets/data/kutatas/es.json").then(r=>r.json()).then(k=>{const P=(k.polls||[]).filter(p=>p.v);if(!P.length)return;const last=new Date(P[0].d+"T12:00:00");
+  fetch("assets/data/kutatas/es.json").then(r=>r.json()).then(k=>{const P=(k.polls||[]).filter(p=>p.v);if(!P.length||window._esEred)return;const last=new Date(P[0].d+"T12:00:00");
     const use=[],seen={};P.forEach(p=>{if(last-new Date(p.d+"T12:00:00")>14*864e5||seen[p.f])return;seen[p.f]=1;use.push(p);});
     const avg=(key,fld)=>{const xs=use.map(p=>p[fld]&&p[fld][key]).filter(x=>x!=null);return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;};
     const R=Object.keys(PC).map(n=>({n,v:avg(n,"v"),m:avg(n,"m")})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v).slice(0,5);const mx=Math.max(...R.map(x=>x.v));
     $("ldpb").innerHTML=R.map(x=>'<div class="pr"><span>'+esc(x.n)+'</span><span class="br"><i style="width:'+(x.v/mx*100).toFixed(1)+'%;background:'+PC[x.n]+'"></i></span><b>'+x.v.toFixed(1).replace(".",",")+'%</b><small>'+(x.m!=null?"~"+Math.round(x.m)+" hely":"")+'</small></div>').join("");
     $("ldsrc").textContent=use.length+" közvélemény-kutatás átlaga · utolsó mérés: "+last.toLocaleDateString("hu-HU",{month:"long",day:"numeric"})+" · a helyek becsült mandátumszámok";}).catch(()=>{});
   /* a választás után a főcikk az élő eredményt mutatja (Belügyminisztérium), nem a kutatásokat */
-  function ered(d){const N=(d&&d.nat)||[];if(!N.length||!(d.rp>0))return;const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function ered(d){const N=(d&&d.nat)||[];if(!N.length||!(d.rp>0))return;window._esEred=1;const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
     const S=N.slice().sort((a,b)=>(b[3]||0)-(a[3]||0)||b[2]-a[2]),w=S[0],R=N.slice().sort((a,b)=>b[2]-a[2]).slice(0,5),mx=R[0][2],g=n=>(N.find(r=>r[0]===n)||[])[3]||0,jobb=g("PP")+g("Vox");
     const vege=d.st==="vege"||d.rp>=99.95,NEV={PP:"A Néppárt (PP)",PSOE:"A Szocialista Párt (PSOE)"};
     $("ldst").textContent=vege?"Végeredmény":"Eredmény";$("ldcd").innerHTML="";
