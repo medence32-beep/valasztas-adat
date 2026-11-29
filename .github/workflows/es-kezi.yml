@@ -17,7 +17,7 @@ on:
         description: "Részvétel (pl. 14=41,2 18=52 vege=69,8)"
         required: false
       exit:
-        description: "Exit poll (pl. GAD3/RTVE: PP 128-134, PSOE 110-116, Vox 50-55)"
+        description: "Sigma Dos: PP 129-134, PSOE 119-124, Vox 44-48, Frente Amplio 10-11, ERC 9-10, EH Bildu 7-8, Adelante Andalucía 4-5, Junts 4-5, Compromís 4, PNV 2-3, BNG 2, UPN 2, CC 1, UPC 1"
         required: false
       allapot:
         description: "Állapot"
