@@ -78,8 +78,8 @@
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:12px}
 .tc{padding:16px 18px}
 .tc .tl{font:800 12px var(--f-cond);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
-.tc .tv{display:block;margin:8px 0 4px;font:800 clamp(30px,4vw,40px)/1 var(--f-mono)}
-.tc .tv.wait{color:var(--ink3);font:700 17px/1.4 var(--f-body);margin:14px 0 10px}
+.tc{position:relative;overflow:hidden}.tc .tv{display:flex;align-items:flex-start;gap:3px;margin:10px 0 6px;font:800 clamp(34px,4.6vw,46px)/1 var(--f-display);letter-spacing:-.025em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--ink) 35%,color-mix(in srgb,var(--ink) 55%,var(--acc)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}.tc .tv u{text-decoration:none;font-size:.5em;margin-top:.12em;-webkit-text-fill-color:var(--acc);color:var(--acc);font-weight:800}.tc::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--v,0%);background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 30%,transparent));border-radius:0 3px 3px 0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tc .tv.wait{display:block;background:none;-webkit-text-fill-color:currentColor;color:var(--ink3);letter-spacing:0;font:700 17px/1.4 var(--f-body);margin:14px 0 10px}
 .det p.nodata{display:inline-block;margin:8px 0 8px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-weight:700;font-size:13.5px}
 .tc small{display:block;color:var(--ink3);font-size:12.5px}.tc .dl{font-weight:800}.tc .dl.up{color:var(--good)}.tc .dl.dn{color:var(--bad)}
 .tch{padding:12px 14px}#tchart{width:100%;height:auto;display:block}
@@ -176,7 +176,7 @@
 .faq p{margin:8px 0 0}
 .cta2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 @media (max-width:900px){.pg,.mapw{grid-template-columns:minmax(0,1fr)}.cdn{grid-template-columns:minmax(0,1fr)}.cdt div{min-width:0;flex:1}.tg{grid-template-columns:repeat(3,minmax(0,1fr))}.tch{grid-column:1/-1}}
-@media (max-width:520px){.tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tc{padding:12px 10px}.tc .tl{font-size:10.5px;letter-spacing:.1em}.tc .tv{font-size:24px}.tc .tv.wait{font-size:13px;margin:8px 0 6px}.tc small{font-size:11px}.tc .dl{display:block}.rr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 4em 3em;gap:8px}}
+@media (max-width:520px){.tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tc{padding:12px 10px}.tc .tl{font-size:10.5px;letter-spacing:.1em}.tc .tv{font-size:30px}.tc .tv.wait{font-size:13px;margin:8px 0 6px}.tc small{font-size:11px}.tc .dl{display:block}.rr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 4em 3em;gap:8px}}
 
 /* ---------- újratervezés (2026. nov.) ---------- */
 .es2 .eh{padding-block:clamp(22px,4vw,40px) 10px;border-bottom:1px solid var(--line);background:radial-gradient(700px 300px at 0% 0%,color-mix(in srgb,#C60B1E 14%,transparent),transparent 70%),radial-gradient(600px 300px at 100% 0%,color-mix(in srgb,#FFC400 9%,transparent),transparent 70%)}
@@ -541,8 +541,8 @@ function sbar(el,parts){el.innerHTML=parts.slice().sort((a,b)=>oi(a.n)-oi(b.n)).
 hemi($("hemi2"),[]);
 
 /* ---------- részvétel ---------- */
-function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.textContent=phase()==="elott"?"Még nincs adat":"Hamarosan";e.classList.add("wait");$(d).textContent="";return;}
-    e.textContent=f2(v)+"%";e.classList.remove("wait");const x=v-P23[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x));$(d).className="dl "+(x>=0?"up":"dn");};
+function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.parentElement.style.removeProperty("--v");e.textContent=phase()==="elott"?"Még nincs adat":"Hamarosan";e.classList.add("wait");$(d).textContent="";return;}
+    e.innerHTML=f2(v)+"<u>%</u>";e.classList.remove("wait");e.parentElement.style.setProperty("--v",Math.min(100,v)+"%");const x=v-P23[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x));$(d).className="dl "+(x>=0?"up":"dn");};
   set("14","t14","d14");set("18","t18","d18");set("vege","tv","dv");
   const W=320,H=130,L=34,R=22,T=10,Bm=24,X=h=>L+(h-9)/(11)*(W-L-R),Y=v=>T+(1-v/80)*(H-T-Bm);
   const pts=(o)=>[[9,0]].concat([["14",14],["18",18],["vege",20]].filter(a=>o[a[0]]!=null).map(a=>[a[1],o[a[0]]]));
