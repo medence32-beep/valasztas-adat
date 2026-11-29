@@ -81,7 +81,7 @@
 .tc .tv{display:block;margin:8px 0 4px;font:800 clamp(30px,4vw,40px)/1 var(--f-mono)}.tc .tv i{font-style:normal;margin:0 -.16em}.tc .tv u{text-decoration:none;font-size:.6em;font-weight:700;color:var(--ink2);margin-left:.06em}
 .tc .tv.wait{color:var(--ink3);font:700 17px/1.4 var(--f-body);margin:14px 0 10px}
 .det p.nodata{display:inline-block;margin:8px 0 8px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-weight:700;font-size:13.5px}
-.tc small{display:block;color:var(--ink3);font-size:12.5px}.tc .dl{font-weight:800}.tc .dl.up{color:var(--good)}.tc .dl.dn{color:var(--bad)}
+.tc small{display:block;color:var(--ink3);font-size:12.5px}.tc .dl{font-weight:800}.tc .tcov{display:block;margin-top:3px;font-size:11.5px;color:var(--ink3)}.tc .tcov:empty{display:none}.tc .dl.up{color:var(--good)}.tc .dl.dn{color:var(--bad)}
 .tch{padding:12px 14px}#tchart{width:100%;height:auto;display:block}
 #tchart text{font:600 11px var(--f-body);fill:var(--ink3)}
 .tlg{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:4px}.tlg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
@@ -541,8 +541,9 @@ function sbar(el,parts){el.innerHTML=parts.slice().sort((a,b)=>oi(a.n)-oi(b.n)).
 hemi($("hemi2"),[]);
 
 /* ---------- részvétel ---------- */
-function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){e.textContent=phase()==="elott"?"Még nincs adat":"–";e.classList.add("wait");$(d).textContent="";return;}
-    e.innerHTML=f2(v).replace(",","<i>,</i>")+"<u>%</u>";e.classList.remove("wait");const x=v-P23[k],pm=(E.partm||{})[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x))+(pm!=null&&pm<99.5?" · a körzetek "+f1(pm)+"%-a alapján":"");$(d).className="dl "+(x>=0?"up":"dn");};
+function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);if(v==null){const cv0=e.closest(".card").querySelector(".tcov");if(cv0)cv0.textContent="";e.textContent=phase()==="elott"?"Még nincs adat":"–";e.classList.add("wait");$(d).textContent="";return;}
+    e.innerHTML=f2(v).replace(",","<i>,</i>")+"<u>%</u>";e.classList.remove("wait");const x=v-P23[k],pm=(E.partm||{})[k];$(d).textContent=(x>=0?"▲ +":"▼ −")+f2(Math.abs(x));$(d).className="dl "+(x>=0?"up":"dn");
+    const card=e.closest(".card");let cv=card.querySelector(".tcov");if(!cv){cv=document.createElement("small");cv.className="tcov";card.appendChild(cv);}cv.textContent=pm!=null&&pm<99.5?"a körzetek "+f1(pm)+"%-a alapján":"";};
   set("14","t14","d14");set("18","t18","d18");set("vege","tv","dv");
   const W=320,H=130,L=34,R=22,T=10,Bm=24,X=h=>L+(h-9)/(11)*(W-L-R),Y=v=>T+(1-v/80)*(H-T-Bm);
   const pts=(o)=>[[9,0]].concat([["14",14],["18",18],["vege",20]].filter(a=>o[a[0]]!=null).map(a=>[a[1],o[a[0]]]));
