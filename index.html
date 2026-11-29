@@ -605,7 +605,7 @@ render();
     const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);$("ldd").textContent=d>1?d+" nap múlva":d===1?"holnap":"ma";
     el.innerHTML='<span><b>'+d+'</b><small>nap</small></span><span><b>'+h+'</b><small>óra</small></span><span><b>'+String(m).padStart(2,"0")+'</b><small>perc</small></span>';}
   cd();setInterval(cd,30000);
-  const PC={PP:"#1D84CE",PSOE:"#E30613",Vox:"#63BE21","Frente Amplio":"#E51C55",Podemos:"#6B2E68",SALF:"#8E9AAF"};
+  const PC={PP:"#1D84CE",PSOE:"#E30613",Vox:"#63BE21","Frente Amplio":"#E51C55",Podemos:"#6B2E68",SALF:"#8E9AAF"};const PCX={ERC:"#FFB232",Junts:"#00C3B2","EH Bildu":"#B5CF18",PNV:"#4AAE4A",BNG:"#76B3DD",CC:"#FFD700",UPN:"#2A52BE","Adelante Andalucía":"#24C87F","Compromís":"#F15722",UPC:"#3FA39B"};
   fetch("assets/data/kutatas/es.json").then(r=>r.json()).then(k=>{const P=(k.polls||[]).filter(p=>p.v);if(!P.length||window._esEred)return;const last=new Date(P[0].d+"T12:00:00");
     const use=[],seen={};P.forEach(p=>{if(last-new Date(p.d+"T12:00:00")>14*864e5||seen[p.f])return;seen[p.f]=1;use.push(p);});
     const avg=(key,fld)=>{const xs=use.map(p=>p[fld]&&p[fld][key]).filter(x=>x!=null);return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;};
@@ -619,7 +619,7 @@ render();
     $("ldst").textContent=vege?"Végeredmény":"Eredmény";$("ldcd").innerHTML="";
     $("h-lead").innerHTML='<a href="spanyol-valasztas" style="color:inherit;text-decoration:none">'+esc((w[0]==="PP"?"A PP":w[0])+" nyerte a spanyol választást")+'</a>';
     const dek=document.querySelector(".lead .dek");if(dek)dek.textContent=(NEV[w[0]]||w[0])+" lett az első "+f2(w[2])+"%-kal és "+w[3]+" mandátummal."+(w[0]==="PP"&&jobb>=176?" Feijóo pártja a Vox támogatásával valószínűleg kormányt alakíthat: a két párt együtt "+jobb+" mandátumnál tart (176 kell).":" A többséghez 176 mandátum kell.");
-    $("ldpb").innerHTML=R.map(x=>'<div class="pr"><span>'+esc(x[0])+'</span><span class="br"><i style="width:'+(x[2]/mx*100).toFixed(1)+'%;background:'+(PC[x[0]]||"#9AA4B8")+'"></i></span><b>'+f2(x[2])+'%</b><small>'+(x[3]||0)+' hely</small></div>').join("");
+    $("ldpb").innerHTML=R.map(x=>'<div class="pr"><span>'+esc(x[0])+'</span><span class="br"><i style="width:'+(x[2]/mx*100).toFixed(1)+'%;background:'+(PC[x[0]]||PCX[x[0]]||"#9AA4B8")+'"></i></span><b>'+f2(x[2])+'%</b><small>'+(x[3]||0)+' hely</small></div>').join("");
     const t=d.upd?new Date(d.upd).toLocaleTimeString("hu-HU",Object.assign({hour:"2-digit",minute:"2-digit"},tz)):"";
     $("ldsrc").textContent="A Belügyminisztérium "+(vege?"előzetes végeredménye":"részeredménye")+" · "+f2(d.rp)+"% feldolgozva"+(t?" · frissítve "+t:"");
     const go=document.querySelector(".lead .go a[href='spanyol-valasztas']");if(go)go.textContent="Eredmények, térkép →";}
