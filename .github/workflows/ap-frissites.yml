@@ -85,7 +85,7 @@ jobs:
                 && git -c user.name="eredmenyfrissito[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "élő adatok" \
                 && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:elo ) || echo "élő adat feltöltése nem sikerült"
             fi
-            if python3 tools/es_elo.py --aktiv || python3 tools/cv_elo.py --aktiv; then sleep 20; else sleep 300; fi
+            if python3 tools/es_elo.py --aktiv || python3 tools/cv_elo.py --aktiv; then sleep 45; else sleep 300; fi
           done
       - name: Következő futás indítása
         if: always()
