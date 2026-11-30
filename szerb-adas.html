@@ -332,8 +332,35 @@ function tick(){const n=now();$("clk").textContent=n.toLocaleTimeString("hu-HU",
   if(t<=0){$("cdk").textContent="Bezártak az urnák";$("cdh").textContent="Jönnek az eredmények";$("dg").innerHTML="";return;}
   $("cdk").textContent=k;$("cdh").textContent=isDay()?"Szerbia ma elnököt választ":"Szerbia december 27-én elnököt választ";
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  const c=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>',col='<div class="c">:</div>';
+  $("dg").innerHTML=(d?c(d,"nap")+col:"")+c(p2(h),"óra")+col+c(p2(m),"perc")+(d?"":col+c(p2(s),"másodperc"));}
+setInterval(tick,1000);tick();
+let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
+tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
+const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
+function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
+  document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
+  if(id==="men")line();if(id==="num")count(S[i]);
+  const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
+  if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
+function next(){if(BREAK)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),350);}
+/* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
+let BREAK=false;
+const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
+const SEQ={intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
+function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
+  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
+  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(play,100);});};
+  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();
+  window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
+/* „Mindjárt kezdünk” + visszaszámláló */
+let SOON=null;
+function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
+function soonTick(){const sc=$("sc");if(!SOON||!SOON.at){sc.classList.remove("on");return;}
+  const t=SOON.at-now().getTime();if(t<=0){sc.classList.remove("on");return;}
+  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
   const c=(v,l,k)=>'<div class="u'+(k||"")+'"><b>'+v+'</b><small>'+l+'</small></div>';
-  $("scd").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+c(p2(x),"másodperc"," s");sc.classList.add("on");
+  $("scd").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+c(p2(x),"másodperc"," s");sc.classList.add("on");}
 setInterval(soonTick,1000);
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
