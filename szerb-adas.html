@@ -209,6 +209,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .mapw .call .k{font:700 24px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;color:var(--mist)}
 .mapw .call .hd2{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
 .mapw .call .hd2 b{font:800 76px/.9 var(--f-c);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapw .call .rv2{display:flex;align-items:baseline;gap:12px;margin:-6px 0 10px;font:700 26px/1 var(--f-c);text-transform:uppercase;color:var(--mist)}
+.mapw .call .rv2 b{font:800 40px/1 var(--f-c);color:#fff;font-variant-numeric:tabular-nums}
 .mapw .call .hd2 small{font:700 24px/1 var(--f-c);color:var(--mist);white-space:nowrap}
 .mapw .call .rw{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;height:84px;padding:0 22px;background:rgba(255,255,255,.08);overflow:hidden}
 .mapw .call .rw s{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);opacity:.9;transition:width .8s cubic-bezier(.2,.8,.2,1)}
@@ -650,7 +652,8 @@ function mapCall(redraw){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;c
   if(svg){if(!h){h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("class","hi");svg.insertBefore(h,svg.querySelector("g.lb"));}h.setAttribute("d",MAPD.d[n]);}
   mxSet(n);
   C.classList.remove("sw");void C.offsetWidth;C.classList.add("sw");const mx=r[0][1]||1;
-  C.innerHTML='<div class="k">Körzeti eredmény</div><div class="hd2"><b>'+(OKHU[n]||n)+'</b><small>'+(OKI+1)+' / '+names.length+'</small></div>'+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+';--w:0%"><s></s><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+fmt(x[1],2)+'%</em></div>').join("");
+  const rv=RES.okrv&&RES.okrv[n];
+  C.innerHTML='<div class="k">Körzeti eredmény</div><div class="hd2"><b>'+(OKHU[n]||n)+'</b><small>'+(OKI+1)+' / '+names.length+'</small></div>'+(rv!=null?'<div class="rv2">Részvétel a körzetben <b>'+fmt(rv,2)+'%</b></div>':'')+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+';--w:0%"><s></s><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+fmt(x[1],2)+'%</em></div>').join("");
   setTimeout(()=>C.querySelectorAll(".rw").forEach((e,i)=>e.style.setProperty("--w",(r[i][1]/mx*100).toFixed(1)+"%")),120);}
 setInterval(()=>{if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))mapCall();},3000);
 const VOJ=["Severnobački okrug","Srednjebanatski okrug","Severnobanatski okrug","Južnobanatski okrug","Južnobački okrug","Zapadnobački okrug","Sremski"];
@@ -757,7 +760,7 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
     if(t>42){const rp=Math.min(100,(t-42)/90*100);o.rp=rp;const k=1-rp/100,tot=6500000*.579*rp/100;
       let L=FIN.map(f=>[f[0],Math.max(.3,f[1]+f[3]*k+Math.sin(t/3+f[1])*.4*k),f[2]]);const sm=L.reduce((a,b)=>a+b[1],0);
       L=L.map(r=>[r[0],r[1]/sm*100,r[2],Math.round(r[1]/sm*tot)]);o.jel=L;
-      o.okr={};o.okrp={};o.okrf={};OK.forEach((n,i)=>{if(rp>=(i*37)%100*.9){o.okrf[n]=Math.min(100,Math.max(1,rp*(.75+((i*29)%50)/100)-(i*37)%100*.3));const ld=LEAD(n);let R=L.map((r,j)=>[r[0],Math.max(.2,r[1]+Math.sin(i*3.1+j*1.7)*4+(r[0]===ld?(ld==="Radomir Saičić"?6:30):0))]);const sm2=R.reduce((a,b)=>a+b[1],0);
+      o.okr={};o.okrp={};o.okrf={};OK.forEach((n,i)=>{if(rp>=(i*37)%100*.9){o.okrv=o.okrv||{};o.okrv[n]=Math.round((52+((i*41)%19)+Math.sin(i)*3)*100)/100;o.okrf[n]=Math.min(100,Math.max(1,rp*(.75+((i*29)%50)/100)-(i*37)%100*.3));const ld=LEAD(n);let R=L.map((r,j)=>[r[0],Math.max(.2,r[1]+Math.sin(i*3.1+j*1.7)*4+(r[0]===ld?(ld==="Radomir Saičić"?6:30):0))]);const sm2=R.reduce((a,b)=>a+b[1],0);
         R=R.map(r=>[r[0],r[1]/sm2*100]).sort((a,b)=>b[1]-a[1]);o.okrp[n]=R;o.okr[n]=R[0][0];}});}
     applyRes(o);},1000);}
 const fix=Q.get("s");
