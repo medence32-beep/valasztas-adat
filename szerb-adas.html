@@ -210,6 +210,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 @keyframes wlg{0%,30%{opacity:0;transform:scale(.94)}45%,58%{opacity:1;transform:none}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#wipe{display:none}}
 </style>
+<script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
 </head>
 <body>
 <div id="stage">
@@ -339,22 +340,40 @@ function tick(){const n=now();$("clk").textContent=n.toLocaleTimeString("hu-HU",
   $("dg").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+(d?"":c(p2(s),"másodperc"," s"));}
 setInterval(tick,1000);tick();
 let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
-tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
+tset(TK);(function run(){tx=tw?-((Date.now()/1000*102)%tw):0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
 function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
-function next(){if(BREAK)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),420);}
+/* Az adás a falióra szerint halad: minden DUR-nyi időszelethez tartozik egy képernyő, így újratöltés után is
+   ugyanott tart, mintha élő adás lenne. A „Következő képernyő” parancs eltolást (OFF) ad hozzá, ezt is megjegyezzük. */
+let OFF=0;try{OFF=+(localStorage.getItem("vm-adas-off")||0)||0;}catch(_){}
+const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%S.length+S.length)%S.length;
+function go(i,force){if(BREAK)return;if(i===cur&&!force&&!UPD)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+  setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}show(i);},420);}
+function next(){OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
+function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
+/* új változat: percenként megnézzük, változott-e az oldal; ha igen, a következő váltáskor, az áttűnés takarásában töltünk újra */
+let BASEH=null,UPD=false;
+async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const tx=await r.text();
+  let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;if(BASEH===null)BASEH=h;else if(h!==BASEH)UPD=h;}catch(_){}}
+function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString());}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false;
 const AD={musor:"assets/adas/musor-intro.mp4",intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
 const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
-function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
-  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
-  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(play,100);});};
-  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();
+function adBreak(list,i0,off0){if(BREAK||!list||!list.length)return;BREAK=true;const v=$("adv"),L=$("adl");let i=i0||0;
+  const keep=o=>{try{o?localStorage.setItem("vm-adas-brk",JSON.stringify(o)):localStorage.removeItem("vm-adas-brk");}catch(_){}};
+  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;keep(null);show(slotIdx());L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();
+    if(UPD)setTimeout(()=>go(slotIdx(),true),1500);};
+  const play=off=>{if(i>=list.length){end();return;}const k=list[i++];v.src=AD[k];off=off||0;keep({list,i:i-1,t0:Date.now()-off*1000});
+    if(off>0)v.addEventListener("loadedmetadata",()=>{if(off>=v.duration-.2){play(off-v.duration);return;}v.currentTime=off;},{once:true});
+    const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(()=>play(),100);});};
+  v.onended=()=>play();v.onerror=()=>play();
+  if(off0){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
+  play(off0);
   window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
 /* „Mindjárt kezdünk” + visszaszámláló */
 let SOON=null;
@@ -370,7 +389,8 @@ setInterval(soonTick,1000);
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */
 const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now(),BEST=0,SCHED=[];
 /* az elmúlt 12 óra jelzéseit is visszakérjük (since=12h), így újratöltés után is megvan az ütemezés */
-function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=12h");
+let ES=null;setInterval(()=>{if(ES&&ES.readyState===2&&fix==null)ctl();},15000);
+function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=12h");
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
       if(!c||!c.t)return;
@@ -380,7 +400,7 @@ function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since
       if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
       if(c.skip==="one"){window._adSkip&&window._adSkip();return;}
       if(c.skip==="all"){window._adStop&&window._adStop();return;}
-      if(c.skip==="scene"){if(!BREAK){clearInterval(window._rot);next();window._rot=setInterval(next,DUR);}return;}
+      if(c.skip==="scene"){if(!BREAK)next();return;}
       const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
   es.onerror=()=>{};}catch(_){}
   fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
@@ -392,7 +412,14 @@ setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||
 window.reklam=k=>adBreak(SEQ[k]);
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");show(+fix);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
-else{show(0);window._rot=setInterval(next,DUR);ctl();}
+else{show(slotIdx());tickSched();ctl();chk();setInterval(chk,60000);
+  try{const b=JSON.parse(localStorage.getItem("vm-adas-brk")||"null");const el=b&&(Date.now()-b.t0)/1000;
+    if(b&&Array.isArray(b.list)&&el>=0&&el<900)adBreak(b.list.filter(k=>AD[k]),b.i,el);else localStorage.removeItem("vm-adas-brk");}catch(_){}
+  /* frissítés után az első képen a kék áttűnés takar, és innen húzódik le */
+  try{if(sessionStorage.getItem("vm-upd")){sessionStorage.removeItem("vm-upd");const w=$("wipe");w.querySelectorAll("i,.lg").forEach(e=>{e.style.animationDelay="-.42s";});w.classList.add("go");
+    setTimeout(()=>{document.documentElement.style.background="";w.classList.remove("go");w.querySelectorAll("i,.lg").forEach(e=>{e.style.animationDelay="";});},500);}}catch(_){}
+  /* ha az értesítő-kapcsolat végleg megszakad, újranyitjuk */
+}
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
 if(Q.get("brk"))breaking(Q.get("brk"),1e9);
 if(Q.get("soon"))applySoon({on:true,at:Q.get("cd")?new Date(Q.get("cd")).getTime():null});
