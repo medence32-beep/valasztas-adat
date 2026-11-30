@@ -355,7 +355,7 @@ function go(i,force){if(BREAK)return;if(i===cur&&!force&&!UPD)return;const w=$("
   setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}show(i);},420);}
 function next(){OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
 function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
-/* új változat: percenként megnézzük, változott-e az oldal; ha igen, a következő váltáskor, az áttűnés takarásában töltünk újra */
+/* Új változat: percenként megnézzük, változott-e az oldal; ha igen, a következő váltáskor, az áttűnés takarásában töltünk újra */
 let BASEH=null,UPD=false;
 async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const tx=await r.text();
   let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;if(BASEH===null)BASEH=h;else if(h!==BASEH)UPD=h;}catch(_){}}
