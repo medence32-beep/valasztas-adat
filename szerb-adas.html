@@ -314,6 +314,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .fl{animation:fl .9s ease-out}
 @keyframes fl{0%{box-shadow:inset 0 0 0 999px rgba(255,236,170,.75)}100%{box-shadow:inset 0 0 0 999px rgba(255,236,170,0)}}
 path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{filter:none}}
+
+/* kitűzött képernyő adat nélkül */
+.scene.nodata::after{content:"Még nincs eredmény";position:absolute;right:0;top:0;height:60px;display:flex;align-items:center;padding:0 24px;background:var(--red);color:#fff;font:800 30px/1 var(--f-c);text-transform:uppercase;letter-spacing:.3px;z-index:3}
 /* reklámszünet: teljes képernyős videó a grafika fölött */
 #adl{position:absolute;inset:0;z-index:10;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
@@ -555,7 +558,9 @@ const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;le
 const MAG=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"],["Ada","Ada"],["Bačka Topola","Topolya"],["Mali Iđoš","Kishegyes"],["Čoka","Csóka"],["Bečej","Óbecse"]];
 const opst=n=>{const r=RES&&RES.opst&&RES.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
 const okrRes0=n=>{const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
-const okScene=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
+/* kitűzött képernyő akkor is megjelenik, ha még nincs hozzá adat (üres állapotban, „Még nincs eredmény” jelzéssel) */
+const okScene=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
+const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
   if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);return false;};
 let ACT=ALL.filter(okScene);
@@ -663,7 +668,11 @@ function countTo(el,v,d,suf,ms){if(!el)return;const from=el.dataset.v!=null?+el.
   const t0=performance.now();(function f(){if(el._tok!==tok)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(v-from)*e,d)+(suf||"");if(k<1)requestAnimationFrame(f);})();}
 function flash(el){if(!el)return;el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");}
 let SHOWN=0;
-function rerender(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
+function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.jel=JEL.map(j=>[j.n,0,j.c,0]);if(b.rp==null)b.rp=0;
+  b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length))b.rvh=[["10:00",0],["12:00",0],["16:00",0],["18:00",0]];return b;}
+function rerender(id,fresh){const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
+  if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
+function rerender0(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
@@ -813,7 +822,7 @@ function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");re
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");if(!a.t||Date.now()-a.t<15000)fx("announce",1);}
 window._st=(c)=>applyState(c);
 /* próbaüzem: képernyő kitűzése (név) vagy vissza a körforgásra (null) – újraindítás nélkül */
-window._jump=n=>{PIN=n||null;if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
+window._jump=n=>{PIN=n||null;refreshAct();if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
   if(!BREAK)go(slotIdx(),true);return true;};
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;bedSync();}
