@@ -16,16 +16,12 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   background:radial-gradient(130% 100% at 78% 0%,#15396E 0%,#0B2248 38%,#061530 78%)}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.35))}
 
-/* bal felül: élő-jelzés – fehér lap, piros lüktető pont, alatta vékony piros vonal; mellette az idő */
-.topic{position:absolute;left:80px;top:58px;height:52px;display:flex;align-items:stretch;z-index:5;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
-.topic .lv{display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;background:#fff;color:#C4262D;font:800 28px/1 var(--f-c);letter-spacing:3px;box-shadow:inset 0 -4px 0 #C4262D}
-.topic .lv i{position:relative;width:12px;height:12px;border-radius:50%;background:#E0313A}
-.topic .lv i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #E0313A;animation:ring 1.6s ease-out infinite}
-@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.topic .loc{display:flex;align-items:center;padding:0 18px;background:rgba(10,30,63,.92);box-shadow:inset 0 -4px 0 rgba(255,255,255,.12)}
-.topic .loc b{font:700 30px/1 var(--f-c);letter-spacing:1.5px;color:#fff;font-variant-numeric:tabular-nums}
 /* jobb felül: csatornalogó */
-.bug{position:absolute;right:80px;top:60px;height:54px;display:flex;align-items:center;gap:12px;color:#fff;opacity:.88;z-index:5;transition:opacity .6s}
+.bug{position:absolute;right:80px;top:60px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#fff;opacity:.9;z-index:5;transition:opacity .6s}
+.bug .bm{height:54px;display:flex;align-items:center;gap:12px}
+.bug .on{display:flex;align-items:center;gap:8px;font:700 21px/1 var(--f-c);letter-spacing:4px;text-transform:uppercase;color:#fff;padding-right:2px}
+.bug .on::before{content:"";width:9px;height:9px;border-radius:50%;background:#E8323B;animation:onb 2s ease-in-out infinite}
+@keyframes onb{0%,100%{opacity:1}50%{opacity:.35}}
 .bug svg{width:44px;height:44px}
 .bug b{font:700 40px/1 var(--f-b);letter-spacing:-.5px}
 .bug b i{font-style:normal;color:var(--gold)}
@@ -147,6 +143,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .low .mk svg{width:28px;height:28px}.low .mk i{font-style:normal;color:#E0A21E}
 .low .bt{height:50px;display:flex;align-items:stretch;background:var(--navy)}
 .low .tkl{flex:none;display:flex;align-items:center;padding:0 18px;background:#091936;font:700 22px var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.low .tkc{flex:none;display:flex;align-items:center;padding:0 22px;background:#fff;color:var(--navy);font:700 30px/1 var(--f-c);letter-spacing:1px;font-variant-numeric:tabular-nums}
 .low .tkw{flex:1;position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent);mask:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent)}
 .low .tkw div{position:absolute;white-space:nowrap;top:50%;font:500 27px var(--f-b);color:#E6ECF5;will-change:transform}
 .low .tkw span{display:inline-block;padding-right:34px;margin-right:34px;border-right:2px solid rgba(255,255,255,.22)}
@@ -179,11 +176,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-  <div class="topic"><span class="lv" id="tlv"><i></i>ÉLŐ</span><span class="loc"><b id="clk">--:--</b></span></div>
-  <div class="bug" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
+    <div class="bug" aria-label="Voksmérő"><div class="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div><span class="on">Élő</span></div>
 
   <section class="scene" data-s="intro"><div class="intro">
-    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
+    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div><span class="on">Élő</span></div>
     <div class="sub">Választási est</div>
     <div class="ev"><img src="https://flagcdn.com/w320/rs.png" alt="Szerbia zászlaja"><span><b>Szerbia elnököt választ</b><small>2026. december 27., vasárnap</small></span></div>
   </div></section>
@@ -247,10 +243,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   <div class="low">
     <div class="tab"><img src="https://flagcdn.com/w40/rs.png" alt="">Szerbia 2026</div>
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
-    <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div></div>
+    <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div><b class="tkc" id="clk">--:--</b></div>
   </div>
   <div id="adl"><video id="adv" muted playsinline preload="auto"></video></div>
-  <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div></div>
+  <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div><span class="on">Élő</span></div></div>
 </div>
 <script>
 (function(){"use strict";
