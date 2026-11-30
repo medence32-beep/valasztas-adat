@@ -191,7 +191,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .duel .mid div.r{background:var(--red);color:#fff}
 .duel .mid small{display:block;font:800 22px/1.05 var(--f-c);text-transform:uppercase;opacity:.85}
 .duel .mid b{display:block;font:800 66px/1 var(--f-c);font-variant-numeric:tabular-nums;margin-top:8px}
-.mapw{flex:1;min-height:0;display:grid;grid-template-columns:470px minmax(0,1fr) 400px;gap:8px;padding:8px;background:var(--panel)}
+.mapw{flex:1;min-height:0;display:grid;grid-template-columns:440px minmax(0,1fr) 400px;gap:8px;padding:8px;background:var(--panel)}
 .mapw .m{min-height:0;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,rgba(60,110,200,.22),transparent 70%),var(--row);overflow:hidden}
 .mapw svg{height:598px;width:auto;display:block;overflow:visible}
 .mapw path[data-n]{stroke:rgba(255,255,255,.6);stroke-width:1.6;stroke-linejoin:round;fill:#22355C;transition:fill .7s ease}
@@ -200,9 +200,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .mapw .sh path{fill:#020A1C;stroke:none}
 .mapw path.hi{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,255,255,.75));animation:hip 1.6s ease-in-out infinite}
 @keyframes hip{50%{stroke-width:9}}
-.mapw text{font:800 28px var(--f-c);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(3,12,32,.55);stroke-width:4px}
-.mapw text.ct{font:700 22px var(--f-c);fill:#E8EEF8;text-anchor:start;text-transform:uppercase;letter-spacing:.5px}
-.mapw circle.ct{fill:#fff;stroke:#071C44;stroke-width:3}
+.mapw text{font:800 40px var(--f-c);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(3,12,32,.6);stroke-width:6px}
+.mapw text.ct{font:800 30px var(--f-c);fill:#E8EEF8;text-anchor:start;text-transform:uppercase;letter-spacing:.5px}
+.mapw circle.ct{fill:#fff;stroke:#071C44;stroke-width:4}
 .on .mapw .lb text{animation:in .4s both}
 /* középen a körbejáró körzet nagyban */
 .mapw .call{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 30px;background:var(--row);border-top:8px solid var(--red);min-width:0}
@@ -625,8 +625,8 @@ function mapCall(){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;const n
 setInterval(()=>{if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))mapCall();},3000);
 const VOJ=["Severnobački okrug","Srednjebanatski okrug","Severnobanatski okrug","Južnobanatski okrug","Južnobački okrug","Zapadnobački okrug","Sremski"];
 /* a vezető színe a fölény szerint telítettebb: szoros körzet halványabb, nagy fölény erős szín */
-const shade=(c,p)=>"color-mix(in srgb, "+c+" "+Math.round(Math.max(45,Math.min(100,45+(p-30)*2.2)))+"%, #1B2C52)";
-const CITY=[["Belgrád",20.4573,44.8125,1],["Újvidék",19.8335,45.2671,1],["Szabadka",19.665,46.1005,1],["Niš",21.8958,43.3209,1],["Kragujevac",20.9114,44.0128,-1]];
+const shade=(c,p)=>"color-mix(in srgb, "+c+" "+Math.round(Math.max(38,Math.min(100,38+(p-30)*2.4)))+"%, #F1F4F9)";
+const CITY=[["Belgrád",20.4573,44.8125,-1]];
 function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");const cnt={},M=$("map");
   const names=Object.keys(MAPD.d),vo=names.filter(n=>VOJ.includes(n)),rest=names.filter(n=>!VOJ.includes(n));
   if(fresh||!M.querySelector("svg")){const pr=MAPD.pr,P=(lo,la)=>[(lo-pr[0])*pr[2]*pr[3],(pr[1]-la)*pr[3]];let di=0;
