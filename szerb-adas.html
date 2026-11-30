@@ -635,7 +635,7 @@ function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};
     M.innerHTML='<svg viewBox="'+MAPD.vb.join(" ")+'" aria-label="Szerbia körzetei"><defs><filter id="msh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+
       '<g class="sh" filter="url(#msh)" transform="translate(6 14)">'+names.map(n=>'<path d="'+MAPD.d[n]+'"/>').join("")+'</g>'+
       rest.map(path).join("")+vo.map(n=>'<path class="vg" d="'+MAPD.d[n]+'"/>').join("")+vo.map(path).join("")+
-      '<g class="lb"></g><g class="cities">'+CITY.map(([t,lo,la,sd])=>{const [x,y]=P(lo,la);return '<circle class="ct" cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="7"/><text class="ct" x="'+(x+(sd>0?14:-14)).toFixed(0)+'" y="'+(y-14).toFixed(0)+'" style="text-anchor:'+(sd>0?"start":"end")+'">'+t+'</text>';}).join("")+'</g></svg>';}
+      '<g class="lb"></g><g class="cities">'+(pr?CITY:[]).map(([t,lo,la,sd])=>{const [x,y]=P(lo,la);return '<circle class="ct" cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="7"/><text class="ct" x="'+(x+(sd>0?14:-14)).toFixed(0)+'" y="'+(y-14).toFixed(0)+'" style="text-anchor:'+(sd>0?"start":"end")+'">'+t+'</text>';}).join("")+'</g></svg>';}
   M.querySelectorAll("path[data-n]").forEach((p,i)=>{const n=p.dataset.n,w=RES.okr[n],r=okrRes(n);if(w)cnt[w]=(cnt[w]||0)+1;
     const c=w?shade(col[w]||"#55657F",r?r[0][1]:55):"";
     const apply=()=>{if(w){if(p.dataset.f!==c){const was=p.dataset.f;p.dataset.f=c;p.classList.remove("na");p.style.fill=c;if(was&&!fresh)flash(p);}}else{p.dataset.f="";p.classList.add("na");p.style.fill="";}};
@@ -663,7 +663,7 @@ function renderTurn(fresh){if(!RES||!RES.rvh)return;const H=RES.rvh,mx=70,C=$("t
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML='<div class="r in"><small>Részvétel '+last[0]+'-ig</small><b></b></div>'+(o!=null?'<div class="in" style="animation-delay:.1s"><small>2022-ben ugyanekkor</small><b></b></div>':'')+
     '<p class="in" style="animation-delay:.2s"><i style="background:#fff"></i>2026</p><p class="in" style="animation-delay:.25s"><i style="background:rgba(255,255,255,.28)"></i>2022 (RIK)</p>';}
   const B=G.querySelectorAll("b");countTo(B[0],last[1],2,"%",fresh?1100:700);if(B[1]&&o!=null)countTo(B[1],o,2,"%",fresh?1100:700);}
-fetch("assets/rs/okruzi.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;MAPD=d;refreshAct();if(fix==="map"){const k=ACT.findIndex(e=>e.dataset.s==="map");if(k>=0){document.querySelectorAll(".in,.ph").forEach(e=>e.style.animation="none");show(k);}}}).catch(()=>{});
+fetch("assets/rs/okruzi.json?v=2").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;MAPD=d;refreshAct();if(fix==="map"){const k=ACT.findIndex(e=>e.dataset.s==="map");if(k>=0){document.querySelectorAll(".in,.ph").forEach(e=>e.style.animation="none");show(k);}}}).catch(()=>{});
 
 /* ---- vezérlőből: főcím, hírfolyam, rendkívüli csík, bejelentés ---- */
 function applyBrk(b){clearTimeout(window._bt);if(b&&b.x&&(!b.ms||Date.now()<b.t+b.ms)){$("brkt").textContent=b.x;$("brk").classList.add("on");
