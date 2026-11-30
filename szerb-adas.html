@@ -306,8 +306,8 @@ function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].
 function next(){if(BREAK)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),350);}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false;
-const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4"};
-const SEQ={intro:["intro"],app:["app"],web:["web"],blokk:["intro","app","web"]};
+const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
+const SEQ={intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
 function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
   const end=()=>{L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
   const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>setTimeout(play,100));};
