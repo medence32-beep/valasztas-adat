@@ -640,9 +640,9 @@ function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};
     const c=w?shade(col[w]||"#55657F",r?r[0][1]:55):"";
     const apply=()=>{if(w){if(p.dataset.f!==c){const was=p.dataset.f;p.dataset.f=c;p.classList.remove("na");p.style.fill=c;if(was&&!fresh)flash(p);}}else{p.dataset.f="";p.classList.add("na");p.style.fill="";}};
     if(fresh)setTimeout(apply,450+i*30);else apply();});
-  /* a vezető százaléka minden körzet közepén */
+  /* a körzetekben nem írunk százalékot (kérés szerint); a részletek a középső dobozban körbejárnak */
   const svg=M.querySelector("svg"),tg=svg.querySelector("g.lb");
-  M.querySelectorAll("path[data-n]").forEach(p=>{const n=p.dataset.n,r=okrRes(n);let t=tg.querySelector('text[data-n="'+n+'"]');
+  if(false)M.querySelectorAll("path[data-n]").forEach(p=>{const n=p.dataset.n,r=okrRes(n);let t=tg.querySelector('text[data-n="'+n+'"]');
     if(!r){if(t)t.remove();return;}
     if(!t){const b=p.getBBox();t=document.createElementNS("http://www.w3.org/2000/svg","text");t.dataset.n=n;t.setAttribute("x",(b.x+b.width/2).toFixed(0));t.setAttribute("y",(b.y+b.height/2+4).toFixed(0));tg.appendChild(t);}
     t.textContent=Math.round(r[0][1])+"%";});
