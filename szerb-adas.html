@@ -193,7 +193,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .duel .mid b{display:block;font:800 66px/1 var(--f-c);font-variant-numeric:tabular-nums;margin-top:8px}
 .mapw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:8px;padding:8px;background:var(--panel)}
 .mapw .m{min-height:0;display:grid;place-items:center;background:var(--row)}
-.mapw svg{height:100%;max-height:640px;width:auto}
+.mapw svg{height:600px;width:auto;display:block}
 .mapw path{stroke:#071C44;stroke-width:2.2;stroke-linejoin:round}
 .mapw path.vo{stroke:#F5B83D;stroke-width:4}
 .mapw path.na{fill:#3A4A68}
@@ -558,6 +558,7 @@ function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");re
   if(a.k==="win")h='<span class="tg">Eredmény</span><h1>'+(a.a||"")+'</h1><div class="bar">Szerbia új elnöke'+(pc(a.a)?'<b>'+pc(a.a)+'</b>':'')+'</div>';
   else if(a.k==="r2")h='<span class="tg">Második forduló</span><h1>Második forduló jön</h1><div class="vs"><div style="--c:'+cl(a.a)+'"><b>'+(a.a||"")+'</b>'+(pc(a.a)?'<em>'+pc(a.a)+'</em>':'')+'</div><div style="--c:'+cl(a.b)+'"><b>'+(a.b||"")+'</b>'+(pc(a.b)?'<em>'+pc(a.b)+'</em>':'')+'</div></div><div class="bar">15 napon belül újra szavaznak</div>';
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");}
+window._st=(c)=>applyState(c);
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   HLX=c.hl||null;setHl();tset(Array.isArray(c.tk)&&c.tk.length?c.tk:TK);applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}}

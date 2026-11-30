@@ -66,6 +66,9 @@ button:disabled{opacity:.6;cursor:default}
 .sstate{color:var(--mist);font-size:15px}.sstate b{color:var(--ink)}
 .cdp{display:grid;grid-template-columns:110px 1.6fr 90px 90px 90px;gap:10px;margin-top:22px;max-width:640px}
 .cdp label{margin-bottom:6px}
+textarea{width:100%;padding:12px 14px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:500 17px/1.4 var(--f-b);resize:vertical}
+textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.row select{width:auto}
 select{width:100%;height:50px;padding:0 12px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:600 18px var(--f-b);cursor:pointer}
 select:focus{outline:2px solid var(--gold);outline-offset:2px}
 .cprev{margin-top:12px;color:var(--mist);font-size:15px;min-height:22px}.cprev b{color:var(--ink)}
@@ -126,6 +129,30 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
     <div class="st" id="st2" role="status"></div>
   </div>
   <div class="sec">
+    <h2>Feliratok</h2>
+    <p class="sub">A kék főcímsáv és a piros hírfolyam szövege. Ha nem írsz át semmit, az adás a saját, képernyőnként változó szövegeit mutatja.</p>
+    <label for="hlin">Főcím (kék sáv)</label>
+    <div class="row"><input id="hlin" maxlength="70" placeholder="Pl. CESID-BECSLÉS: MÁSODIK FORDULÓ JÖN"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus</button></div>
+    <label for="tkin" style="margin-top:22px">Hírfolyam (soronként egy hír)</label>
+    <textarea id="tkin" rows="4" placeholder="Minden sor egy külön hír lesz a piros sávban"></textarea>
+    <div class="row"><button type="button" id="tkset">Hírfolyam frissítése</button><button type="button" class="ghost" id="tkdel">Alapértelmezett hírek</button></div>
+    <label for="bkin" style="margin-top:22px">Rendkívüli csík</label>
+    <div class="row"><input id="bkin" maxlength="60" placeholder="Pl. Megérkezett az első becslés"><select id="bkms" aria-label="Meddig látszódjon"><option value="30000">30 mp</option><option value="60000" selected>1 perc</option><option value="120000">2 perc</option><option value="300000">5 perc</option><option value="0">Amíg le nem veszem</option></select></div>
+    <div class="row"><button type="button" id="bkset">Megjelenítés</button><button type="button" class="ghost" id="bkdel">Levétel</button></div>
+    <div class="st" id="st3" role="status"></div>
+  </div>
+  <div class="sec">
+    <h2>Bejelentés</h2>
+    <p class="sub">Teljes képes grafika az adásban, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá, ha vannak.</p>
+    <datalist id="jl"><option value="Radomir Saičić"><option value="Bogoljub Karić"><option value="Branko Pavlović"><option value="Branimir Nestorović"><option value="Nemanja Šarović"><option value="Aleksandar Vulin"><option value="Zorana Mihajlović"><option value="Dušan Komazec"></datalist>
+    <label for="anw">Győztes</label>
+    <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
+    <label for="ana" style="margin-top:22px">Második forduló</label>
+    <div class="row"><input id="ana" list="jl" placeholder="Első helyezett"><input id="anb" list="jl" placeholder="Második helyezett"></div>
+    <div class="row"><button type="button" id="anrset">Második forduló bejelentése</button><button type="button" class="ghost" id="andel">Bejelentés levétele</button></div>
+    <div class="st" id="st4" role="status"></div>
+  </div>
+  <div class="sec">
     <h2>Reklámok</h2>
     <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek, majd indítsd el őket egyszerre. Az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
     <div class="multi">
@@ -172,7 +199,7 @@ let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 let OUT="st";function msg(t,c){const e=$(OUT);e.textContent=t;e.className="st"+(c?" "+c:"");}
-async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();txUI();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
@@ -218,6 +245,19 @@ $("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){O
 $("ign").addEventListener("click",async()=>{OUT="st2";$("ign").disabled=true;msg("Küldés…");
   await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;soonUI();OUT="st";});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
+/* ---- feliratok és bejelentés ---- */
+async function put(out,patch,ok){OUT=out;msg("Küldés…");await save(Object.assign({show:null,list:null},patch),ok);OUT="st";txUI();}
+function txUI(){$("hlin").value=CUR.hl||"";$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
+  const b=CUR.brk;$("bkin").value=b&&b.x||"";}
+$("hlset").addEventListener("click",()=>{const v=$("hlin").value.trim();if(!v){OUT="st3";msg("Írj be egy főcímet.","bad");OUT="st";return;}put("st3",{hl:v},"Főcím kiírva.");});
+$("hldel").addEventListener("click",()=>put("st3",{hl:null},"A főcím újra automatikus."));
+$("tkset").addEventListener("click",()=>{const L=$("tkin").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,20);if(!L.length){OUT="st3";msg("Írj be legalább egy hírt.","bad");OUT="st";return;}put("st3",{tk:L},"Hírfolyam frissítve ("+L.length+" hír).");});
+$("tkdel").addEventListener("click",()=>put("st3",{tk:null},"Az alapértelmezett hírek mennek."));
+$("bkset").addEventListener("click",()=>{const v=$("bkin").value.trim();if(!v){OUT="st3";msg("Írd be a rendkívüli csík szövegét.","bad");OUT="st";return;}put("st3",{brk:{x:v,t:Date.now(),ms:+$("bkms").value}},"Rendkívüli csík kint.");});
+$("bkdel").addEventListener("click",()=>put("st3",{brk:null},"Rendkívüli csík levéve."));
+$("anwset").addEventListener("click",()=>{const v=$("anw").value.trim();if(!v){OUT="st4";msg("Írd be a győztes nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".");});
+$("anrset").addEventListener("click",()=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(!a||!b){OUT="st4";msg("Írd be mindkét jelölt nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".");});
+$("andel").addEventListener("click",()=>put("st4",{ann:null},"Bejelentés levéve."));
 /* ---- ütemezés ---- */
 const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
