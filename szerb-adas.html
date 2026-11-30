@@ -494,8 +494,8 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82};
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",k:"saicic.png?v=6",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Bogoljub Karić",k:"karic.png?v=8",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
+  {n:"Radomir Saičić",d:"saicic-d.png?v=1",k:"saicic.png?v=6",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Bogoljub Karić",d:"karic-d.png?v=1",k:"karic.png?v=8",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
   {n:"Branko Pavlović",k:"pavlovic.png?v=7",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
   {n:"Branimir Nestorović",k:"nestorovic.png?v=6",s:"orvos, politikus",c:"#6E3A8C"},
   {n:"Nemanja Šarović",k:"sarovic.png?v=6",s:"Ljubav, vera, nada",c:"#8E2F2A"},
@@ -669,7 +669,7 @@ function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/va
 /* ---- élő eredmény-képernyők rajzolása ---- */
 const ezer=x=>fmt(Math.round(x),0);
 const jelInfo=n=>JEL.find(j=>j.n===n)||{};
-const pic=(n,c)=>{const j=jelInfo(n);return j.k?'<img src="assets/rs/'+j.k+'" alt="">':ini(n);};
+const pic=(n,wide)=>{const j=jelInfo(n),f=wide&&j.d?j.d:j.k;return f?'<img src="assets/rs/'+f+'" alt="">':ini(n);};
 const sorted=()=>(RES&&RES.jel||[]).slice().sort((a,b)=>b[1]-a[1]);
 function rspSet(){document.querySelectorAll(".rsp").forEach(e=>e.textContent=RES&&RES.rp!=null?fmt(RES.rp,2)+"%":"–");}
 function autoHl(id){const L=sorted();if(!L.length)return "";
@@ -692,7 +692,7 @@ function renderRes(fresh){const L=sorted().slice(0,8);rspSet();if(!L.length)retu
     if(!fresh&&old!=null&&Math.abs(+old-r[1])>=.01)flash(row.querySelector(".vt"));});}
 function renderDuel(fresh){const L=sorted();rspSet();if(L.length<2)return;const [a,b]=L,D=$("duel"),key=a[0]+"|"+b[0];
   if(fresh||D.dataset.k!==key){D.dataset.k=key;
-    const card=(r,s)=>'<div class="cd2 '+s+'" style="--c:'+(r[2]||"#55657F")+'"><div class="pic">'+pic(r[0])+'</div><div class="tx"><b>'+r[0]+'</b><em></em><small></small></div></div>';
+    const card=(r,s)=>'<div class="cd2 '+s+'" style="--c:'+(r[2]||"#55657F")+'"><div class="pic">'+pic(r[0],1)+'</div><div class="tx"><b>'+r[0]+'</b><em></em><small></small></div></div>';
     D.innerHTML=card(a,"l")+'<div class="mid"><div class="r"><small>Szavazat&shy;különbség</small><b class="dv">–</b></div><div><small>Különbség</small><b class="dp"></b><small>százalékpont</small></div><div><small>Feldolgozottság</small><b class="drp"></b></div><div class="g"><small>A győzelemhez</small><b class="d50"></b><small class="d50s"></small></div></div>'+card(b,"r");}
   const C=D.querySelectorAll(".cd2"),ms=fresh?1200:700;[a,b].forEach((r,i)=>{countTo(C[i].querySelector("em"),r[1],2,"%",ms);if(r[3]!=null)countTo(C[i].querySelector("small"),r[3],0," szavazat",ms);});
   if(a[3]!=null&&b[3]!=null)countTo(D.querySelector(".dv"),a[3]-b[3],0,"",ms);countTo(D.querySelector(".dp"),a[1]-b[1],2,"",ms);if(RES.rp!=null)countTo(D.querySelector(".drp"),RES.rp,2,"%",ms);
