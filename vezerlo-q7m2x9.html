@@ -58,6 +58,15 @@ button:disabled{opacity:.6;cursor:default}
 .ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
 .ad .num{display:none;position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1A1200;font:800 18px/34px var(--f-b);text-align:center;z-index:2}
 .ad.sel .num{display:block}.ad{position:relative}
+.sch{display:flex;gap:12px;flex-wrap:wrap}
+.sch input{width:auto;min-width:260px;color-scheme:dark}
+.slist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.slist li{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--plate);border:1px solid var(--line)}
+.slist li b{font:700 20px var(--f-b);min-width:150px;font-variant-numeric:tabular-nums}
+.slist li span{flex:1;color:var(--mist)}
+.slist li.past{opacity:.5}
+.slist li button{height:38px;padding:0 14px;font-size:15px}
+.slist .none{color:var(--dim);background:transparent;border:1px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -99,6 +108,12 @@ button:disabled{opacity:.6;cursor:default}
     </div>
     <div class="st" id="st" role="status"></div>
   </div>
+  <div class="sec">
+    <h2>Ütemezés</h2>
+    <p class="sub">A fent kijelölt reklámokat egy pontos időpontra is beállíthatod. Az adás magától indítja őket, akkor is, ha közben újratöltötted.</p>
+    <div class="sch"><input type="datetime-local" id="sat" step="60" aria-label="Időpont"><button type="button" id="sbtn">Kijelöltek ütemezése</button></div>
+    <ul class="slist" id="slist"></ul>
+  </div>
   <p class="links">Az adás: <a href="szerb-adas" target="_blank" rel="noopener">voksmero.hu/szerb-adas</a></p>
 </div>
 <script>
@@ -116,7 +131,7 @@ let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function msg(t,c){const e=$("st");e.textContent=t;e.className="st"+(c?" "+c:"");}
-async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
@@ -132,6 +147,18 @@ function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.c
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
 $("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;msg("Küldés…");await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
 upd();
+/* ---- ütemezés ---- */
+const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
+  $("slist").innerHTML=L.length?L.map(it=>'<li class="'+(it.at<n?"past":"")+'"><b>'+fmtAt(it.at)+'</b><span>'+(it.list||[]).map(k=>NAMES[k]||k).join(" → ")+(it.at<n?" (lejárt)":"")+'</span><button type="button" class="ghost" data-del="'+it.id+'">Törlés</button></li>').join(""):'<li class="none">Nincs ütemezett reklám.</li>';
+  $("slist").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.del;save({show:null,list:null,sched:(CUR.sched||[]).filter(x=>x.id!==id)},"Ütemezés törölve.").then(sched);}));}
+(function(){const d=new Date(Date.now()+15*60000);d.setSeconds(0,0);const p=n=>String(n).padStart(2,"0");$("sat").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());})();
+$("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Date(v).getTime():NaN;
+  if(!PICK.length){msg("Előbb jelöld ki fent, melyik reklámok menjenek.","bad");return;}
+  if(!(at>Date.now())){msg("Jövőbeli időpontot adj meg.","bad");return;}
+  const it={id:Math.random().toString(36).slice(2,10),at,list:PICK.slice()};
+  const keep=(CUR.sched||[]).filter(x=>x.at>Date.now()-86400000);
+  $("sbtn").disabled=true;await save({show:null,list:null,sched:keep.concat(it)},"Ütemezve: "+fmtAt(at)+".");$("sbtn").disabled=false;sched();});
 document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
   await save({show:b.dataset.show,list:null},(b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;}));
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;

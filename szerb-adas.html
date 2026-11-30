@@ -315,12 +315,20 @@ function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInte
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */
-const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now()-60000;
-function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse");
+const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now(),BEST=0,SCHED=[];
+/* az elmúlt 12 óra jelzéseit is visszakérjük (since=12h), így újratöltés után is megvan az ütemezés */
+function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=12h");
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
-      if(!c||!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
+      if(!c||!c.t)return;
+      if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];}
+      if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
+      const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
   es.onerror=()=>{};}catch(_){}}
+/* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
+let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
+setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
+  const L=(it.list||[]).filter(k=>AD[k]);if(!L.length||BREAK)continue;DONE[it.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}adBreak(L);break;}},1000);
 window.reklam=k=>adBreak(SEQ[k]);
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.tr i").forEach(e=>e.style.animation="none");show(+fix);if(Q.get("w"))setTimeout(()=>{$("wipe").style.animationPlayState="paused";$("wipe").classList.add("go");$("wipe").style.animationDelay="-"+(+Q.get("w"))+"s";},300);}
