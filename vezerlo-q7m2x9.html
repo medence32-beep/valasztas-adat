@@ -251,8 +251,10 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek. A végén az adás magától visszatér a műsorhoz.</p>
           <div class="adbar">
             <button type="button" class="big" id="go">Kijelöltek indítása<small id="gos">Jelölj ki lent legalább egy reklámot.</small></button>
+            <button type="button" class="ghost" id="goall">Összes reklám<small>intró + alkalmazás + weboldal + spanyol, kb. 1,5 perc</small></button>
             <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intró + alkalmazás + weboldal</small></button>
           </div>
+          <div class="row" style="margin-bottom:10px"><button type="button" class="ghost" id="selall" style="height:34px;font-size:14px">Mind kijelölése</button></div>
           <div class="ads">
             <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4#t=2.5" controls muted preload="metadata"></video></div>
               <div class="in"><div><b>Reklám-intró</b><small>5 mp</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" class="ghost" data-show="intro">Indítás</button></div></div>
@@ -397,10 +399,13 @@ $("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden 
 /* ---- reklámok ---- */
 let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények"},LEN={intro:5,app:12,web:12,spanyol:60};
 function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
-  $("go").disabled=!PICK.length;$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
+  $("go").disabled=!PICK.length;if($("selall"))$("selall").textContent=PICK.length===4?"Kijelölés törlése":"Mind kijelölése";$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
 $("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
 upd();
+const ALL=[...document.querySelectorAll("[data-pick]")].map(c=>c.dataset.pick);
+$("goall").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;await save({show:null,list:ALL.slice()},"Összes reklám indítva: "+ALL.map(k=>NAMES[k]).join(" → ")+".");b.disabled=false;});
+$("selall").addEventListener("click",()=>{PICK=PICK.length===ALL.length?[]:ALL.slice();upd();});
 const SKN={one:"Reklám átugorva.",all:"Reklámok leállítva.",scene:"Továbbléptél a következő képernyőre."};
 document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
 document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;b.disabled=true;
