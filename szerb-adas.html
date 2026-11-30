@@ -160,7 +160,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .three .panel,.nums .panel{display:flex;flex-direction:column;justify-content:center}
 .nums b{font-size:150px}
 .four{grid-auto-rows:1fr}.four .panel{align-items:center}
-.line-up{grid-auto-rows:1fr}.cc{grid-template-columns:170px 1fr}.cc .pic{height:auto;font-size:84px}.cc b{font-size:40px}.cc small{font-size:22px}
+.line-up{grid-auto-rows:1fr}.cc{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.cc .pic{height:auto;min-height:0;font-size:90px}.cc .tx{padding:16px 22px 18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}.cc b{font-size:40px;white-space:nowrap;width:100%}.cc small{font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc .st{margin-top:8px}
 .res{display:flex;flex-direction:column;justify-content:space-evenly}
 .sched{display:flex;align-items:center}.sched .line{width:100%}
 .scene[data-s="intro"] ~ .bug{}
