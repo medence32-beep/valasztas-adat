@@ -33,7 +33,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 @keyframes pul{50%{opacity:.2}}
 .topic .tp{display:flex;align-items:center;gap:16px;background:#fff;color:var(--navy);padding:10px 26px 10px 14px;font:800 34px/1 var(--f-d)}
 .topic .tp img{height:32px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.bug{position:absolute;right:76px;top:50px;display:flex;align-items:center;gap:14px;color:#fff;opacity:.92;z-index:5;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.bug{position:absolute;right:76px;top:50px;display:flex;align-items:center;gap:14px;color:#fff;opacity:.92;transition:opacity .6s;z-index:5;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 .bug svg{width:50px;height:50px}
 .bug b{font:700 44px/1 var(--f-b);letter-spacing:-.6px}
 .bug b i{font-style:normal;color:var(--gold)}
@@ -151,6 +151,19 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .clk::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold)}
 .clk span{font:800 66px/1 var(--f-d);font-variant-numeric:tabular-nums}
 .clk small{font:600 20px var(--f-c);color:var(--mist)}
+
+/* a jelenetek kitöltik a rendelkezésre álló magasságot */
+.scene{display:flex;flex-direction:column}
+.scene>.intro,.scene>.cd{flex:1;height:auto}
+.three,.nums,.four,.line-up,.res,.sched{flex:1;min-height:0}
+.three,.nums{align-items:stretch}
+.three .panel,.nums .panel{display:flex;flex-direction:column;justify-content:center}
+.nums b{font-size:150px}
+.four{grid-auto-rows:1fr}.four .panel{align-items:center}
+.line-up{grid-auto-rows:1fr}.cc{grid-template-columns:170px 1fr}.cc .pic{height:auto;font-size:84px}.cc b{font-size:40px}.cc small{font-size:22px}
+.res{display:flex;flex-direction:column;justify-content:space-evenly}
+.sched{display:flex;align-items:center}.sched .line{width:100%}
+.scene[data-s="intro"] ~ .bug{}
 #brk{position:absolute;left:84px;right:76px;bottom:190px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .45s;display:flex;align-items:center;gap:28px;padding:0 30px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #brk.on{height:92px}
 #brk b{font:900 40px var(--f-d);background:#fff;color:var(--red);padding:3px 16px;border-radius:4px}
@@ -286,7 +299,7 @@ setInterval(tick,1000);tick();
 let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
 tset(TK);(function run(){tx-=1.8;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
-function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
+function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},300);}}
