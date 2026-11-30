@@ -40,14 +40,29 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 @keyframes pul{50%{opacity:.25}}
 .topic .tp{display:flex;align-items:center;gap:16px;background:var(--white);color:var(--navy);padding:10px 26px 10px 14px;font:800 36px/1 var(--f-d)}
 .topic .tp img{height:34px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.bug{position:absolute;right:70px;top:40px;display:flex;align-items:center;gap:14px;color:#fff;opacity:.82;z-index:5;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
-.bug svg{width:78px;height:78px;padding:12px;border:3px solid currentColor;border-radius:50%}
-.bug b{display:block;font:900 52px/.9 var(--f-d);letter-spacing:.5px}
-.bug small{display:block;font:700 22px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;margin-top:5px;opacity:.85}
-.low .clk{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 40px;background:var(--blue);min-width:250px}
-.low .clk span{font:900 54px/1 var(--f-d);font-variant-numeric:tabular-nums}
-.low .clk small{font:600 20px var(--f-c);opacity:.8;margin-top:2px}
-.scene{position:absolute;left:84px;right:70px;top:170px;bottom:170px;visibility:hidden}
+.bug{position:absolute;right:72px;top:48px;display:flex;align-items:center;gap:16px;color:#fff;opacity:.9;z-index:5;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
+.bug svg{width:54px;height:54px}
+.bug b{font:700 46px/1 var(--f-b);letter-spacing:-.5px}
+.bug b i{font-style:normal;color:#F5B83D}
+/* alsó grafika: lebegő, kétszintes hírsáv (főcím + futó szalag) és mellette az óra */
+.low{position:absolute;left:84px;right:72px;bottom:42px;height:132px;display:flex;gap:10px;z-index:5;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.lw{flex:1;display:flex;flex-direction:column;min-width:0}
+.hl{height:80px;display:flex;align-items:stretch;background:#fff;color:var(--navy);overflow:hidden}
+.hl .sec{flex:none;display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;padding:0 26px;font:700 30px/1 var(--f-c);letter-spacing:.3px;position:relative;z-index:1}
+.hl .sec::after{content:"";position:absolute;right:-24px;top:0;bottom:0;width:24px;background:var(--red);clip-path:polygon(0 0,100% 0,0 100%)}
+.hl .sec img{height:26px;border-radius:2px}
+.hl .hlt{display:flex;align-items:center;padding:0 26px 0 46px;font:800 48px/1 var(--f-d);white-space:nowrap;overflow:hidden;transition:opacity .35s}
+.hl .hlt.f{opacity:0}
+.tk{height:52px;display:flex;align-items:stretch;background:var(--navy2)}
+.tkl{flex:none;display:flex;align-items:center;padding:0 22px;font:700 26px var(--f-c);color:#F5B83D;border-right:1px solid var(--hair)}
+.tkw{flex:1;position:relative;overflow:hidden}
+.tkw div{position:absolute;white-space:nowrap;top:50%;font:500 28px var(--f-b);color:var(--white);will-change:transform}
+.tkw span{display:inline-block;margin-right:70px}
+.tkw span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mist);margin-right:22px;vertical-align:middle;transform:translateY(-2px)}
+.clk{flex:none;width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--blue);gap:6px}
+.clk span{font:800 64px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.clk small{font:600 20px var(--f-c);color:var(--mist)}
+.scene{position:absolute;left:84px;right:72px;top:170px;bottom:200px;visibility:hidden}
 .scene.on{visibility:visible}
 .k{font:600 30px var(--f-c);color:var(--mist);margin-bottom:6px}
 h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1700px}
@@ -97,18 +112,11 @@ h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1700px}
 .line .past{opacity:.38}
 .line .now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 10px rgba(198,54,60,.25)}
 .line .now b{color:var(--red)}
-.low{position:absolute;left:22px;right:0;bottom:0;height:118px;display:flex;z-index:5}
-.low .h{flex:none;display:flex;align-items:center;padding:0 34px;background:var(--white);color:var(--navy);font:900 40px var(--f-d)}
-.low .tick{flex:1;background:#06142A;overflow:hidden;position:relative;border-top:1px solid var(--hair)}
-.low .tick div{position:absolute;white-space:nowrap;top:50%;font:600 36px var(--f-b);will-change:transform}
-.low .tick span{display:inline-block;margin-right:90px}
-.low .tick span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:26px;vertical-align:middle;transform:rotate(45deg) translateY(-3px)}
-.low .url{flex:none;display:flex;align-items:center;padding:0 40px;background:var(--blue);font:900 42px var(--f-d)}
 #wipe{position:absolute;inset:-60px -200px;z-index:8;pointer-events:none;display:flex;flex-direction:column;transform:translateX(-120%) skewX(-12deg)}
 #wipe i{flex:1}#wipe i:nth-child(1){background:var(--red)}#wipe i:nth-child(2){background:var(--blue)}#wipe i:nth-child(3){background:var(--white)}
 #wipe.go{animation:wipe 1.1s cubic-bezier(.7,0,.3,1)}
 @keyframes wipe{0%{transform:translateX(-120%) skewX(-12deg)}45%,55%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(120%) skewX(-12deg)}}
-#brk{position:absolute;left:22px;right:0;bottom:118px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .45s;display:flex;align-items:center;gap:30px;padding:0 62px}
+#brk{position:absolute;left:84px;right:72px;bottom:184px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .45s;display:flex;align-items:center;gap:30px;padding:0 62px}
 #brk.on{height:96px}
 #brk b{font:900 44px var(--f-d);background:#fff;color:var(--red);padding:2px 16px;border-radius:4px}
 #brk span{font:700 46px var(--f-c)}
@@ -119,7 +127,7 @@ h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1700px}
 <div id="stage">
   <div class="spine"><i></i><i></i><i></i></div>
   <div class="topic"><span class="lv"><i></i>ÉLŐ</span><span class="tp"><img src="https://flagcdn.com/w160/rs.png" alt="">Szerbia elnököt választ</span></div>
-  <div class="bug" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span><b>Voksmérő</b><small>választási est</small></span></div>
+  <div class="bug" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
 
   <section class="scene" data-s="cd"><div class="cd"><div>
     <div class="k" id="cdk">Az urnák zárásáig</div>
@@ -170,7 +178,13 @@ h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1700px}
   </section>
 
   <div id="brk"><b>RENDKÍVÜLI</b><span id="brkt"></span></div>
-  <div class="low"><div class="h">Hírek</div><div class="tick"><div id="tk"></div></div><div class="clk"><span id="clk">--:--</span><small>voksmero.hu</small></div></div>
+  <div class="low">
+    <div class="lw">
+      <div class="hl"><span class="sec"><img src="https://flagcdn.com/w80/rs.png" alt="">Szerbia 2026</span><span class="hlt" id="hlt">Szerbia ma elnököt választ</span></div>
+      <div class="tk"><span class="tkl">Friss</span><div class="tkw"><div id="tk"></div></div></div>
+    </div>
+    <div class="clk"><span id="clk">--:--</span><small>voksmero.hu</small></div>
+  </div>
   <div id="wipe"><i></i><i></i><i></i></div>
 </div>
 <script>
@@ -215,7 +229,9 @@ setInterval(tick,1000);tick();
 let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
 tset(TK);(function run(){tx-=2;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
-function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));if(S[i].dataset.s==="men")line();cur=i;}
+const HL={cd:"Szerbia ma elnököt választ, az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:"Nyolc politikus jelentette be indulását",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók"};
+function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));if(S[i].dataset.s==="men")line();cur=i;
+  const h=$("hlt"),nap=now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27",t=S[i].dataset.s==="cd"&&!nap?"Szerbia december 27-én elnököt választ":HL[S[i].dataset.s];if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
 function next(){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),520);}
 const fix=Q.get("s");
 if(fix!=null)show(+fix);else{show(0);setInterval(next,DUR);}
