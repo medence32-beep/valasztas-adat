@@ -16,16 +16,11 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   background:radial-gradient(130% 100% at 78% 0%,#15396E 0%,#0B2248 38%,#061530 78%)}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.35))}
 
-/* bal felül: műsorcím – vékony piros függőleges vonal, fölötte kis élő-jelzés, alatta a cím */
-.topic{position:absolute;left:80px;top:46px;display:flex;align-items:stretch;gap:20px;z-index:5;padding:4px 30px 6px 0;
-  background:linear-gradient(90deg,rgba(5,15,34,.55),rgba(5,15,34,0))}
-.topic .bar{width:6px;background:var(--red)}
-.topic .t1{display:flex;align-items:center;gap:14px;font:700 23px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;color:var(--mist)}
-.topic .lv{display:flex;align-items:center;gap:9px;color:#FF5C62}
-.topic .lv i{width:10px;height:10px;border-radius:50%;background:#FF3B42;box-shadow:0 0 0 0 rgba(255,59,66,.6);animation:pul 1.8s infinite}
-@keyframes pul{0%{box-shadow:0 0 0 0 rgba(255,59,66,.6)}70%{box-shadow:0 0 0 10px rgba(255,59,66,0)}100%{box-shadow:0 0 0 0 rgba(255,59,66,0)}}
-.topic .sep{width:1px;height:16px;background:rgba(255,255,255,.25)}
-.topic .t2{font:800 48px/1 var(--f-b);letter-spacing:-.5px;color:#fff;margin-top:8px}
+/* bal felül: élő-jelzés és a helyi idő, mint a hírcsatornákon */
+.topic{position:absolute;left:80px;top:58px;height:50px;display:flex;align-items:stretch;z-index:5;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.topic .lv{display:flex;align-items:center;padding:0 18px;background:var(--red);font:800 27px/1 var(--f-c);letter-spacing:2.5px}
+.topic .loc{display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(6,18,40,.88);font:700 23px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--mist)}
+.topic .loc b{font:800 29px/1 var(--f-c);letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums}
 /* jobb felül: csatornalogó */
 .bug{position:absolute;right:80px;top:60px;height:54px;display:flex;align-items:center;gap:12px;color:#fff;opacity:.88;z-index:5;transition:opacity .6s}
 .bug svg{width:44px;height:44px}
@@ -139,41 +134,20 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .line .now b{color:#FF6B70}
 
 /* alsó grafika */
-.low{position:absolute;left:80px;right:80px;bottom:50px;z-index:5}
-.low .tab{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 18px;background:var(--navy);font:700 22px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase}
-.low .tab img{height:20px}
-.low .hl{height:86px;display:flex;align-items:center;background:var(--paper);color:var(--navy);border-left:10px solid var(--red);overflow:hidden}
-.low .hlt{padding:0 30px;font:700 46px/1 var(--f-b);letter-spacing:-.3px;white-space:nowrap;transition:transform .35s cubic-bezier(.6,0,.4,1),opacity .35s}
+.low{position:absolute;left:80px;right:80px;bottom:50px;z-index:5;filter:drop-shadow(0 14px 26px rgba(0,0,0,.4))}
+.low .tab{display:inline-flex;align-items:center;gap:12px;height:42px;padding:0 20px 0 16px;background:var(--blue);font:700 23px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase}
+.low .tab img{height:20px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.low .hl{height:88px;display:flex;align-items:center;background:var(--paper);color:var(--navy);border-left:10px solid var(--red);overflow:hidden}
+.low .hlt{flex:1;min-width:0;padding:0 30px;font:700 48px/1 var(--f-b);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;transition:transform .35s cubic-bezier(.6,0,.4,1),opacity .35s}
 .low .hlt.f{transform:translateY(100%);opacity:0}
-.low .bt{height:50px;display:flex;background:var(--navy)}
-.low .tkw{flex:1;position:relative;overflow:hidden}
+.low .mk{flex:none;display:flex;align-items:center;gap:9px;height:100%;padding:0 28px;border-left:1px solid #D5DBE5;color:var(--navy);font:700 28px/1 var(--f-b);letter-spacing:-.4px}
+.low .mk svg{width:28px;height:28px}.low .mk i{font-style:normal;color:#E0A21E}
+.low .bt{height:50px;display:flex;align-items:stretch;background:var(--navy)}
+.low .tkl{flex:none;display:flex;align-items:center;padding:0 18px;background:#091936;font:700 22px var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.low .tkw{flex:1;position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent);mask:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent)}
 .low .tkw div{position:absolute;white-space:nowrap;top:50%;font:500 27px var(--f-b);color:#E6ECF5;will-change:transform}
 .low .tkw span{display:inline-block;padding-right:34px;margin-right:34px;border-right:2px solid rgba(255,255,255,.22)}
-.low .clk{flex:none;display:flex;align-items:center;padding:0 22px;background:var(--red);font:800 32px/1 var(--f-c);letter-spacing:1px;font-variant-numeric:tabular-nums}
 
-
-/* ajánlók (saját reklám): app és weboldal */
-.ad{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:70px;align-items:center}
-.ad .k{font:700 30px var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.ad h1{font:900 104px/.88 var(--f-d)}
-.ad .lead{font:500 34px/1.4 var(--f-b);color:var(--mist);margin-top:26px;max-width:900px}
-.ad ul{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;max-width:900px}
-.ad li{font:700 32px/1.2 var(--f-c);padding-left:34px;position:relative}
-.ad li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;background:var(--gold)}
-.ad .cta{display:inline-flex;align-items:stretch;margin-top:44px;height:78px}
-.ad .cta span{display:flex;align-items:center;background:var(--gold);color:#1A1200;padding:0 26px;font:800 30px var(--f-c);letter-spacing:1px;text-transform:uppercase}
-.ad .cta b{display:flex;align-items:center;background:var(--paper);color:var(--navy);padding:0 30px;font:800 44px var(--f-b);letter-spacing:-.5px}
-.phone{width:320px;height:660px;border-radius:48px;background:#05070C;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2A3242 inset;position:relative;transform:rotate(-4deg)}
-.phone::before{content:"";position:absolute;left:50%;top:22px;width:90px;height:26px;margin-left:-45px;border-radius:14px;background:#05070C;z-index:2}
-.phone .scr{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#0B1630;position:relative}
-.phone iframe,.browser iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;background:#0B1630}
-.phone iframe{width:390px;height:836px;transform:scale(.759)}
-.browser{width:720px;background:#E7EBF1;border-radius:10px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
-.browser .bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 18px}
-.browser .bar i{width:13px;height:13px;border-radius:50%;background:#C9D0DB}
-.browser .bar span{margin-left:16px;flex:1;height:30px;border-radius:15px;background:#fff;display:flex;align-items:center;padding:0 16px;font:600 18px var(--f-b);color:#4A5D7E}
-.browser .vp{height:430px;position:relative;overflow:hidden}
-.browser iframe{width:1440px;height:860px;transform:scale(.5)}
 /* rendkívüli csík */
 #brk{position:absolute;left:80px;right:80px;bottom:236px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .4s;display:flex;align-items:center;gap:26px;padding:0 26px}
 #brk.on{height:84px}
@@ -198,7 +172,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-  <div class="topic"><span class="bar"></span><div><div class="t1"><span class="lv" id="tlv"><i></i>Élő</span><span class="sep" id="tsep"></span><span id="t1">Szerbia</span></div><div class="t2" id="t2">Elnökválasztás 2026</div></div></div>
+  <div class="topic"><span class="lv" id="tlv">ÉLŐ</span><span class="loc"><span id="t1">Belgrád</span><b id="clk">--:--</b></span></div>
   <div class="bug" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
 
   <section class="scene" data-s="intro"><div class="intro">
@@ -279,8 +253,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   <div id="brk"><b>RENDKÍVÜLI</b><span id="brkt"></span></div>
   <div class="low">
     <div class="tab"><img src="https://flagcdn.com/w40/rs.png" alt="">Szerbia 2026</div>
-    <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
-    <div class="bt"><div class="tkw"><div id="tk"></div></div><div class="clk" id="clk">--:--</div></div>
+    <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#E0A21E"/></svg><span>voksmérő<i>.</i></span></span></div>
+    <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div></div>
   </div>
   <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div></div>
 </div>
@@ -333,7 +307,7 @@ tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="transl
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
 function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
-  const ad=!!S[i].dataset.ad;$("t1").textContent=ad?"Ajánló":"Szerbia";$("t2").textContent=ad?"A Voksmérő ajánlja":"Elnökválasztás 2026";$("tlv").style.display=$("tsep").style.display=ad?"none":"";
+  const ad=!!S[i].dataset.ad;$("tlv").textContent=ad?"AJÁNLÓ":"ÉLŐ";$("tlv").style.background=ad?"#0C4076":"";
   S[i].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src;});
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
