@@ -363,8 +363,9 @@ img.fej{background:transparent!important;object-fit:cover}
 .r2b u{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink);text-decoration:none}
 .r2l{display:flex;justify-content:space-between;font:600 11px var(--f-mono);color:var(--ink3);margin-top:6px}
 .r2t{margin:6px 0 8px;color:var(--ink2);font-size:14.5px;line-height:1.55}.r2t b{color:var(--ink)}
-#map .pv path.vojb{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#map .pv path.vojb{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #map .hl path{fill:none}
+#map{max-height:80vh}
 .otab{margin-top:18px;padding:6px 14px}
 .tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}.tb th{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}.tb th:first-child,.tb td:first-child{text-align:left}
 .tb td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--f-mono)}.tb td:first-child{font-family:var(--f-body);font-weight:700}.tb tr{cursor:pointer}.tb tbody tr:hover{background:var(--bg2)}.tb tbody tr:last-child td{border-bottom:0}
@@ -579,7 +580,7 @@ function conv(D){const nat=(D.jel||[]).filter(r=>r&&r[1]!=null).map(r=>{if(r[2])
 
 /* ---------- állapot és visszaszámlálás ---------- */
 const STL={elott:"Választás előtt",szavazas:"Szavazás folyik",szamlalas:"Számlálás folyik",vege:"Előzetes végeredmény"};
-function phase(){const n=new Date();if(E.st==="vege")return "vege";if(n<NYIT)return "elott";if(n<KD)return "szavazas";return "szamlalas";}
+function phase(){const n=new Date();if(E.st==="vege")return "vege";if(E.nat&&E.nat.length)return "szamlalas";if(n<NYIT)return "elott";if(n<KD)return "szavazas";return "szamlalas";}
 function paintState(){const ph=phase();document.body.dataset.ph=ph;const eb=$("eb");if(eb){eb.textContent=STL[ph];eb.classList.toggle("on",ph==="szavazas"||ph==="szamlalas");}
   if(ph==="elott"){$("cdk").textContent="Nyitásig";}else if(ph==="szavazas"){$("cdk").textContent="Urnazárásig";}
   if(ph==="szamlalas"||ph==="vege"){$("cdt").style.display="none";$("cdk").textContent=ph==="vege"?"Lezárult a számlálás":"Lezárultak az urnák";$("cdb").textContent=ph==="vege"?"Előzetes végeredmény":"Folyik a számlálás";}}
@@ -707,10 +708,10 @@ const okr=n=>{const D=E.raw,r=D.okrp&&D.okrp[n];if(r&&r.length)return r.slice().
 const shade=(c,p)=>{const o=p==null?1:Math.max(.42,Math.min(1,.42+(p-22)/36*.58));return [c,o];};
 function drawMap(){const vb=MAPD.vb||[0,0,688,1000];$("map").setAttribute("viewBox",vb.join(" "));
   $("gpr").innerHTML=Object.keys(MAPD.d).map(n=>'<path data-p="'+esc(n)+'" d="'+MAPD.d[n]+'"/>').join("");
-  /* a Vajdaság külső határa: a hét körzet közös határvonalai kiesnek */
-  try{const seg={},key=(a,b)=>a<b?a+"|"+b:b+"|"+a;VOJ.forEach(n=>{const d=MAPD.d[n];if(!d)return;d.split(/Z/i).forEach(ring=>{const P=(ring.match(/-?[\d.]+,-?[\d.]+/g)||[]).map(s=>s);for(let i=1;i<P.length;i++){const k=key(P[i-1],P[i]);seg[k]=(seg[k]||0)+1;}});});
-    let dd="";Object.keys(seg).forEach(k=>{if(seg[k]===1){const [a,b]=k.split("|");dd+="M"+a+"L"+b;}});$("gpv").innerHTML='<path class="vojb" d="'+dd+'"/>';}catch(e){}
-  $("mload").hidden=true;if(window.MapAnim)MapAnim.intro($("gpr").querySelectorAll("path"),{svg:$("map")});paintMap();}
+  /* a Vajdaság külső határa: a hét körzet körvonala, maszkkal csak a tartományon kívüli fele látszik (a belső határok eltűnnek) */
+  const vd=VOJ.map(n=>MAPD.d[n]).filter(Boolean);
+  $("gpv").innerHTML='<defs><mask id="vjm" maskUnits="userSpaceOnUse" x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'"><rect x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'" fill="#fff"/>'+vd.map(d=>'<path d="'+d+'" fill="#000" stroke="#000" stroke-width=".6"/>').join("")+'</mask></defs><g mask="url(#vjm)">'+vd.map(d=>'<path class="vojb" d="'+d+'"/>').join("")+'</g>';
+  $("mload").style.display="none";if(window.MapAnim)MapAnim.intro($("gpr").querySelectorAll("path"),{svg:$("map")});paintMap();}
 function paintMap(){if(!MAPD)return;const D=E.raw;
   $("gpr").querySelectorAll("path").forEach(p=>{const n=p.dataset.p;let c=null,o=1;
     if(MODE==="res"){const r=okr(n);if(r){const s=shade(cl(r[0][0]),r[0][1]);c=s[0];o=s[1];if(window.MapAnim&&p.dataset.w&&p.dataset.w!==r[0][0])MapAnim.flash(p,c,$("gx"));p.dataset.w=r[0][0];}}
