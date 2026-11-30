@@ -96,7 +96,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .cc{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:linear-gradient(180deg,#1C4D9F,#0E2F6C)}
 .cc .pic{position:relative;min-height:0;display:grid;place-items:center;font:800 90px var(--f-c);color:rgba(255,255,255,.92);background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));overflow:hidden}
 .cc .pic::before,.duel .pic::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 38%,rgba(255,255,255,.3),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
-.cc .pic img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.cc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
 .cc .no{position:absolute;left:0;top:0;z-index:1;width:50px;height:50px;display:grid;place-items:center;background:#fff;color:var(--ink);font:800 30px/1 var(--f-c)}
 .cc .tx{background:#fff;color:var(--ink);padding:12px 14px 14px;border-bottom:6px solid var(--c);min-height:128px}
 .cc b{display:block;font:800 30px/1 var(--f-c);text-transform:uppercase}
@@ -183,7 +183,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .duel{flex:1;display:grid;grid-template-columns:1fr 330px 1fr;gap:8px;padding:8px;background:var(--panel)}
 .duel .cd2{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--row);overflow:hidden}
 .duel .pic{display:grid;place-items:center;font:800 150px/1 var(--f-c);background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));overflow:hidden}
-.duel .pic{position:relative}.duel .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.duel .pic{position:relative}.duel .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .duel .tx{background:#fff;color:var(--ink);padding:16px 24px 18px;border-bottom:8px solid var(--c)}
 .duel .tx b{display:block;font:800 40px/1 var(--f-c);text-transform:uppercase}
 .duel .tx em{display:block;font:800 96px/.95 var(--f-c);font-style:normal;color:var(--c);font-variant-numeric:tabular-nums;margin-top:6px}
@@ -456,14 +456,14 @@ const p2=n=>String(n).padStart(2,"0");
 const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",k:"saicic.png?v=2",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Bogoljub Karić",k:"karic.png?v=2",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
-  {n:"Branko Pavlović",k:"pavlovic.png?v=2",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
-  {n:"Branimir Nestorović",k:"nestorovic.png?v=2",s:"orvos, politikus",c:"#6E3A8C"},
-  {n:"Nemanja Šarović",k:"sarovic.png?v=2",s:"Ljubav, vera, nada",c:"#8E2F2A"},
-  {n:"Aleksandar Vulin",k:"vulin.png?v=2",s:"Pokret socijalista",c:"#A8501C"},
-  {n:"Zorana Mihajlović",k:"mihajlovic.png?v=2",s:"volt miniszter",c:"#167766"},
-  {n:"Dušan Komazec",k:"komazec.png?v=3",s:"Jedina Srbija",c:"#4A5566"}];
+  {n:"Radomir Saičić",k:"saicic.png?v=4",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Bogoljub Karić",k:"karic.png?v=4",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
+  {n:"Branko Pavlović",k:"pavlovic.png?v=4",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
+  {n:"Branimir Nestorović",k:"nestorovic.png?v=4",s:"orvos, politikus",c:"#6E3A8C"},
+  {n:"Nemanja Šarović",k:"sarovic.png?v=4",s:"Ljubav, vera, nada",c:"#8E2F2A"},
+  {n:"Aleksandar Vulin",k:"vulin.png?v=4",s:"Pokret socijalista",c:"#A8501C"},
+  {n:"Zorana Mihajlović",k:"mihajlovic.png?v=4",s:"volt miniszter",c:"#167766"},
+  {n:"Dušan Komazec",k:"komazec.png?v=4",s:"Jedina Srbija",c:"#4A5566"}];
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.32,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.97,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.38,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.25,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
 const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
 const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos közli 20 óra után","Eredmények, térkép és részvétel: voksmero.hu"];
