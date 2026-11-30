@@ -221,7 +221,7 @@ function list(L,mini,top){L=srt(L);if(!L.length)return '<p class="na">Még nincs
 /* ---- visszaszámláló és állapot ---- */
 function phase(){const t=Date.now();return t<OPEN?0:t<CLOSE?1:2;}
 function tick(){const t=Date.now(),ph=phase(),w=$("cdw");
-  if(ph===2){w.hidden=true;}else{w.hidden=false;const to=ph===0?OPEN:CLOSE,ms=Math.max(0,to-t);$("cdl").textContent=ph===0?"A szavazóhelyiségek nyitásáig (december 27., 7:00)":"A szavazóhelyiségek zárásáig (20:00)";
+  if(ph===2||hasRes()){w.hidden=true;}else{w.hidden=false;const to=ph===0?OPEN:CLOSE,ms=Math.max(0,to-t);$("cdl").textContent=ph===0?"A szavazóhelyiségek nyitásáig (december 27., 7:00)":"A szavazóhelyiségek zárásáig (20:00)";
     const v=[Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)];$("cdn").querySelectorAll("b").forEach((b,i)=>b.textContent=String(v[i]).padStart(i?2:1,"0"));}
   const rp=D&&D.rp,ch=$("chip");
   ch.innerHTML=rp>=100?'<span class="chip e">Előzetes végeredmény</span>':hasRes()||ph===2?'<span class="chip l"><i></i>Élő · számlálás</span>':ph===1?'<span class="chip l"><i></i>Élő · szavazás</span>':'<span class="chip e">Választás előtt</span>';
