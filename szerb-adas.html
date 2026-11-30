@@ -636,10 +636,17 @@ let OKI=-1;
 function mxSet(n){const X=$("mx");if(!X)return;const f=RES&&RES.okrf&&n!=null?RES.okrf[n]:null;
   if(f!=null){X.innerHTML=(OKHU[n]||n)+" feldolgozottsága: <b></b>";countTo(X.querySelector("b"),f,2,"%",600);}
   else{const t=RES&&RES.okr?Object.keys(RES.okr).length:0;X.innerHTML="Körzetek eredménnyel: <b>"+t+" / "+(MAPD?Object.keys(MAPD.d).length:30)+"</b>";}}
-function mapCall(){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;const names=Object.keys(MAPD.d).filter(n=>okrRes(n));
+/* a körbejárás névhez kötött: mindig a sorban következő, adattal rendelkező körzet jön, így ugyanaz nem ismétlődik,
+   akkor sem, ha közben új körzetek kapnak eredményt. redraw: ugyanazt rajzolja újra (a képernyő megjelenésekor). */
+let LASTN=null;
+function mapCall(redraw){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;const names=Object.keys(MAPD.d).filter(n=>okrRes(n));
   const svg=M.querySelector("svg");let h=svg&&svg.querySelector("path.hi");
   if(!names.length){C.innerHTML='<div class="k">Körzeti eredmények</div><div class="hd2"><b>Még nincs adat</b></div>';if(h)h.remove();mxSet(null);return;}
-  OKI=(OKI+1)%names.length;const n=names[OKI],r=okrRes(n).slice(0,3),col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
+  let n;if(redraw&&LASTN&&names.includes(LASTN))n=LASTN;else{const all=Object.keys(MAPD.d),i0=LASTN?all.indexOf(LASTN):-1;
+    for(let k=1;k<=all.length;k++){const c=all[(i0+k+all.length)%all.length];if(okrRes(c)){n=c;break;}}}
+  if(!n)n=names[0];
+  if(n===LASTN&&!redraw&&C.dataset.n===n)return;   /* csak egy körzetnek van adata: nem animálunk újra */
+  LASTN=n;C.dataset.n=n;OKI=names.indexOf(n);const r=okrRes(n).slice(0,3),col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
   if(svg){if(!h){h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("class","hi");svg.insertBefore(h,svg.querySelector("g.lb"));}h.setAttribute("d",MAPD.d[n]);}
   mxSet(n);
   C.classList.remove("sw");void C.offsetWidth;C.classList.add("sw");const mx=r[0][1]||1;
@@ -669,7 +676,7 @@ function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};
     if(!r){if(t)t.remove();return;}
     if(!t){const b=p.getBBox();t=document.createElementNS("http://www.w3.org/2000/svg","text");t.dataset.n=n;t.setAttribute("x",(b.x+b.width/2).toFixed(0));t.setAttribute("y",(b.y+b.height/2+4).toFixed(0));tg.appendChild(t);}
     t.textContent=Math.round(r[0][1])+"%";});
-  if(fresh){OKI=-1;mapCall();}else{const nm=Object.keys(MAPD.d).filter(n=>okrRes(n))[OKI];const X=$("mx"),b=X&&X.querySelector("b");if(nm&&RES.okrf&&RES.okrf[nm]!=null&&b)countTo(b,RES.okrf[nm],2,"%",600);}
+  if(fresh){mapCall(true);}else{const nm=LASTN;const X=$("mx"),b=X&&X.querySelector("b");if(nm&&RES.okrf&&RES.okrf[nm]!=null&&b)countTo(b,RES.okrf[nm],2,"%",600);}
   const L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),G=$("mlg"),key=L.map(x=>x[0]).join("|"),tot=Object.keys(RES.okr).length;
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML=L.slice(0,4).map(([n,c],i)=>'<div class="in" style="--c:'+(col[n]||"#55657F")+';animation-delay:'+(.4+i*.08)+'s">'+n.split(" ").slice(-1)[0]+'<b data-v="0">0</b></div>').join("");}
   G.querySelectorAll("div").forEach((d,i)=>{if(L[i])countTo(d.querySelector("b"),L[i][1],0,"",fresh?1400:600);});
