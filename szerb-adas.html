@@ -20,20 +20,20 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .topic{position:absolute;left:80px;top:46px;display:flex;align-items:stretch;gap:20px;z-index:5;padding:4px 30px 6px 0;
   background:linear-gradient(90deg,rgba(5,15,34,.55),rgba(5,15,34,0))}
 .topic .bar{width:6px;background:var(--red)}
-.topic .t1{display:flex;align-items:center;gap:14px;font:700 21px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;color:var(--mist)}
+.topic .t1{display:flex;align-items:center;gap:14px;font:700 23px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;color:var(--mist)}
 .topic .lv{display:flex;align-items:center;gap:9px;color:#FF5C62}
 .topic .lv i{width:10px;height:10px;border-radius:50%;background:#FF3B42;box-shadow:0 0 0 0 rgba(255,59,66,.6);animation:pul 1.8s infinite}
 @keyframes pul{0%{box-shadow:0 0 0 0 rgba(255,59,66,.6)}70%{box-shadow:0 0 0 10px rgba(255,59,66,0)}100%{box-shadow:0 0 0 0 rgba(255,59,66,0)}}
 .topic .sep{width:1px;height:16px;background:rgba(255,255,255,.25)}
-.topic .t2{font:800 42px/1 var(--f-b);letter-spacing:-.5px;color:#fff;margin-top:8px}
+.topic .t2{font:800 48px/1 var(--f-b);letter-spacing:-.5px;color:#fff;margin-top:8px}
 /* jobb felül: csatornalogó */
-.bug{position:absolute;right:80px;top:56px;height:54px;display:flex;align-items:center;gap:12px;color:#fff;opacity:.88;z-index:5;transition:opacity .6s}
+.bug{position:absolute;right:80px;top:60px;height:54px;display:flex;align-items:center;gap:12px;color:#fff;opacity:.88;z-index:5;transition:opacity .6s}
 .bug svg{width:44px;height:44px}
 .bug b{font:700 40px/1 var(--f-b);letter-spacing:-.5px}
 .bug b i{font-style:normal;color:var(--gold)}
 
 /* jelenetek */
-.scene{position:absolute;left:80px;right:80px;top:160px;bottom:256px;visibility:hidden;display:flex;flex-direction:column}
+.scene{position:absolute;left:80px;right:80px;top:184px;bottom:256px;visibility:hidden;display:flex;flex-direction:column}
 .scene.on{visibility:visible}
 .hd{margin-bottom:30px}
 .hd h1{font:900 100px/.88 var(--f-d);letter-spacing:.3px}
