@@ -159,21 +159,38 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 
 /* jelenetváltás: sötétkék lap a voksmérő.-logóval söpör át (csatorna-„stinger”) */
 /* „Mindjárt kezdünk” képernyő: a vezérlőből kapcsolható, az adás minden eleme fölött (csak a reklám van fölötte) */
-#soon{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  background:radial-gradient(130% 100% at 50% 0%,#15396E 0%,#0B2248 42%,#061530 85%);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
-#soon.on{opacity:1;visibility:visible;transition:opacity .5s}
-#soon .lg{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+#soon{position:absolute;inset:0;z-index:9;overflow:hidden;background:radial-gradient(120% 120% at 85% 10%,#163C73 0%,#0B2248 45%,#051229 100%);
+  opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#soon.on{opacity:1;visibility:visible;transition:opacity .6s}
+/* háttér: lassan úszó ferde sávok, a sávos áttűnés formáját ismételve */
+#soon .bands{position:absolute;inset:0;pointer-events:none}
+#soon .bands i{position:absolute;top:-10%;height:120%;transform:skewX(-18deg);animation:drift 26s ease-in-out infinite alternate}
+#soon .bands i:nth-child(1){left:1060px;width:300px;background:linear-gradient(180deg,rgba(32,86,160,.30),rgba(32,86,160,.04))}
+#soon .bands i:nth-child(2){left:1420px;width:170px;background:linear-gradient(180deg,rgba(32,86,160,.20),rgba(32,86,160,.02));animation-duration:32s;animation-delay:-8s}
+#soon .bands i:nth-child(3){left:1660px;width:420px;background:linear-gradient(180deg,rgba(12,64,118,.45),rgba(12,64,118,.05));animation-duration:38s;animation-delay:-15s}
+#soon .bands i:nth-child(4){left:1330px;width:14px;background:var(--red);opacity:.85;animation-duration:30s;animation-delay:-4s}
+@keyframes drift{from{translate:-40px 0}to{translate:60px 0}}
+#soon .lg{position:absolute;top:92px;left:140px;display:flex;align-items:center;gap:14px}
 #soon .lg svg{width:50px;height:50px}#soon .lg b{font:700 46px/1 var(--f-b);letter-spacing:-.6px}#soon .lg b i{font-style:normal;color:var(--gold)}
-#soon h1{font:900 236px/.86 var(--f-d);letter-spacing:1px}
-#soon p{margin-top:34px;font:500 42px/1.2 var(--f-b);color:var(--mist)}
-#soon .ev{display:inline-flex;align-items:center;gap:18px}#soon .ev img{height:34px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
-#sc{margin-top:84px;display:none;flex-direction:column;align-items:center}
-#sc.on{display:flex}
-#sc .k{font:700 30px/1 var(--f-c);letter-spacing:1px;color:var(--mist);margin-bottom:26px}
-#sc .digits{margin-top:0}
-#sc .tile{width:176px;height:176px}#sc .tile b{font-size:140px}#sc .tile small{bottom:-38px;font-size:23px}
-#sc .digits .c{font-size:96px;margin-top:-14px}
-#soon .ft{position:absolute;bottom:84px;left:0;right:0;font:600 28px/1 var(--f-c);letter-spacing:1px;color:var(--dim)}
+#soon .main{position:absolute;left:140px;top:250px}
+#soon .ev{display:inline-flex;align-items:stretch;height:76px}
+#soon .ev img{height:76px;display:block}
+#soon .ev span{display:flex;flex-direction:column;justify-content:center;background:var(--paper);color:var(--navy);padding:0 26px}
+#soon .ev b{font:900 38px/1 var(--f-d)}#soon .ev small{font:600 21px/1 var(--f-c);letter-spacing:.5px;color:#4A5D7E;margin-top:5px}
+#soon h1{margin-top:44px;font:900 300px/.8 var(--f-d);letter-spacing:-1px}
+#soon h1 span{display:block}
+#soon .rule{margin-top:46px;width:120px;height:8px;background:var(--gold)}
+/* visszaszámláló: fehér kártya jobb alul */
+#sc{position:absolute;right:140px;bottom:150px;display:none;background:var(--paper);color:var(--navy);padding:30px 40px 34px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#sc.on{display:block}
+#sc .k{font:700 28px/1 var(--f-c);letter-spacing:.5px;color:#4A5D7E;margin-bottom:18px}
+#sc .dg{display:flex;align-items:flex-start}
+#sc .u{display:flex;flex-direction:column;align-items:center;min-width:136px;padding:0 18px;border-left:2px solid #D5DBE5}
+#sc .u:first-child{border-left:0;padding-left:0}#sc .u:last-child{padding-right:0}
+#sc .u b{font:900 128px/.9 var(--f-d);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#sc .u small{margin-top:10px;font:600 22px/1 var(--f-c);letter-spacing:.5px;color:#6B7C98}
+#sc .u.s b{color:var(--red)}
+#soon .ft{position:absolute;left:140px;bottom:92px;font:600 28px/1 var(--f-c);letter-spacing:1px;color:var(--dim)}
 #wipe{position:absolute;inset:0;z-index:8;pointer-events:none;background:#0A1E3F;display:grid;place-items:center;clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}
 #wipe::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:70px;background:var(--gold);transform:scaleX(0)}
 #wipe .lg{display:flex;align-items:center;gap:22px;color:#fff;opacity:0}
@@ -261,10 +278,14 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div><b class="tkc" id="clk">--:--</b></div>
   </div>
   <div id="soon" aria-live="polite">
+    <div class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
-    <h1>Mindjárt kezdünk</h1>
-    <p class="ev"><img src="https://flagcdn.com/w80/rs.png" alt="">Választási est: Szerbia elnököt választ</p>
-    <div id="sc"><div class="k">Az adás kezdetéig</div><div class="digits" id="scd"></div></div>
+    <div class="main">
+      <div class="ev"><img src="https://flagcdn.com/w160/rs.png" alt="Szerbia zászlaja"><span><b>Szerbia elnököt választ</b><small>Választási est, 2026. december 27.</small></span></div>
+      <h1><span>Mindjárt</span><span>kezdünk</span></h1>
+      <div class="rule"></div>
+    </div>
+    <div id="sc"><div class="k">Az adás kezdetéig</div><div class="dg" id="scd"></div></div>
     <div class="ft">voksmero.hu</div>
   </div>
   <div id="adl"><video id="adv" muted playsinline preload="auto"></video></div>
@@ -311,35 +332,8 @@ function tick(){const n=now();$("clk").textContent=n.toLocaleTimeString("hu-HU",
   if(t<=0){$("cdk").textContent="Bezártak az urnák";$("cdh").textContent="Jönnek az eredmények";$("dg").innerHTML="";return;}
   $("cdk").textContent=k;$("cdh").textContent=isDay()?"Szerbia ma elnököt választ":"Szerbia december 27-én elnököt választ";
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
-  const c=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>',col='<div class="c">:</div>';
-  $("dg").innerHTML=(d?c(d,"nap")+col:"")+c(p2(h),"óra")+col+c(p2(m),"perc")+(d?"":col+c(p2(s),"másodperc"));}
-setInterval(tick,1000);tick();
-let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
-tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
-const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
-function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
-  document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
-  if(id==="men")line();if(id==="num")count(S[i]);
-  const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
-  if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
-function next(){if(BREAK)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),350);}
-/* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
-let BREAK=false;
-const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
-const SEQ={intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
-function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
-  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
-  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(play,100);});};
-  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();
-  window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
-/* „Mindjárt kezdünk” + visszaszámláló */
-let SOON=null;
-function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
-function soonTick(){const sc=$("sc");if(!SOON||!SOON.at){sc.classList.remove("on");return;}
-  const t=SOON.at-now().getTime();if(t<=0){sc.classList.remove("on");return;}
-  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
-  const c=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>',col='<span class="c">:</span>';
-  $("scd").innerHTML=(d?c(d,"nap")+col:"")+c(p2(h),"óra")+col+c(p2(m),"perc")+col+c(p2(x),"másodperc");sc.classList.add("on");}
+  const c=(v,l,k)=>'<div class="u'+(k||"")+'"><b>'+v+'</b><small>'+l+'</small></div>';
+  $("scd").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+c(p2(x),"másodperc"," s");sc.classList.add("on");
 setInterval(soonTick,1000);
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
