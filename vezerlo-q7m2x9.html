@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Voksmérő – adásvezérlő</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071733;--plate:#0C2347;--line:rgba(255,255,255,.1);--ink:#F3F5F8;--mist:#B3C2D9;--dim:#7C8FAE;--red:#C6363C;--gold:#F5B83D;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 var(--f-b)}
+.w{max-width:980px;margin:0 auto;padding:48px 24px}
+.brand{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--f-b);letter-spacing:-.4px}
+.brand svg{width:30px;height:30px}.brand i{font-style:normal;color:var(--gold)}
+h1{font:700 34px/1.15 var(--f-b);margin:34px 0 8px}
+.note{color:var(--mist);max-width:620px}
+form{margin-top:28px;max-width:460px}
+label{display:block;font:700 15px var(--f-c);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+input{width:100%;height:50px;padding:0 14px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:500 17px var(--f-b)}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{height:46px;padding:0 20px;border:0;background:var(--gold);color:#1A1200;font:700 17px var(--f-b);cursor:pointer}
+button.ghost{background:transparent;color:var(--mist);border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;margin-top:14px;align-items:center}
+.err{min-height:24px;margin-top:12px;color:#FF8A8E}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.who{color:var(--dim);font-size:15px}
+.empty{margin-top:40px;padding:60px 40px;border:1px dashed var(--line);text-align:center;color:var(--mist)}
+.empty b{display:block;font:700 22px var(--f-b);color:var(--ink);margin-bottom:6px}
+.links{margin-top:22px;font-size:15px;color:var(--dim)}
+.links a{color:var(--mist)}
+</style>
+</head>
+<body>
+<div class="w" id="gate">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg>voksmérő<i>.</i></div>
+  <h1>Adásvezérlő – belépés</h1>
+  <p class="note">Ez az oldal csak a tulajdonosnak érhető el. Lépj be a valasztas-adat tárhoz készített GitHub-kulccsal. Ha a statisztika oldalon már beléptél ebben a böngészőben, ide is automatikusan beenged.</p>
+  <form id="lf" autocomplete="on">
+    <label for="tok">GitHub-kulcs</label>
+    <input type="password" id="tok" autocomplete="current-password" placeholder="github_pat_…" required>
+    <div class="row"><button type="submit" id="lb">Belépés</button></div>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+</div>
+
+<div class="w" id="main" hidden>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg>voksmérő<i>.</i></div>
+    <div class="row" style="margin:0"><span class="who" id="who"></span><button class="ghost" id="lo" type="button">Kilépés</button></div>
+  </div>
+  <h1>Adásvezérlő</h1>
+  <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
+  <div class="empty" id="panel"><b>Még nincs vezérlő</b>A gombok a következő lépésben kerülnek ide.</div>
+  <p class="links">Az adás: <a href="szerb-adas" target="_blank" rel="noopener">voksmero.hu/szerb-adas</a></p>
+</div>
+<script>
+(function(){"use strict";
+const $=id=>document.getElementById(id),OWN="medence32-beep",KEY="vm-gh";
+let TOK=null;
+async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
+  if(!r.ok)return false;const j=await r.json();return j&&j.login&&j.login.toLowerCase()===OWN?j.login:false;}catch(e){return null;}}
+function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="Belépve: "+login;}
+$("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
+  $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
+  if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
+  else $("lerr").textContent=ok===null?"Nincs kapcsolat a GitHubbal. Próbáld újra.":"Ez a kulcs nem érvényes, vagy nem a tulajdonosé.";});
+$("lo").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch(_){}location.reload();});
+(async()=>{let t=null;try{t=localStorage.getItem(KEY);}catch(_){}if(!t)return;
+  const ok=await check(t);if(ok){TOK=t;enter(ok);}else if(ok===false){try{localStorage.removeItem(KEY);}catch(_){}$("lerr").textContent="A mentett kulcs lejárt vagy érvénytelen. Add meg újra.";}})();
+})();
+</script>
+</body>
+</html>

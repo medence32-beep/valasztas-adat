@@ -176,10 +176,19 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #brk b{font:800 30px var(--f-c);letter-spacing:2px;background:#fff;color:var(--red);padding:6px 14px}
 #brk span{font:700 44px var(--f-b)}
 
-/* jelenetváltás: a szerb állami zászló söpör át a képen */
-#wipe{position:absolute;inset:0;z-index:8;pointer-events:none;background:#0C4076 url("https://flagcdn.com/w2560/rs.png") center/cover no-repeat;clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}
-#wipe.go{animation:wipe .72s cubic-bezier(.65,0,.35,1)}
-@keyframes wipe{0%{clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}46%,54%{clip-path:polygon(-20% 0,130% 0,120% 100%,-30% 100%)}100%{clip-path:polygon(-20% 0,-10% 0,-20% 100%,-30% 100%)}}
+/* jelenetváltás: sötétkék lap a voksmérő.-logóval söpör át (csatorna-„stinger”) */
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none;background:#0A1E3F;display:grid;place-items:center;clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}
+#wipe::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:70px;background:var(--gold);transform:scaleX(0)}
+#wipe .lg{display:flex;align-items:center;gap:22px;color:#fff;opacity:0}
+#wipe .lg svg{width:96px;height:96px}
+#wipe .lg b{font:800 110px/1 var(--f-b);letter-spacing:-4px}
+#wipe .lg b i{font-style:normal;color:var(--gold)}
+#wipe.go{animation:wipe .7s cubic-bezier(.65,0,.35,1)}
+#wipe.go .lg{animation:wlg .7s ease}
+#wipe.go::before{animation:wln .7s cubic-bezier(.65,0,.35,1)}
+@keyframes wipe{0%{clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}45%,55%{clip-path:polygon(-20% 0,130% 0,120% 100%,-30% 100%)}100%{clip-path:polygon(-20% 0,-10% 0,-20% 100%,-30% 100%)}}
+@keyframes wlg{0%,25%{opacity:0;transform:scale(.94)}45%,60%{opacity:1;transform:none}80%,100%{opacity:0}}
+@keyframes wln{0%,30%{transform:scaleX(0)}55%{transform:scaleX(.5)}100%{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#wipe{display:none}}
 </style>
 </head>
@@ -269,15 +278,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
     <div class="bt"><div class="tkw"><div id="tk"></div></div><div class="clk" id="clk">--:--</div></div>
   </div>
-  <div id="wipe"></div>
+  <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div></div>
 </div>
 <script>
 (function(){"use strict";
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("stage").style.transform="translate(-50%,-50%) scale("+s+")";}
 addEventListener("resize",fit);fit();
-/* a zászlóképet előre betöltjük, hogy az első váltásnál is ott legyen */
-new Image().src="https://flagcdn.com/w2560/rs.png";
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
 const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
 const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now());
