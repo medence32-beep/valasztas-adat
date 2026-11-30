@@ -454,14 +454,14 @@ const p2=n=>String(n).padStart(2,"0");
 const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Bogoljub Karić",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
-  {n:"Branko Pavlović",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
-  {n:"Branimir Nestorović",s:"orvos, politikus",c:"#6E3A8C"},
-  {n:"Nemanja Šarović",s:"Ljubav, vera, nada",c:"#8E2F2A"},
-  {n:"Aleksandar Vulin",s:"Pokret socijalista",c:"#A8501C"},
-  {n:"Zorana Mihajlović",s:"volt miniszter",c:"#167766"},
-  {n:"Dušan Komazec",s:"Jedina Srbija",c:"#4A5566"}];
+  {n:"Radomir Saičić",k:"saicic.jpg?v=1",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Bogoljub Karić",k:"karic.jpg?v=1",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
+  {n:"Branko Pavlović",k:"pavlovic.jpg?v=1",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
+  {n:"Branimir Nestorović",k:"nestorovic.jpg?v=1",s:"orvos, politikus",c:"#6E3A8C"},
+  {n:"Nemanja Šarović",k:"sarovic.jpg?v=1",s:"Ljubav, vera, nada",c:"#8E2F2A"},
+  {n:"Aleksandar Vulin",k:"vulin.jpg?v=1",s:"Pokret socijalista",c:"#A8501C"},
+  {n:"Zorana Mihajlović",k:"mihajlovic.jpg?v=1",s:"volt miniszter",c:"#167766"},
+  {n:"Dušan Komazec",k:"komazec.jpg?v=1",s:"Jedina Srbija",c:"#4A5566"}];
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.32,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.97,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.38,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.25,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
 const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
 const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos közli 20 óra után","Eredmények, térkép és részvétel: voksmero.hu"];
