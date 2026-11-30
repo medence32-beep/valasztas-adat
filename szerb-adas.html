@@ -592,16 +592,22 @@ function fx(k,vol){if(!SND.fx||BREAK)return;const a=ac();if(!a||!FXB[k]||a.state
   s_.buffer=FXB[k];g.gain.value=vol==null?1:vol;s_.connect(g);g.connect(MASTER);s_.start();}
 function bedSync(){const a=ac();if(!a||!BEDB)return;
   if(!BEDS){BEDS=a.createBufferSource();BEDS.buffer=BEDB;BEDS.loop=true;BEDS.connect(BEDG);BEDS.start(0,(Date.now()/1000)%BEDB.duration);}
-  const want=SND.bed&&!BREAK?(KOMDUCK?.14:.6):0;BEDG.gain.cancelScheduledValues(a.currentTime);BEDG.gain.setTargetAtTime(want,a.currentTime,BREAK?.15:.6);}
+  const want=SND.bed&&!BREAK?(KOMDUCK?.14:.6):0;BEDG.gain.cancelScheduledValues(a.currentTime);BEDG.gain.setTargetAtTime(want,a.currentTime,BREAK?.15:(want>BEDG.gain.value+.01?1.2:.5));}
 /* ---- kommentátor: a gépeden futó kommentátor-program hangfájlt tölt fel, és „hang <commit> <útvonal>” üzenetet küld ----
    Csak friss (90 mp-nél újabb) üzenetet játszunk le; reklám alatt várakozik; közben a háttérzene lehalkul. */
-const KOMQ=[],KOMS=new Set();let KOMP=false,KOMDUCK=false;
+const KOMQ=[],KOMS=new Set();let KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0;
+/* „hangjon”: a kommentátor már gyártja a következő mondatot – két mondat között ne jöjjön vissza a zene */
+function komJon(t){if(Date.now()/1000-t<150)KOMJ=Math.max(KOMJ,t);}
+function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTimeout(KOMHOLD);komRelease();}}}
+function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
+function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
+  KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
 function komAdd(sha,path,t){const k=sha+path;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;KOMQ.push({url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t});komNext();}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK){setTimeout(komNext,2000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
   try{const buf=await loadBuf(it.url);const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
-    KOMDUCK=true;bedSync();s_.onended=()=>{KOMDUCK=false;bedSync();KOMP=false;setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
-  catch(_){KOMP=false;KOMDUCK=false;bedSync();setTimeout(komNext,500);}}
+    clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{KOMP=false;komAfter(it.t);setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
+  catch(_){KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
 /* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();}).catch(()=>{});});
 window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
@@ -839,6 +845,7 @@ function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?si
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}
     const m=/^rs ([0-9a-f]{40})$/.exec(sha);if(m){loadRes(m[1]);return;}
     const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}komAdd(h[1],h[2],tm);return;}
+    if(sha==="hangjon"||sha==="hangmegse"){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}(sha==="hangjon"?komJon:komMegse)(tm);return;}
     if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
       if(!c||!c.t)return;
@@ -890,7 +897,7 @@ else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(
     (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("elo");poll();},est?45000:300000);})();}
   else{/* próbaüzemben is halljuk a kommentátort (a vezérlő parancsait viszont nem vesszük át) */
     try{const es=new EventSource("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC/sse?since=3m");es.onmessage=e=>{let o={};try{o=JSON.parse(e.data);}catch(_){return;}
-      const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec((o.message||"").trim());if(h)komAdd(h[1],h[2],o.time||Date.now()/1000);};}catch(_){}}
+      const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec((o.message||"").trim());if(h)komAdd(h[1],h[2],o.time||Date.now()/1000);const mm=(o.message||"").trim();if(mm==="hangjon")komJon(o.time||Date.now()/1000);if(mm==="hangmegse")komMegse(o.time||Date.now()/1000);};}catch(_){}}
   try{const b=JSON.parse(localStorage.getItem("vm-adas-brk")||"null");
     if(b&&Array.isArray(b.list)&&b.t0){let t0=b.t0;if(b.i!=null)for(let j=0;j<b.i;j++)t0-=(LEN[b.list[j]]||10)*1000;
       if(Date.now()-t0<900000)adBreak(b.list,t0);else localStorage.removeItem("vm-adas-brk");}}catch(_){}
