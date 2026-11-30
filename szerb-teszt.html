@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>voksmérő. – Adás próbaüzem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071733;--plate:#0C2347;--line:rgba(255,255,255,.1);--ink:#F3F5F8;--mist:#B3C2D9;--dim:#7C8FAE;--gold:#F5B83D;--red:#D2232A;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--f-b)}
+.w{max-width:1280px;margin:0 auto;padding:24px}
+h1{font:800 30px/1.1 var(--f-c);text-transform:uppercase;letter-spacing:.3px}
+.note{color:var(--mist);margin-top:4px;max-width:900px}
+.scr{position:relative;width:100%;aspect-ratio:16/9;margin-top:18px;background:#000;border:1px solid var(--line)}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.bar b{font:700 14px var(--f-c);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-right:4px}
+button,select{height:42px;padding:0 16px;border:0;background:var(--gold);color:#1A1200;font:700 16px var(--f-b);cursor:pointer}
+button.g{background:transparent;color:var(--mist);border:1px solid var(--line)}
+select{background:var(--plate);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:var(--plate);border:1px solid var(--line)}
+#st{margin-top:12px;color:var(--mist);font-size:15px;min-height:22px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Adás próbaüzem</h1>
+  <p class="note">Gyorsított választási est kitalált számokkal: előbb óránként jön a részvétel, aztán a feldolgozottság 0-ról 100%-ra fut, közben bekerülnek a körforgásba az eredmény-képernyők, és a térkép körzetenként kiszíneződik. Az éles adáshoz és a vezérlőhöz nem nyúl.</p>
+  <div class="scr"><iframe id="f" title="Az adás próbaüzemben"></iframe></div>
+  <div class="bar">
+    <div class="grp"><b>Tempó</b>
+      <select id="x" aria-label="Gyorsítás"><option value="1">Normál (kb. 2 perc)</option><option value="2" selected>Gyors (kb. 1 perc)</option><option value="4">Nagyon gyors</option></select>
+      <select id="d" aria-label="Képernyőváltás"><option value="5">Váltás 5 mp-enként</option><option value="8" selected>Váltás 8 mp-enként</option><option value="15">Váltás 15 mp-enként (éles)</option></select>
+      <button type="button" id="go">Újraindítás</button></div>
+    <div class="grp"><b>Ugrás</b>
+      <button type="button" class="g" data-s="res">Eredmény</button><button type="button" class="g" data-s="duel">Párharc</button><button type="button" class="g" data-s="map">Térkép</button><button type="button" class="g" data-s="turn">Részvétel</button><button type="button" class="g" id="auto">Körforgás</button></div>
+  </div>
+  <div class="bar">
+    <div class="grp"><b>Vezérlő</b>
+      <button type="button" class="g" id="b1">Rendkívüli csík</button><button type="button" class="g" id="b2">Saját főcím</button>
+      <button type="button" class="g" id="b3">Győztes</button><button type="button" class="g" id="b4">Második forduló</button><button type="button" class="g" id="b5">Minden levétele</button></div>
+    <div class="grp"><b>Reklám</b>
+      <button type="button" class="g" data-ad="musor">Műsor-intró</button><button type="button" class="g" data-ad="blokk">Reklámblokk</button><button type="button" class="g" id="sk">Átugrás</button><button type="button" class="g" id="stp">Leállítás</button></div>
+  </div>
+  <p id="st" role="status"></p>
+</div>
+<script>
+(function(){"use strict";
+const $=id=>document.getElementById(id),F=$("f");let S={};
+const W=()=>F.contentWindow;
+function start(s){const q=new URLSearchParams({sim:"1",x:$("x").value,d:$("d").value,v:String(Date.now())});if(s)q.set("s",s);F.src="szerb-adas?"+q.toString();S={};
+  $("st").textContent=s?"Kimerevítve: "+s+". A számok közben tovább frissülnek.":"Elindult a gyorsított est.";}
+$("go").addEventListener("click",()=>start());$("auto").addEventListener("click",()=>start());
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{const q=new URLSearchParams({sim:"1",x:"4",s:b.dataset.s,v:String(Date.now())});F.src="szerb-adas?"+q.toString();$("st").textContent="Ugrás: "+b.textContent+" (a számok pár másodperc alatt megjönnek).";}));
+const st=(p,m)=>{S=Object.assign({},S,p);try{W()._st(S);$("st").textContent=m;}catch(e){$("st").textContent="Várj, amíg az adás betölt.";}};
+$("b1").addEventListener("click",()=>st({brk:{x:"Megérkezett az első becslés",t:Date.now(),ms:20000}},"Rendkívüli csík 20 másodpercre."));
+$("b2").addEventListener("click",()=>st({hl:"CeSID-becslés: második forduló jöhet"},"Saját főcím kint."));
+$("b3").addEventListener("click",()=>st({ann:{k:"win",a:"Radomir Saičić",t:Date.now()}},"Győztes-bejelentés kint."));
+$("b4").addEventListener("click",()=>st({ann:{k:"r2",a:"Radomir Saičić",b:"Bogoljub Karić",t:Date.now()}},"Második forduló kint."));
+$("b5").addEventListener("click",()=>{S={};st({hl:null,brk:null,ann:null},"Minden levéve.");});
+document.querySelectorAll("[data-ad]").forEach(b=>b.addEventListener("click",()=>{try{W().reklam(b.dataset.ad);$("st").textContent=b.textContent+" indult.";}catch(e){}}));
+$("sk").addEventListener("click",()=>{try{W()._adSkip();}catch(e){}});$("stp").addEventListener("click",()=>{try{W()._adStop();}catch(e){}});
+start();
+})();
+</script>
+</body>
+</html>

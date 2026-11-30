@@ -235,6 +235,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #ann .vs em{display:block;font:800 60px/1 var(--f-c);font-style:normal;color:var(--c);margin-top:8px}
 #ann.on .tg,#ann.on h1,#ann.on .bar,#ann.on .vs{animation:in .6s cubic-bezier(.2,.8,.2,1) both}
 #ann.on h1{animation-delay:.1s}#ann.on .vs,#ann.on .bar{animation-delay:.2s}
+.noa,.noa *{animation:none!important}
 /* reklámszünet: teljes képernyős videó a grafika fölött */
 #adl{position:absolute;inset:0;z-index:10;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
@@ -447,7 +448,7 @@ function refreshAct(){ACT=ALL.filter(okScene);}
 function setHl(){if(!cur)return;const id=cur.dataset.s,h=$("hlt");
   const t=HLX||(id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":(HL[id]||autoHl(id)));
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
-function show(i){const el=ACT[(i%ACT.length+ACT.length)%ACT.length];ALL.forEach(e=>e.classList.toggle("on",e===el));const id=el.dataset.s;cur=el;
+function show(i){const el=ACT[(i%ACT.length+ACT.length)%ACT.length];el.classList.remove("noa");ALL.forEach(e=>e.classList.toggle("on",e===el));const id=el.dataset.s;cur=el;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
   if(id==="men")line();if(id==="num")count(el);
   if(id==="res")renderRes();if(id==="duel")renderDuel();if(id==="map")renderMap();if(id==="turn")renderTurn();
@@ -474,7 +475,7 @@ const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spa
    (a böngésző ilyenkor megállítja a videót), és visszatéréskor azonnal a helyes pontra ugrik. */
 const LEN={musor:12,intro:5,app:12,web:12,spanyol:60};
 let BRK=null;
-function keepBrk(){try{BRK?localStorage.setItem("vm-adas-brk",JSON.stringify(BRK)):localStorage.removeItem("vm-adas-brk");}catch(_){}}
+function keepBrk(){if(Q.get("sim"))return;try{BRK?localStorage.setItem("vm-adas-brk",JSON.stringify(BRK)):localStorage.removeItem("vm-adas-brk");}catch(_){}}
 function adBreak(list,t0){list=(list||[]).filter(k=>AD[k]);if(BREAK||!list.length)return;BREAK=true;
   const L=$("adl"),resume=!!t0;BRK={list,t0:t0||Date.now()};keepBrk();
   if(resume){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
@@ -508,7 +509,7 @@ setInterval(soonTick,1000);
    Forrás: az „elo” ág rs-elo.json fájlja. Az adatfeldolgozó minden frissítésnél „rs <commit>” üzenetet küld
    az értesítő csatornára, így azonnal, gyorsítótár nélkül olvassuk a pontos változatot.
    Formátum: {rp: feldolgozottság %, jel: [[név, %, szín], ...], rv: részvétel %, rvt: "14:00"} */
-function applyRes(o){if(!o)return;RES=o;refreshAct();if(cur&&cur.dataset.need&&cur.classList.contains("on")){const id=cur.dataset.s;if(id==="res")renderRes();if(id==="duel")renderDuel();if(id==="map")renderMap();if(id==="turn")renderTurn();}const el=$("rs");const F=x=>fmt(x,2);
+function applyRes(o){if(!o)return;RES=o;refreshAct();try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){document.querySelectorAll(".ph").forEach(e=>e.style.animation="none");show(k);}}}catch(_){}if(cur&&cur.dataset.need&&cur.classList.contains("on")){cur.classList.add("noa");const id=cur.dataset.s;if(id==="res")renderRes();if(id==="duel")renderDuel();if(id==="map")renderMap();if(id==="turn")renderTurn();}const el=$("rs");const F=x=>fmt(x,2);el.classList.toggle("noa",el.childElementCount>0);
   if(o.jel&&o.jel.length){const L=o.jel.slice().sort((a,b)=>b[1]-a[1]).slice(0,4);
     el.innerHTML=L.map((j,i)=>'<span class="c'+(i===0?" w":"")+'" style="--c:'+(j[2]||"#55657F")+';animation-delay:'+(i*.06)+'s"><b>'+j[0].split(" ").slice(-1)[0]+'</b><em>'+F(j[1])+'%</em></span>').join("")+
       (o.rp!=null?'<span class="p">Feldolgozottság <b>'+F(o.rp)+'%</b></span>':"");}
@@ -595,9 +596,23 @@ if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić
   applyRes({rp:34.27,rv:47.10,rvt:"18:00",rvh:[["10:00",10.12],["12:00",21.30],["16:00",40.05],["18:00",47.10]],okr:ok,
     jel:[["Radomir Saičić",48.12,"#B8452A",1203344],["Bogoljub Karić",21.40,"#2459A8",535120],["Branimir Nestorović",9.85,"#6E3A8C",246300],["Zorana Mihajlović",6.03,"#167766",150790],["Aleksandar Vulin",4.10,"#A8501C",102530],["Branko Pavlović",3.22,"#4F607D",80520]]});}
 if(Q.get("demo")==="2")applyRes({rv:31.40,rvt:"14:00"});
+/* ---- próbaüzem: ?sim=1 – gyorsított választási est kitalált számokkal (x=gyorsítás) ---- */
+if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
+  const FIN=[["Radomir Saičić",47.2,"#B8452A",-6],["Bogoljub Karić",21.8,"#2459A8",7],["Branimir Nestorović",9.6,"#6E3A8C",2],["Zorana Mihajlović",6.4,"#167766",-1],["Aleksandar Vulin",5.1,"#A8501C",1.5],["Branko Pavlović",3.7,"#4F607D",-1],["Nemanja Šarović",3.2,"#8E2F2A",-1.5],["Dušan Komazec",3.0,"#4A5566",-1]];
+  const HRS=[["10:00",9.8],["12:00",21.1],["16:00",40.3],["18:00",49.6],["20:00",57.9]];
+  const OK=["Grad Beograd","Južnobački okrug","Severnobački okrug","Sremski","Mačvanski okrug","Kolubarski okrug","Šumadijski okrug","Nišavski okrug","Zlatiborski okrug","Moravički okrug","Raški okrug","Rasinski okrug","Podunavski okrug","Braničevski okrug","Pomoravski okrug","Južnobanatski okrug","Srednjebanatski okrug","Severnobanatski okrug","Zapadnobački okrug","Borski okrug","Zaječarski","Pirotski okrug","Jablanički okrug","Pčinjski okrug","Toplički okrug"];
+  const LEAD=n=>{const i=OK.indexOf(n);return i%6===2?"Bogoljub Karić":i%11===7?"Branimir Nestorović":"Radomir Saičić";};
+  window._simT0=T0;
+  setInterval(()=>{const t=(Date.now()-T0)/1000*X;const o={};
+    const nh=Math.min(HRS.length,Math.floor(t/8)+1);o.rvh=HRS.slice(0,nh);o.rv=o.rvh[nh-1][1];o.rvt=o.rvh[nh-1][0];
+    if(t>42){const rp=Math.min(100,(t-42)/90*100);o.rp=rp;const k=1-rp/100,tot=6500000*.579*rp/100;
+      let L=FIN.map(f=>[f[0],Math.max(.3,f[1]+f[3]*k+Math.sin(t/3+f[1])*.4*k),f[2]]);const sm=L.reduce((a,b)=>a+b[1],0);
+      L=L.map(r=>[r[0],r[1]/sm*100,r[2],Math.round(r[1]/sm*tot)]);o.jel=L;
+      o.okr={};OK.forEach((n,i)=>{if(rp>=(i*37)%100*.9)o.okr[n]=LEAD(n);});}
+    applyRes(o);},1000);}
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");const fi=isNaN(+fix)?ACT.findIndex(e=>e.dataset.s===fix):+fix;if(fi>=0)show(fi);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
-else{show(slotIdx());tickSched();ctl();chk();setInterval(chk,60000);loadRes("elo");setInterval(()=>loadRes("elo"),300000);
+else{show(slotIdx());tickSched();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("elo");setInterval(()=>loadRes("elo"),300000);}
   try{const b=JSON.parse(localStorage.getItem("vm-adas-brk")||"null");
     if(b&&Array.isArray(b.list)&&b.t0){let t0=b.t0;if(b.i!=null)for(let j=0;j<b.i;j++)t0-=(LEN[b.list[j]]||10)*1000;
       if(Date.now()-t0<900000)adBreak(b.list,t0);else localStorage.removeItem("vm-adas-brk");}}catch(_){}
