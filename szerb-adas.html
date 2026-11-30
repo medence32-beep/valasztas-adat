@@ -511,7 +511,7 @@ const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
     Object.entries(FXU).forEach(([k,u])=>loadBuf(u).then(x=>FXB[k]=x).catch(()=>{}));
-    loadBuf("assets/hang/hatter.m4a").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
+    loadBuf("assets/hang/hatter2.m4a").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
   if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC;}
 function fx(k,vol){if(!SND.fx||BREAK)return;const a=ac();if(!a||!FXB[k]||a.state!=="running")return;const s_=a.createBufferSource(),g=a.createGain();
   s_.buffer=FXB[k];g.gain.value=vol==null?1:vol;s_.connect(g);g.connect(MASTER);s_.start();}
