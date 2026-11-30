@@ -533,9 +533,11 @@ setInterval(soonTick,1000);
    az értesítő csatornára, így azonnal, gyorsítótár nélkül olvassuk a pontos változatot.
    Formátum: {rp: feldolgozottság %, jel: [[név, %, szín], ...], rv: részvétel %, rvt: "14:00"} */
 /* számláló: a szám a régi értékről (vagy nulláról) fut az újra */
-function countTo(el,v,d,suf,ms){if(!el)return;const from=el.dataset.v!=null?+el.dataset.v:0;el.dataset.v=v;const t0=performance.now(),D=ms||700;
-  if(Math.abs(from-v)<1e-9){el.textContent=fmt(v,d)+(suf||"");return;}
-  (function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(v-from)*e,d)+(suf||"");if(k<1)requestAnimationFrame(f);})(t0);}
+function countTo(el,v,d,suf,ms){if(!el)return;const from=el.dataset.v!=null?+el.dataset.v:0;el.dataset.v=v;const D=ms||700,tok={};el._tok=tok;
+  const fin=()=>{if(el._tok===tok)el.textContent=fmt(v,d)+(suf||"");};
+  if(Math.abs(from-v)<1e-9||document.hidden){fin();return;}
+  setTimeout(fin,D+50);/* ha a böngésző nem rajzol (rejtett lap), a végérték akkor is kiíródik */
+  const t0=performance.now();(function f(){if(el._tok!==tok)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(v-from)*e,d)+(suf||"");if(k<1)requestAnimationFrame(f);})();}
 function flash(el){if(!el)return;el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");}
 let SHOWN=0;
 function rerender(id,fresh){if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
