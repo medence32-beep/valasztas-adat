@@ -462,7 +462,7 @@ setInterval(tick,1000);tick();
 let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
 tset(TK);(function run(){tx=tw?-((Date.now()/1000*102)%tw):0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
 /* képernyők: a data-need-es (élő adatos) képernyők csak akkor kerülnek a körforgásba, ha van hozzájuk adat */
-let RES=null,MAPD=null,HLX=null;
+let RES=null,MAPD=null,HLX=null,PIN=null;
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
 const okScene=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);return false;};
@@ -480,7 +480,7 @@ function show(i){const el=ACT[(i%ACT.length+ACT.length)%ACT.length];ALL.forEach(
    ugyanott tart, mintha élő adás lenne. A „Következő képernyő” parancs eltolást (OFF) ad hozzá, ezt is megjegyezzük. */
 let OFF=0;try{OFF=+(localStorage.getItem("vm-adas-off")||0)||0;}catch(_){}
 const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%ACT.length+ACT.length)%ACT.length;
-function go(i,force){if(BREAK)return;if(ACT[i]===cur&&!force&&!UPD)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+function go(i,force){if(BREAK||PIN)return;if(ACT[i]===cur&&!force&&!UPD)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
   setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}show(i);},420);}
 function next(){OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
 function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
@@ -517,8 +517,8 @@ $("adv").addEventListener("ended",adSync);$("adv").addEventListener("error",()=>
 window._adSkip=()=>{if(!BREAK||!BRK)return;const p=adPos();if(!p)return;BRK.t0-=(p.d-p.off)*1000;keepBrk();adSync();};
 window._adStop=()=>{adEnd();};
 /* visszatéréskor (a lap újra látszik) azonnal a falióra szerinti állapotra ugrunk */
-document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(fix!=null)return;if(BREAK)adSync();else if(ACT[slotIdx()]!==cur)show(slotIdx());});
-setInterval(()=>{if(fix==null&&!BREAK&&!document.hidden&&ACT[slotIdx()]!==cur&&(Date.now()%DUR)>1500)show(slotIdx());},1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(fix!=null)return;if(BREAK)adSync();else if(!PIN&&ACT[slotIdx()]!==cur)show(slotIdx());});
+setInterval(()=>{if(fix==null&&!PIN&&!BREAK&&!document.hidden&&ACT[slotIdx()]!==cur&&(Date.now()%DUR)>1500)show(slotIdx());},1000);
 /* „Mindjárt kezdünk” + visszaszámláló */
 let SOON=null;
 function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
@@ -543,6 +543,7 @@ let SHOWN=0;
 function rerender(id,fresh){if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
+  if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
   /* a belépő animáció alatt nem rajzolunk újra, utána helyben frissülnek a számok és a sávok */
   if(cur&&cur.dataset.need&&cur.classList.contains("on")&&performance.now()-SHOWN>1600)rerender(cur.dataset.s,false);
   rsRow();}
@@ -618,6 +619,9 @@ function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");re
   else if(a.k==="r2")h='<span class="tg">Második forduló</span><h1>Második forduló jön</h1><div class="vs"><div style="--c:'+cl(a.a)+'"><b>'+(a.a||"")+'</b>'+(pc(a.a)?'<em>'+pc(a.a)+'</em>':'')+'</div><div style="--c:'+cl(a.b)+'"><b>'+(a.b||"")+'</b>'+(pc(a.b)?'<em>'+pc(a.b)+'</em>':'')+'</div></div><div class="bar">15 napon belül újra szavaznak</div>';
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");}
 window._st=(c)=>applyState(c);
+/* próbaüzem: képernyő kitűzése (név) vagy vissza a körforgásra (null) – újraindítás nélkül */
+window._jump=n=>{PIN=n||null;if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
+  if(!BREAK)go(slotIdx(),true);return true;};
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   HLX=c.hl||null;setHl();tset(Array.isArray(c.tk)&&c.tk.length?c.tk:TK);applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}}

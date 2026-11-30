@@ -54,8 +54,10 @@ const $=id=>document.getElementById(id),F=$("f");let S={};
 const W=()=>F.contentWindow;
 function start(s){const q=new URLSearchParams({sim:"1",x:$("x").value,d:$("d").value,v:String(Date.now())});if(s)q.set("s",s);F.src="szerb-adas?"+q.toString();S={};
   $("st").textContent=s?"Kimerevítve: "+s+". A számok közben tovább frissülnek.":"Elindult a gyorsított est.";}
-$("go").addEventListener("click",()=>start());$("auto").addEventListener("click",()=>start());
-document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{const q=new URLSearchParams({sim:"1",x:"4",s:b.dataset.s,v:String(Date.now())});F.src="szerb-adas?"+q.toString();$("st").textContent="Ugrás: "+b.textContent+" (a számok pár másodperc alatt megjönnek).";}));
+$("go").addEventListener("click",()=>start());
+$("auto").addEventListener("click",()=>{try{W()._jump(null);}catch(e){}$("st").textContent="Megy tovább a körforgás.";});
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{let ok=false;try{ok=W()._jump(b.dataset.s);}catch(e){}
+  $("st").textContent=ok?"Kitűzve: "+b.textContent+". A számok tovább futnak; a „Körforgás” gombbal mehet tovább a váltogatás.":b.textContent+": ehhez még nincs adat, amint lesz, magától átvált rá.";}));
 const st=(p,m)=>{S=Object.assign({},S,p);try{W()._st(S);$("st").textContent=m;}catch(e){$("st").textContent="Várj, amíg az adás betölt.";}};
 $("b1").addEventListener("click",()=>st({brk:{x:"Megérkezett az első becslés",t:Date.now(),ms:20000}},"Rendkívüli csík 20 másodpercre."));
 $("b2").addEventListener("click",()=>st({hl:"CeSID-becslés: második forduló jöhet"},"Saját főcím kint."));
