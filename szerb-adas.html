@@ -305,9 +305,10 @@ let BREAK=false;
 const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
 const SEQ={intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
 function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
-  const end=()=>{L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
-  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>setTimeout(play,100));};
-  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();}
+  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
+  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(play,100);});};
+  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();
+  window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */
@@ -319,6 +320,9 @@ function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since
       if(!c||!c.t)return;
       if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];}
       if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
+      if(c.skip==="one"){window._adSkip&&window._adSkip();return;}
+      if(c.skip==="all"){window._adStop&&window._adStop();return;}
+      if(c.skip==="scene"){if(!BREAK){clearInterval(window._rot);next();window._rot=setInterval(next,DUR);}return;}
       const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
   es.onerror=()=>{};}catch(_){}}
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */

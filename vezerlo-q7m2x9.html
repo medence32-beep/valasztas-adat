@@ -52,6 +52,10 @@ button:disabled{opacity:.6;cursor:default}
 .multi{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:18px}
 .multi .big{margin:0}
 .multi .ghost{height:auto;padding:14px 20px;text-align:left;font:700 17px var(--f-b)}
+.skips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}
+.skips .ghost{height:auto;padding:12px 16px;text-align:left;font:700 16px var(--f-b)}
+.skips .ghost small{display:block;font:500 13px var(--f-b);opacity:.8}
+@media(max-width:640px){.skips{grid-template-columns:1fr}}
 .multi .ghost small{display:block;font:500 14px var(--f-b);opacity:.8}
 .pick{display:flex;align-items:center;gap:8px;margin:0 6px 0 auto;font:600 15px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mist);cursor:pointer;white-space:nowrap}
 .pick input{width:20px;height:20px;accent-color:var(--gold)}
@@ -96,6 +100,11 @@ button:disabled{opacity:.6;cursor:default}
       <button type="button" class="big" id="go">Kijelölt reklámok indítása<small id="gos">Jelöld ki lent, melyik reklámok menjenek egymás után.</small></button>
       <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intro + alkalmazás + weboldal</small></button>
     </div>
+    <div class="skips">
+      <button type="button" class="ghost" data-skip="one">Reklám átugrása<small>a futó reklám helyett jön a következő</small></button>
+      <button type="button" class="ghost" data-skip="all">Reklámblokk leállítása<small>azonnal vissza a műsorhoz</small></button>
+      <button type="button" class="ghost" data-skip="scene">Következő képernyő<small>a műsorban továbblép</small></button>
+    </div>
     <div class="ads">
       <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4#t=2.5" controls muted preload="metadata"></video></div>
         <div class="in"><div><b>Reklám-intro</b><small>5 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" data-show="intro">Indítás</button></div></div>
@@ -133,7 +142,7 @@ const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function msg(t,c){const e=$("st");e.textContent=t;e.className="st"+(c?" "+c:"");}
 async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
-async function save(patch,ok){const nw=Object.assign({},CUR,patch,{t:Date.now()});
+async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
     if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;
       try{await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:j.commit.sha});msg(ok+" Az adás pár másodpercen belül követi.","ok");}
@@ -159,6 +168,9 @@ $("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Dat
   const it={id:Math.random().toString(36).slice(2,10),at,list:PICK.slice()};
   const keep=(CUR.sched||[]).filter(x=>x.at>Date.now()-86400000);
   $("sbtn").disabled=true;await save({show:null,list:null,sched:keep.concat(it)},"Ütemezve: "+fmtAt(at)+".");$("sbtn").disabled=false;sched();});
+const SKN={one:"Reklám átugorva.",all:"Reklámblokk leállítva.",scene:"Továbbléptél a következő képernyőre."};
+document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
+  await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
 document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
   await save({show:b.dataset.show,list:null},(b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;}));
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
