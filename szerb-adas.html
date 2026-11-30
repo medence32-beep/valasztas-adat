@@ -375,17 +375,32 @@ function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q
 let BREAK=false;
 const AD={musor:"assets/adas/musor-intro.mp4",intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
 const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
-function adBreak(list,i0,off0){if(BREAK||!list||!list.length)return;BREAK=true;const v=$("adv"),L=$("adl");let i=i0||0;
-  const keep=o=>{try{o?localStorage.setItem("vm-adas-brk",JSON.stringify(o)):localStorage.removeItem("vm-adas-brk");}catch(_){}};
-  const end=()=>{if(!BREAK)return;v.onended=null;v.onerror=null;keep(null);show(slotIdx());L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();
-    if(UPD)setTimeout(()=>go(slotIdx(),true),1500);};
-  const play=off=>{if(i>=list.length){end();return;}const k=list[i++];v.src=AD[k];off=off||0;keep({list,i:i-1,t0:Date.now()-off*1000});
-    if(off>0)v.addEventListener("loadedmetadata",()=>{if(off>=v.duration-.2){play(off-v.duration);return;}v.currentTime=off;},{once:true});
-    const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(()=>play(),100);});};
-  v.onended=()=>play();v.onerror=()=>play();
-  if(off0){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
-  play(off0);
-  window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
+/* A reklámblokk a falióra szerint halad: a blokk kezdete (t0) és a videók hossza alapján mindig kiszámoljuk,
+   melyik reklámnak hányadik másodpercénél kell tartani. Így akkor is „megy”, ha a lap épp nem látszik
+   (a böngésző ilyenkor megállítja a videót), és visszatéréskor azonnal a helyes pontra ugrik. */
+const LEN={musor:12,intro:5,app:12,web:12,spanyol:60};
+let BRK=null;
+function keepBrk(){try{BRK?localStorage.setItem("vm-adas-brk",JSON.stringify(BRK)):localStorage.removeItem("vm-adas-brk");}catch(_){}}
+function adBreak(list,t0){list=(list||[]).filter(k=>AD[k]);if(BREAK||!list.length)return;BREAK=true;
+  const L=$("adl"),resume=!!t0;BRK={list,t0:t0||Date.now()};keepBrk();
+  if(resume){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
+  adSync();}
+function adEnd(){if(!BREAK)return;const v=$("adv");BRK=null;keepBrk();window._adCur=null;show(slotIdx());$("adl").classList.remove("on");BREAK=false;
+  v.pause();v.removeAttribute("src");v.load();if(UPD)setTimeout(()=>go(slotIdx(),true),1500);}
+function adPos(){let el=(Date.now()-BRK.t0)/1000;for(let j=0;j<BRK.list.length;j++){const d=LEN[BRK.list[j]]||10;if(el<d)return {j,off:el,d};el-=d;}return null;}
+function adSync(){if(!BREAK||!BRK)return;const v=$("adv"),p=adPos();if(!p){adEnd();return;}
+  const k=BRK.list[p.j];
+  if(window._adCur!==p.j+":"+k){window._adCur=p.j+":"+k;v.src=AD[k];const off=p.off;
+    v.addEventListener("loadedmetadata",()=>{if(isFinite(v.duration)&&v.duration>0)LEN[k]=v.duration;const q=adPos();if(q&&q.j===p.j&&q.off>.4)v.currentTime=q.off;},{once:true});}
+  else if(v.readyState>=1&&Math.abs(v.currentTime-p.off)>1.5&&p.off<p.d-.3)v.currentTime=p.off;
+  if(v.paused&&!document.hidden){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}}
+setInterval(adSync,500);
+$("adv").addEventListener("ended",adSync);$("adv").addEventListener("error",()=>{if(BRK){const p=adPos();if(p){BRK.t0-=(p.d-p.off)*1000;keepBrk();adSync();}}});
+window._adSkip=()=>{if(!BREAK||!BRK)return;const p=adPos();if(!p)return;BRK.t0-=(p.d-p.off)*1000;keepBrk();adSync();};
+window._adStop=()=>{adEnd();};
+/* visszatéréskor (a lap újra látszik) azonnal a falióra szerinti állapotra ugrunk */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(fix!=null)return;if(BREAK)adSync();else if(slotIdx()!==cur)show(slotIdx());});
+setInterval(()=>{if(fix==null&&!BREAK&&!document.hidden&&slotIdx()!==cur&&(Date.now()%DUR)>1500)show(slotIdx());},1000);
 /* „Mindjárt kezdünk” + visszaszámláló */
 let SOON=null;
 function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
@@ -438,8 +453,9 @@ window.reklam=k=>adBreak(SEQ[k]);
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");show(+fix);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
 else{show(slotIdx());tickSched();ctl();chk();setInterval(chk,60000);loadRes("elo");setInterval(()=>loadRes("elo"),300000);
-  try{const b=JSON.parse(localStorage.getItem("vm-adas-brk")||"null");const el=b&&(Date.now()-b.t0)/1000;
-    if(b&&Array.isArray(b.list)&&el>=0&&el<900)adBreak(b.list.filter(k=>AD[k]),b.i,el);else localStorage.removeItem("vm-adas-brk");}catch(_){}
+  try{const b=JSON.parse(localStorage.getItem("vm-adas-brk")||"null");
+    if(b&&Array.isArray(b.list)&&b.t0){let t0=b.t0;if(b.i!=null)for(let j=0;j<b.i;j++)t0-=(LEN[b.list[j]]||10)*1000;
+      if(Date.now()-t0<900000)adBreak(b.list,t0);else localStorage.removeItem("vm-adas-brk");}}catch(_){}
   /* frissítés után az első képen a kék áttűnés takar, és innen húzódik le */
   try{if(sessionStorage.getItem("vm-upd")){sessionStorage.removeItem("vm-upd");const w=$("wipe");w.querySelectorAll("i,.lg").forEach(e=>{e.style.animationDelay="-.42s";});w.classList.add("go");
     setTimeout(()=>{document.documentElement.style.background="";w.classList.remove("go");w.querySelectorAll("i,.lg").forEach(e=>{e.style.animationDelay="";});},500);}}catch(_){}
