@@ -287,7 +287,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
 #adl video{width:100%;height:100%;display:block;object-fit:cover;background:#071733}
 /* rendkívüli csík */
-#brk{position:absolute;left:80px;right:80px;bottom:228px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .4s;display:flex;align-items:center;gap:24px;padding:0 24px}
+#brk{position:relative;height:0;overflow:hidden;background:var(--red);transition:height .4s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:24px;padding:0 24px}
 #brk.on{height:80px}
 #brk b{font:800 30px/1 var(--f-c);letter-spacing:.5px;background:#fff;color:var(--red);padding:8px 14px;text-transform:uppercase}
 #brk span{font:800 46px/1 var(--f-c);text-transform:uppercase}
@@ -418,9 +418,9 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div class="turn"><div class="ch" id="tch"></div><div class="lg3" id="tlg"></div></div>
   </section>
 
-  <div id="brk"><b>Rendkívüli</b><span id="brkt"></span></div>
   <div class="low">
     <div class="top"><span class="tg"><img src="https://flagcdn.com/w40/rs.png" alt="">Szerbia választ</span><div class="rs" id="rs" aria-live="polite"></div></div>
+    <div id="brk"><b>Rendkívüli</b><span id="brkt"></span></div>
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
     <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div><b class="tkc" id="clk">--:--</b></div>
   </div>
