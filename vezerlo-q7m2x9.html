@@ -57,6 +57,10 @@ button:disabled{opacity:.6;cursor:default}
 .skips .ghost small{display:block;font:500 13px var(--f-b);opacity:.8}
 @media(max-width:640px){.skips{grid-template-columns:1fr}}
 .multi .ghost small{display:block;font:500 14px var(--f-b);opacity:.8}
+.intro-c{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:20px;background:var(--plate);border:1px solid var(--line);padding:14px}
+.intro-c .ib b{display:block;font:700 18px var(--f-b)}.intro-c .ib small{display:block;color:var(--dim);font-size:14px}
+.intro-c .hint{margin-top:10px}
+@media(max-width:640px){.intro-c{grid-template-columns:1fr}}
 .soonrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .soonrow button.on{background:var(--red);color:#fff}
 .sstate{color:var(--mist);font-size:15px}.sstate b{color:var(--ink)}
@@ -106,6 +110,10 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
     <h2>Mindjárt kezdünk</h2>
     <p class="sub">Ez a képernyő eltakarja az adást, amíg ki nem kapcsolod (a reklámok ilyenkor is elindíthatók). Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
     <div class="soonrow"><button type="button" id="son">Képernyő bekapcsolása</button><span class="sstate" id="sstate">Most: kikapcsolva</span></div>
+    <div class="intro-c"><div class="pv"><video src="assets/adas/musor-intro.mp4#t=10" controls muted preload="metadata"></video></div>
+      <div class="ib"><b>Műsor-intró</b><small>Földgömb, Szerbia, cím. 12 másodperc.</small>
+        <div class="row"><button type="button" id="ign">Intró, utána indul az adás</button><button type="button" class="ghost" data-show="musor">Csak az intró</button></div>
+        <small class="hint">Az első gomb a „Mindjárt kezdünk” képernyőt is kikapcsolja, így az intró után már az adás jön.</small></div></div>
     <div class="cdp" role="group" aria-label="A visszaszámláló időpontja">
       <div><label for="cy">Év</label><select id="cy"></select></div>
       <div class="wide"><label for="cm">Hónap</label><select id="cm"></select></div>
@@ -207,6 +215,8 @@ async function soonSave(patch,ok,btn){OUT="st2";btn.disabled=true;msg("Küldés�
 $("son").addEventListener("click",()=>{const on=!(CUR.soon&&CUR.soon.on);soonSave({on},on?"A „Mindjárt kezdünk” képernyő bekapcsolva.":"A „Mindjárt kezdünk” képernyő kikapcsolva.",$("son"));});
 $("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){OUT="st2";msg("Jövőbeli időpontot válassz.","bad");OUT="st";return;}
   soonSave({at},"Visszaszámláló beállítva: "+fmtFull(at)+"."+(CUR.soon&&CUR.soon.on?"":" A képernyőt még be kell kapcsolnod, hogy látsszon."),$("cset"));});
+$("ign").addEventListener("click",async()=>{OUT="st2";$("ign").disabled=true;msg("Küldés…");
+  await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;soonUI();OUT="st";});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
 /* ---- ütemezés ---- */
 const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -223,8 +233,8 @@ $("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Dat
 const SKN={one:"Reklám átugorva.",all:"Reklámblokk leállítva.",scene:"Továbbléptél a következő képernyőre."};
 document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
   await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
-document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
-  await save({show:b.dataset.show,list:null},(b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;}));
+document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;if(k==="musor")OUT="st2";b.disabled=true;msg("Küldés…");
+  await save({show:k,list:null},(k==="musor"?"Műsor-intró":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;OUT="st";}));
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
   if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
