@@ -14,7 +14,9 @@
   --f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#000;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;color:var(--white);font-family:var(--f-b);overflow:hidden;
+/* a lapon kívül semmi nem lóghat ki, különben a telefon „kitágítja” az oldalt, és a kép elcsúszik */
+#vp{position:fixed;inset:0;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;color:var(--white);font-family:var(--f-b);overflow:hidden;
   background:radial-gradient(120% 110% at 50% -10%,#1B4A9C 0%,#0D2C66 38%,#061632 80%)}
 /* stúdiós háttér: halvány szerb nemzeti színű fénycsíkok */
 .studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -365,7 +367,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 </head>
 <body>
 
-<div id="stage">
+<div id="vp"><div id="stage">
   <div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="bug" aria-label="Voksmérő"><div class="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div><span class="on">Élő</span></div>
 
@@ -480,12 +482,12 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </div>
   <div id="adl"><video id="adv" playsinline preload="auto"></video></div>
   <div id="wipe"><i class="w1"></i><i class="w2"></i><i class="w3"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></span></i></div>
-</div>
+</div></div>
 <script>
 (function(){"use strict";
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("stage").style.transform="translate(-50%,-50%) scale("+s+")";}
-addEventListener("resize",fit);fit();
+function fit(){const W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight,s=Math.min(W/1920,H/1080);$("stage").style.transform="translate("+((W-1920*s)/2)+"px,"+((H-1080*s)/2)+"px) scale("+s+")";}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener("resize",fit);fit();
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
 const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
 const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now());
