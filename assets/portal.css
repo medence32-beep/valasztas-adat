@@ -141,3 +141,6 @@ img{max-width:100%}
 
 /* csak sötét téma: a téma-váltó gomb nem kell */
 #theme{display:none!important}
+
+/* öt menüpont keskeny telefonon is elférjen */
+@media(max-width:420px){.top .nav{gap:0}.top .nav a{padding:4px 6px;font-size:12px;letter-spacing:0}.top .nav a .live{margin-right:-2px}}
