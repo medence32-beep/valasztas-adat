@@ -4,221 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Voksmérő ÉLŐ – Szerb elnökválasztás 2026 (adásnézet)</title>
+<title>Voksmérő élő – Szerb elnökválasztás 2026 (adásnézet)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Adásnézet: 1920×1080-as „vászon”, ami az ablak méretére skálázódik (OBS böngészőforrásnak is jó). */
-:root{--red:#C6363C;--blue:#0C4076;--blue2:#1B5AA6;--ink:#F2F5FA;--ink2:#B9C3D6;--ink3:#7D8AA5;--bg:#070D1A;--card:#101B33;--line:rgba(255,255,255,.08);--gold:#F5C451;--good:#3DD68C;
-  --f-d:"Big Shoulders Display",Impact,sans-serif;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif;--f-m:"JetBrains Mono",monospace}
+/* Adásnézet – 1920×1080-as vászon, az ablakhoz skálázva (OBS böngészőforrás).
+   Arculat: a szerb zászló kékjére épülő mély éjkék alap, piros csak az „élő” jelzéseken,
+   a háromszínű szalag a jelenetváltásoknál söpör át a képen. */
+:root{--navy:#081A35;--navy2:#0E2A55;--panel:#12305E;--blue:#0C4076;--red:#C6363C;--white:#F4F6FA;--mist:#A9BAD3;--dim:#6F84A6;--hair:rgba(255,255,255,.10);
+  --f-d:"Big Shoulders Display",Impact,sans-serif;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#000;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:
-  radial-gradient(1200px 700px at 85% -10%,rgba(198,54,60,.22),transparent 60%),
-  radial-gradient(1100px 800px at -10% 110%,rgba(27,90,166,.28),transparent 60%),var(--bg);color:var(--ink);font-family:var(--f-b);overflow:hidden}
-#stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px);background-size:28px 28px;pointer-events:none}
-/* fejléc */
-.top{position:absolute;left:0;right:0;top:0;height:110px;display:flex;align-items:center;gap:26px;padding:0 64px;z-index:5}
-.brand{display:flex;align-items:center;gap:14px;font:900 46px/1 var(--f-d);letter-spacing:.5px}
-.brand i{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(198,54,60,.25);animation:pul 2s infinite}
-@keyframes pul{50%{box-shadow:0 0 0 12px rgba(198,54,60,0)}}
-.brand b{color:var(--ink)}.brand span{color:var(--ink2);font-weight:800}
-.flag{width:62px;height:42px;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-.flag i{flex:1}.flag i:nth-child(1){background:#C6363C}.flag i:nth-child(2){background:#0C4076}.flag i:nth-child(3){background:#fff}
-.ttl{font:800 30px/1.05 var(--f-c);text-transform:uppercase;letter-spacing:2px;color:var(--ink2)}
-.ttl b{display:block;color:var(--ink);font-size:36px;letter-spacing:1px}
-.clock{margin-left:auto;text-align:right;font:700 40px/1 var(--f-m);color:var(--ink)}
-.clock small{display:block;font:600 16px var(--f-b);color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-top:6px}
-/* jelenetek */
-.scene{position:absolute;left:64px;right:64px;top:130px;bottom:150px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;pointer-events:none}
-.scene.on{opacity:1;transform:none}
-.kick{font:800 26px var(--f-c);letter-spacing:6px;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:14px}
-.kick::before{content:"";width:46px;height:5px;background:var(--red);border-radius:3px}
-h1{font:900 104px/0.92 var(--f-d);text-transform:uppercase;letter-spacing:.5px}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{font:500 34px/1.35 var(--f-b);color:var(--ink2);max-width:1500px;margin-top:22px}
-/* visszaszámláló */
-.cdw{display:flex;gap:28px;margin-top:56px}
-.cdw div{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 44px;min-width:250px;text-align:center}
-.cdw b{display:block;font:900 150px/1 var(--f-d);font-variant-numeric:tabular-nums}
-.cdw small{font:700 24px var(--f-c);letter-spacing:5px;text-transform:uppercase;color:var(--ink3)}
-.cdinfo{margin-top:40px;font:600 30px var(--f-b);color:var(--ink2)}
-.cdinfo b{color:var(--ink)}
-/* kártyák */
-.grid{display:grid;gap:26px;margin-top:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px 36px;position:relative;overflow:hidden}
-.card h3{font:800 40px/1.05 var(--f-d);text-transform:uppercase;margin-bottom:10px}
-.card p{font:500 26px/1.38 var(--f-b);color:var(--ink2)}
-.card .n{position:absolute;right:26px;top:14px;font:900 110px/1 var(--f-d);color:rgba(255,255,255,.05)}
-/* jelöltek */
-.cands{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
-.cand{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;gap:20px;align-items:center}
-.ph{width:118px;height:118px;border-radius:50%;flex:none;display:grid;place-items:center;font:900 52px var(--f-d);color:#fff;background:linear-gradient(135deg,var(--c,#33415c),rgba(0,0,0,.3));box-shadow:0 0 0 4px var(--c,#33415c),0 0 0 8px rgba(255,255,255,.08);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;color:var(--white);font-family:var(--f-b);overflow:hidden;
+  background:linear-gradient(115deg,var(--navy) 0%,var(--navy) 52%,#0B2347 100%)}
+#stage::before{content:"";position:absolute;right:-380px;top:-200px;width:1100px;height:1500px;transform:rotate(14deg);opacity:.11;
+  background:linear-gradient(90deg,var(--red) 0 33.3%,var(--blue) 33.3% 66.6%,#fff 66.6% 100%)}
+#stage::after{content:"";position:absolute;inset:0;background:radial-gradient(1400px 900px at 30% 40%,transparent 40%,rgba(0,0,0,.45));pointer-events:none}
+.spine{position:absolute;left:0;top:0;bottom:0;width:22px;display:flex;flex-direction:column;z-index:6}
+.spine i{flex:1}.spine i:nth-child(1){background:var(--red)}.spine i:nth-child(2){background:var(--blue)}.spine i:nth-child(3){background:#fff}
+.top{position:absolute;left:22px;right:0;top:0;height:118px;display:flex;align-items:center;gap:28px;padding:0 70px 0 62px;z-index:5;border-bottom:1px solid var(--hair)}
+.live{display:flex;align-items:center;gap:12px;background:var(--red);padding:10px 20px 10px 16px;border-radius:6px;font:800 30px/1 var(--f-c);letter-spacing:.5px}
+.live i{width:14px;height:14px;border-radius:50%;background:#fff;animation:pul 1.6s infinite}
+@keyframes pul{50%{opacity:.25}}
+.brand{font:900 50px/1 var(--f-d);letter-spacing:.5px}
+.sep{width:1px;height:58px;background:var(--hair)}
+.flag{height:56px;width:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.45)}
+.ttl{font:600 26px/1.1 var(--f-c);color:var(--mist)}
+.ttl b{display:block;font:800 38px/1 var(--f-d);color:var(--white);letter-spacing:.3px}
+.clock{margin-left:auto;text-align:right;font:800 54px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.clock small{display:block;font:500 19px var(--f-b);color:var(--dim);margin-top:4px}
+.scene{position:absolute;left:84px;right:70px;top:160px;bottom:170px;visibility:hidden}
+.scene.on{visibility:visible}
+.k{font:600 30px var(--f-c);color:var(--mist);margin-bottom:6px}
+h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1300px}
+.cd{display:grid;grid-template-columns:1fr 640px;gap:70px;height:100%;align-items:center}
+.bigflag{width:640px;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.2);transform:perspective(1400px) rotateY(-14deg) rotateX(3deg)}
+.digits{display:flex;align-items:flex-end;gap:10px;margin-top:40px}
+.digits div{text-align:center}
+.digits b{display:block;font:900 230px/.82 var(--f-d);font-variant-numeric:tabular-nums;min-width:240px}
+.digits small{display:block;font:600 26px var(--f-c);color:var(--dim);margin-top:14px}
+.digits .col{font:900 180px/.82 var(--f-d);color:var(--red);padding-bottom:58px;min-width:0}
+.facts{display:flex;gap:46px;margin-top:54px;font:500 28px/1.3 var(--f-b);color:var(--mist)}
+.facts b{display:block;font:800 40px/1 var(--f-d);color:var(--white);margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px}
+.cols div{border-top:4px solid var(--white);padding-top:24px}
+.cols div:nth-child(1){border-color:var(--red)}.cols div:nth-child(2){border-color:#3D7BD1}
+.cols h3{font:800 46px/1 var(--f-d);margin-bottom:16px}
+.cols p{font:500 29px/1.42 var(--f-b);color:var(--mist)}
+.ballot{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;column-gap:60px}
+.cand{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:26px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.ph{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:900 46px var(--f-d);background:var(--panel);box-shadow:inset 0 0 0 4px var(--c,#2B4A7A);overflow:hidden;color:var(--mist)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.cand b{display:block;font:800 32px/1.05 var(--f-c)}
-.cand small{display:block;font:600 21px/1.3 var(--f-b);color:var(--ink3);margin-top:6px}
-.tag{display:inline-block;margin-top:10px;font:700 16px var(--f-c);letter-spacing:2px;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--ink2)}
-.tag.ok{background:rgba(61,214,140,.15);color:var(--good)}
-.note{margin-top:28px;font:500 24px var(--f-b);color:var(--ink3)}
-/* sávok */
-.bars{margin-top:34px;display:flex;flex-direction:column;gap:20px}
-.bar{display:grid;grid-template-columns:420px 1fr 190px;align-items:center;gap:26px}
-.bar span{font:700 34px/1.05 var(--f-c)}
-.bar span small{display:block;font:500 20px var(--f-b);color:var(--ink3);margin-top:2px}
-.bar .tr{height:42px;background:rgba(255,255,255,.06);border-radius:21px;overflow:hidden}
-.bar .tr i{display:block;height:100%;width:0;border-radius:21px;background:var(--c);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.bar b{font:900 62px/1 var(--f-d);text-align:right;font-variant-numeric:tabular-nums}
-.foot{position:absolute;left:0;bottom:0;font:500 22px var(--f-b);color:var(--ink3)}
-/* menetrend */
-.tl{margin-top:44px;display:flex;flex-direction:column;gap:0;position:relative;padding-left:60px}
-.tl::before{content:"";position:absolute;left:21px;top:18px;bottom:18px;width:4px;background:linear-gradient(var(--red),var(--blue2));border-radius:2px}
-.tl div{position:relative;padding:16px 0}
-.tl div::before{content:"";position:absolute;left:-49px;top:28px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--ink2)}
-.tl div.now::before{border-color:var(--red);background:var(--red);box-shadow:0 0 0 8px rgba(198,54,60,.25)}
-.tl div.past{opacity:.45}
-.tl b{font:900 50px/1 var(--f-d);margin-right:22px;color:var(--gold)}
-.tl span{font:600 34px var(--f-b)}
-/* alsó sáv */
-.low{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:stretch;z-index:5}
-.low .lab{flex:none;background:var(--red);display:flex;align-items:center;padding:0 40px;font:900 44px var(--f-d);letter-spacing:1px;text-transform:uppercase}
-.low .tick{flex:1;background:rgba(9,16,32,.96);border-top:3px solid var(--red);overflow:hidden;position:relative}
-.low .tick div{position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%);font:600 34px var(--f-b);color:var(--ink);will-change:transform}
-.low .tick div b{color:var(--gold);font-weight:700}
-.low .tick div i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin:0 34px 4px;vertical-align:middle;font-style:normal}
-.low .url{flex:none;background:var(--blue);display:flex;align-items:center;padding:0 40px;font:900 40px var(--f-d)}
-.prog{position:absolute;left:0;bottom:120px;height:5px;background:var(--gold);width:0;z-index:6}
-.dots{position:absolute;right:64px;bottom:138px;display:flex;gap:10px;z-index:6}
-.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{background:var(--gold)}
-/* BREAKING csík (élő eseményekhez) */
-#brk{position:absolute;left:0;right:0;bottom:120px;height:0;overflow:hidden;background:var(--gold);color:#111;z-index:7;transition:height .5s;display:flex;align-items:center;padding:0 64px;gap:28px}
-#brk.on{height:92px}
-#brk b{font:900 46px var(--f-d);background:#111;color:var(--gold);padding:4px 18px;border-radius:8px}
-#brk span{font:800 44px var(--f-c);text-transform:uppercase}
+.cand b{display:block;font:800 44px/1 var(--f-d)}
+.cand small{display:block;font:500 24px/1.25 var(--f-b);color:var(--mist);margin-top:6px}
+.st{font:600 22px var(--f-c);color:var(--dim);border:1px solid var(--hair);padding:6px 12px;border-radius:5px;white-space:nowrap}
+.st.ok{color:#fff;background:var(--blue);border-color:var(--blue)}
+.note{margin-top:26px;font:500 24px var(--f-b);color:var(--dim)}
+.bars{margin-top:46px;display:flex;flex-direction:column;gap:22px}
+.bar{display:grid;grid-template-columns:440px 1fr;align-items:center;gap:30px}
+.bar .nm b{display:block;font:800 40px/1 var(--f-d)}
+.bar .nm small{display:block;font:500 22px var(--f-b);color:var(--dim);margin-top:4px}
+.tr{height:62px;position:relative}
+.tr i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);border-radius:4px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.scene:not(.on) .tr i{animation:none}
+@keyframes grow{from{transform:scaleX(0)}}
+.tr em{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w) + 18px);font:900 56px/1 var(--f-d);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr em.in{left:auto;right:calc(100% - var(--w) + 18px);color:#fff}
+.src{position:absolute;left:0;bottom:0;font:500 22px var(--f-b);color:var(--dim)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:40px 70px;margin-top:56px}
+.qa h3{font:800 50px/1 var(--f-d);margin-bottom:12px}
+.qa p{font:500 29px/1.4 var(--f-b);color:var(--mist);max-width:760px}
+.line{margin-top:110px;position:relative;display:grid;grid-template-columns:repeat(7,1fr)}
+.line::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:var(--hair)}
+.line div{position:relative;padding-top:74px;padding-right:18px}
+.line div::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);border:4px solid var(--mist)}
+.line b{display:block;font:900 58px/1 var(--f-d);font-variant-numeric:tabular-nums}
+.line span{display:block;font:500 26px/1.3 var(--f-b);color:var(--mist);margin-top:12px}
+.line .past{opacity:.38}
+.line .now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 10px rgba(198,54,60,.25)}
+.line .now b{color:var(--red)}
+.low{position:absolute;left:22px;right:0;bottom:0;height:118px;display:flex;z-index:5}
+.low .h{flex:none;display:flex;align-items:center;padding:0 34px;background:var(--white);color:var(--navy);font:900 40px var(--f-d)}
+.low .tick{flex:1;background:#06142A;overflow:hidden;position:relative;border-top:1px solid var(--hair)}
+.low .tick div{position:absolute;white-space:nowrap;top:50%;font:600 36px var(--f-b);will-change:transform}
+.low .tick span{display:inline-block;margin-right:90px}
+.low .tick span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:26px;vertical-align:middle;transform:rotate(45deg) translateY(-3px)}
+.low .url{flex:none;display:flex;align-items:center;padding:0 40px;background:var(--blue);font:900 42px var(--f-d)}
+#wipe{position:absolute;inset:-60px -200px;z-index:8;pointer-events:none;display:flex;flex-direction:column;transform:translateX(-120%) skewX(-12deg)}
+#wipe i{flex:1}#wipe i:nth-child(1){background:var(--red)}#wipe i:nth-child(2){background:var(--blue)}#wipe i:nth-child(3){background:var(--white)}
+#wipe.go{animation:wipe 1.1s cubic-bezier(.7,0,.3,1)}
+@keyframes wipe{0%{transform:translateX(-120%) skewX(-12deg)}45%,55%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(120%) skewX(-12deg)}}
+#brk{position:absolute;left:22px;right:0;bottom:118px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .45s;display:flex;align-items:center;gap:30px;padding:0 62px}
+#brk.on{height:96px}
+#brk b{font:900 44px var(--f-d);background:#fff;color:var(--red);padding:2px 16px;border-radius:4px}
+#brk span{font:700 46px var(--f-c)}
+@media (prefers-reduced-motion:reduce){#wipe{display:none}.tr i{animation:none}.live i{animation:none}}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div class="spine"><i></i><i></i><i></i></div>
   <div class="top">
-    <div class="brand"><i></i><b>VOKSMÉRŐ</b><span>ÉLŐ</span></div>
-    <div class="flag"><i></i><i></i><i></i></div>
-    <div class="ttl">Szerbia · 2026. december 27.<b>Elnökválasztás</b></div>
-    <div class="clock"><span id="clk">--:--</span><small>budapesti / belgrádi idő</small></div>
+    <div class="live"><i></i>ÉLŐ</div>
+    <div class="brand">Voksmérő</div>
+    <div class="sep"></div>
+    <img class="flag" src="https://flagcdn.com/w320/rs.png" alt="Szerbia zászlaja">
+    <div class="ttl"><b>Elnökválasztás Szerbiában</b>2026. december 27., vasárnap</div>
+    <div class="clock"><span id="clk">--:--</span><small>budapesti és belgrádi idő</small></div>
   </div>
 
-  <!-- 1. visszaszámláló -->
-  <section class="scene" data-s="cd">
-    <div class="kick" id="cdk">Az urnák zárásáig</div>
-    <h1 id="cdh">Ma választ <em>Szerbia</em></h1>
-    <div class="cdw" id="cdw"><div><b id="cdd">0</b><small>nap</small></div><div><b id="cdo">00</b><small>óra</small></div><div><b id="cdp">00</b><small>perc</small></div><div><b id="cdm">00</b><small>mp</small></div></div>
-    <div class="cdinfo">Szavazás <b>7:00 és 20:00</b> között · első becslések (CeSID, Ipsos) <b>20:00 után</b> · hivatalos adatok: <b>Köztársasági Választási Bizottság (RIK)</b></div>
-  </section>
+  <section class="scene" data-s="cd"><div class="cd"><div>
+    <div class="k" id="cdk">Az urnák zárásáig</div>
+    <h1 id="cdh">Szerbia ma elnököt választ</h1>
+    <div class="digits" id="dg"></div>
+    <div class="facts"><div><b>7:00–20:00</b>nyitva a szavazóhelyiségek</div><div><b>50% + 1 szavazat</b>kell az első fordulós győzelemhez</div><div><b>kb. 21:00</b>első becslések</div></div>
+  </div><img class="bigflag" src="https://flagcdn.com/w1280/rs.png" alt=""></div></section>
 
-  <!-- 2. a tét -->
   <section class="scene" data-s="tet">
-    <div class="kick">Miről szól a választás?</div>
-    <h1>Szerbia új <em>elnököt</em> választ</h1>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="card"><div class="n">1</div><h3>Vučić lemondott</h3><p>Aleksandar Vučić szeptember 27-én lemondott az elnöki posztról, hogy a parlamenti választáson miniszterelnök-jelöltként induljon.</p></div>
-      <div class="card"><div class="n">2</div><h3>Fordulat októberben</h3><p>Az október 25-i parlamenti választást a Diáklista (Studentska lista) nyerte, abszolút többséggel. Ez az első elnökválasztás a fordulat után.</p></div>
-      <div class="card"><div class="n">3</div><h3>Kell az 50%</h3><p>Az nyer az első fordulóban, aki megszerzi a leadott szavazatok több mint felét. Ha senkinek nem sikerül, a két legjobb 15 napon belül második fordulóban mérkőzik.</p></div>
+    <div class="k">Miért most?</div>
+    <h1>Vučić után új elnök jön</h1>
+    <div class="cols">
+      <div><h3>Lemondott az elnök</h3><p>Aleksandar Vučić szeptember 27-én lemondott, hogy a parlamenti választáson miniszterelnök-jelöltként induljon.</p></div>
+      <div><h3>Fordulat ősszel</h3><p>Az október 25-i parlamenti választást a Diáklista nyerte, abszolút többséggel. Ez az első elnökválasztás azóta.</p></div>
+      <div><h3>Két forduló is lehet</h3><p>Aki a szavazatok több mint felét megszerzi, már ma nyer. Ha senki, a két legjobb 15 napon belül újra megmérkőzik.</p></div>
     </div>
   </section>
 
-  <!-- 3. jelöltek -->
   <section class="scene" data-s="jel">
-    <div class="kick">A jelöltek</div>
+    <div class="k">A jelöltek</div>
     <h1>Kik indulnak?</h1>
-    <div class="cands" id="cands"></div>
-    <div class="note" id="jnote">A jelöltállítás határideje: december 6. A végleges lista a Választási Bizottság (RIK) döntése után.</div>
+    <div class="ballot" id="ballot"></div>
+    <div class="note">A jelöltállítás határideje december 6. A végleges listát a Köztársasági Választási Bizottság (RIK) hirdeti ki.</div>
   </section>
 
-  <!-- 4. 2022 -->
   <section class="scene" data-s="r22">
-    <div class="kick">Visszatekintés</div>
-    <h1>Így szavazott Szerbia <em>2022-ben</em></h1>
+    <div class="k">Így szavazott Szerbia legutóbb</div>
+    <h1>2022: Vučić az első fordulóban nyert</h1>
     <div class="bars" id="b22"></div>
-    <div class="foot">Forrás: RIK · 2022. április 3., részvétel: 58,63% · Vučić az első fordulóban nyert</div>
+    <div class="src">Forrás: RIK, 2022. április 3. Részvétel: 58,63%.</div>
   </section>
 
-  <!-- 5. mire figyelj -->
   <section class="scene" data-s="fig">
-    <div class="kick">Mire figyelj ma este?</div>
-    <h1>Négy dolog, ami <em>eldönti</em></h1>
-    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
-      <div class="card"><h3>Lesz második forduló?</h3><p>Ha senki nem éri el az 50%-ot, legkésőbb január elején újra szavaznak. Az első becslésekből már este kiderülhet.</p></div>
-      <div class="card"><h3>Részvétel</h3><p>2022-ben 58,63% volt. A magas részvétel a mostani hangulatban sokat számíthat.</p></div>
-      <div class="card"><h3>Belgrád és Újvidék</h3><p>A nagyvárosokban volt a legerősebb a tiltakozó mozgalom. Itt dől el a legtöbb szavazat sorsa.</p></div>
-      <div class="card"><h3>Vajdaság és a magyarok</h3><p>A vajdasági magyar közösség szavazatai is ott lesznek a számokban. Mutatjuk, merre billen Vajdaság.</p></div>
+    <div class="k">Ma este figyeljük</div>
+    <h1>Mi dönti el a választást?</h1>
+    <div class="qa">
+      <div><h3>Lesz második forduló?</h3><p>Ha senki nem éri el az 50%-ot, legkésőbb január elején újra szavaznak. Az első becslésekből este kiderülhet.</p></div>
+      <div><h3>Hányan mennek el?</h3><p>2022-ben 58,63% szavazott. A mostani, felfokozott hangulatban ez sokat számíthat.</p></div>
+      <div><h3>Belgrád és Újvidék</h3><p>A nagyvárosokban volt a legerősebb a tiltakozó mozgalom, és itt él a választók jelentős része.</p></div>
+      <div><h3>Vajdaság és a magyarok</h3><p>Megnézzük, merre billen Vajdaság, és hogyan szavaznak a magyarlakta községek.</p></div>
     </div>
   </section>
 
-  <!-- 6. menetrend -->
   <section class="scene" data-s="men">
-    <div class="kick">Az este menetrendje</div>
-    <h1>Mikor mi <em>várható?</em></h1>
-    <div class="tl" id="tl"></div>
+    <div class="k">A választási nap menetrendje</div>
+    <h1>Mikor mi várható?</h1>
+    <div class="line" id="line"></div>
   </section>
 
-  <div class="dots" id="dots"></div>
-  <div class="prog" id="prog"></div>
-  <div id="brk"><b>BREAKING</b><span id="brkt"></span></div>
-  <div class="low"><div class="lab">Élő</div><div class="tick"><div id="tk"></div></div><div class="url">voksmero.hu</div></div>
+  <div id="brk"><b>RENDKÍVÜLI</b><span id="brkt"></span></div>
+  <div class="low"><div class="h">Hírek</div><div class="tick"><div id="tk"></div></div><div class="url">voksmero.hu</div></div>
+  <div id="wipe"><i></i><i></i><i></i></div>
 </div>
 <script>
 (function(){"use strict";
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
-/* ---- skálázás az ablakhoz ---- */
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("stage").style.transform="translate(-50%,-50%) scale("+s+")";}
 addEventListener("resize",fit);fit();
-/* ---- idő ---- */
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
-const now=()=>Q.get("t")?new Date(Q.get("t")):new Date();
-const hm=d=>d.toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
+const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now());
 const p2=n=>String(n).padStart(2,"0");
-/* ---- adatok (a jelölteket a jelöltállítás után frissítjük; kép: assets/rs/<kep>) ---- */
+const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
+/* ---- tartalom (a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos jelölt: ok:1) ---- */
 const JEL=[
-  {n:"Radomir Saičić",s:"akadémikus · a Diáklista jelöltje",c:"#E4572E"},
-  {n:"Bogoljub Karić",s:"üzletember · Snaga Srbije – BK",c:"#2A6FDB"},
-  {n:"Branko Pavlović",s:"ügyvéd, volt parlamenti képviselő",c:"#6B7A99"},
+  {n:"Radomir Saičić",s:"akadémikus, a Diáklista jelöltje",c:"#E4572E"},
+  {n:"Bogoljub Karić",s:"üzletember, Snaga Srbije – BK",c:"#2A6FDB"},
+  {n:"Branko Pavlović",s:"ügyvéd, volt parlamenti képviselő",c:"#8C9AB5"},
   {n:"Branimir Nestorović",s:"orvos, politikus",c:"#8E44AD"},
   {n:"Nemanja Šarović",s:"Ljubav, vera, nada",c:"#B03A2E"},
-  {n:"Aleksandar Vulin",s:"Pokret socijalista",c:"#C0392B"},
+  {n:"Aleksandar Vulin",s:"Pokret socijalista",c:"#D35400"},
   {n:"Zorana Mihajlović",s:"volt miniszter",c:"#16A085"},
   {n:"Dušan Komazec",s:"Jedina Srbija",c:"#7F8C8D"}];
-const R22=[["Aleksandar Vučić","SNS",58.59,"#1B5AA6"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.32,"#E0A800"],["Miloš Jovanović","NADA",5.97,"#7D3C98"],["Boško Obradović","Patrióta Blokk",4.38,"#2E86C1"],["Milica Đurđević Stamenkovski","Zavetnici",4.25,"#1F618D"],["Többi jelölt és érvénytelen","",8.49,"#5D6D7E"]];
-const MEN=[["07:00","Megnyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat (RIK)"],["14:00","Részvétel délután 2-ig"],["18:00","Részvétel este 6-ig"],["20:00","Urnazárás"],["~21:00","Első becslések: CeSID és Ipsos"],["22:00–","Folyamatos részeredmények"]];
-const f2=x=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.32,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.97,"#7D3C98"],["Boško Obradović","Patrióta Blokk",4.38,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.25,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
+const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
+const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos közli 20 óra után","Minden eredmény, térkép és részvétel a voksmero.hu-n"];
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
-/* jelöltkártyák */
-$("cands").innerHTML=JEL.map(j=>'<div class="cand" style="--c:'+j.c+'"><div class="ph">'+(j.k?'<img src="assets/rs/'+j.k+'" alt="">':ini(j.n))+'</div><div><b>'+j.n+'</b><small>'+j.s+'</small><span class="tag'+(j.ok?" ok":"")+'">'+(j.ok?"hivatalos jelölt":"bejelentette")+'</span></div></div>').join("");
-/* 2022 sávok */
+$("ballot").innerHTML=JEL.map(j=>'<div class="cand" style="--c:'+j.c+'"><div class="ph">'+(j.k?'<img src="assets/rs/'+j.k+'" alt="">':ini(j.n))+'</div><div><b>'+j.n+'</b><small>'+j.s+'</small></div><span class="st'+(j.ok?" ok":"")+'">'+(j.ok?"Hivatalos jelölt":"Bejelentette")+'</span></div>').join("");
 const mx=R22[0][2];
-$("b22").innerHTML=R22.map(r=>'<div class="bar" style="--c:'+r[3]+'"><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><div class="tr"><i data-w="'+(r[2]/mx*100).toFixed(1)+'"></i></div><b>'+f2(r[2])+'%</b></div>').join("");
-/* menetrend */
-function tl(){const n=now(),d=hm(n),nap=n.toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
-  $("tl").innerHTML=MEN.map((m,i)=>{const t=m[0].replace(/[–~]/g,""),nx=MEN[i+1]?MEN[i+1][0].replace(/[–~]/g,""):"24:00";const st=!nap?"":(d>=nx?"past":d>=t?"now":"");return '<div class="'+st+'"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>';}).join("");}
-/* visszaszámláló */
-function cd(){const n=now();$("clk").textContent=n.toLocaleTimeString("hu-HU",{timeZone:TZ});
+$("b22").innerHTML=R22.map((r,i)=>{const w=(r[2]/mx*86).toFixed(1);return '<div class="bar"><div class="nm"><b>'+r[0]+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><div class="tr" style="--w:'+w+'%;--c:'+r[3]+'"><i></i><em class="'+(i===0?"in":"")+'">'+f2(r[2])+'%</em></div></div>';}).join("");
+function line(){const n=now(),d=n.toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit",timeZone:TZ}),nap=n.toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
+  const mm=s=>{const a=s.split(":");return +a[0]*60+ +a[1];},cur=mm(d);
+  $("line").innerHTML=MEN.map((m,i)=>{const a=mm(m[0]),b=MEN[i+1]?mm(MEN[i+1][0]):1440;const st=!nap?"":cur>=b?"past":cur>=a?"now":"";return '<div class="'+st+'"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>';}).join("");}
+function tick(){const n=now();$("clk").textContent=n.toLocaleTimeString("hu-HU",{timeZone:TZ});
   let cel=ZAR,k="Az urnák zárásáig";if(n<NYIT){cel=NYIT;k="A szavazás kezdetéig";}
-  const t=cel-n;if(t<=0){$("cdk").textContent="Az urnák bezártak";$("cdh").innerHTML="Jönnek az <em>eredmények</em>";$("cdw").style.display="none";return;}
-  $("cdk").textContent=k;$("cdh").innerHTML=n<NYIT&&cel-n>864e5?"Szerbia <em>elnököt</em> választ":"Ma választ <em>Szerbia</em>";
-  $("cdd").textContent=Math.floor(t/864e5);$("cdo").textContent=p2(Math.floor(t%864e5/36e5));$("cdp").textContent=p2(Math.floor(t%36e5/6e4));$("cdm").textContent=p2(Math.floor(t%6e4/1e3));
-  $("cdd").parentNode.style.display=t>=864e5?"":"none";}
-setInterval(cd,1000);cd();
-/* ---- alsó futó sáv ---- */
-const TK=["Szerbia december 27-én új elnököt választ","Szavazás 7:00 és 20:00 között","Az nyer, aki a szavazatok több mint felét megszerzi – különben második forduló","2022-ben Aleksandar Vučić 58,59%-kal nyert az első fordulóban","Az első becsléseket a CeSID és az Ipsos közli 20:00 után","Minden eredmény, térkép és részvétel: voksmero.hu"];
-let tkx=0,tkw=0;function tkset(a){const el=$("tk");el.innerHTML=a.map(x=>x.replace(/(\d[\d,.]*%)/g,"<b>$1</b>")).join("<i></i>")+"<i></i>";el.innerHTML+=el.innerHTML;tkw=el.scrollWidth/2;}
-tkset(TK);(function run(){tkx-=2.2;if(-tkx>=tkw)tkx=0;$("tk").style.transform="translate("+tkx+"px,-50%)";requestAnimationFrame(run);})();
-/* ---- jelenetek váltása ---- */
-const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||14)*1000;let cur=-1,t0=0;
-$("dots").innerHTML=S.map(()=>"<i></i>").join("");
-function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===i));
-  const s=S[i];s.querySelectorAll(".tr i").forEach(e=>{e.style.width="0";setTimeout(()=>e.style.width=e.dataset.w+"%",350);});
-  if(s.dataset.s==="men")tl();cur=i;t0=performance.now();}
+  const t=cel-n;
+  if(t<=0){$("cdk").textContent="Bezártak az urnák";$("cdh").textContent="Jönnek az eredmények";$("dg").innerHTML="";return;}
+  $("cdk").textContent=k;$("cdh").textContent=t>864e5?"Szerbia december 27-én elnököt választ":"Szerbia ma elnököt választ";
+  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  const c=(v,l)=>'<div><b>'+v+'</b><small>'+l+'</small></div>',col='<div class="col">:</div>';
+  $("dg").innerHTML=(d?c(d,"nap")+col:"")+c(p2(h),"óra")+col+c(p2(m),"perc")+(d?"":col+c(p2(s),"másodperc"));}
+setInterval(tick,1000);tick();
+let tx=0,tw=0;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;}
+tset(TK);(function run(){tx-=2;if(-tx>=tw)tx=0;$("tk").style.transform="translate("+tx+"px,-50%)";requestAnimationFrame(run);})();
+const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
+function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));if(S[i].dataset.s==="men")line();cur=i;}
+function next(){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),520);}
 const fix=Q.get("s");
-if(fix!=null){S.forEach(x=>x.style.transition="none");show(+fix);}else{show(0);setInterval(()=>show((cur+1)%S.length),DUR);
-  (function pr(){$("prog").style.width=Math.min(100,(performance.now()-t0)/DUR*100)+"%";requestAnimationFrame(pr);})();}
-/* ---- BREAKING csík: window.breaking("szöveg") vagy ?brk=szöveg ---- */
+if(fix!=null)show(+fix);else{show(0);setInterval(next,DUR);}
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
 if(Q.get("brk"))breaking(Q.get("brk"),1e9);
 })();
