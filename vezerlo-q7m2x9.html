@@ -8,236 +8,414 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#071733;--plate:#0C2347;--line:rgba(255,255,255,.1);--ink:#F3F5F8;--mist:#B3C2D9;--dim:#7C8FAE;--red:#C6363C;--gold:#F5B83D;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
+:root{--bg:#06142D;--plate:#0B2147;--plate2:#0F2A57;--line:rgba(255,255,255,.1);--ink:#F3F5F8;--mist:#B3C2D9;--dim:#7C8FAE;--red:#C6363C;--gold:#F5B83D;--green:#3DBE7A;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 var(--f-b)}
-.w{max-width:980px;margin:0 auto;padding:48px 24px}
-.brand{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--f-b);letter-spacing:-.4px}
-.brand svg{width:30px;height:30px}.brand i{font-style:normal;color:var(--gold)}
-h1{font:700 34px/1.15 var(--f-b);margin:34px 0 8px}
-.note{color:var(--mist);max-width:620px}
-form{margin-top:28px;max-width:460px}
-label{display:block;font:700 15px var(--f-c);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-input{width:100%;height:50px;padding:0 14px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:500 17px var(--f-b)}
-input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-button{height:46px;padding:0 20px;border:0;background:var(--gold);color:#1A1200;font:700 17px var(--f-b);cursor:pointer}
-button.ghost{background:transparent;color:var(--mist);border:1px solid var(--line)}
-button:disabled{opacity:.6;cursor:default}
-.row{display:flex;gap:10px;margin-top:14px;align-items:center}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--f-b)}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px/1 var(--f-b);letter-spacing:-.4px}
+.brand svg{width:28px;height:28px}.brand i{font-style:normal;color:var(--gold)}
+button{height:44px;padding:0 18px;border:0;background:var(--gold);color:#1A1200;font:700 16px var(--f-b);cursor:pointer;border-radius:6px;transition:background .15s,border-color .15s,opacity .15s}
+button.ghost{background:var(--plate2);color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:rgba(255,255,255,.3)}
+button.warn{background:transparent;color:#FF9A9E;border:1px solid rgba(198,54,60,.6)}
+button.warn:hover{background:rgba(198,54,60,.15)}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;background:var(--plate2);border:1px solid var(--line);color:var(--ink);font:500 16px var(--f-b);border-radius:6px}
+input,select{height:44px;padding:0 12px}
+textarea{padding:10px 12px;font:500 16px/1.4 var(--f-b);resize:vertical}
+select{cursor:pointer;font-weight:600}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.f{display:block;font:600 14px var(--f-b);color:var(--mist);margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input,.row>select{flex:1;min-width:160px}
+
+/* belépés */
+.gate{max-width:520px;margin:0 auto;padding:56px 24px}
+.gate h1{font:700 30px/1.15 var(--f-b);margin:30px 0 8px}
+.gate p{color:var(--mist)}
+.gate form{margin-top:26px}
 .err{min-height:24px;margin-top:12px;color:#FF8A8E}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.who{color:var(--dim);font-size:15px}
-.empty{margin-top:40px;padding:60px 40px;border:1px dashed var(--line);text-align:center;color:var(--mist)}
-.empty b{display:block;font:700 22px var(--f-b);color:var(--ink);margin-bottom:6px}
-.links{margin-top:22px;font-size:15px;color:var(--dim)}
-.links a{color:var(--mist)}
-.sec{margin-top:40px}
-.sec h2{font:700 24px var(--f-b);margin-bottom:6px}
-.sec .sub{color:var(--dim);font-size:15px;margin-bottom:18px}
-.ads{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.ad{background:var(--plate);border:1px solid var(--line)}
-.pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
-.pv video{width:100%;height:100%;display:block;background:#000}
-.big{display:block;width:100%;height:auto;padding:18px 22px;margin-bottom:18px;text-align:left;font:800 22px var(--f-b)}
-.big small{display:block;font:600 15px var(--f-b);opacity:.75;margin-top:2px}
-.ad .in{padding:16px 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ad b{display:block;font:700 18px var(--f-b)}
-.ad small{display:block;color:var(--dim);font-size:14px}
-.unused-sw{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 18px;background:var(--plate);border:1px solid var(--line)}
-.sw input{width:22px;height:22px;accent-color:var(--gold)}
-.sw label{margin:0;font:600 17px var(--f-b);letter-spacing:0;text-transform:none;color:var(--ink)}
-.st{margin-top:14px;min-height:22px;font-size:15px;color:var(--mist)}
-.st.ok{color:#7EE2A8}.st.bad{color:#FF8A8E}
-@media(max-width:720px){.ads{grid-template-columns:1fr}}
-.multi{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:18px}
-.multi .big{margin:0}
-.multi .ghost{height:auto;padding:14px 20px;text-align:left;font:700 17px var(--f-b)}
-.skips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}
-.skips .ghost{height:auto;padding:12px 16px;text-align:left;font:700 16px var(--f-b)}
-.skips .ghost small{display:block;font:500 13px var(--f-b);opacity:.8}
-@media(max-width:640px){.skips{grid-template-columns:1fr}}
-.multi .ghost small{display:block;font:500 14px var(--f-b);opacity:.8}
-.intro-c{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:20px;background:var(--plate);border:1px solid var(--line);padding:14px}
-.intro-c .ib b{display:block;font:700 18px var(--f-b)}.intro-c .ib small{display:block;color:var(--dim);font-size:14px}
-.intro-c .hint{margin-top:10px}
-@media(max-width:640px){.intro-c{grid-template-columns:1fr}}
-.soonrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.soonrow button.on{background:var(--red);color:#fff}
-.sstate{color:var(--mist);font-size:15px}.sstate b{color:var(--ink)}
-.cdp{display:grid;grid-template-columns:110px 1.6fr 90px 90px 90px;gap:10px;margin-top:22px;max-width:640px}
-.cdp label{margin-bottom:6px}
-textarea{width:100%;padding:12px 14px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:500 17px/1.4 var(--f-b);resize:vertical}
-textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
-.row select{width:auto}
-select{width:100%;height:50px;padding:0 12px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:600 18px var(--f-b);cursor:pointer}
-select:focus{outline:2px solid var(--gold);outline-offset:2px}
-.cprev{margin-top:12px;color:var(--mist);font-size:15px;min-height:22px}.cprev b{color:var(--ink)}
-@media(max-width:640px){.cdp{grid-template-columns:1fr 1fr}.cdp .wide{grid-column:span 2}}
-.sw2{display:flex;align-items:center;gap:8px;margin:0 14px 0 0;font:600 17px var(--f-b);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
-.sw2 input{width:20px;height:20px;accent-color:var(--gold)}
-.scr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+
+/* fejléc */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 24px;background:rgba(6,20,45,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .ttl{font:700 15px var(--f-b);color:var(--dim);padding-left:16px;border-left:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pill{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:16px;background:var(--plate);border:1px solid var(--line);font:600 14px var(--f-b);color:var(--mist);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.hot i{background:var(--gold)}.pill.red i{background:var(--red)}
+.hd .who{font-size:14px;color:var(--dim)}
+.hd button{height:34px;padding:0 12px;font-size:14px}
+
+/* elrendezés: bal oldalt az élő kép és a gyors gombok, jobbra a vezérlők */
+.lay{display:grid;grid-template-columns:minmax(380px,1fr) minmax(460px,1.05fr);gap:24px;max-width:1500px;margin:0 auto;padding:22px 24px 80px;align-items:start}
+.side{position:sticky;top:78px;display:flex;flex-direction:column;gap:14px}
+.scr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pins{display:flex;flex-wrap:wrap;gap:8px}.pins button{height:42px;font-size:16px}.pins button.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
-.pick{display:flex;align-items:center;gap:8px;margin:0 6px 0 auto;font:600 15px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mist);cursor:pointer;white-space:nowrap}
-.pick input{width:20px;height:20px;accent-color:var(--gold)}
+.cap{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim)}
+.cap a{color:var(--mist)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{height:auto;min-height:56px;padding:9px 12px;text-align:left;line-height:1.2}
+.quick small{display:block;font:500 13px var(--f-b);opacity:.75;margin-top:2px}
+h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4px}
+
+/* fülek */
+.tabs{display:flex;gap:4px;background:var(--plate);padding:4px;border-radius:10px;border:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;height:40px;padding:0 12px;background:transparent;color:var(--mist);font:700 15px var(--f-b);white-space:nowrap;border-radius:7px}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#1A1200}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:2px}
+.pane{margin-top:16px}
+.card{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.card h2{font:700 19px var(--f-b);margin-bottom:4px}
+.card .sub{color:var(--dim);font-size:14px;margin-bottom:14px}
+.card+.card{margin-top:0}
+.grp{font:600 14px var(--f-b);color:var(--mist);margin:14px 0 8px}
+.grp:first-of-type{margin-top:0}
+
+/* képernyő-gombok */
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pins button{height:auto;min-height:48px;padding:8px 10px;font-size:15px;line-height:1.15}
+.pins button.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.pins button.on::before{content:"● ";font-size:11px;vertical-align:2px}
+
+/* zenék */
+.mus{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mu{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--plate2);border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left;height:auto;color:var(--ink)}
+.mu:hover{border-color:rgba(255,255,255,.3)}
+.mu.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.mu .tx{flex:1;min-width:0}.mu b{display:block;font:700 16px var(--f-b)}.mu small{display:block;font:500 13px var(--f-b);color:var(--dim)}
+.mu .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--dim);flex:none}
+.mu.on .rd{border-color:var(--gold);background:radial-gradient(var(--gold) 45%,transparent 50%)}
+.mu .pl{width:36px;height:36px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--mist);font-size:13px;flex:none}
+.mu .pl.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.mu.all{grid-column:1/-1}
+.tg{display:flex;flex-direction:column;gap:2px}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tgl:last-child{border-bottom:0}
+.tgl b{display:block;font:700 16px var(--f-b)}.tgl small{display:block;color:var(--dim);font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:15px;background:#33445F;transition:background .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--green)}.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* kezdés */
+.soonhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.soonhead button.on{background:var(--red);color:#fff}
+.sstate{color:var(--mist);font-size:14px}.sstate b{color:var(--ink)}
+.cdp{display:grid;grid-template-columns:90px 1.6fr 80px 80px 80px;gap:8px;margin-top:4px}
+.cprev{margin:10px 0;color:var(--mist);font-size:14px;min-height:20px}.cprev b{color:var(--ink)}
+.intro-c{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center}
+.pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px}
+.pv video{width:100%;height:100%;display:block;background:#000}
+.ib b{display:block;font:700 16px var(--f-b)}.ib small{display:block;color:var(--dim);font-size:13px;margin-bottom:10px}
+
+/* reklámok */
+.adbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.big{flex:1;min-width:240px;height:auto;padding:12px 16px;text-align:left;font:800 18px var(--f-b)}
+.big small{display:block;font:600 13px var(--f-b);opacity:.75;margin-top:2px}
+.adbar .ghost{height:auto;padding:10px 14px;text-align:left}
+.adbar .ghost small{display:block;font:500 12px var(--f-b);opacity:.75}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad{position:relative;background:var(--plate2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
-.ad .num{display:none;position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1A1200;font:800 18px/34px var(--f-b);text-align:center;z-index:2}
-.ad.sel .num{display:block}.ad{position:relative}
-.sch{display:flex;gap:12px;flex-wrap:wrap}
-.sch input{width:auto;min-width:260px;color-scheme:dark}
-.slist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.slist li{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--plate);border:1px solid var(--line)}
-.slist li b{font:700 20px var(--f-b);min-width:150px;font-variant-numeric:tabular-nums}
-.slist li span{flex:1;color:var(--mist)}
+.ad .num{display:none;position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1A1200;font:800 16px/30px var(--f-b);text-align:center;z-index:2}
+.ad.sel .num{display:block}
+.ad .pv{border-radius:0}
+.ad .in{padding:10px 12px;display:flex;align-items:center;gap:8px}
+.ad .in div{flex:1;min-width:0}
+.ad b{display:block;font:700 15px var(--f-b)}.ad small{display:block;color:var(--dim);font-size:13px}
+.ad .in button{height:36px;padding:0 12px;font-size:14px}
+.pick{display:flex;align-items:center;gap:6px;font:600 14px var(--f-b);color:var(--mist);cursor:pointer;white-space:nowrap}
+.pick input{width:18px;height:18px;accent-color:var(--gold)}
+.sch{display:flex;gap:8px;flex-wrap:wrap}.sch input{flex:1;min-width:220px;color-scheme:dark}
+.slist{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.slist li{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--plate2);border:1px solid var(--line);border-radius:6px}
+.slist li b{font:700 16px var(--f-b);min-width:120px;font-variant-numeric:tabular-nums}
+.slist li span{flex:1;color:var(--mist);font-size:14px}
 .slist li.past{opacity:.5}
-.slist li button{height:38px;padding:0 14px;font-size:15px}
+.slist li button{height:32px;padding:0 10px;font-size:13px}
 .slist .none{color:var(--dim);background:transparent;border:1px dashed var(--line)}
+
+/* visszajelzés */
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;z-index:50;max-width:min(680px,calc(100vw - 32px));padding:12px 18px;border-radius:8px;background:#13325F;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);font:600 15px var(--f-b);transition:opacity .2s,transform .2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(61,190,122,.6)}#toast.bad{border-color:rgba(198,54,60,.8);color:#FFB3B6}
+
+@media(max-width:1020px){.lay{grid-template-columns:1fr}.side{position:static}.hd .ttl{display:none}}
+@media(max-width:640px){.hd{padding:10px 14px;gap:10px;flex-wrap:wrap}.hd .who{display:none}.pills{order:3;width:100%;margin:0}
+  .lay{padding:14px 12px 80px}.pins{grid-template-columns:repeat(2,1fr)}.mus,.ads{grid-template-columns:1fr}.cdp{grid-template-columns:1fr 1fr}.cdp .wide{grid-column:span 2}
+  .intro-c{grid-template-columns:1fr}.tabs button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w" id="gate">
+<div class="gate" id="gate">
   <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></div>
   <h1>Adásvezérlő – belépés</h1>
-  <p class="note">Ez az oldal csak a tulajdonosnak érhető el. Lépj be a valasztas-adat tárhoz készített GitHub-kulccsal. Ha a statisztika oldalon már beléptél ebben a böngészőben, ide is automatikusan beenged.</p>
+  <p>Ez az oldal csak a tulajdonosnak érhető el. Lépj be a valasztas-adat tárhoz készített GitHub-kulccsal. Ha a statisztika oldalon már beléptél ebben a böngészőben, ide is automatikusan beenged.</p>
   <form id="lf" autocomplete="on">
-    <label for="tok">GitHub-kulcs</label>
+    <label class="f" for="tok">GitHub-kulcs</label>
     <input type="password" id="tok" autocomplete="current-password" placeholder="github_pat_…" required>
-    <div class="row"><button type="submit" id="lb">Belépés</button></div>
+    <div class="row" style="margin-top:12px"><button type="submit" id="lb">Belépés</button></div>
     <div class="err" id="lerr" role="alert"></div>
   </form>
 </div>
 
-<div class="w" id="main" hidden>
-  <div class="top">
+<div id="main" hidden>
+  <header class="hd">
     <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></div>
-    <div class="row" style="margin:0"><span class="who" id="who"></span><button class="ghost" id="lo" type="button">Kilépés</button></div>
-  </div>
-  <h1>Adásvezérlő</h1>
-  <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
-  <div class="sec">
-    <h2>Élő kép</h2>
-    <p class="sub">Így néz ki most az adás (hang nélkül). Ugyanaz, amit az OBS mutat.</p>
-    <div class="scr"><iframe id="live" title="Az adás élőben" src="szerb-adas?nohang=1"></iframe></div>
-  </div>
-  <div class="sec">
-    <h2>Képernyők</h2>
-    <p class="sub">Egy képernyő kitűzése: az adás átvált rá, és ott marad, amíg a „Körforgás” gombot meg nem nyomod. Az élő eredményes képernyők csak akkor jelennek meg, ha már van hozzájuk adat.</p>
-    <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button><button type="button" id="pinoff">Körforgás</button></div>
-    <div class="st" id="st6" role="status"></div>
-  </div>
-  <div class="sec">
-    <h2>Mindjárt kezdünk</h2>
-    <p class="sub">Ez a képernyő eltakarja az adást, amíg ki nem kapcsolod (a reklámok ilyenkor is elindíthatók). Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
-    <div class="soonrow"><button type="button" id="son">Képernyő bekapcsolása</button><span class="sstate" id="sstate">Most: kikapcsolva</span></div>
-    <div class="intro-c"><div class="pv"><video src="assets/adas/musor-intro.mp4#t=10" controls muted preload="metadata"></video></div>
-      <div class="ib"><b>Műsor-intró</b><small>Földgömb, Szerbia, cím. 12 másodperc.</small>
-        <div class="row"><button type="button" id="ign">Intró, utána indul az adás</button><button type="button" class="ghost" data-show="musor">Csak az intró</button></div>
-        <small class="hint">Az első gomb a „Mindjárt kezdünk” képernyőt is kikapcsolja, így az intró után már az adás jön.</small></div></div>
-    <div class="cdp" role="group" aria-label="A visszaszámláló időpontja">
-      <div><label for="cy">Év</label><select id="cy"></select></div>
-      <div class="wide"><label for="cm">Hónap</label><select id="cm"></select></div>
-      <div><label for="cdd">Nap</label><select id="cdd"></select></div>
-      <div><label for="ch">Óra</label><select id="ch"></select></div>
-      <div><label for="cmi">Perc</label><select id="cmi"></select></div>
+    <span class="ttl">Adásvezérlő</span>
+    <div class="pills" aria-live="polite">
+      <span class="pill" id="pp"><i></i>Képernyő: <b id="ppv">körforgás</b></span>
+      <span class="pill" id="ps"><i></i>Mindjárt kezdünk: <b id="psv">ki</b></span>
+      <span class="pill" id="pm"><i></i>Zene: <b id="pmv">váltakozva</b></span>
     </div>
-    <p class="cprev" id="cprev"></p>
-    <div class="row"><button type="button" id="cset">Visszaszámláló beállítása</button><button type="button" class="ghost" id="cdel">Visszaszámláló törlése</button></div>
-    <div class="st" id="st2" role="status"></div>
+    <span class="who" id="who"></span><button class="ghost" id="lo" type="button">Kilépés</button>
+  </header>
+
+  <div class="lay">
+    <aside class="side">
+      <div class="scr"><iframe id="live" title="Az adás élőben" src="szerb-adas?nohang=1"></iframe></div>
+      <div class="cap"><span>Élő kép, hang nélkül – ugyanaz, amit az OBS mutat</span><a href="szerb-adas" target="_blank" rel="noopener">Megnyitás</a></div>
+      <h3 class="qt">Gyors műveletek</h3>
+      <div class="quick">
+        <button type="button" class="ghost" data-skip="scene">Következő képernyő<small>a körforgásban továbblép</small></button>
+        <button type="button" class="ghost" id="pinoff2">Vissza a körforgásra<small>a kitűzött képernyő elengedése</small></button>
+        <button type="button" class="ghost" data-skip="one">Reklám átugrása<small>a következő reklám jön</small></button>
+        <button type="button" class="warn" data-skip="all">Reklámok leállítása<small>azonnal vissza a műsorhoz</small></button>
+        <button type="button" class="warn" id="alloff" style="grid-column:1/-1">Minden felirat levétele<small>főcím, rendkívüli csík és bejelentés egyszerre</small></button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="Vezérlők">
+        <button type="button" role="tab" data-tab="scr" aria-selected="true">Képernyők</button>
+        <button type="button" role="tab" data-tab="txt" aria-selected="false">Feliratok</button>
+        <button type="button" role="tab" data-tab="ads" aria-selected="false">Reklámok</button>
+        <button type="button" role="tab" data-tab="start" aria-selected="false">Kezdés</button>
+        <button type="button" role="tab" data-tab="snd" aria-selected="false">Hang és zene</button>
+      </div>
+
+      <!-- Képernyők -->
+      <section class="pane" data-pane="scr" role="tabpanel">
+        <div class="card">
+          <h2>Képernyő kitűzése</h2>
+          <p class="sub">Az adás átvált a kiválasztott képernyőre, és ott marad, amíg vissza nem kapcsolsz a körforgásra. Az eredményes képernyők adat nélkül is megjeleníthetők, ilyenkor „Még nincs eredmény” jelzéssel.</p>
+          <p class="grp">Műsor</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button></div>
+          <p class="grp">Eredmények</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button></div>
+          <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
+        </div>
+      </section>
+
+      <!-- Feliratok és bejelentés -->
+      <section class="pane" data-pane="txt" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Rendkívüli csík</h2>
+          <p class="sub">Piros sáv a „Szerbia választ” sor alatt.</p>
+          <div class="row"><input id="bkin" maxlength="60" placeholder="Pl. Megérkezett az első becslés" aria-label="A rendkívüli csík szövege"><select id="bkms" aria-label="Meddig látszódjon" style="flex:0 0 190px"><option value="30000">30 másodpercig</option><option value="60000" selected>1 percig</option><option value="120000">2 percig</option><option value="300000">5 percig</option><option value="0">Amíg le nem veszem</option></select></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="bkset">Megjelenítés</button><button type="button" class="ghost" id="bkdel">Levétel</button></div>
+        </div>
+        <div class="card">
+          <h2>Főcím</h2>
+          <p class="sub">A kék sáv szövege. Ha nem írsz be semmit, képernyőnként a saját szövege megy.</p>
+          <div class="row"><input id="hlin" maxlength="70" placeholder="Pl. CESID-becslés: második forduló jön" aria-label="Főcím"></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus főcím</button></div>
+        </div>
+        <div class="card">
+          <h2>Hírfolyam</h2>
+          <p class="sub">Az alsó futószalag hírei, soronként egy.</p>
+          <textarea id="tkin" rows="4" placeholder="Minden sor egy külön hír lesz" aria-label="Hírfolyam"></textarea>
+          <div class="row" style="margin-top:8px"><button type="button" id="tkset">Hírfolyam frissítése</button><button type="button" class="ghost" id="tkdel">Alapértelmezett hírek</button></div>
+        </div>
+        <div class="card">
+          <h2>Bejelentés</h2>
+          <p class="sub">Teljes képes grafika, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá.</p>
+          <datalist id="jl"><option value="Radomir Saičić"><option value="Bogoljub Karić"><option value="Branko Pavlović"><option value="Branimir Nestorović"><option value="Nemanja Šarović"><option value="Aleksandar Vulin"><option value="Zorana Mihajlović"><option value="Dušan Komazec"></datalist>
+          <label class="f" for="anw">Győztes</label>
+          <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
+          <label class="f" for="ana" style="margin-top:14px">Második forduló</label>
+          <div class="row"><input id="ana" list="jl" placeholder="Első helyezett"><input id="anb" list="jl" placeholder="Második helyezett" aria-label="Második helyezett"></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="anrset">Második forduló bejelentése</button><button type="button" class="ghost" id="andel">Bejelentés levétele</button></div>
+        </div>
+      </section>
+
+      <!-- Reklámok -->
+      <section class="pane" data-pane="ads" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Reklámok indítása</h2>
+          <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek. A végén az adás magától visszatér a műsorhoz.</p>
+          <div class="adbar">
+            <button type="button" class="big" id="go">Kijelöltek indítása<small id="gos">Jelölj ki lent legalább egy reklámot.</small></button>
+            <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intró + alkalmazás + weboldal</small></button>
+          </div>
+          <div class="ads">
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4#t=2.5" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Reklám-intró</b><small>5 mp</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" class="ghost" data-show="intro">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-app.mp4#t=10" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Alkalmazás, 12 mp</small></div><label class="pick"><input type="checkbox" data-pick="app">Kijelöl</label><button type="button" class="ghost" data-show="app">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-web.mp4#t=10" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>A világ választásai magyarul</b><small>Weboldal, 12 mp</small></div><label class="pick"><input type="checkbox" data-pick="web">Kijelöl</label><button type="button" class="ghost" data-show="web">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-spanyol.mp4?v=5#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Spanyolország választott</b><small>Eredmények, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="spanyol">Kijelöl</label><button type="button" class="ghost" data-show="spanyol">Indítás</button></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Ütemezés</h2>
+          <p class="sub">A kijelölt reklámok egy pontos időpontban maguktól indulnak, akkor is, ha az adást közben újratöltötted.</p>
+          <div class="sch"><input type="datetime-local" id="sat" step="60" aria-label="Időpont"><button type="button" id="sbtn">Kijelöltek ütemezése</button></div>
+          <ul class="slist" id="slist"></ul>
+        </div>
+      </section>
+
+      <!-- Kezdés -->
+      <section class="pane" data-pane="start" role="tabpanel" hidden>
+        <div class="card">
+          <div class="soonhead"><div><h2>Mindjárt kezdünk</h2><p class="sstate" id="sstate">Most: kikapcsolva</p></div><button type="button" id="son">Bekapcsolás</button></div>
+          <p class="sub" style="margin-top:10px">Eltakarja az adást, amíg ki nem kapcsolod. Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
+          <div class="cdp" role="group" aria-label="A visszaszámláló időpontja">
+            <div><label class="f" for="cy">Év</label><select id="cy"></select></div>
+            <div class="wide"><label class="f" for="cm">Hónap</label><select id="cm"></select></div>
+            <div><label class="f" for="cdd">Nap</label><select id="cdd"></select></div>
+            <div><label class="f" for="ch">Óra</label><select id="ch"></select></div>
+            <div><label class="f" for="cmi">Perc</label><select id="cmi"></select></div>
+          </div>
+          <p class="cprev" id="cprev"></p>
+          <div class="row"><button type="button" id="cset">Visszaszámláló beállítása</button><button type="button" class="ghost" id="cdel">Visszaszámláló törlése</button></div>
+        </div>
+        <div class="card">
+          <h2>Műsor-intró</h2>
+          <div class="intro-c"><div class="pv"><video src="assets/adas/musor-intro.mp4#t=10" controls muted preload="metadata"></video></div>
+            <div class="ib"><b>Földgömb, Szerbia, cím</b><small>12 másodperc. Az első gomb a „Mindjárt kezdünk” képernyőt is kikapcsolja, így utána már az adás jön.</small>
+              <div class="row"><button type="button" id="ign">Intró, utána indul az adás</button><button type="button" class="ghost" data-show="musor">Csak az intró</button></div></div></div>
+        </div>
+      </section>
+
+      <!-- Hang és zene -->
+      <section class="pane" data-pane="snd" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Háttérzene</h2>
+          <p class="sub">Válaszd ki, melyik zene szóljon az adásban. Váltáskor a zenék áttűnnek egymásba. A lejátszás gombbal itt meghallgathatod, az adásra nincs hatással.</p>
+          <div class="mus" id="mus"></div>
+        </div>
+        <div class="card">
+          <h2>Hangok</h2>
+          <div class="tg">
+            <div class="tgl"><div><b>Háttérzene</b><small>halk, folyamatos zene a képernyők alatt</small></div><label class="sw"><input type="checkbox" id="sbed" checked aria-label="Háttérzene"><span></span></label></div>
+            <div class="tgl"><div><b>Effektek</b><small>váltás, rendkívüli csík, bejelentés hangja</small></div><label class="sw"><input type="checkbox" id="sfx" checked aria-label="Effektek"><span></span></label></div>
+            <div class="tgl"><div><b>Kommentátor</b><small>a gépeden futó kommentátor bemondásai</small></div><label class="sw"><input type="checkbox" id="skom" checked aria-label="Kommentátor"><span></span></label></div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-  <div class="sec">
-    <h2>Hangok</h2>
-    <p class="sub">A reklámok és az intró saját hanggal szólnak. Itt a háttérzenét (halk, folyamatos hírzene a képernyők alatt) és az effekteket (váltás, rendkívüli csík, bejelentés) kapcsolhatod.</p>
-    <div class="row"><label class="sw2"><input type="checkbox" id="sbed" checked> Háttérzene</label><label class="sw2"><input type="checkbox" id="sfx" checked> Effektek</label><label class="sw2"><input type="checkbox" id="skom" checked> Kommentátor</label><button type="button" id="sset">Mentés</button></div>
-    <div class="st" id="st5" role="status"></div>
-  </div>
-  <div class="sec">
-    <h2>Feliratok</h2>
-    <p class="sub">A kék főcímsáv és a piros hírfolyam szövege. Ha nem írsz át semmit, az adás a saját, képernyőnként változó szövegeit mutatja.</p>
-    <label for="hlin">Főcím (kék sáv)</label>
-    <div class="row"><input id="hlin" maxlength="70" placeholder="Pl. CESID-BECSLÉS: MÁSODIK FORDULÓ JÖN"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus</button></div>
-    <label for="tkin" style="margin-top:22px">Hírfolyam (soronként egy hír)</label>
-    <textarea id="tkin" rows="4" placeholder="Minden sor egy külön hír lesz a piros sávban"></textarea>
-    <div class="row"><button type="button" id="tkset">Hírfolyam frissítése</button><button type="button" class="ghost" id="tkdel">Alapértelmezett hírek</button></div>
-    <label for="bkin" style="margin-top:22px">Rendkívüli csík</label>
-    <div class="row"><input id="bkin" maxlength="60" placeholder="Pl. Megérkezett az első becslés"><select id="bkms" aria-label="Meddig látszódjon"><option value="30000">30 mp</option><option value="60000" selected>1 perc</option><option value="120000">2 perc</option><option value="300000">5 perc</option><option value="0">Amíg le nem veszem</option></select></div>
-    <div class="row"><button type="button" id="bkset">Megjelenítés</button><button type="button" class="ghost" id="bkdel">Levétel</button></div>
-    <div class="row"><button type="button" class="ghost" id="alloff">Minden levétele (főcím, rendkívüli csík, bejelentés)</button></div>
-    <div class="st" id="st3" role="status"></div>
-  </div>
-  <div class="sec">
-    <h2>Bejelentés</h2>
-    <p class="sub">Teljes képes grafika az adásban, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá, ha vannak.</p>
-    <datalist id="jl"><option value="Radomir Saičić"><option value="Bogoljub Karić"><option value="Branko Pavlović"><option value="Branimir Nestorović"><option value="Nemanja Šarović"><option value="Aleksandar Vulin"><option value="Zorana Mihajlović"><option value="Dušan Komazec"></datalist>
-    <label for="anw">Győztes</label>
-    <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
-    <label for="ana" style="margin-top:22px">Második forduló</label>
-    <div class="row"><input id="ana" list="jl" placeholder="Első helyezett"><input id="anb" list="jl" placeholder="Második helyezett"></div>
-    <div class="row"><button type="button" id="anrset">Második forduló bejelentése</button><button type="button" class="ghost" id="andel">Bejelentés levétele</button></div>
-    <div class="st" id="st4" role="status"></div>
-  </div>
-  <div class="sec">
-    <h2>Reklámok</h2>
-    <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek, majd indítsd el őket egyszerre. Az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
-    <div class="multi">
-      <button type="button" class="big" id="go">Kijelölt reklámok indítása<small id="gos">Jelöld ki lent, melyik reklámok menjenek egymás után.</small></button>
-      <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intro + alkalmazás + weboldal</small></button>
-    </div>
-    <div class="skips">
-      <button type="button" class="ghost" data-skip="one">Reklám átugrása<small>a futó reklám helyett jön a következő</small></button>
-      <button type="button" class="ghost" data-skip="all">Reklámblokk leállítása<small>azonnal vissza a műsorhoz</small></button>
-      <button type="button" class="ghost" data-skip="scene">Következő képernyő<small>a műsorban továbblép</small></button>
-    </div>
-    <div class="ads">
-      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4#t=2.5" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>Reklám-intro</b><small>5 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" data-show="intro">Indítás</button></div></div>
-      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-app.mp4#t=10" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Alkalmazás-reklám, 12 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="app">Kijelöl</label><button type="button" data-show="app">Indítás</button></div></div>
-      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-web.mp4#t=10" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>A világ választásai magyarul</b><small>Weboldal-reklám, 12 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="web">Kijelöl</label><button type="button" data-show="web">Indítás</button></div></div>
-      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-spanyol.mp4?v=5#t=8" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>Spanyolország választott</b><small>Az eredmények, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="spanyol">Kijelöl</label><button type="button" data-show="spanyol">Indítás</button></div></div>
-    </div>
-    <div class="st" id="st" role="status"></div>
-  </div>
-  <div class="sec">
-    <h2>Ütemezés</h2>
-    <p class="sub">A fent kijelölt reklámokat egy pontos időpontra is beállíthatod. Az adás magától indítja őket, akkor is, ha közben újratöltötted.</p>
-    <div class="sch"><input type="datetime-local" id="sat" step="60" aria-label="Időpont"><button type="button" id="sbtn">Kijelöltek ütemezése</button></div>
-    <ul class="slist" id="slist"></ul>
-  </div>
-  <p class="links">Az adás: <a href="szerb-adas" target="_blank" rel="noopener">voksmero.hu/szerb-adas</a></p>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){"use strict";
 const $=id=>document.getElementById(id),OWN="medence32-beep",KEY="vm-gh";
 let TOK=null;
 async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
   if(!r.ok)return false;const j=await r.json();return j&&j.login&&j.login.toLowerCase()===OWN?j.login:false;}catch(e){return null;}}
-function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="Belépve: "+login;
-  load();}
+function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent=login;load();}
+/* ---- fülek ---- */
+function tab(k){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k?"true":"false"));
+  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==k);try{localStorage.setItem("vm-vez-tab",k);}catch(_){}}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+try{const t=localStorage.getItem("vm-vez-tab");if(t&&document.querySelector('[data-tab="'+t+'"]'))tab(t);}catch(_){}
+/* ---- visszajelzés ---- */
+let TT=0;function msg(t,c){const e=$("toast");clearTimeout(TT);if(!t){e.classList.remove("on");return;}e.textContent=t;e.className="on"+(c?" "+c:"");
+  if(c)TT=setTimeout(()=>e.classList.remove("on"),c==="bad"?7000:3500);}
 /* ---- állapot: az „adas” ág adas.json fájlja; az adás ezt figyeli ---- */
 const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas";
 const hdr=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
 let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-let OUT="st";function msg(t,c){const e=$(OUT);e.textContent=t;e.className="st"+(c?" "+c:"");}
-async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();txUI();pinUI();}
+function ui(){sched();soonUI();txUI();pinUI();musUI();hdUI();}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);ui();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
-async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});
+async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});msg("Küldés…");
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
     if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;
-      try{await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:j.commit.sha});msg(ok+" Az adás pár másodpercen belül követi.","ok");}
-      catch(_){msg("Elmentve, de az adást nem sikerült értesíteni. Próbáld újra.","bad");}return;}
+      try{await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:j.commit.sha});msg(ok,"ok");}
+      catch(_){msg("Elmentve, de az adást nem sikerült értesíteni. Próbáld újra.","bad");}ui();return true;}
     if(r.status===409||r.status===422){await load();continue;}
-    msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return;}
-  msg("Nem sikerült menteni, próbáld újra.","bad");}
-let PICK=[];const NAMES={intro:"Reklám-intro",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények"},LEN={intro:5,app:12,web:12,spanyol:60};
+    msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return false;}
+  msg("Nem sikerült menteni, próbáld újra.","bad");return false;}
+async function put(patch,ok,btn){if(btn)btn.disabled=true;const r=await save(Object.assign({show:null,list:null},patch),ok);if(btn)btn.disabled=false;return r;}
+/* ---- fejléc-állapot ---- */
+const PINN={};document.querySelectorAll("[data-pin]").forEach(b=>PINN[b.dataset.pin]=b.textContent);
+const MUS=[{n:"Alap hírzene",d:"Nyugodt elektronikus alap"},{n:"Hírszoba",d:"Feszes, lüktető vonósok"},{n:"Esti stúdió",d:"Meleg, puha zongora"},{n:"Lendület",d:"Pörgősebb, egyenletes ütem"},{n:"Groove",d:"Laza ritmus, mozgó basszus"}];
+const MUSU=["assets/hang/hatter2.m4a?v=3","assets/hang/hatter-hirszoba.m4a?v=1","assets/hang/hatter-esti.m4a?v=1","assets/hang/hatter-lendulet.m4a?v=1","assets/hang/hatter-groove.m4a?v=1"];
+function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
+  $("ppv").textContent=p?(PINN[p]||p)+" (kitűzve)":"körforgás";$("pp").classList.toggle("hot",!!p);
+  $("psv").textContent=so.on?"be":"ki";$("ps").classList.toggle("red",!!so.on);
+  $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
+/* ---- képernyő kitűzése ---- */
+function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));}
+document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
+["pinoff","pinoff2"].forEach(id=>$(id).addEventListener("click",e=>put({pin:null},"Megy a körforgás.",e.currentTarget)));
+/* ---- zene ---- */
+let PREV=null,PREVI=-1;
+function musUI(){const sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
+  $("mus").querySelectorAll(".mu").forEach(e=>{const i=e.dataset.m==="all"?null:+e.dataset.m;e.classList.toggle("on",i===m);e.setAttribute("aria-checked",i===m?"true":"false");});}
+$("mus").innerHTML='<div class="mu all" role="radio" tabindex="0" data-m="all"><span class="rd"></span><span class="tx"><b>Váltakozva</b><small>Mind az öt zene, 2–3 percenként áttűnéssel váltva</small></span></div>'+
+  MUS.map((x,i)=>'<div class="mu" role="radio" tabindex="0" data-m="'+i+'"><span class="rd"></span><span class="tx"><b>'+x.n+'</b><small>'+x.d+'</small></span><button type="button" class="pl" data-pl="'+i+'" aria-label="'+x.n+' meghallgatása">▶</button></div>').join("");
+function sndSave(patch,ok){const sn=Object.assign({bed:true,fx:true,kom:true,mus:null},CUR.snd||{},patch);return put({snd:sn},ok);}
+$("mus").querySelectorAll(".mu").forEach(e=>{const pick=()=>{const i=e.dataset.m==="all"?null:+e.dataset.m,sn=CUR.snd||{};
+    if((Number.isInteger(sn.mus)?sn.mus:null)===i&&sn.bed!==false)return;
+    sndSave({mus:i,bed:true},i==null?"A zenék váltakozva mennek.":"Most ez szól: "+MUS[i].n+".");};
+  e.addEventListener("click",ev=>{if(ev.target.closest(".pl"))return;pick();});
+  e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});});
+$("mus").querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.pl;
+  $("mus").querySelectorAll("[data-pl]").forEach(x=>{x.classList.remove("on");x.textContent="▶";});
+  if(PREV){PREV.pause();PREV=null;}if(PREVI===i){PREVI=-1;return;}
+  PREV=new Audio(MUSU[i]);PREV.volume=.7;PREV.play().catch(()=>{});PREVI=i;b.classList.add("on");b.textContent="■";
+  PREV.addEventListener("ended",()=>{b.classList.remove("on");b.textContent="▶";PREVI=-1;});}));
+[["sbed","bed","Háttérzene"],["sfx","fx","Effektek"],["skom","kom","Kommentátor"]].forEach(([id,k,n])=>$(id).addEventListener("change",async()=>{const v=$(id).checked;
+  if(!await sndSave({[k]:v},n+": "+(v?"bekapcsolva.":"kikapcsolva.")))$(id).checked=!v;}));
+/* ---- feliratok és bejelentés ---- */
+function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("skom").checked=sn.kom!==false;
+  if(document.activeElement!==$("hlin"))$("hlin").value=CUR.hl||"";if(document.activeElement!==$("tkin"))$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
+  const b=CUR.brk;if(document.activeElement!==$("bkin"))$("bkin").value=b&&b.x||"";}
+const need=(v,t)=>{if(!v){msg(t,"bad");return false;}return true;};
+$("hlset").addEventListener("click",e=>{const v=$("hlin").value.trim();if(need(v,"Írj be egy főcímet."))put({hl:v},"Főcím kiírva.",e.currentTarget);});
+$("hldel").addEventListener("click",e=>put({hl:null},"A főcím újra automatikus.",e.currentTarget));
+$("tkset").addEventListener("click",e=>{const L=$("tkin").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,20);if(need(L.length,"Írj be legalább egy hírt."))put({tk:L},"Hírfolyam frissítve ("+L.length+" hír).",e.currentTarget);});
+$("tkdel").addEventListener("click",e=>put({tk:null},"Az alapértelmezett hírek mennek.",e.currentTarget));
+$("bkset").addEventListener("click",e=>{const v=$("bkin").value.trim();if(need(v,"Írd be a rendkívüli csík szövegét."))put({brk:{x:v,t:Date.now(),ms:+$("bkms").value}},"Rendkívüli csík kint.",e.currentTarget);});
+$("bkdel").addEventListener("click",e=>put({brk:null},"Rendkívüli csík levéve.",e.currentTarget));
+$("anwset").addEventListener("click",e=>{const v=$("anw").value.trim();if(need(v,"Írd be a győztes nevét."))put({ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".",e.currentTarget);});
+$("anrset").addEventListener("click",e=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(need(a&&b,"Írd be mindkét jelölt nevét."))put({ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".",e.currentTarget);});
+$("andel").addEventListener("click",e=>put({ann:null},"Bejelentés levéve.",e.currentTarget));
+$("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
+/* ---- reklámok ---- */
+let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények"},LEN={intro:5,app:12,web:12,spanyol:60};
 function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
-  $("go").disabled=!PICK.length;$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelöld ki lent, melyik reklámok menjenek egymás után.";}
+  $("go").disabled=!PICK.length;$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
-$("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;msg("Küldés…");await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
+$("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
 upd();
+const SKN={one:"Reklám átugorva.",all:"Reklámok leállítva.",scene:"Továbbléptél a következő képernyőre."};
+document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
+document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;b.disabled=true;
+  await save({show:k,list:null},(k==="musor"?"Műsor-intró":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Alap reklámblokk")+": indítva.");b.disabled=false;}));
+/* ---- ütemezés ---- */
+const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
+  $("slist").innerHTML=L.length?L.map(it=>'<li class="'+(it.at<n?"past":"")+'"><b>'+fmtAt(it.at)+'</b><span>'+(it.list||[]).map(k=>NAMES[k]||k).join(" → ")+(it.at<n?" (lejárt)":"")+'</span><button type="button" class="ghost" data-del="'+it.id+'">Törlés</button></li>').join(""):'<li class="none">Nincs ütemezett reklám.</li>';
+  $("slist").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.del;save({show:null,list:null,sched:(CUR.sched||[]).filter(x=>x.id!==id)},"Ütemezés törölve.");}));}
+(function(){const d=new Date(Date.now()+15*60000);d.setSeconds(0,0);const p=n=>String(n).padStart(2,"0");$("sat").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());})();
+$("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Date(v).getTime():NaN;
+  if(!PICK.length){msg("Előbb jelöld ki fent, melyik reklámok menjenek.","bad");return;}
+  if(!(at>Date.now())){msg("Jövőbeli időpontot adj meg.","bad");return;}
+  const it={id:Math.random().toString(36).slice(2,10),at,list:PICK.slice()};
+  const keep=(CUR.sched||[]).filter(x=>x.at>Date.now()-86400000);
+  $("sbtn").disabled=true;await save({show:null,list:null,sched:keep.concat(it)},"Ütemezve: "+fmtAt(at)+".");$("sbtn").disabled=false;});
 /* ---- „Mindjárt kezdünk” + visszaszámláló ---- */
 const HO=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
 const p2=n=>String(n).padStart(2,"0");
@@ -256,54 +434,19 @@ function setPick(ms){const d=new Date(ms);$("cy").value=d.getFullYear();$("cm").
   const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);setPick(d.getTime());
   ["cy","cm"].forEach(id=>$(id).addEventListener("change",()=>{days();prev();}));["cdd","ch","cmi"].forEach(id=>$(id).addEventListener("change",prev));
   setInterval(prev,30000);})();
+let SOONAT=null;
 function soonUI(){const o=CUR.soon||{},on=!!o.on;
-  $("son").textContent=on?"Képernyő kikapcsolása":"Képernyő bekapcsolása";$("son").classList.toggle("on",on);
+  $("son").textContent=on?"Kikapcsolás":"Bekapcsolás";$("son").classList.toggle("on",on);
   $("sstate").innerHTML="Most: <b>"+(on?"bekapcsolva":"kikapcsolva")+"</b>"+(o.at?", visszaszámlálás eddig: <b>"+fmtFull(o.at)+"</b>"+(o.at<Date.now()?" (lejárt)":""):", visszaszámláló nélkül");
-  $("cdel").disabled=!o.at;if(o.at)setPick(o.at);}
-async function soonSave(patch,ok,btn){OUT="st2";btn.disabled=true;msg("Küldés…");
-  await save({show:null,list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},patch)},ok);btn.disabled=false;soonUI();OUT="st";}
-$("son").addEventListener("click",()=>{const on=!(CUR.soon&&CUR.soon.on);soonSave({on},on?"A „Mindjárt kezdünk” képernyő bekapcsolva.":"A „Mindjárt kezdünk” képernyő kikapcsolva.",$("son"));});
-$("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){OUT="st2";msg("Jövőbeli időpontot válassz.","bad");OUT="st";return;}
+  $("cdel").disabled=!o.at;if(o.at&&o.at!==SOONAT)setPick(o.at);SOONAT=o.at||null;}
+const soonSave=(patch,ok,btn)=>put({soon:Object.assign({on:false,at:null},CUR.soon||{},patch)},ok,btn);
+$("son").addEventListener("click",()=>{const on=!(CUR.soon&&CUR.soon.on);soonSave({on},on?"„Mindjárt kezdünk” bekapcsolva.":"„Mindjárt kezdünk” kikapcsolva.",$("son"));});
+$("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){msg("Jövőbeli időpontot válassz.","bad");return;}
   soonSave({at},"Visszaszámláló beállítva: "+fmtFull(at)+"."+(CUR.soon&&CUR.soon.on?"":" A képernyőt még be kell kapcsolnod, hogy látsszon."),$("cset"));});
-$("ign").addEventListener("click",async()=>{OUT="st2";$("ign").disabled=true;msg("Küldés…");
-  await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;soonUI();OUT="st";});
+$("ign").addEventListener("click",async()=>{$("ign").disabled=true;
+  await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
-/* ---- feliratok és bejelentés ---- */
-async function put(out,patch,ok){OUT=out;msg("Küldés…");await save(Object.assign({show:null,list:null},patch),ok);OUT="st";txUI();}
-$("sset").addEventListener("click",()=>put("st5",{snd:{bed:$("sbed").checked,fx:$("sfx").checked,kom:$("skom").checked}},"Hangok elmentve: háttérzene "+($("sbed").checked?"be":"ki")+", effektek "+($("sfx").checked?"be":"ki")+", kommentátor "+($("skom").checked?"be":"ki")+"."));
-function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("skom").checked=sn.kom!==false;$("hlin").value=CUR.hl||"";$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
-  const b=CUR.brk;$("bkin").value=b&&b.x||"";}
-$("hlset").addEventListener("click",()=>{const v=$("hlin").value.trim();if(!v){OUT="st3";msg("Írj be egy főcímet.","bad");OUT="st";return;}put("st3",{hl:v},"Főcím kiírva.");});
-$("hldel").addEventListener("click",()=>put("st3",{hl:null},"A főcím újra automatikus."));
-$("tkset").addEventListener("click",()=>{const L=$("tkin").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,20);if(!L.length){OUT="st3";msg("Írj be legalább egy hírt.","bad");OUT="st";return;}put("st3",{tk:L},"Hírfolyam frissítve ("+L.length+" hír).");});
-$("tkdel").addEventListener("click",()=>put("st3",{tk:null},"Az alapértelmezett hírek mennek."));
-$("bkset").addEventListener("click",()=>{const v=$("bkin").value.trim();if(!v){OUT="st3";msg("Írd be a rendkívüli csík szövegét.","bad");OUT="st";return;}put("st3",{brk:{x:v,t:Date.now(),ms:+$("bkms").value}},"Rendkívüli csík kint.");});
-$("bkdel").addEventListener("click",()=>put("st3",{brk:null},"Rendkívüli csík levéve."));
-$("anwset").addEventListener("click",()=>{const v=$("anw").value.trim();if(!v){OUT="st4";msg("Írd be a győztes nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".");});
-$("anrset").addEventListener("click",()=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(!a||!b){OUT="st4";msg("Írd be mindkét jelölt nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".");});
-$("andel").addEventListener("click",()=>put("st4",{ann:null},"Bejelentés levéve."));
-/* ---- képernyő kitűzése (élő adás) ---- */
-function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));}
-document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>{put("st6",{pin:b.dataset.pin},"Kitűzve: "+b.textContent+".").then(pinUI);}));
-$("pinoff").addEventListener("click",()=>put("st6",{pin:null},"Megy a körforgás.").then(pinUI));
-$("alloff").addEventListener("click",()=>put("st3",{hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve."));
-/* ---- ütemezés ---- */
-const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
-  $("slist").innerHTML=L.length?L.map(it=>'<li class="'+(it.at<n?"past":"")+'"><b>'+fmtAt(it.at)+'</b><span>'+(it.list||[]).map(k=>NAMES[k]||k).join(" → ")+(it.at<n?" (lejárt)":"")+'</span><button type="button" class="ghost" data-del="'+it.id+'">Törlés</button></li>').join(""):'<li class="none">Nincs ütemezett reklám.</li>';
-  $("slist").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.del;save({show:null,list:null,sched:(CUR.sched||[]).filter(x=>x.id!==id)},"Ütemezés törölve.").then(sched);}));}
-(function(){const d=new Date(Date.now()+15*60000);d.setSeconds(0,0);const p=n=>String(n).padStart(2,"0");$("sat").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());})();
-$("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Date(v).getTime():NaN;
-  if(!PICK.length){msg("Előbb jelöld ki fent, melyik reklámok menjenek.","bad");return;}
-  if(!(at>Date.now())){msg("Jövőbeli időpontot adj meg.","bad");return;}
-  const it={id:Math.random().toString(36).slice(2,10),at,list:PICK.slice()};
-  const keep=(CUR.sched||[]).filter(x=>x.at>Date.now()-86400000);
-  $("sbtn").disabled=true;await save({show:null,list:null,sched:keep.concat(it)},"Ütemezve: "+fmtAt(at)+".");$("sbtn").disabled=false;sched();});
-const SKN={one:"Reklám átugorva.",all:"Reklámblokk leállítva.",scene:"Továbbléptél a következő képernyőre."};
-document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
-  await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
-document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;if(k==="musor")OUT="st2";b.disabled=true;msg("Küldés…");
-  await save({show:k,list:null},(k==="musor"?"Műsor-intró":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;OUT="st";}));
+/* ---- belépés ---- */
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
   if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
@@ -311,6 +454,8 @@ $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").
 $("lo").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch(_){}location.reload();});
 (async()=>{let t=null;try{t=localStorage.getItem(KEY);}catch(_){}if(!t)return;
   const ok=await check(t);if(ok){TOK=t;enter(ok);}else if(ok===false){try{localStorage.removeItem(KEY);}catch(_){}$("lerr").textContent="A mentett kulcs lejárt vagy érvénytelen. Add meg újra.";}})();
+/* előnézethez: ?demo=1 a belépés nélküli elrendezést mutatja (semmit nem ment) */
+if(new URLSearchParams(location.search).get("demo")==="1"){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="előnézet";ui();}
 })();
 </script>
 </body>
