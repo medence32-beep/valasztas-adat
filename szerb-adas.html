@@ -506,7 +506,7 @@ const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%ACT.length+ACT.length)%ACT.l
 /* ---- hang: háttérzene (hézagmentes hurok), effektek; a reklámok saját hangja a videóból jön ----
    OBS-ben magától szól; sima böngészőben az első kattintás vagy billentyű engedi el a hangot. */
 const SND={bed:true,fx:true};let AC=null,MASTER=null,BEDG=null,BEDB=null,BEDS=null;const FXB={};
-const FXU={wipe:"assets/hang/fx-wipe.m4a",breaking:"assets/hang/fx-breaking.m4a",announce:"assets/hang/fx-announce.m4a",update:"assets/hang/fx-update.m4a"};
+const FXU={wipe:"assets/hang/fx-wipe.m4a",breaking:"assets/hang/fx-breaking.m4a",announce:"assets/hang/fx-announce.m4a",update:"assets/hang/fx-update.m4a?v=2"};
 const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)));
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
