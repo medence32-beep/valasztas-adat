@@ -313,9 +313,6 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 @keyframes fl{0%{box-shadow:inset 0 0 0 999px rgba(255,236,170,.75)}100%{box-shadow:inset 0 0 0 999px rgba(255,236,170,0)}}
 path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{filter:none}}
 /* reklámszünet: teljes képernyős videó a grafika fölött */
-/* telefonon/böngészőben a hang csak érintés után indulhat: ilyenkor jelenik meg ez a gomb (OBS-ben soha) */
-#tap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:10px;padding:14px 22px;border:0;border-radius:999px;background:#D2232A;color:#fff;font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
-#tap.on{display:flex}
 #adl{position:absolute;inset:0;z-index:10;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
 #adl video{width:100%;height:100%;display:block;object-fit:cover;background:#071733}
@@ -367,7 +364,6 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
 </head>
 <body>
-<button id="tap" type="button">🔊 Koppints a hangért</button>
 
 <div id="stage">
   <div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -580,7 +576,7 @@ const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%ACT.length+ACT.length)%ACT.l
 const SND={bed:true,fx:true,kom:true};let AC=null,MASTER=null,BEDG=null,BEDB=null,BEDS=null;const FXB={};
 const FXU={wipe:"assets/hang/fx-wipe.m4a?v=3",breaking:"assets/hang/fx-breaking.m4a?v=3",announce:"assets/hang/fx-announce.m4a?v=3",update:"assets/hang/fx-update.m4a?v=3"};
 const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)));
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
+function ac(){if(Q.get("nohang"))return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
     Object.entries(FXU).forEach(([k,u])=>loadBuf(u).then(x=>FXB[k]=x).catch(()=>{}));
     loadBuf("assets/hang/hatter2.m4a?v=3").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
@@ -600,12 +596,9 @@ async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK){setTimeout(komNe
     KOMDUCK=true;bedSync();s_.onended=()=>{KOMDUCK=false;bedSync();KOMP=false;setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
   catch(_){KOMP=false;KOMDUCK=false;bedSync();setTimeout(komNext,500);}}
 /* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
-function tapCheck(){const a=AC;const need=!a||a.state!=="running";document.getElementById("tap").classList.toggle("on",need&&fix==null);}
-setTimeout(()=>{ac();setTimeout(tapCheck,600);},1500);setInterval(tapCheck,3000);
-document.getElementById("tap").addEventListener("click",()=>{ac();bedSync();unmuteAd();setTimeout(()=>{tapCheck();komNext();},300);});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();tapCheck();}).catch(tapCheck);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();}).catch(()=>{});});
 window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
-function unmuteAd(){const v=$("adv");if(BREAK&&v.muted){v.muted=false;}}
+function unmuteAd(){const v=$("adv");if(BREAK&&v.muted&&!Q.get("nohang")){v.muted=false;}}
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
 window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
 function go(i,force){if(BREAK||PIN)return;if(ACT[i]===cur&&!force&&!UPD)return;fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
@@ -639,7 +632,7 @@ function adSync(){if(!BREAK||!BRK)return;const v=$("adv"),p=adPos();if(!p){adEnd
   if(window._adCur!==p.j+":"+k){window._adCur=p.j+":"+k;v.src=AD[k];const off=p.off;
     v.addEventListener("loadedmetadata",()=>{if(isFinite(v.duration)&&v.duration>0)LEN[k]=v.duration;const q=adPos();if(q&&q.j===p.j&&q.off>.4)v.currentTime=q.off;},{once:true});}
   else if(v.readyState>=1&&Math.abs(v.currentTime-p.off)>1.5&&p.off<p.d-.3)v.currentTime=p.off;
-  if(v.paused&&!document.hidden){v.muted=false;const pr=v.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==="NotAllowedError"){v.muted=true;v.play().catch(()=>{});}});}}
+  if(v.paused&&!document.hidden){v.muted=!!Q.get("nohang");const pr=v.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==="NotAllowedError"){v.muted=true;v.play().catch(()=>{});}});}}
 setInterval(adSync,500);
 $("adv").addEventListener("ended",adSync);$("adv").addEventListener("error",()=>{if(BRK){const p=adPos();if(p){BRK.t0-=(p.d-p.off)*1000;keepBrk();adSync();}}});
 window._adSkip=()=>{if(!BREAK||!BRK)return;const p=adPos();if(!p)return;BRK.t0-=(p.d-p.off)*1000;keepBrk();adSync();};
@@ -823,7 +816,8 @@ window._jump=n=>{PIN=n||null;if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN)
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;bedSync();}
   HLX=c.hl||null;setHl();CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
-  const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}}
+  const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
+  const pn=c.pin||null;if(pn!==(window._pinK||null)){window._pinK=pn;if(fix==null)setTimeout(()=>window._jump(pn),window._pinK0?0:1500);}window._pinK0=1;}
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */

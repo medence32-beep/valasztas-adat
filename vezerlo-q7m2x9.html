@@ -75,6 +75,12 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:640px){.cdp{grid-template-columns:1fr 1fr}.cdp .wide{grid-column:span 2}}
 .sw2{display:flex;align-items:center;gap:8px;margin:0 14px 0 0;font:600 17px var(--f-b);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
 .sw2 input{width:20px;height:20px;accent-color:var(--gold)}
+.scr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pins{display:flex;flex-wrap:wrap;gap:8px}.pins button{height:42px;font-size:16px}.pins button.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.tgrp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:12px 14px;background:var(--plate);border:1px solid var(--line)}
+.tgrp b{font:700 14px var(--f-b);letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.tgrp button,.tgrp select{height:40px;font-size:15px}.tgrp select{width:auto}
 .pick{display:flex;align-items:center;gap:8px;margin:0 6px 0 auto;font:600 15px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mist);cursor:pointer;white-space:nowrap}
 .pick input{width:20px;height:20px;accent-color:var(--gold)}
 .ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
@@ -111,6 +117,17 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
   </div>
   <h1>Adásvezérlő</h1>
   <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
+  <div class="sec">
+    <h2>Élő kép</h2>
+    <p class="sub">Így néz ki most az adás (hang nélkül). Ugyanaz, amit az OBS mutat.</p>
+    <div class="scr"><iframe id="live" title="Az adás élőben" src="szerb-adas?nohang=1"></iframe></div>
+  </div>
+  <div class="sec">
+    <h2>Képernyők</h2>
+    <p class="sub">Egy képernyő kitűzése: az adás átvált rá, és ott marad, amíg a „Körforgás” gombot meg nem nyomod. Az élő eredményes képernyők csak akkor jelennek meg, ha már van hozzájuk adat.</p>
+    <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button><button type="button" id="pinoff">Körforgás</button></div>
+    <div class="st" id="st6" role="status"></div>
+  </div>
   <div class="sec">
     <h2>Mindjárt kezdünk</h2>
     <p class="sub">Ez a képernyő eltakarja az adást, amíg ki nem kapcsolod (a reklámok ilyenkor is elindíthatók). Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
@@ -191,6 +208,20 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
     <ul class="slist" id="slist"></ul>
   </div>
   <p class="links">Az adás: <a href="szerb-adas" target="_blank" rel="noopener">voksmero.hu/szerb-adas</a></p>
+  <div class="sec">
+    <h2>Próbaüzem</h2>
+    <p class="sub">Gyorsított választási est kitalált számokkal, csak itt, a vezérlőben. Az éles adáshoz nem nyúl: az itteni gombok csak ezt a próbaképet irányítják.</p>
+    <div class="scr"><iframe id="tf" title="Az adás próbaüzemben" allow="autoplay"></iframe></div>
+    <div class="tgrp"><b>Tempó</b>
+      <select id="tx" aria-label="Gyorsítás"><option value="1">Normál (kb. 2 perc)</option><option value="2" selected>Gyors (kb. 1 perc)</option><option value="4">Nagyon gyors</option></select>
+      <select id="td" aria-label="Képernyőváltás"><option value="5">Váltás 5 mp-enként</option><option value="8" selected>Váltás 8 mp-enként</option><option value="15">Váltás 15 mp-enként (éles)</option></select>
+      <button type="button" id="tgo">Indítás / újraindítás</button><button type="button" class="ghost" id="tsnd">Hang bekapcsolása</button></div>
+    <div class="tgrp"><b>Ugrás</b><button type="button" class="ghost" data-tj="intro">Nyitókép</button><button type="button" class="ghost" data-tj="cd">Visszaszámláló</button><button type="button" class="ghost" data-tj="tet">Idősor</button><button type="button" class="ghost" data-tj="jel">Jelöltek</button><button type="button" class="ghost" data-tj="r22">2022-es eredmény</button><button type="button" class="ghost" data-tj="num">Számokban</button><button type="button" class="ghost" data-tj="fig">Erre figyelünk</button><button type="button" class="ghost" data-tj="men">Menetrend</button><button type="button" class="ghost" data-tj="res">Eredmény</button><button type="button" class="ghost" data-tj="duel">Párharc</button><button type="button" class="ghost" data-tj="map">Térkép</button><button type="button" class="ghost" data-tj="vaj">Vajdaság</button><button type="button" class="ghost" data-tj="var">Városok</button><button type="button" class="ghost" data-tj="turn">Részvétel</button><button type="button" class="ghost" id="tauto">Körforgás</button></div>
+    <div class="tgrp"><b>Feliratok</b><button type="button" class="ghost" id="tb1">Rendkívüli csík</button><button type="button" class="ghost" id="tb2">Saját főcím</button>
+      <button type="button" class="ghost" id="tb3">Győztes</button><button type="button" class="ghost" id="tb4">Második forduló</button><button type="button" class="ghost" id="tb5">Minden levétele</button></div>
+    <div class="tgrp"><b>Reklám</b><button type="button" class="ghost" data-tad="musor">Műsor-intró</button><button type="button" class="ghost" data-tad="blokk">Reklámblokk</button><button type="button" class="ghost" data-tad="spanyol">Spanyol reklám</button><button type="button" class="ghost" id="tsk">Átugrás</button><button type="button" class="ghost" id="tstp">Leállítás</button></div>
+    <p class="st" id="tst" role="status"></p>
+  </div>
 </div>
 <script>
 (function(){"use strict";
@@ -207,7 +238,7 @@ let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 let OUT="st";function msg(t,c){const e=$(OUT);e.textContent=t;e.className="st"+(c?" "+c:"");}
-async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();txUI();}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();txUI();pinUI();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
@@ -267,6 +298,26 @@ $("bkdel").addEventListener("click",()=>put("st3",{brk:null},"Rendkívüli csík
 $("anwset").addEventListener("click",()=>{const v=$("anw").value.trim();if(!v){OUT="st4";msg("Írd be a győztes nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".");});
 $("anrset").addEventListener("click",()=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(!a||!b){OUT="st4";msg("Írd be mindkét jelölt nevét.","bad");OUT="st";return;}put("st4",{ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".");});
 $("andel").addEventListener("click",()=>put("st4",{ann:null},"Bejelentés levéve."));
+/* ---- képernyő kitűzése (élő adás) ---- */
+function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));}
+document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>{put("st6",{pin:b.dataset.pin},"Kitűzve: "+b.textContent+".").then(pinUI);}));
+$("pinoff").addEventListener("click",()=>put("st6",{pin:null},"Megy a körforgás.").then(pinUI));
+/* ---- próbaüzem (csak a vezérlőben) ---- */
+(function(){const F=$("tf"),W=()=>F.contentWindow,T=t=>$("tst").textContent=t;let S={};
+  function start(){const q=new URLSearchParams({sim:"1",x:$("tx").value,d:$("td").value,v:String(Date.now())});F.src="szerb-adas?"+q;S={};T("Elindult a gyorsított est.");}
+  $("tgo").addEventListener("click",start);
+  $("tsnd").addEventListener("click",()=>{let r="";try{r=W()._audio();}catch(e){}T(r==="running"?"Szól a próbakép hangja.":"Előbb indítsd el a próbaüzemet.");});
+  document.querySelectorAll("[data-tj]").forEach(b=>b.addEventListener("click",()=>{let ok=false;try{ok=W()._jump(b.dataset.tj);}catch(e){T("Előbb indítsd el a próbaüzemet.");return;}T(ok?"Kitűzve: "+b.textContent+".":b.textContent+": ehhez még nincs adat, amint lesz, átvált rá.");}));
+  $("tauto").addEventListener("click",()=>{try{W()._jump(null);}catch(e){}T("Megy a körforgás.");});
+  const st=(p,m)=>{S=Object.assign({},S,p);try{W()._st(S);T(m);}catch(e){T("Előbb indítsd el a próbaüzemet.");}};
+  $("tb1").addEventListener("click",()=>st({brk:{x:"Megérkezett az első becslés",t:Date.now(),ms:20000}},"Rendkívüli csík 20 másodpercre."));
+  $("tb2").addEventListener("click",()=>st({hl:"CeSID-becslés: második forduló jöhet"},"Saját főcím kint."));
+  $("tb3").addEventListener("click",()=>st({ann:{k:"win",a:"Radomir Saičić",t:Date.now()}},"Győztes-bejelentés kint."));
+  $("tb4").addEventListener("click",()=>st({ann:{k:"r2",a:"Radomir Saičić",b:"Bogoljub Karić",t:Date.now()}},"Második forduló kint."));
+  $("tb5").addEventListener("click",()=>{S={};st({hl:null,brk:null,ann:null},"Minden levéve.");});
+  document.querySelectorAll("[data-tad]").forEach(b=>b.addEventListener("click",()=>{try{W().reklam(b.dataset.tad);T(b.textContent+" indult a próbaképen.");}catch(e){T("Előbb indítsd el a próbaüzemet.");}}));
+  $("tsk").addEventListener("click",()=>{try{W()._adSkip();}catch(e){}});$("tstp").addEventListener("click",()=>{try{W()._adStop();}catch(e){}});
+})();
 /* ---- ütemezés ---- */
 const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
