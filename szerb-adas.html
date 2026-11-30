@@ -312,10 +312,18 @@ function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
-function next(){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),350);}
+function next(){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(nextIdx()),350);}
+/* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
+let ADS=true,CT=null,CET="";
+const isAd=sc=>!!sc.dataset.ad;
+function nextIdx(){let k=cur;for(let n=0;n<S.length;n++){k=(k+1)%S.length;if(ADS||!isAd(S[k]))return k;}return (cur+1)%S.length;}
+function go(k){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),350);clearInterval(window._rot);window._rot=setInterval(next,DUR);}
+function ctl(){fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas",{headers:Object.assign({Accept:"application/vnd.github.raw+json"},CET?{"If-None-Match":CET}:{}),cache:"no-store"})
+  .then(r=>{if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(!c)return;ADS=c.ads!==false;
+    if(CT===null){CT=c.t||0;return;}if((c.t||0)!==CT){CT=c.t||0;if(c.show){const k=S.findIndex(x=>x.dataset.s===c.show);if(k>=0)go(k);}}}).catch(()=>{});}
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.tr i").forEach(e=>e.style.animation="none");show(+fix);if(Q.get("w"))setTimeout(()=>{$("wipe").style.animationPlayState="paused";$("wipe").classList.add("go");$("wipe").style.animationDelay="-"+(+Q.get("w"))+"s";},300);}
-else{show(0);setInterval(next,DUR);}
+else{show(0);window._rot=setInterval(next,DUR);ctl();setInterval(ctl,10000);}
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
 if(Q.get("brk"))breaking(Q.get("brk"),1e9);
 })();

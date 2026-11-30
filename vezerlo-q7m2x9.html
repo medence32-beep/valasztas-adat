@@ -31,6 +31,22 @@ button:disabled{opacity:.6;cursor:default}
 .empty b{display:block;font:700 22px var(--f-b);color:var(--ink);margin-bottom:6px}
 .links{margin-top:22px;font-size:15px;color:var(--dim)}
 .links a{color:var(--mist)}
+.sec{margin-top:40px}
+.sec h2{font:700 24px var(--f-b);margin-bottom:6px}
+.sec .sub{color:var(--dim);font-size:15px;margin-bottom:18px}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ad{background:var(--plate);border:1px solid var(--line)}
+.pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
+.pv iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.ad .in{padding:16px 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ad b{display:block;font:700 18px var(--f-b)}
+.ad small{display:block;color:var(--dim);font-size:14px}
+.sw{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 18px;background:var(--plate);border:1px solid var(--line)}
+.sw input{width:22px;height:22px;accent-color:var(--gold)}
+.sw label{margin:0;font:600 17px var(--f-b);letter-spacing:0;text-transform:none;color:var(--ink)}
+.st{margin-top:14px;min-height:22px;font-size:15px;color:var(--mist)}
+.st.ok{color:#7EE2A8}.st.bad{color:#FF8A8E}
+@media(max-width:720px){.ads{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -53,7 +69,18 @@ button:disabled{opacity:.6;cursor:default}
   </div>
   <h1>Adásvezérlő</h1>
   <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
-  <div class="empty" id="panel"><b>Még nincs vezérlő</b>A gombok a következő lépésben kerülnek ide.</div>
+  <div class="sec">
+    <h2>Ajánlók</h2>
+    <p class="sub">A Voksmérő saját reklámjai. A „Mutasd most” gombbal az adás 10 másodpercen belül átvált az ajánlóra, utána folytatja a körforgást.</p>
+    <div class="ads">
+      <div class="ad"><div class="pv"><iframe data-src="szerb-adas?s=5" title="Alkalmazás-ajánló előnézete" tabindex="-1"></iframe></div>
+        <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Telefonos alkalmazás</small></div><button type="button" data-show="adapp">Mutasd most</button></div></div>
+      <div class="ad"><div class="pv"><iframe data-src="szerb-adas?s=9" title="Weboldal-ajánló előnézete" tabindex="-1"></iframe></div>
+        <div class="in"><div><b>A világ választásai magyarul</b><small>voksmero.hu</small></div><button type="button" data-show="adweb">Mutasd most</button></div></div>
+    </div>
+    <div class="sw"><input type="checkbox" id="ads" checked><label for="ads">Az ajánlók menjenek a körforgásban is (két-három percenként)</label></div>
+    <div class="st" id="st" role="status"></div>
+  </div>
   <p class="links">Az adás: <a href="szerb-adas" target="_blank" rel="noopener">voksmero.hu/szerb-adas</a></p>
 </div>
 <script>
@@ -62,7 +89,29 @@ const $=id=>document.getElementById(id),OWN="medence32-beep",KEY="vm-gh";
 let TOK=null;
 async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
   if(!r.ok)return false;const j=await r.json();return j&&j.login&&j.login.toLowerCase()===OWN?j.login:false;}catch(e){return null;}}
-function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="Belépve: "+login;}
+function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="Belépve: "+login;
+  document.querySelectorAll(".pv iframe").forEach(f=>{f.src=f.dataset.src;});fit();load();}
+/* előnézetek méretezése */
+function fit(){document.querySelectorAll(".pv").forEach(p=>{const f=p.querySelector("iframe");f.style.transform="scale("+(p.clientWidth/1920)+")";});}
+addEventListener("resize",fit);
+/* ---- állapot: az „adas” ág adas.json fájlja; az adás ezt figyeli ---- */
+const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas";
+const hdr=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+let SHA=null,CUR={t:0,ads:true,show:null};
+const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function msg(t,c){const e=$("st");e.textContent=t;e.className="st"+(c?" "+c:"");}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);$("ads").checked=CUR.ads!==false;msg("");}
+  catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
+async function save(patch,ok){const nw=Object.assign({},CUR,patch,{t:Date.now()});
+  for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
+    if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;msg(ok+" Az adás 10 másodpercen belül követi.","ok");return;}
+    if(r.status===409||r.status===422){await load();continue;}
+    msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return;}
+  msg("Nem sikerült menteni, próbáld újra.","bad");}
+document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
+  await save({show:b.dataset.show},b.closest(".ad").querySelector("b").textContent+": indítva.");b.disabled=false;}));
+$("ads").addEventListener("change",e=>save({show:null,ads:e.target.checked},e.target.checked?"Az ajánlók újra mennek a körforgásban.":"Az ajánlók kikerültek a körforgásból."));
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
   if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
