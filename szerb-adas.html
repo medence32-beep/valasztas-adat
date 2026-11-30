@@ -586,12 +586,27 @@ const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>
 function ac(){if(Q.get("nohang"))return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
     Object.entries(FXU).forEach(([k,u])=>loadBuf(u).then(x=>FXB[k]=x).catch(()=>{}));
-    loadBuf("assets/hang/hatter2.m4a?v=3").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
+    bedTick();setInterval(bedTick,1000);}catch(_){AC=null;}}
   if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC;}
 function fx(k,vol){if(!SND.fx||BREAK)return;const a=ac();if(!a||!FXB[k]||a.state!=="running")return;const s_=a.createBufferSource(),g=a.createGain();
   s_.buffer=FXB[k];g.gain.value=vol==null?1:vol;s_.connect(g);g.connect(MASTER);s_.start();}
-function bedSync(){const a=ac();if(!a||!BEDB)return;
-  if(!BEDS){BEDS=a.createBufferSource();BEDS.buffer=BEDB;BEDS.loop=true;BEDS.connect(BEDG);BEDS.start(0,(Date.now()/1000)%BEDB.duration);}
+/* háttérzene-műsor: több zene felváltva, a falióra szerint (minden néző ugyanazt hallja, újratöltés után is onnan folytatja) */
+const BEDL=[{u:"assets/hang/hatter2.m4a?v=3",d:57.6,n:3},{u:"assets/hang/hatter-hirszoba.m4a?v=1",d:68.571,n:2},{u:"assets/hang/hatter-esti.m4a?v=1",d:73.846,n:2},
+  {u:"assets/hang/hatter-lendulet.m4a?v=1",d:65.085,n:2},{u:"assets/hang/hatter-groove.m4a?v=1",d:83.478,n:2}];
+const BEDC=BEDL.reduce((a,b)=>a+b.d*b.n,0),BEDBUF={},BEDLD={};let BEDCUR=null;
+function bedPos(){let p=(Date.now()/1000)%BEDC;for(let i=0;i<BEDL.length;i++){const L=BEDL[i].d*BEDL[i].n;if(p<L)return{i,o:p,rem:L-p};p-=L;}return{i:0,o:0,rem:BEDL[0].d};}
+function bedLoad(i){if(BEDBUF[i]||BEDLD[i])return;BEDLD[i]=1;loadBuf(BEDL[i].u).then(x=>{BEDBUF[i]=x;BEDLD[i]=0;bedTick();}).catch(()=>{BEDLD[i]=0;});}
+function bedStart(i,o,fade){const a=AC,b=BEDBUF[i];if(!a||!b)return;const s_=a.createBufferSource(),g=a.createGain();s_.buffer=b;s_.loop=true;s_.connect(g);g.connect(BEDG);
+  const off=o%b.duration;g.gain.setValueAtTime(fade?0:1,a.currentTime);if(fade)g.gain.linearRampToValueAtTime(1,a.currentTime+fade);s_.start(0,off);
+  const old=BEDCUR;BEDCUR={i,s:s_,g,t0:a.currentTime,off};
+  if(old){const f=fade||.3;old.g.gain.cancelScheduledValues(a.currentTime);old.g.gain.setValueAtTime(old.g.gain.value,a.currentTime);old.g.gain.linearRampToValueAtTime(0,a.currentTime+f);try{old.s.stop(a.currentTime+f+.1);}catch(_){}}}
+function bedTick(){const a=AC;if(!a)return;const P=bedPos(),nx=(P.i+1)%BEDL.length;bedLoad(P.i);if(P.rem<40)bedLoad(nx);
+  Object.keys(BEDBUF).forEach(k=>{k=+k;if(k!==P.i&&k!==nx&&!(BEDCUR&&BEDCUR.i===k))delete BEDBUF[k];});   // telefonon se foglaljon sok memóriát
+  if(a.state!=="running"||!BEDBUF[P.i])return;
+  if(!BEDCUR||BEDCUR.i!==P.i){bedStart(P.i,P.o,BEDCUR?3:1.2);return;}
+  const b=BEDBUF[P.i],exp=P.o%b.duration,got=(BEDCUR.off+a.currentTime-BEDCUR.t0)%b.duration,dr=Math.abs(exp-got);
+  if(Math.min(dr,b.duration-dr)>1.5)bedStart(P.i,P.o,.6);}      // a lap a háttérben megállt: visszaigazítjuk az órához
+function bedSync(){const a=ac();if(!a)return;bedTick();
   const want=SND.bed&&!BREAK?(KOMDUCK?.14:.6):0;BEDG.gain.cancelScheduledValues(a.currentTime);BEDG.gain.setTargetAtTime(want,a.currentTime,BREAK?.15:(want>BEDG.gain.value+.01?1.2:.5));}
 /* ---- kommentátor: a gépeden futó kommentátor-program hangfájlt tölt fel, és „hang <commit> <útvonal>” üzenetet küld ----
    Csak friss (90 mp-nél újabb) üzenetet játszunk le; reklám alatt várakozik; közben a háttérzene lehalkul. */
