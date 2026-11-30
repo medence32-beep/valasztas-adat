@@ -506,12 +506,12 @@ const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%ACT.length+ACT.length)%ACT.l
 /* ---- hang: háttérzene (hézagmentes hurok), effektek; a reklámok saját hangja a videóból jön ----
    OBS-ben magától szól; sima böngészőben az első kattintás vagy billentyű engedi el a hangot. */
 const SND={bed:true,fx:true};let AC=null,MASTER=null,BEDG=null,BEDB=null,BEDS=null;const FXB={};
-const FXU={wipe:"assets/hang/fx-wipe.m4a",breaking:"assets/hang/fx-breaking.m4a",announce:"assets/hang/fx-announce.m4a",update:"assets/hang/fx-update.m4a?v=2"};
+const FXU={wipe:"assets/hang/fx-wipe.m4a?v=3",breaking:"assets/hang/fx-breaking.m4a?v=3",announce:"assets/hang/fx-announce.m4a?v=3",update:"assets/hang/fx-update.m4a?v=3"};
 const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)));
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
     Object.entries(FXU).forEach(([k,u])=>loadBuf(u).then(x=>FXB[k]=x).catch(()=>{}));
-    loadBuf("assets/hang/hatter2.m4a").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
+    loadBuf("assets/hang/hatter2.m4a?v=3").then(x=>{BEDB=x;bedSync();}).catch(()=>{});}catch(_){AC=null;}}
   if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC;}
 function fx(k,vol){if(!SND.fx||BREAK)return;const a=ac();if(!a||!FXB[k]||a.state!=="running")return;const s_=a.createBufferSource(),g=a.createGain();
   s_.buffer=FXB[k];g.gain.value=vol==null?1:vol;s_.connect(g);g.connect(MASTER);s_.start();}
@@ -532,7 +532,7 @@ async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),
 function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString());}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false;
-const AD={musor:"assets/adas/musor-intro.mp4",intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4",spanyol:"assets/adas/reklam-spanyol.mp4"};
+const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=3"};
 const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"]};
 /* A reklámblokk a falióra szerint halad: a blokk kezdete (t0) és a videók hossza alapján mindig kiszámoljuk,
    melyik reklámnak hányadik másodpercénél kell tartani. Így akkor is „megy”, ha a lap épp nem látszik
