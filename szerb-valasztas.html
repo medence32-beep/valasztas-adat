@@ -464,7 +464,7 @@ img.fej{background:transparent!important;object-fit:cover}
       <div class="stage" id="stage"><svg id="map" viewBox="0 0 688 1000" role="img" aria-label="Szerbia körzetei"><g class="pr" id="gpr"></g><g class="pv" id="gpv"></g><g id="gx"></g><g class="hl" id="ghl"></g></svg>
         <div class="mload" id="mload">Térkép betöltése…</div><div class="mtip" id="mtip"></div></div>
     </div>
-    <div class="card det" id="det"><h3>Kiválasztva</h3><div class="dn">Szerbia</div><p id="dtx">Kattints egy körzetre. A választás estéjén a körzetek a vezető jelölt színét kapják – minél nagyobb a fölény, annál erősebbet. A Vajdaság határát sárga vonal jelöli.</p><div id="dch"></div><div class="mlg" id="mlg"></div></div>
+    <div class="card det" id="det"><h3>Kiválasztva</h3><div class="dn">Szerbia</div><p id="dtx">Kattints egy körzetre. A választás estéjén a körzetek a vezető jelölt színét kapják – minél nagyobb a fölény, annál erősebbet.</p><div id="dch"></div><div class="mlg" id="mlg"></div></div>
   </div>
   <p class="rn" id="msrc">Forrás: Köztársasági Választási Bizottság (RIK). Térkép: Szerbia közigazgatási körzetei.</p>
 </div></section>
@@ -707,9 +707,6 @@ const okr=n=>{const D=E.raw,r=D.okrp&&D.okrp[n];if(r&&r.length)return r.slice().
 const shade=(c,p)=>{const o=p==null?1:Math.max(.42,Math.min(1,.42+(p-22)/36*.58));return [c,o];};
 function drawMap(){const vb=MAPD.vb||[0,0,688,1000];$("map").setAttribute("viewBox",vb.join(" "));
   $("gpr").innerHTML=Object.keys(MAPD.d).map(n=>'<path data-p="'+esc(n)+'" d="'+MAPD.d[n]+'"/>').join("");
-  /* a Vajdaság külső határa: a hét körzet körvonala, maszkkal csak a tartományon kívüli fele látszik (a belső határok eltűnnek) */
-  const vd=VOJ.map(n=>MAPD.d[n]).filter(Boolean);
-  $("gpv").innerHTML='<defs><mask id="vjm" maskUnits="userSpaceOnUse" x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'"><rect x="'+vb[0]+'" y="'+vb[1]+'" width="'+vb[2]+'" height="'+vb[3]+'" fill="#fff"/>'+vd.map(d=>'<path d="'+d+'" fill="#000" stroke="#000" stroke-width=".6"/>').join("")+'</mask></defs><g mask="url(#vjm)">'+vd.map(d=>'<path class="vojb" d="'+d+'"/>').join("")+'</g>';
   $("mload").style.display="none";if(window.MapAnim)MapAnim.intro($("gpr").querySelectorAll("path"),{svg:$("map")});paintMap();}
 function paintMap(){if(!MAPD)return;const D=E.raw;
   $("gpr").querySelectorAll("path").forEach(p=>{const n=p.dataset.p;let c=null,o=1;
