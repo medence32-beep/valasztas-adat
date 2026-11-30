@@ -133,7 +133,7 @@ select:focus{outline:2px solid var(--gold);outline-offset:2px}
   <div class="sec">
     <h2>Hangok</h2>
     <p class="sub">A reklámok és az intró saját hanggal szólnak. Itt a háttérzenét (halk, folyamatos hírzene a képernyők alatt) és az effekteket (váltás, rendkívüli csík, bejelentés) kapcsolhatod.</p>
-    <div class="row"><label class="sw2"><input type="checkbox" id="sbed" checked> Háttérzene</label><label class="sw2"><input type="checkbox" id="sfx" checked> Effektek</label><button type="button" id="sset">Mentés</button></div>
+    <div class="row"><label class="sw2"><input type="checkbox" id="sbed" checked> Háttérzene</label><label class="sw2"><input type="checkbox" id="sfx" checked> Effektek</label><label class="sw2"><input type="checkbox" id="skom" checked> Kommentátor</label><button type="button" id="sset">Mentés</button></div>
     <div class="st" id="st5" role="status"></div>
   </div>
   <div class="sec">
@@ -255,8 +255,8 @@ $("ign").addEventListener("click",async()=>{OUT="st2";$("ign").disabled=true;msg
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
 /* ---- feliratok és bejelentés ---- */
 async function put(out,patch,ok){OUT=out;msg("Küldés…");await save(Object.assign({show:null,list:null},patch),ok);OUT="st";txUI();}
-$("sset").addEventListener("click",()=>put("st5",{snd:{bed:$("sbed").checked,fx:$("sfx").checked}},"Hangok elmentve: háttérzene "+($("sbed").checked?"be":"ki")+", effektek "+($("sfx").checked?"be":"ki")+"."));
-function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("hlin").value=CUR.hl||"";$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
+$("sset").addEventListener("click",()=>put("st5",{snd:{bed:$("sbed").checked,fx:$("sfx").checked,kom:$("skom").checked}},"Hangok elmentve: háttérzene "+($("sbed").checked?"be":"ki")+", effektek "+($("sfx").checked?"be":"ki")+", kommentátor "+($("skom").checked?"be":"ki")+"."));
+function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("skom").checked=sn.kom!==false;$("hlin").value=CUR.hl||"";$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
   const b=CUR.brk;$("bkin").value=b&&b.x||"";}
 $("hlset").addEventListener("click",()=>{const v=$("hlin").value.trim();if(!v){OUT="st3";msg("Írj be egy főcímet.","bad");OUT="st";return;}put("st3",{hl:v},"Főcím kiírva.");});
 $("hldel").addEventListener("click",()=>put("st3",{hl:null},"A főcím újra automatikus."));
