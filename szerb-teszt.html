@@ -30,12 +30,14 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 <div class="w">
   <h1>Adás próbaüzem</h1>
   <p class="note">Gyorsított választási est kitalált számokkal: előbb óránként jön a részvétel, aztán a feldolgozottság 0-ról 100%-ra fut, közben bekerülnek a körforgásba az eredmény-képernyők, és a térkép körzetenként kiszíneződik. Az éles adáshoz és a vezérlőhöz nem nyúl.</p>
-  <div class="scr"><iframe id="f" title="Az adás próbaüzemben"></iframe></div>
+  <div class="scr"><iframe id="f" title="Az adás próbaüzemben" allow="autoplay"></iframe></div>
   <div class="bar">
     <div class="grp"><b>Tempó</b>
       <select id="x" aria-label="Gyorsítás"><option value="1">Normál (kb. 2 perc)</option><option value="2" selected>Gyors (kb. 1 perc)</option><option value="4">Nagyon gyors</option></select>
       <select id="d" aria-label="Képernyőváltás"><option value="5">Váltás 5 mp-enként</option><option value="8" selected>Váltás 8 mp-enként</option><option value="15">Váltás 15 mp-enként (éles)</option></select>
       <button type="button" id="go">Újraindítás</button></div>
+    <div class="grp"><b>Hang</b>
+      <button type="button" id="snd">Hang bekapcsolása</button><button type="button" class="g" id="bed">Háttérzene ki</button><button type="button" class="g" id="sfx">Effektek ki</button></div>
     <div class="grp"><b>Ugrás</b>
       <button type="button" class="g" data-s="res">Eredmény</button><button type="button" class="g" data-s="duel">Párharc</button><button type="button" class="g" data-s="map">Térkép</button><button type="button" class="g" data-s="turn">Részvétel</button><button type="button" class="g" id="auto">Körforgás</button></div>
   </div>
@@ -66,6 +68,11 @@ $("b4").addEventListener("click",()=>st({ann:{k:"r2",a:"Radomir Saičić",b:"Bog
 $("b5").addEventListener("click",()=>{S={};st({hl:null,brk:null,ann:null},"Minden levéve.");});
 document.querySelectorAll("[data-ad]").forEach(b=>b.addEventListener("click",()=>{try{W().reklam(b.dataset.ad);$("st").textContent=b.textContent+" indult.";}catch(e){}}));
 $("sk").addEventListener("click",()=>{try{W()._adSkip();}catch(e){}});$("stp").addEventListener("click",()=>{try{W()._adStop();}catch(e){}});
+let BED=true,SFX=true;
+$("snd").addEventListener("click",()=>{let r="";try{r=W()._audio();}catch(e){}$("st").textContent=r==="running"?"Szól a hang (háttérzene, effektek, reklámok).":"A hangot a böngésző még nem engedte, kattints újra.";});
+$("bed").addEventListener("click",()=>{BED=!BED;$("bed").textContent=BED?"Háttérzene ki":"Háttérzene be";st({snd:{bed:BED,fx:SFX}},BED?"Háttérzene be.":"Háttérzene ki.");});
+$("sfx").addEventListener("click",()=>{SFX=!SFX;$("sfx").textContent=SFX?"Effektek ki":"Effektek be";st({snd:{bed:BED,fx:SFX}},SFX?"Effektek be.":"Effektek ki.");});
+F.addEventListener("load",()=>{try{W()._audio();}catch(e){}});
 start();
 })();
 </script>
