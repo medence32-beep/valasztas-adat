@@ -73,7 +73,7 @@ button:disabled{opacity:.6;cursor:default}
   <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
   <div class="sec">
     <h2>Reklámok</h2>
-    <p class="sub">A gomb megnyomása után az adás legfeljebb 10 másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
+    <p class="sub">A gomb megnyomása után az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
     <button type="button" class="big" data-show="blokk">Teljes reklámblokk indítása<small>intro + alkalmazás + weboldal, kb. 29 mp</small></button>
     <div class="ads">
       <div class="ad"><div class="pv"><video src="assets/adas/reklam-intro.mp4" controls muted preload="metadata"></video></div>
@@ -106,7 +106,9 @@ async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
-    if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;msg(ok+" Az adás 10 másodpercen belül követi.","ok");return;}
+    if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;
+      try{await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:j.commit.sha});msg(ok+" Az adás pár másodpercen belül követi.","ok");}
+      catch(_){msg("Elmentve, de az adást nem sikerült értesíteni. Próbáld újra.","bad");}return;}
     if(r.status===409||r.status===422){await load();continue;}
     msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return;}
   msg("Nem sikerült menteni, próbáld újra.","bad");}
