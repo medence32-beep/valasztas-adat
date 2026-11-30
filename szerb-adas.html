@@ -147,7 +147,7 @@ h1 em{font-style:normal;color:var(--gold)}
     <div class="grid" style="grid-template-columns:repeat(2,1fr)">
       <div class="card"><h3>Lesz második forduló?</h3><p>Ha senki nem éri el az 50%-ot, legkésőbb január elején újra szavaznak. Az első becslésekből már este kiderülhet.</p></div>
       <div class="card"><h3>Részvétel</h3><p>2022-ben 58,63% volt. A magas részvétel a mostani hangulatban sokat számíthat.</p></div>
-      <div class="card"><h3>Belgrád és Újvidék</h3><p>A nagyvárosokban erős volt a tiltakozó mozgalom. Itt dőlhet el, mekkora a diákok jelöltjének előnye.</p></div>
+      <div class="card"><h3>Belgrád és Újvidék</h3><p>A nagyvárosokban volt a legerősebb a tiltakozó mozgalom. Itt dől el a legtöbb szavazat sorsa.</p></div>
       <div class="card"><h3>Vajdaság és a magyarok</h3><p>A vajdasági magyar közösség szavazatai is ott lesznek a számokban. Mutatjuk, merre billen Vajdaság.</p></div>
     </div>
   </section>
@@ -216,7 +216,7 @@ function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));[...$("dots").
   const s=S[i];s.querySelectorAll(".tr i").forEach(e=>{e.style.width="0";setTimeout(()=>e.style.width=e.dataset.w+"%",350);});
   if(s.dataset.s==="men")tl();cur=i;t0=performance.now();}
 const fix=Q.get("s");
-if(fix!=null)show(+fix);else{show(0);setInterval(()=>show((cur+1)%S.length),DUR);
+if(fix!=null){S.forEach(x=>x.style.transition="none");show(+fix);}else{show(0);setInterval(()=>show((cur+1)%S.length),DUR);
   (function pr(){$("prog").style.width=Math.min(100,(performance.now()-t0)/DUR*100)+"%";requestAnimationFrame(pr);})();}
 /* ---- BREAKING csík: window.breaking("szöveg") vagy ?brk=szöveg ---- */
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
