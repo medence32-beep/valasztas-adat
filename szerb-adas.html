@@ -148,28 +148,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .low .tkw div{position:absolute;white-space:nowrap;top:50%;font:500 27px var(--f-b);color:#E6ECF5;will-change:transform}
 .low .tkw span{display:inline-block;padding-right:34px;margin-right:34px;border-right:2px solid rgba(255,255,255,.22)}
 
-/* ajánlók (saját reklám): app és weboldal */
-.ad{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:90px;align-items:center}
-.ad .k{font:700 30px var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.ad h1{font:900 118px/.86 var(--f-d)}
-.ad .lead{font:500 34px/1.4 var(--f-b);color:var(--mist);margin-top:26px;max-width:900px}
-.ad ul{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;max-width:900px}
-.ad li{font:700 32px/1.2 var(--f-c);padding-left:34px;position:relative}
-.ad li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;background:var(--gold)}
-.ad .cta{display:inline-flex;align-items:stretch;margin-top:44px;height:78px}
-.ad .cta span{display:flex;align-items:center;background:var(--gold);color:#1A1200;padding:0 26px;font:800 30px var(--f-c);letter-spacing:1px;text-transform:uppercase}
-.ad .cta b{display:flex;align-items:center;background:var(--paper);color:var(--navy);padding:0 30px;font:800 44px var(--f-b);letter-spacing:-.5px}
-.phone{width:320px;height:660px;border-radius:48px;background:#05070C;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2A3242 inset;position:relative;transform:rotate(-4deg)}
-.phone::before{content:"";position:absolute;left:50%;top:22px;width:90px;height:26px;margin-left:-45px;border-radius:14px;background:#05070C;z-index:2}
-.phone .scr{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#0B1630;position:relative}
-.phone iframe,.browser iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;background:#0B1630}
-.phone iframe{width:390px;height:836px;transform:scale(.759)}
-.browser{width:880px;background:#E7EBF1;border-radius:10px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
-.browser .bar{height:48px;display:flex;align-items:center;gap:10px;padding:0 18px}
-.browser .bar i{width:13px;height:13px;border-radius:50%;background:#C9D0DB}
-.browser .bar span{margin-left:16px;flex:1;height:30px;border-radius:15px;background:#fff;display:flex;align-items:center;padding:0 16px;font:600 18px var(--f-b);color:#4A5D7E}
-.browser .vp{height:520px;position:relative;overflow:hidden}
-.browser iframe{width:1440px;height:860px;transform:scale(.6111)}
+/* reklámszünet: teljes képernyős videó a grafika fölött */
+#adl{position:absolute;inset:0;z-index:9;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#adl.on{opacity:1;visibility:visible;transition:opacity .35s}
+#adl video{width:100%;height:100%;display:block;object-fit:cover;background:#071733}
 /* rendkívüli csík */
 #brk{position:absolute;left:80px;right:80px;bottom:236px;height:0;overflow:hidden;background:var(--red);z-index:7;transition:height .4s;display:flex;align-items:center;gap:26px;padding:0 26px}
 #brk.on{height:84px}
@@ -231,13 +213,6 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="foot">Forrás: Köztársasági Választási Bizottság. Részvétel: 58,63%.</div>
   </section>
 
-  <section class="scene" data-s="adapp" data-ad="1"><div class="ad"><div>
-    <div class="k">Telefonos alkalmazás</div>
-    <h1>A Voksmérő a zsebedben</h1>
-    <p class="lead">Élő eredmények, térképek és a választási szimulátor egy koppintásra, teljes képernyőn.</p>
-    <ul><li>Ingyenes</li><li>Mindig friss adatok</li><li>Nincs reklám</li><li>Nincs regisztráció</li></ul>
-    <div class="cta"><span>Letöltés</span><b>voksmero.hu</b></div>
-  </div><div class="phone"><div class="scr"><iframe data-src="https://voksmero.hu/?adas=1" title="" tabindex="-1" loading="eager"></iframe></div></div></div></section>
 
   <section class="scene" data-s="num">
     <div class="hd"><h1>Szerbia számokban</h1></div>
@@ -264,13 +239,6 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="plate sched"><div class="line" id="line"></div></div>
   </section>
 
-  <section class="scene" data-s="adweb" data-ad="1"><div class="ad"><div>
-    <div class="k">voksmero.hu</div>
-    <h1>A világ választásai<br>magyarul</h1>
-    <p class="lead">Minden választás egy helyen: élő eredmények, térképek, kutatások és naptár.</p>
-    <ul><li>Élő eredmények</li><li>Választási térképek</li><li>Szimulátor</li><li>Tippjáték</li></ul>
-    <div class="cta"><span>Nézd meg</span><b>voksmero.hu</b></div>
-  </div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>voksmero.hu</span></div><div class="vp"><iframe data-src="https://voksmero.hu/?adas=1" title="" tabindex="-1" loading="eager"></iframe></div></div></div></section>
 
   <div id="brk"><b>RENDKÍVÜLI</b><span id="brkt"></span></div>
   <div class="low">
@@ -278,6 +246,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
     <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div></div>
   </div>
+  <div id="adl"><video id="adv" muted playsinline preload="auto"></video></div>
   <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div></div>
 </div>
 <script>
@@ -304,7 +273,7 @@ const JEL=[
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.32,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.97,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.38,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.25,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
 const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
 const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos közli 20 óra után","Eredmények, térkép és részvétel: voksmero.hu"];
-const HL={adapp:"Töltsd le a Voksmérő alkalmazást a voksmero.hu-ról",adweb:"Választási eredmények a nagyvilágból, magyarul: voksmero.hu",intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:"Nyolc politikus jelentette be indulását",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók"};
+const HL={intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:"Nyolc politikus jelentette be indulását",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók"};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
 $("lineup").innerHTML=JEL.map((j,i)=>'<div class="cc in" style="--c:'+j.c+';animation-delay:'+(i*.05)+'s"><div class="pic">'+(j.k?'<img src="assets/rs/'+j.k+'" alt="">':ini(j.n))+'</div><div class="tx"><b>'+j.n+'</b><small>'+j.s+'</small></div><span class="st'+(j.ok?" ok":"")+'">'+(j.ok?"Hivatalos jelölt":"Bejelentette")+'</span></div>').join("");
 const mx=R22[0][2];
@@ -329,25 +298,28 @@ tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="transl
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
 function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
-  const ad=!!S[i].dataset.ad;$("tlv").textContent=ad?"AJÁNLÓ":"ÉLŐ";$("tlv").style.background=ad?"#0C4076":"";
-  S[i].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src;});
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
-function next(){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(nextIdx()),350);}
+function next(){if(BREAK)return;const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show((cur+1)%S.length),350);}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
-let ADS=true,CT=null,CET="";
-const isAd=sc=>!!sc.dataset.ad;
-function nextIdx(){let k=cur;for(let n=0;n<S.length;n++){k=(k+1)%S.length;if(ADS||!isAd(S[k]))return k;}return (cur+1)%S.length;}
-function go(k){const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),350);clearInterval(window._rot);window._rot=setInterval(next,DUR);}
+let CT=null,CET="",BREAK=false;
+const AD={intro:"assets/adas/reklam-intro.mp4",app:"assets/adas/reklam-app.mp4",web:"assets/adas/reklam-web.mp4"};
+const SEQ={intro:["intro"],app:["app"],web:["web"],blokk:["intro","app","web"]};
+function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInterval(window._rot);const v=$("adv"),L=$("adl");let i=0;
+  const end=()=>{L.classList.remove("on");BREAK=false;v.removeAttribute("src");v.load();window._rot=setInterval(next,DUR);};
+  const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>setTimeout(play,100));};
+  v.onended=play;v.onerror=()=>play();L.classList.add("on");play();}
 function ctl(){fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas",{headers:Object.assign({Accept:"application/vnd.github.raw+json"},CET?{"If-None-Match":CET}:{}),cache:"no-store"})
-  .then(r=>{if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(!c)return;ADS=c.ads!==false;
-    if(CT===null){CT=c.t||0;return;}if((c.t||0)!==CT){CT=c.t||0;if(c.show){const k=S.findIndex(x=>x.dataset.s===c.show);if(k>=0)go(k);}}}).catch(()=>{});}
+  .then(r=>{if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(!c)return;
+    if(CT===null){CT=c.t||0;return;}if((c.t||0)!==CT){CT=c.t||0;if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}}).catch(()=>{});}
+window.reklam=k=>adBreak(SEQ[k]);
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.tr i").forEach(e=>e.style.animation="none");show(+fix);if(Q.get("w"))setTimeout(()=>{$("wipe").style.animationPlayState="paused";$("wipe").classList.add("go");$("wipe").style.animationDelay="-"+(+Q.get("w"))+"s";},300);}
 else{show(0);window._rot=setInterval(next,DUR);ctl();setInterval(ctl,10000);}
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
 if(Q.get("brk"))breaking(Q.get("brk"),1e9);
+if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
 })();
 </script>
 </body>
