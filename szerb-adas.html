@@ -594,6 +594,7 @@ async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK){setTimeout(komNe
   try{const buf=await loadBuf(it.url);const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
     KOMDUCK=true;bedSync();s_.onended=()=>{KOMDUCK=false;bedSync();KOMP=false;setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
   catch(_){KOMP=false;KOMDUCK=false;bedSync();setTimeout(komNext,500);}}
+window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
 function unmuteAd(){const v=$("adv");if(BREAK&&v.muted){v.muted=false;}}
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
 window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
