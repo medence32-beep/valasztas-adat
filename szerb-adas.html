@@ -313,6 +313,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 @keyframes fl{0%{box-shadow:inset 0 0 0 999px rgba(255,236,170,.75)}100%{box-shadow:inset 0 0 0 999px rgba(255,236,170,0)}}
 path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{filter:none}}
 /* reklámszünet: teljes képernyős videó a grafika fölött */
+/* telefonon/böngészőben a hang csak érintés után indulhat: ilyenkor jelenik meg ez a gomb (OBS-ben soha) */
+#tap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:10px;padding:14px 22px;border:0;border-radius:999px;background:#D2232A;color:#fff;font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+#tap.on{display:flex}
 #adl{position:absolute;inset:0;z-index:10;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
 #adl video{width:100%;height:100%;display:block;object-fit:cover;background:#071733}
@@ -364,6 +367,8 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
 </head>
 <body>
+<button id="tap" type="button">🔊 Koppints a hangért</button>
+
 <div id="stage">
   <div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="bug" aria-label="Voksmérő"><div class="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div><span class="on">Élő</span></div>
@@ -594,6 +599,11 @@ async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK){setTimeout(komNe
   try{const buf=await loadBuf(it.url);const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
     KOMDUCK=true;bedSync();s_.onended=()=>{KOMDUCK=false;bedSync();KOMP=false;setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
   catch(_){KOMP=false;KOMDUCK=false;bedSync();setTimeout(komNext,500);}}
+/* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
+function tapCheck(){const a=AC;const need=!a||a.state!=="running";document.getElementById("tap").classList.toggle("on",need&&fix==null);}
+setTimeout(()=>{ac();setTimeout(tapCheck,600);},1500);setInterval(tapCheck,3000);
+document.getElementById("tap").addEventListener("click",()=>{ac();bedSync();unmuteAd();setTimeout(tapCheck,300);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();tapCheck();}).catch(tapCheck);});
 window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
 function unmuteAd(){const v=$("adv");if(BREAK&&v.muted){v.muted=false;}}
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
