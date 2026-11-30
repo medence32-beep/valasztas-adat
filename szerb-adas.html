@@ -36,7 +36,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .scene{position:absolute;left:84px;right:70px;top:160px;bottom:170px;visibility:hidden}
 .scene.on{visibility:visible}
 .k{font:600 30px var(--f-c);color:var(--mist);margin-bottom:6px}
-h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1300px}
+h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1700px}
 .cd{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:60px;height:100%;align-items:center}
 .bigflag{width:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.2);transform:perspective(1400px) rotateY(-14deg) rotateX(3deg)}
 .digits{display:flex;align-items:flex-end;gap:10px;margin-top:40px}
@@ -60,11 +60,11 @@ h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1300px}
 .st{font:600 22px var(--f-c);color:var(--dim);border:1px solid var(--hair);padding:6px 12px;border-radius:5px;white-space:nowrap}
 .st.ok{color:#fff;background:var(--blue);border-color:var(--blue)}
 .note{margin-top:26px;font:500 24px var(--f-b);color:var(--dim)}
-.bars{margin-top:46px;display:flex;flex-direction:column;gap:22px}
-.bar{display:grid;grid-template-columns:440px 1fr;align-items:center;gap:30px}
-.bar .nm b{display:block;font:800 40px/1 var(--f-d)}
+.bars{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:520px 1fr;align-items:center;gap:30px}
+.bar .nm b{display:block;font:800 38px/1 var(--f-d);white-space:nowrap}
 .bar .nm small{display:block;font:500 22px var(--f-b);color:var(--dim);margin-top:4px}
-.tr{height:62px;position:relative}
+.tr{height:56px;position:relative}
 .tr i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);border-radius:4px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
 .scene:not(.on) .tr i{animation:none}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -139,7 +139,7 @@ h1{font:900 118px/.9 var(--f-d);letter-spacing:.2px;max-width:1300px}
 
   <section class="scene" data-s="r22">
     <div class="k">Így szavazott Szerbia legutóbb</div>
-    <h1>2022: Vučić az első fordulóban nyert</h1>
+    <h1>2022-ben Vučić simán nyert</h1>
     <div class="bars" id="b22"></div>
     <div class="src">Forrás: RIK, 2022. április 3. Részvétel: 58,63%.</div>
   </section>
