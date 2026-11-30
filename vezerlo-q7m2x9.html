@@ -57,6 +57,15 @@ button:disabled{opacity:.6;cursor:default}
 .skips .ghost small{display:block;font:500 13px var(--f-b);opacity:.8}
 @media(max-width:640px){.skips{grid-template-columns:1fr}}
 .multi .ghost small{display:block;font:500 14px var(--f-b);opacity:.8}
+.soonrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.soonrow button.on{background:var(--red);color:#fff}
+.sstate{color:var(--mist);font-size:15px}.sstate b{color:var(--ink)}
+.cdp{display:grid;grid-template-columns:110px 1.6fr 90px 90px 90px;gap:10px;margin-top:22px;max-width:640px}
+.cdp label{margin-bottom:6px}
+select{width:100%;height:50px;padding:0 12px;background:var(--plate);border:1px solid var(--line);color:var(--ink);font:600 18px var(--f-b);cursor:pointer}
+select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.cprev{margin-top:12px;color:var(--mist);font-size:15px;min-height:22px}.cprev b{color:var(--ink)}
+@media(max-width:640px){.cdp{grid-template-columns:1fr 1fr}.cdp .wide{grid-column:span 2}}
 .pick{display:flex;align-items:center;gap:8px;margin:0 6px 0 auto;font:600 15px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mist);cursor:pointer;white-space:nowrap}
 .pick input{width:20px;height:20px;accent-color:var(--gold)}
 .ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
@@ -93,6 +102,21 @@ button:disabled{opacity:.6;cursor:default}
   </div>
   <h1>Adásvezérlő</h1>
   <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
+  <div class="sec">
+    <h2>Mindjárt kezdünk</h2>
+    <p class="sub">Ez a képernyő eltakarja az adást, amíg ki nem kapcsolod (a reklámok ilyenkor is elindíthatók). Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
+    <div class="soonrow"><button type="button" id="son">Képernyő bekapcsolása</button><span class="sstate" id="sstate">Most: kikapcsolva</span></div>
+    <div class="cdp" role="group" aria-label="A visszaszámláló időpontja">
+      <div><label for="cy">Év</label><select id="cy"></select></div>
+      <div class="wide"><label for="cm">Hónap</label><select id="cm"></select></div>
+      <div><label for="cdd">Nap</label><select id="cdd"></select></div>
+      <div><label for="ch">Óra</label><select id="ch"></select></div>
+      <div><label for="cmi">Perc</label><select id="cmi"></select></div>
+    </div>
+    <p class="cprev" id="cprev"></p>
+    <div class="row"><button type="button" id="cset">Visszaszámláló beállítása</button><button type="button" class="ghost" id="cdel">Visszaszámláló törlése</button></div>
+    <div class="st" id="st2" role="status"></div>
+  </div>
   <div class="sec">
     <h2>Reklámok</h2>
     <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek, majd indítsd el őket egyszerre. Az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
@@ -139,8 +163,8 @@ const hdr=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json"
 let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function msg(t,c){const e=$("st");e.textContent=t;e.className="st"+(c?" "+c:"");}
-async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();}
+let OUT="st";function msg(t,c){const e=$(OUT);e.textContent=t;e.className="st"+(c?" "+c:"");}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);msg("");sched();soonUI();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
@@ -156,6 +180,34 @@ function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.c
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
 $("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;msg("Küldés…");await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
 upd();
+/* ---- „Mindjárt kezdünk” + visszaszámláló ---- */
+const HO=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+const p2=n=>String(n).padStart(2,"0");
+function opts(el,list,val){el.innerHTML=list.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("");if(val!=null)el.value=String(val);}
+function days(){const y=+$("cy").value,m=+$("cm").value,n=new Date(y,m+1,0).getDate(),cur=Math.min(+$("cdd").value||1,n);
+  opts($("cdd"),Array.from({length:n},(_,i)=>[i+1,(i+1)+"."]),cur);}
+function pickAt(){return new Date(+$("cy").value,+$("cm").value,+$("cdd").value,+$("ch").value,+$("cmi").value,0,0).getTime();}
+const fmtFull=ms=>{const d=new Date(ms);return d.getFullYear()+". "+HO[d.getMonth()]+" "+d.getDate()+"., "+p2(d.getHours())+":"+p2(d.getMinutes());};
+function left(ms){const t=ms-Date.now();if(t<=0)return "már elmúlt";const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);
+  return "még "+(d?d+" nap ":"")+(d||h?h+" óra ":"")+m+" perc";}
+function prev(){$("cprev").innerHTML="Kiválasztva: <b>"+fmtFull(pickAt())+"</b> ("+left(pickAt())+")";}
+function setPick(ms){const d=new Date(ms);$("cy").value=d.getFullYear();$("cm").value=d.getMonth();days();$("cdd").value=d.getDate();$("ch").value=d.getHours();$("cmi").value=d.getMinutes();prev();}
+(function(){const y=new Date().getFullYear();
+  opts($("cy"),[y,y+1,y+2].map(v=>[v,v]));opts($("cm"),HO.map((t,i)=>[i,t]));
+  opts($("ch"),Array.from({length:24},(_,i)=>[i,p2(i)]));opts($("cmi"),Array.from({length:60},(_,i)=>[i,p2(i)]));
+  const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);setPick(d.getTime());
+  ["cy","cm"].forEach(id=>$(id).addEventListener("change",()=>{days();prev();}));["cdd","ch","cmi"].forEach(id=>$(id).addEventListener("change",prev));
+  setInterval(prev,30000);})();
+function soonUI(){const o=CUR.soon||{},on=!!o.on;
+  $("son").textContent=on?"Képernyő kikapcsolása":"Képernyő bekapcsolása";$("son").classList.toggle("on",on);
+  $("sstate").innerHTML="Most: <b>"+(on?"bekapcsolva":"kikapcsolva")+"</b>"+(o.at?", visszaszámlálás eddig: <b>"+fmtFull(o.at)+"</b>"+(o.at<Date.now()?" (lejárt)":""):", visszaszámláló nélkül");
+  $("cdel").disabled=!o.at;if(o.at)setPick(o.at);}
+async function soonSave(patch,ok,btn){OUT="st2";btn.disabled=true;msg("Küldés…");
+  await save({show:null,list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},patch)},ok);btn.disabled=false;soonUI();OUT="st";}
+$("son").addEventListener("click",()=>{const on=!(CUR.soon&&CUR.soon.on);soonSave({on},on?"A „Mindjárt kezdünk” képernyő bekapcsolva.":"A „Mindjárt kezdünk” képernyő kikapcsolva.",$("son"));});
+$("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){OUT="st2";msg("Jövőbeli időpontot válassz.","bad");OUT="st";return;}
+  soonSave({at},"Visszaszámláló beállítva: "+fmtFull(at)+"."+(CUR.soon&&CUR.soon.on?"":" A képernyőt még be kell kapcsolnod, hogy látsszon."),$("cset"));});
+$("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
 /* ---- ütemezés ---- */
 const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();

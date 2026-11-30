@@ -148,7 +148,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .low .tkw span{display:inline-block;padding-right:34px;margin-right:34px;border-right:2px solid rgba(255,255,255,.22)}
 
 /* reklámszünet: teljes képernyős videó a grafika fölött */
-#adl{position:absolute;inset:0;z-index:9;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#adl{position:absolute;inset:0;z-index:10;background:#071733;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #adl.on{opacity:1;visibility:visible;transition:opacity .35s}
 #adl video{width:100%;height:100%;display:block;object-fit:cover;background:#071733}
 /* rendkívüli csík */
@@ -158,6 +158,22 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #brk span{font:700 44px var(--f-b)}
 
 /* jelenetváltás: sötétkék lap a voksmérő.-logóval söpör át (csatorna-„stinger”) */
+/* „Mindjárt kezdünk” képernyő: a vezérlőből kapcsolható, az adás minden eleme fölött (csak a reklám van fölötte) */
+#soon{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(130% 100% at 50% 0%,#15396E 0%,#0B2248 42%,#061530 85%);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#soon.on{opacity:1;visibility:visible;transition:opacity .5s}
+#soon .lg{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+#soon .lg svg{width:50px;height:50px}#soon .lg b{font:700 46px/1 var(--f-b);letter-spacing:-.6px}#soon .lg b i{font-style:normal;color:var(--gold)}
+#soon h1{font:900 236px/.86 var(--f-d);letter-spacing:1px}
+#soon p{margin-top:34px;font:500 42px/1.2 var(--f-b);color:var(--mist)}
+#soon .ev{display:inline-flex;align-items:center;gap:18px}#soon .ev img{height:34px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+#sc{margin-top:84px;display:none;flex-direction:column;align-items:center}
+#sc.on{display:flex}
+#sc .k{font:700 30px/1 var(--f-c);letter-spacing:1px;color:var(--mist);margin-bottom:26px}
+#sc .digits{margin-top:0}
+#sc .tile{width:176px;height:176px}#sc .tile b{font-size:140px}#sc .tile small{bottom:-38px;font-size:23px}
+#sc .digits .c{font-size:96px;margin-top:-14px}
+#soon .ft{position:absolute;bottom:84px;left:0;right:0;font:600 28px/1 var(--f-c);letter-spacing:1px;color:var(--dim)}
 #wipe{position:absolute;inset:0;z-index:8;pointer-events:none;background:#0A1E3F;display:grid;place-items:center;clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}
 #wipe::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:70px;background:var(--gold);transform:scaleX(0)}
 #wipe .lg{display:flex;align-items:center;gap:22px;color:#fff;opacity:0}
@@ -244,6 +260,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
     <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div><b class="tkc" id="clk">--:--</b></div>
   </div>
+  <div id="soon" aria-live="polite">
+    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
+    <h1>Mindjárt kezdünk</h1>
+    <p class="ev"><img src="https://flagcdn.com/w80/rs.png" alt="">Választási est: Szerbia elnököt választ</p>
+    <div id="sc"><div class="k">Az adás kezdetéig</div><div class="digits" id="scd"></div></div>
+    <div class="ft">voksmero.hu</div>
+  </div>
   <div id="adl"><video id="adv" muted playsinline preload="auto"></video></div>
   <div id="wipe"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div></div>
 </div>
@@ -309,6 +332,15 @@ function adBreak(list){if(BREAK||!list||!list.length)return;BREAK=true;clearInte
   const play=()=>{if(i>=list.length){end();return;}v.src=AD[list[i++]];v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="AbortError")return;setTimeout(play,100);});};
   v.onended=play;v.onerror=()=>play();L.classList.add("on");play();
   window._adSkip=()=>{if(BREAK)play();};window._adStop=()=>{if(BREAK){i=list.length;v.pause();end();}};}
+/* „Mindjárt kezdünk” + visszaszámláló */
+let SOON=null;
+function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
+function soonTick(){const sc=$("sc");if(!SOON||!SOON.at){sc.classList.remove("on");return;}
+  const t=SOON.at-now().getTime();if(t<=0){sc.classList.remove("on");return;}
+  const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
+  const c=(v,l)=>'<div class="tile"><b>'+v+'</b><small>'+l+'</small></div>',col='<span class="c">:</span>';
+  $("scd").innerHTML=(d?c(d,"nap")+col:"")+c(p2(h),"óra")+col+c(p2(m),"perc")+col+c(p2(x),"másodperc");sc.classList.add("on");}
+setInterval(soonTick,1000);
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */
@@ -318,13 +350,15 @@ function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
       if(!c||!c.t)return;
-      if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];}
+      if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];applySoon(c.soon);}
       if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
       if(c.skip==="one"){window._adSkip&&window._adSkip();return;}
       if(c.skip==="all"){window._adStop&&window._adStop();return;}
       if(c.skip==="scene"){if(!BREAK){clearInterval(window._rot);next();window._rot=setInterval(next,DUR);}return;}
       const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
-  es.onerror=()=>{};}catch(_){}}
+  es.onerror=()=>{};}catch(_){}
+  fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
+    if(c&&c.t&&c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];applySoon(c.soon);}}).catch(()=>{});}
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
 setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
@@ -335,6 +369,7 @@ if(fix!=null){document.querySelectorAll(".in,.tr i").forEach(e=>e.style.animatio
 else{show(0);window._rot=setInterval(next,DUR);ctl();}
 window.breaking=function(t,ms){$("brkt").textContent=t;$("brk").classList.add("on");clearTimeout(window._bt);window._bt=setTimeout(()=>$("brk").classList.remove("on"),ms||20000);};
 if(Q.get("brk"))breaking(Q.get("brk"),1e9);
+if(Q.get("soon"))applySoon({on:true,at:Q.get("cd")?new Date(Q.get("cd")).getTime():null});
 if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
 })();
 </script>
