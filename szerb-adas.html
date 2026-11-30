@@ -191,31 +191,41 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .duel .mid div.r{background:var(--red);color:#fff}
 .duel .mid small{display:block;font:800 22px/1.05 var(--f-c);text-transform:uppercase;opacity:.85}
 .duel .mid b{display:block;font:800 66px/1 var(--f-c);font-variant-numeric:tabular-nums;margin-top:8px}
-.mapw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:8px;padding:8px;background:var(--panel)}
-.mapw .m{min-height:0;display:grid;place-items:center;background:var(--row)}
-.mapw svg{height:600px;width:auto;display:block}
-.mapw path{stroke:#071C44;stroke-width:2.2;stroke-linejoin:round}
-.mapw path.vo{stroke:#F5B83D;stroke-width:4}
-.mapw path.na{fill:#3A4A68}
-.mapw .side{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:0}
-.mapw .lg2{display:flex;flex-direction:column;gap:8px}
-.mapw .call{background:var(--row);border-top:6px solid var(--red)}
-.mapw .call .hd2{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;font:800 36px/1 var(--f-c);text-transform:uppercase}
-.mapw .call .hd2 small{font:700 20px/1 var(--f-c);color:var(--mist)}
-.mapw .call .rw{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:14px;margin:0 18px 8px;background:#fff;color:var(--ink);padding:10px 16px 10px 0}
-.mapw .call .rw i{align-self:stretch;background:var(--c)}
-.mapw .call .rw b{font:800 28px/1 var(--f-c);text-transform:uppercase}
-.mapw .call .rw em{font:800 34px/1 var(--f-c);font-style:normal;color:var(--c);font-variant-numeric:tabular-nums}
-.mapw .call .rw:nth-child(2){background:var(--c);color:#fff}.mapw .call .rw:nth-child(2) em{color:#fff}.mapw .call .rw:nth-child(2) i{background:#fff}
-.mapw .call .rw:last-child{margin-bottom:16px}
+.mapw{flex:1;min-height:0;display:grid;grid-template-columns:470px minmax(0,1fr) 400px;gap:8px;padding:8px;background:var(--panel)}
+.mapw .m{min-height:0;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,rgba(60,110,200,.22),transparent 70%),var(--row);overflow:hidden}
+.mapw svg{height:598px;width:auto;display:block;overflow:visible}
+.mapw path[data-n]{stroke:rgba(255,255,255,.6);stroke-width:1.6;stroke-linejoin:round;fill:#22355C;transition:fill .7s ease}
+.mapw path.na{fill:#22355C}
+.mapw path.vg{fill:none;stroke:#F5B83D;stroke-width:9;stroke-linejoin:round}
+.mapw .sh path{fill:#020A1C;stroke:none}
+.mapw path.hi{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,255,255,.75));animation:hip 1.6s ease-in-out infinite}
+@keyframes hip{50%{stroke-width:9}}
+.mapw text{font:800 28px var(--f-c);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(3,12,32,.55);stroke-width:4px}
+.mapw text.ct{font:700 22px var(--f-c);fill:#E8EEF8;text-anchor:start;text-transform:uppercase;letter-spacing:.5px}
+.mapw circle.ct{fill:#fff;stroke:#071C44;stroke-width:3}
+.on .mapw .lb text{animation:in .4s both}
+/* középen a körbejáró körzet nagyban */
+.mapw .call{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 30px;background:var(--row);border-top:8px solid var(--red);min-width:0}
+.mapw .call .k{font:700 24px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;color:var(--mist)}
+.mapw .call .hd2{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.mapw .call .hd2 b{font:800 76px/.9 var(--f-c);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapw .call .hd2 small{font:700 24px/1 var(--f-c);color:var(--mist);white-space:nowrap}
+.mapw .call .rw{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;height:84px;padding:0 22px;background:rgba(255,255,255,.08);overflow:hidden}
+.mapw .call .rw s{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);opacity:.9;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.mapw .call .rw b,.mapw .call .rw em{position:relative}
+.mapw .call .rw b{font:800 40px/1 var(--f-c);text-transform:uppercase}
+.mapw .call .rw em{font:800 48px/1 var(--f-c);font-style:normal;font-variant-numeric:tabular-nums}
+.mapw .call .rw:nth-of-type(2){height:104px}.mapw .call .rw:nth-of-type(2) b{font-size:48px}.mapw .call .rw:nth-of-type(2) em{font-size:62px}
 .on .mapw .call.sw .hd2,.on .mapw .call.sw .rw{animation:in .45s cubic-bezier(.2,.8,.2,1) both}
 .on .mapw .call.sw .rw:nth-of-type(2){animation-delay:.06s}.on .mapw .call.sw .rw:nth-of-type(3){animation-delay:.12s}.on .mapw .call.sw .rw:nth-of-type(4){animation-delay:.18s}
-.mapw text{font:800 24px var(--f-c);fill:#fff;paint-order:stroke;stroke:rgba(5,18,44,.75);stroke-width:5px;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
-.mapw path.hi{stroke:#fff;stroke-width:6}
-.mapw .lg2 div{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);padding:14px 18px;border-left:12px solid var(--c);font:800 32px/1 var(--f-c);text-transform:uppercase}
-.mapw .lg2 div b{margin-left:auto;font:800 40px/1 var(--f-c)}
-.mapw .lg2 small{display:block;font:600 22px/1.3 var(--f-c);text-transform:uppercase;color:var(--mist);margin-top:6px}
-.mapw .lg2 small i{display:inline-block;width:26px;height:4px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.mapw .side{display:flex;flex-direction:column;gap:8px;min-height:0}
+.mapw .lg2{display:flex;flex-direction:column;gap:8px}
+.mapw .lg2 div{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);padding:16px 18px;border-left:12px solid var(--c);font:800 30px/1 var(--f-c);text-transform:uppercase}
+.mapw .lg2 div b{margin-left:auto;font:800 44px/1 var(--f-c)}
+.mapw .lg2 div small{font:700 18px/1 var(--f-c);color:var(--ink2);margin-left:6px}
+.mapw .nt{margin-top:auto;font:600 21px/1.35 var(--f-c);text-transform:uppercase;color:var(--mist)}
+.mapw .nt i{display:inline-block;width:26px;height:5px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.mapw .nt u{display:inline-block;width:18px;height:18px;background:#22355C;border:1px solid rgba(255,255,255,.6);vertical-align:-3px;margin-right:8px;text-decoration:none}
 .turn{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:8px;padding:8px;background:var(--panel)}
 .turn .ch{position:relative;display:flex;align-items:stretch;justify-content:space-around;gap:20px;padding:60px 40px 70px;background:var(--row)}
 .turn .h{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative}
@@ -262,7 +272,6 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .tbl{min-height:0;overflow:hidden}
 .turn .h i{transition:height 1s cubic-bezier(.2,.8,.2,1)}
 .on .turn .h i{animation:none}
-.mapw path{transition:fill .6s ease}
 .on .mapw path[data-n]{animation:pin .5s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}
 @keyframes pin{from{opacity:0;transform:scale(.85)}}
 .on .duel .cd2.l{animation:sl .7s cubic-bezier(.2,.8,.2,1) both}
@@ -401,7 +410,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 
   <section class="scene" data-s="map" data-need="okr">
     <div class="ph"><span class="tg">Ki vezet hol?</span><span class="t">Körzetek szerint</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
-    <div class="mapw"><div class="m" id="map"></div><div class="side"><div class="lg2" id="mlg"></div><div class="call" id="mcall"></div></div></div>
+    <div class="mapw"><div class="m" id="map"></div><div class="call" id="mcall"></div><div class="side"><div class="lg2" id="mlg"></div><div class="nt" id="mnt"></div></div></div>
   </section>
 
   <section class="scene" data-s="turn" data-need="rvh">
@@ -605,32 +614,43 @@ const OKHU={"Grad Beograd":"Belgrád","Južnobački okrug":"Dél-Bácska","Sever
 function okrRes(n){const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;}
 /* jobb alul körbejár a körzeteken: kiemeli a térképen, és kiírja az első hármat */
 let OKI=-1;
-function mapCall(){const C=$("mcall"),M=$("map");if(!C||!M)return;const names=Object.keys(MAPD&&MAPD.d||{}).filter(n=>okrRes(n));
-
-  if(!names.length){C.innerHTML="";return;}OKI=(OKI+1)%names.length;const n=names[OKI],r=okrRes(n).slice(0,3),col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
-  const svg=M.querySelector("svg");if(svg){let h=svg.querySelector("path.hi");if(!h){h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("class","hi");h.style.fill="none";svg.insertBefore(h,svg.querySelector("g.lb"));}h.setAttribute("d",MAPD.d[n]);}
-  C.classList.remove("sw");void C.offsetWidth;C.classList.add("sw");
-  C.innerHTML='<div class="hd2">'+(OKHU[n]||n)+'<small>'+(OKI+1)+' / '+names.length+'</small></div>'+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+'"><i></i><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+fmt(x[1],2)+'%</em></div>').join("");}
+function mapCall(){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;const names=Object.keys(MAPD.d).filter(n=>okrRes(n));
+  const svg=M.querySelector("svg");let h=svg&&svg.querySelector("path.hi");
+  if(!names.length){C.innerHTML='<div class="k">Körzeti eredmények</div><div class="hd2"><b>Még nincs adat</b></div>';if(h)h.remove();return;}
+  OKI=(OKI+1)%names.length;const n=names[OKI],r=okrRes(n).slice(0,3),col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
+  if(svg){if(!h){h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("class","hi");svg.insertBefore(h,svg.querySelector("g.lb"));}h.setAttribute("d",MAPD.d[n]);}
+  C.classList.remove("sw");void C.offsetWidth;C.classList.add("sw");const mx=r[0][1]||1;
+  C.innerHTML='<div class="k">Körzeti eredmény</div><div class="hd2"><b>'+(OKHU[n]||n)+'</b><small>'+(OKI+1)+' / '+names.length+'</small></div>'+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+';--w:0%"><s></s><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+fmt(x[1],2)+'%</em></div>').join("");
+  setTimeout(()=>C.querySelectorAll(".rw").forEach((e,i)=>e.style.setProperty("--w",(r[i][1]/mx*100).toFixed(1)+"%")),120);}
 setInterval(()=>{if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))mapCall();},3000);
 const VOJ=["Severnobački okrug","Srednjebanatski okrug","Severnobanatski okrug","Južnobanatski okrug","Južnobački okrug","Zapadnobački okrug","Sremski"];
+/* a vezető színe a fölény szerint telítettebb: szoros körzet halványabb, nagy fölény erős szín */
+const shade=(c,p)=>"color-mix(in srgb, "+c+" "+Math.round(Math.max(45,Math.min(100,45+(p-30)*2.2)))+"%, #1B2C52)";
+const CITY=[["Belgrád",20.4573,44.8125,1],["Újvidék",19.8335,45.2671,1],["Szabadka",19.665,46.1005,1],["Niš",21.8958,43.3209,1],["Kragujevac",20.9114,44.0128,-1]];
 function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");const cnt={},M=$("map");
-  const names=Object.keys(MAPD.d);
-  if(fresh||!M.querySelector("svg")){
-    M.innerHTML='<svg viewBox="'+MAPD.vb.join(" ")+'" aria-label="Szerbia körzetei">'+names.map((n,i)=>'<path data-n="'+n+'" class="na" style="animation-delay:'+(.1+i*.025).toFixed(3)+'s" d="'+MAPD.d[n]+'"/>').join("")+
-      names.filter(n=>VOJ.includes(n)).map(n=>'<path class="vo" d="'+MAPD.d[n]+'" style="fill:none"/>').join("")+'</svg>';}
-  M.querySelectorAll("path[data-n]").forEach((p,i)=>{const w=RES.okr[p.dataset.n];if(w)cnt[w]=(cnt[w]||0)+1;const c=w?(col[w]||"#55657F"):"";
-    const apply=()=>{if(w){if(p.style.fill!==c){p.classList.remove("na");p.style.fill=c;if(!fresh)flash(p);}}else{p.classList.add("na");p.style.fill="";}};
-    if(fresh)setTimeout(apply,500+i*35);else apply();});
+  const names=Object.keys(MAPD.d),vo=names.filter(n=>VOJ.includes(n)),rest=names.filter(n=>!VOJ.includes(n));
+  if(fresh||!M.querySelector("svg")){const pr=MAPD.pr,P=(lo,la)=>[(lo-pr[0])*pr[2]*pr[3],(pr[1]-la)*pr[3]];let di=0;
+    const path=n=>'<path data-n="'+n+'" class="na" style="animation-delay:'+(.05+(di++)*.022).toFixed(3)+'s" d="'+MAPD.d[n]+'"/>';
+    /* rétegek: árnyék, a többi körzet, Vajdaság arany külső kerete, Vajdaság körzetei, kiemelés, feliratok */
+    M.innerHTML='<svg viewBox="'+MAPD.vb.join(" ")+'" aria-label="Szerbia körzetei"><defs><filter id="msh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+
+      '<g class="sh" filter="url(#msh)" transform="translate(6 14)">'+names.map(n=>'<path d="'+MAPD.d[n]+'"/>').join("")+'</g>'+
+      rest.map(path).join("")+vo.map(n=>'<path class="vg" d="'+MAPD.d[n]+'"/>').join("")+vo.map(path).join("")+
+      '<g class="lb"></g><g class="cities">'+CITY.map(([t,lo,la,sd])=>{const [x,y]=P(lo,la);return '<circle class="ct" cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="7"/><text class="ct" x="'+(x+(sd>0?14:-14)).toFixed(0)+'" y="'+(y-14).toFixed(0)+'" style="text-anchor:'+(sd>0?"start":"end")+'">'+t+'</text>';}).join("")+'</g></svg>';}
+  M.querySelectorAll("path[data-n]").forEach((p,i)=>{const n=p.dataset.n,w=RES.okr[n],r=okrRes(n);if(w)cnt[w]=(cnt[w]||0)+1;
+    const c=w?shade(col[w]||"#55657F",r?r[0][1]:55):"";
+    const apply=()=>{if(w){if(p.dataset.f!==c){const was=p.dataset.f;p.dataset.f=c;p.classList.remove("na");p.style.fill=c;if(was&&!fresh)flash(p);}}else{p.dataset.f="";p.classList.add("na");p.style.fill="";}};
+    if(fresh)setTimeout(apply,450+i*30);else apply();});
   /* a vezető százaléka minden körzet közepén */
-  const svg=M.querySelector("svg");let tg=svg.querySelector("g.lb");if(!tg){tg=document.createElementNS("http://www.w3.org/2000/svg","g");tg.setAttribute("class","lb");svg.appendChild(tg);}
+  const svg=M.querySelector("svg"),tg=svg.querySelector("g.lb");
   M.querySelectorAll("path[data-n]").forEach(p=>{const n=p.dataset.n,r=okrRes(n);let t=tg.querySelector('text[data-n="'+n+'"]');
-    if(!r||!r.length){if(t)t.remove();return;}
-    if(!t){const b=p.getBBox();t=document.createElementNS("http://www.w3.org/2000/svg","text");t.dataset.n=n;t.setAttribute("x",b.x+b.width/2);t.setAttribute("y",b.y+b.height/2);tg.appendChild(t);}
+    if(!r){if(t)t.remove();return;}
+    if(!t){const b=p.getBBox();t=document.createElementNS("http://www.w3.org/2000/svg","text");t.dataset.n=n;t.setAttribute("x",(b.x+b.width/2).toFixed(0));t.setAttribute("y",(b.y+b.height/2+4).toFixed(0));tg.appendChild(t);}
     t.textContent=Math.round(r[0][1])+"%";});
   if(fresh){OKI=-1;mapCall();}
-  const L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),G=$("mlg"),key=L.map(x=>x[0]).join("|");
-  if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML=L.map(([n,c],i)=>'<div class="in" style="--c:'+(col[n]||"#55657F")+';animation-delay:'+(.4+i*.08)+'s">'+n+'<b data-v="0">0</b></div>').join("")+'<small><i></i>Vajdaság körzetei arany kerettel</small><small>Szürke: még nincs adat</small>';}
-  G.querySelectorAll("div").forEach((d,i)=>{if(L[i])countTo(d.querySelector("b"),L[i][1],0,"",fresh?1400:600);});}
+  const L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),G=$("mlg"),key=L.map(x=>x[0]).join("|"),tot=Object.keys(RES.okr).length;
+  if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML=L.slice(0,4).map(([n,c],i)=>'<div class="in" style="--c:'+(col[n]||"#55657F")+';animation-delay:'+(.4+i*.08)+'s">'+n.split(" ").slice(-1)[0]+'<b data-v="0">0</b></div>').join("");}
+  G.querySelectorAll("div").forEach((d,i)=>{if(L[i])countTo(d.querySelector("b"),L[i][1],0,"",fresh?1400:600);});
+  $("mnt").innerHTML='Vezet ennyi körzetben ('+tot+' / '+names.length+' körzetből van adat)<br><i></i>Vajdaság<br><u></u>Még nincs adat';}
 const R22H={"10:00":9.59,"12:00":20.52,"16:00":41.56,"18:00":50.82};
 function renderTurn(fresh){if(!RES||!RES.rvh)return;const H=RES.rvh,mx=70,C=$("tch");
   if(fresh||C.childElementCount!==H.length){const had=fresh?0:C.childElementCount;
