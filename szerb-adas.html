@@ -16,12 +16,16 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
   background:radial-gradient(130% 100% at 78% 0%,#15396E 0%,#0B2248 38%,#061530 78%)}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.35))}
 
-/* bal felül: témacímke */
-.topic{position:absolute;left:80px;top:56px;height:54px;display:flex;z-index:5}
-.topic .lv{display:flex;align-items:center;gap:12px;background:var(--red);padding:0 20px;font:800 28px/1 var(--f-c);letter-spacing:2px}
-.topic .lv i{width:11px;height:11px;border-radius:50%;background:#fff;animation:pul 1.4s steps(1) infinite}
-@keyframes pul{50%{opacity:0}}
-.topic .tp{display:flex;align-items:center;background:var(--paper);color:var(--navy);padding:0 22px;font:700 28px/1 var(--f-c);letter-spacing:1.5px;text-transform:uppercase}
+/* bal felül: műsorcím – vékony piros függőleges vonal, fölötte kis élő-jelzés, alatta a cím */
+.topic{position:absolute;left:80px;top:46px;display:flex;align-items:stretch;gap:20px;z-index:5;padding:4px 30px 6px 0;
+  background:linear-gradient(90deg,rgba(5,15,34,.55),rgba(5,15,34,0))}
+.topic .bar{width:6px;background:var(--red)}
+.topic .t1{display:flex;align-items:center;gap:14px;font:700 21px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;color:var(--mist)}
+.topic .lv{display:flex;align-items:center;gap:9px;color:#FF5C62}
+.topic .lv i{width:10px;height:10px;border-radius:50%;background:#FF3B42;box-shadow:0 0 0 0 rgba(255,59,66,.6);animation:pul 1.8s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(255,59,66,.6)}70%{box-shadow:0 0 0 10px rgba(255,59,66,0)}100%{box-shadow:0 0 0 0 rgba(255,59,66,0)}}
+.topic .sep{width:1px;height:16px;background:rgba(255,255,255,.25)}
+.topic .t2{font:800 42px/1 var(--f-b);letter-spacing:-.5px;color:#fff;margin-top:8px}
 /* jobb felül: csatornalogó */
 .bug{position:absolute;right:80px;top:56px;height:54px;display:flex;align-items:center;gap:12px;color:#fff;opacity:.88;z-index:5;transition:opacity .6s}
 .bug svg{width:44px;height:44px}
@@ -194,7 +198,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-  <div class="topic"><span class="lv"><i></i>ÉLŐ</span><span class="tp">Elnökválasztás Szerbiában</span></div>
+  <div class="topic"><span class="bar"></span><div><div class="t1"><span class="lv" id="tlv"><i></i>Élő</span><span class="sep" id="tsep"></span><span id="t1">Szerbia</span></div><div class="t2" id="t2">Elnökválasztás 2026</div></div></div>
   <div class="bug" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
 
   <section class="scene" data-s="intro"><div class="intro">
@@ -329,7 +333,7 @@ tset(TK);(function run(){tx-=1.7;if(-tx>=tw)tx=0;$("tk").style.transform="transl
 const S=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=-1;
 function show(i){S.forEach((s,j)=>s.classList.toggle("on",j===i));const id=S[i].dataset.s;cur=i;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
-  const ad=!!S[i].dataset.ad;document.querySelector(".topic .tp").textContent=ad?"A Voksmérő ajánlja":"Elnökválasztás Szerbiában";document.querySelector(".topic .lv").style.display=ad?"none":"";
+  const ad=!!S[i].dataset.ad;$("t1").textContent=ad?"Ajánló":"Szerbia";$("t2").textContent=ad?"A Voksmérő ajánlja":"Elnökválasztás 2026";$("tlv").style.display=$("tsep").style.display=ad?"none":"";
   S[i].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src;});
   if(id==="men")line();if(id==="num")count(S[i]);
   const h=$("hlt"),t=id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":HL[id];
