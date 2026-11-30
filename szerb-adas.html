@@ -319,7 +319,7 @@ const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now()-60000;
 function ctl(){try{const es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse");
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
-      if(!c||!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
+      if(!c||!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
   es.onerror=()=>{};}catch(_){}}
 window.reklam=k=>adBreak(SEQ[k]);
 const fix=Q.get("s");

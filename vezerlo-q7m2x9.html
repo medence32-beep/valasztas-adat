@@ -49,6 +49,15 @@ button:disabled{opacity:.6;cursor:default}
 .st{margin-top:14px;min-height:22px;font-size:15px;color:var(--mist)}
 .st.ok{color:#7EE2A8}.st.bad{color:#FF8A8E}
 @media(max-width:720px){.ads{grid-template-columns:1fr}}
+.multi{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:18px}
+.multi .big{margin:0}
+.multi .ghost{height:auto;padding:14px 20px;text-align:left;font:700 17px var(--f-b)}
+.multi .ghost small{display:block;font:500 14px var(--f-b);opacity:.8}
+.pick{display:flex;align-items:center;gap:8px;margin:0 6px 0 auto;font:600 15px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mist);cursor:pointer;white-space:nowrap}
+.pick input{width:20px;height:20px;accent-color:var(--gold)}
+.ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.ad .num{display:none;position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1A1200;font:800 18px/34px var(--f-b);text-align:center;z-index:2}
+.ad.sel .num{display:block}.ad{position:relative}
 </style>
 </head>
 <body>
@@ -73,17 +82,20 @@ button:disabled{opacity:.6;cursor:default}
   <p class="note">Innen fogod irányítani az élő adást: az ajánlókat, a rendkívüli csíkot és a képernyők sorrendjét.</p>
   <div class="sec">
     <h2>Reklámok</h2>
-    <p class="sub">A gomb megnyomása után az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
-    <button type="button" class="big" data-show="blokk">Teljes reklámblokk indítása<small>intro + alkalmazás + weboldal, kb. 29 mp</small></button>
+    <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek, majd indítsd el őket egyszerre. Az adás pár másodpercen belül átvált a reklámra, a végén pedig magától visszatér a műsorhoz. A reklámok nem mennek a körforgásban, csak ha innen elindítod őket.</p>
+    <div class="multi">
+      <button type="button" class="big" id="go">Kijelölt reklámok indítása<small id="gos">Jelöld ki lent, melyik reklámok menjenek egymás után.</small></button>
+      <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intro + alkalmazás + weboldal</small></button>
+    </div>
     <div class="ads">
-      <div class="ad"><div class="pv"><video src="assets/adas/reklam-intro.mp4" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>Reklám-intro</b><small>5 másodperc</small></div><button type="button" data-show="intro">Indítás</button></div></div>
-      <div class="ad"><div class="pv"><video src="assets/adas/reklam-app.mp4" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Alkalmazás-reklám, 12 másodperc</small></div><button type="button" data-show="app">Indítás</button></div></div>
-      <div class="ad"><div class="pv"><video src="assets/adas/reklam-web.mp4" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>A világ választásai magyarul</b><small>Weboldal-reklám, 12 másodperc</small></div><button type="button" data-show="web">Indítás</button></div></div>
-      <div class="ad"><div class="pv"><video src="assets/adas/reklam-spanyol.mp4" controls muted preload="metadata"></video></div>
-        <div class="in"><div><b>Spanyolország választott</b><small>Az eredmények, 1 perc</small></div><button type="button" data-show="spanyol">Indítás</button></div></div>
+      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4" controls muted preload="metadata"></video></div>
+        <div class="in"><div><b>Reklám-intro</b><small>5 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" data-show="intro">Indítás</button></div></div>
+      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-app.mp4" controls muted preload="metadata"></video></div>
+        <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Alkalmazás-reklám, 12 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="app">Kijelöl</label><button type="button" data-show="app">Indítás</button></div></div>
+      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-web.mp4" controls muted preload="metadata"></video></div>
+        <div class="in"><div><b>A világ választásai magyarul</b><small>Weboldal-reklám, 12 másodperc</small></div><label class="pick"><input type="checkbox" data-pick="web">Kijelöl</label><button type="button" data-show="web">Indítás</button></div></div>
+      <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-spanyol.mp4" controls muted preload="metadata"></video></div>
+        <div class="in"><div><b>Spanyolország választott</b><small>Az eredmények, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="spanyol">Kijelöl</label><button type="button" data-show="spanyol">Indítás</button></div></div>
     </div>
     <div class="st" id="st" role="status"></div>
   </div>
@@ -114,8 +126,14 @@ async function save(patch,ok){const nw=Object.assign({},CUR,patch,{t:Date.now()}
     if(r.status===409||r.status===422){await load();continue;}
     msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return;}
   msg("Nem sikerült menteni, próbáld újra.","bad");}
+let PICK=[];const NAMES={intro:"Reklám-intro",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények"},LEN={intro:5,app:12,web:12,spanyol:60};
+function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
+  $("go").disabled=!PICK.length;$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelöld ki lent, melyik reklámok menjenek egymás után.";}
+document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
+$("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;msg("Küldés…");await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
+upd();
 document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;msg("Küldés…");
-  await save({show:b.dataset.show},(b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;}));
+  await save({show:b.dataset.show,list:null},(b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Reklámblokk")+": indítva.");b.disabled=false;}));
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
   if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
