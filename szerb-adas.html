@@ -922,9 +922,9 @@ function cfgIn(c){
       if(c.skip==="scene"){if(!BREAK)next();return;}
       const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}
 const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now(),BEST=0,SCHED=[];
-/* az elmúlt 12 óra jelzéseit is visszakérjük (since=12h), így újratöltés után is megvan az ütemezés */
+/* csak az utolsó 2 perc jelzéseit kérjük vissza; a teljes állapotot (ütemezést is) induláskor és a tartalék lekérdezéssel magából az adas.json-ból olvassuk */
 let ES=null;setInterval(()=>{if(ES&&ES.readyState===2&&fix==null)ctl();},15000);
-function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=12h");
+function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=2m");
   es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}
     const m=/^rs ([0-9a-f]{40})$/.exec(sha);if(m){loadRes(m[1]);return;}
     const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}komAdd(h[1],h[2],tm);return;}
