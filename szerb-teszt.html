@@ -14,6 +14,7 @@ body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.5 va
 .w{max-width:1280px;margin:0 auto;padding:24px}
 h1{font:800 30px/1.1 var(--f-c);text-transform:uppercase;letter-spacing:.3px}
 .note{color:var(--mist);margin-top:4px;max-width:900px}
+.scr.allo{width:auto;height:min(80vh,1100px);aspect-ratio:9/16;margin-left:auto;margin-right:auto}
 .scr{position:relative;width:100%;aspect-ratio:16/9;margin-top:18px;background:#000;border:1px solid var(--line)}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
@@ -35,6 +36,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
     <div class="grp"><b>Tempó</b>
       <select id="x" aria-label="Gyorsítás"><option value="1">Normál (kb. 2 perc)</option><option value="2" selected>Gyors (kb. 1 perc)</option><option value="4">Nagyon gyors</option></select>
       <select id="d" aria-label="Képernyőváltás"><option value="5">Váltás 5 mp-enként</option><option value="8" selected>Váltás 8 mp-enként</option><option value="15">Váltás 15 mp-enként (éles)</option></select>
+      <select id="fm" aria-label="Formátum"><option value="0">Fekvő (YouTube)</option><option value="1">Álló (TikTok)</option></select>
       <button type="button" id="go">Újraindítás</button></div>
     <div class="grp"><b>Hang</b>
       <button type="button" id="snd">Hang bekapcsolása</button><button type="button" class="g" id="bed">Háttérzene ki</button><button type="button" class="g" id="sfx">Effektek ki</button></div>
@@ -54,9 +56,9 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 (function(){"use strict";
 const $=id=>document.getElementById(id),F=$("f");let S={};
 const W=()=>F.contentWindow;
-function start(s){const q=new URLSearchParams({sim:"1",x:$("x").value,d:$("d").value,v:String(Date.now())});if(s)q.set("s",s);F.src="szerb-adas?"+q.toString();S={};
+function start(s){const q=new URLSearchParams({sim:"1",x:$("x").value,d:$("d").value,v:String(Date.now())});if($("fm").value==="1")q.set("allo","1");F.parentNode.classList.toggle("allo",$("fm").value==="1");if(s)q.set("s",s);F.src="szerb-adas?"+q.toString();S={};
   $("st").textContent=s?"Kimerevítve: "+s+". A számok közben tovább frissülnek.":"Elindult a gyorsított est.";}
-$("go").addEventListener("click",()=>start());
+$("go").addEventListener("click",()=>start());$("fm").addEventListener("change",()=>start());
 let CS=false;$("csak").addEventListener("click",()=>{CS=!CS;$("csak").textContent="Csak eredmények: "+(CS?"be":"ki");st({csak:CS},CS?"A körforgásban csak az eredmény-képernyők mennek.":"Minden képernyő megy a körforgásban.");});
 $("auto").addEventListener("click",()=>{try{W()._jump(null);}catch(e){}$("st").textContent="Megy tovább a körforgás.";});
 document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{let ok=false;try{ok=W()._jump(b.dataset.s);}catch(e){}
