@@ -292,6 +292,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 #ann .vs div{background:#fff;color:var(--ink);padding:22px 30px 24px;border-left:16px solid var(--c)}
 #ann .vs b{display:block;font:800 76px/1 var(--f-c);text-transform:uppercase}
 #ann .vs em{display:block;font:800 60px/1 var(--f-c);font-style:normal;color:var(--c);margin-top:8px}
+/* győztes: a jelölt arcképe jobb oldalt, a színével derengő háttérrel */
+#ann .in2.wp{right:800px}#ann .in2.wp h1{font-size:150px}
+#ann .pr{position:absolute;right:60px;bottom:200px;width:800px;height:840px;display:flex;align-items:flex-end;justify-content:center;font:800 300px/1 var(--f-c);color:rgba(255,255,255,.92)}
+#ann .pr[hidden]{display:none}
+#ann .pr::before{content:"";position:absolute;left:6%;right:6%;bottom:0;height:86%;background:radial-gradient(58% 62% at 50% 62%,color-mix(in srgb,var(--c) 75%,transparent),transparent 72%);filter:blur(6px)}
+#ann .pr img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%);mask-image:linear-gradient(180deg,#000 72%,transparent 96%)}
+#ann.on .pr{animation:sr .8s .15s cubic-bezier(.2,.8,.2,1) both}
 #ann.on .tg,#ann.on h1,#ann.on .bar,#ann.on .vs{animation:in .6s cubic-bezier(.2,.8,.2,1) both}
 #ann.on h1{animation-delay:.1s}#ann.on .vs,#ann.on .bar{animation-delay:.2s}
 
@@ -480,7 +487,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div class="hl"><span class="hlt" id="hlt">Szerbia elnököt választ</span></div>
     <div class="bt"><span class="tkl">Hírek</span><div class="tkw"><div id="tk"></div></div><b class="tkc" id="clk">--:--</b></div>
   </div>
-  <div id="ann" aria-live="polite"><div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="in2" id="annb"></div></div>
+  <div id="ann" aria-live="polite"><div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="in2" id="annb"></div><div class="pr" id="annp" hidden></div></div>
   <div id="soon" aria-live="polite">
     <div class="studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></div>
@@ -884,6 +891,8 @@ function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");re
   let h="";
   if(a.k==="win")h='<span class="tg">Eredmény</span><h1>'+(a.a||"")+'</h1><div class="bar">Szerbia új elnöke'+(pc(a.a)?'<b>'+pc(a.a)+'</b>':'')+'</div>';
   else if(a.k==="r2")h='<span class="tg">Második forduló</span><h1>Második forduló jön</h1><div class="vs"><div style="--c:'+cl(a.a)+'"><b>'+(a.a||"")+'</b>'+(pc(a.a)?'<em>'+pc(a.a)+'</em>':'')+'</div><div style="--c:'+cl(a.b)+'"><b>'+(a.b||"")+'</b>'+(pc(a.b)?'<em>'+pc(a.b)+'</em>':'')+'</div></div><div class="bar">15 napon belül újra szavaznak</div>';
+  $("annb").classList.toggle("wp",a.k==="win");
+  const P=$("annp");if(a.k==="win"){P.style.setProperty("--c",cl(a.a));P.innerHTML=pic(a.a,true);P.hidden=false;}else{P.hidden=true;P.innerHTML="";}
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");if(!a.t||Date.now()-a.t<15000)fx("announce",1);}
 window._st=(c)=>applyState(c);
 window._res=o=>applyRes(o);/* próbaüzemhez: adat közvetlen átadása */
