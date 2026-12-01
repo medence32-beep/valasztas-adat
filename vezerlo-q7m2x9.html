@@ -283,15 +283,15 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
               <div class="in"><div><b>Spanyolország választott</b><small>Eredmények, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="spanyol">Kijelöl</label><button type="button" class="ghost" data-show="spanyol">Indítás</button></div></div>
           </div>
           <h3 style="margin:22px 0 6px">Jelöltbemutatók</h3>
-          <p class="sub">Egyperces bemutató videók a fő jelöltekről. Kijelölhetők a reklámok közé is, az „Összes reklám” gomb viszont nem indítja őket.</p>
-          <div class="adbar"><button type="button" class="ghost" data-show="jeloltek">Mindhárom jelölt egymás után<small>Saičić → Karić → Nestorović, kb. 3 perc</small></button></div>
+          <p class="sub">Narrált bemutató videók a fő jelöltekről. Kijelölhetők a reklámok közé is, az „Összes reklám” gomb viszont nem indítja őket.</p>
+          <div class="adbar"><button type="button" class="ghost" data-show="jeloltek">Mindhárom jelölt egymás után<small>Saičić → Karić → Nestorović, kb. 3,5 perc</small></button></div>
           <div class="ads">
-            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-saicic.mp4?v=1#t=6" controls muted preload="metadata"></video></div>
-              <div class="in"><div><b>Radomir Saičić</b><small>Jelöltbemutató, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="j_saicic">Kijelöl</label><button type="button" class="ghost" data-show="j_saicic">Indítás</button></div></div>
-            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-karic.mp4?v=1#t=6" controls muted preload="metadata"></video></div>
-              <div class="in"><div><b>Bogoljub Karić</b><small>Jelöltbemutató, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="j_karic">Kijelöl</label><button type="button" class="ghost" data-show="j_karic">Indítás</button></div></div>
-            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-nestorovic.mp4?v=1#t=6" controls muted preload="metadata"></video></div>
-              <div class="in"><div><b>Branimir Nestorović</b><small>Jelöltbemutató, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="j_nestorovic">Kijelöl</label><button type="button" class="ghost" data-show="j_nestorovic">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-saicic.mp4?v=2#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Radomir Saičić</b><small>Jelöltbemutató, 1:16</small></div><label class="pick"><input type="checkbox" data-pick="j_saicic">Kijelöl</label><button type="button" class="ghost" data-show="j_saicic">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-karic.mp4?v=2#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Bogoljub Karić</b><small>Jelöltbemutató, 1:16</small></div><label class="pick"><input type="checkbox" data-pick="j_karic">Kijelöl</label><button type="button" class="ghost" data-show="j_karic">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-nestorovic.mp4?v=2#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Branimir Nestorović</b><small>Jelöltbemutató, 1:08</small></div><label class="pick"><input type="checkbox" data-pick="j_nestorovic">Kijelöl</label><button type="button" class="ghost" data-show="j_nestorovic">Indítás</button></div></div>
           </div>
         </div>
         <div class="card">
@@ -458,7 +458,7 @@ $("anrset").addEventListener("click",e=>{const a=$("ana").value.trim(),b=$("anb"
 $("andel").addEventListener("click",e=>put({ann:null},"Bejelentés levéve.",e.currentTarget));
 $("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
 /* ---- reklámok ---- */
-let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:59,j_karic:59,j_nestorovic:59};
+let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_nestorovic:68};
 function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
   $("go").disabled=!PICK.length;if($("selall"))$("selall").textContent=PICK.length&&ALL.every(k=>PICK.includes(k))?"Kijelölés törlése":"Mind kijelölése";$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
