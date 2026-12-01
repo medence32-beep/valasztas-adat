@@ -220,6 +220,11 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button></div>
           <p class="grp">Eredmények</p>
           <div class="pins"><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button></div>
+          <p class="grp">Becslés</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="bec">Becslés</button></div>
+          <p class="grp">Körforgás</p>
+          <p class="sub" style="margin:-2px 0 8px">„Csak az eredmények”: a körforgásban csak az Eredmények sor képernyői mennek (amelyikhez már van adat); a műsor-képernyők és a becslés kimaradnak.</p>
+          <div class="pins"><button type="button" class="ghost" data-csak="0">Minden képernyő</button><button type="button" class="ghost" data-csak="1">Csak az eredmények</button></div>
           <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
         </div>
       </section>
@@ -397,11 +402,13 @@ const PINN={};document.querySelectorAll("[data-pin]").forEach(b=>PINN[b.dataset.
 const MUS=[{n:"Alap hírzene",d:"Nyugodt elektronikus alap"},{n:"Hírszoba",d:"Feszes, lüktető vonósok"},{n:"Esti stúdió",d:"Meleg, puha zongora"},{n:"Lendület",d:"Pörgősebb, egyenletes ütem"},{n:"Groove",d:"Laza ritmus, mozgó basszus"}];
 const MUSU=["assets/hang/hatter2.m4a?v=3","assets/hang/hatter-hirszoba.m4a?v=1","assets/hang/hatter-esti.m4a?v=1","assets/hang/hatter-lendulet.m4a?v=1","assets/hang/hatter-groove.m4a?v=1"];
 function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
-  $("ppv").textContent=p?(PINN[p]||p)+" (kitűzve)":"körforgás";$("pp").classList.toggle("hot",!!p);
+  $("ppv").textContent=p?(PINN[p]||p)+" (kitűzve)":CUR.csak?"csak eredmények":"körforgás";$("pp").classList.toggle("hot",!!p);
   $("psv").textContent=so.on?"be":"ki";$("ps").classList.toggle("red",!!so.on);
   $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
 /* ---- képernyő kitűzése ---- */
-function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));}
+function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));
+  const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
+document.querySelectorAll("[data-csak]").forEach(b=>b.addEventListener("click",e=>put({csak:b.dataset.csak==="1"},b.dataset.csak==="1"?"Körforgás: csak az eredmények.":"Körforgás: minden képernyő.",e.currentTarget)));
 document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
 ["pinoff","pinoff2"].forEach(id=>$(id).addEventListener("click",e=>put({pin:null},"Megy a körforgás.",e.currentTarget)));
 /* ---- zene ---- */
