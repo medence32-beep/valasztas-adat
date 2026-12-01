@@ -173,8 +173,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .low .rs .p{margin-left:auto;display:flex;align-items:center;gap:10px;padding:0 16px;background:#071C44;color:#D5E1F5;font:700 22px/1 var(--f-c);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;animation:rsin .5s both}
 .low .rs .p b{font:800 30px/1 var(--f-c);color:#fff;font-variant-numeric:tabular-nums}
 @keyframes rsin{from{opacity:0;transform:translateY(12px)}}
-.low .hl{height:86px;display:flex;align-items:center;background:linear-gradient(180deg,#1B53B5,var(--tvb) 55%,#123C8B);overflow:hidden;border-top:3px solid #fff}
+.low .hl{transition:height .45s cubic-bezier(.2,.8,.2,1),border-top-width .45s;height:86px;display:flex;align-items:center;background:linear-gradient(180deg,#1B53B5,var(--tvb) 55%,#123C8B);overflow:hidden;border-top:3px solid #fff}
 .low .hlt{flex:1;min-width:0;padding:0 30px;font:800 54px/1 var(--f-c);letter-spacing:.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .35s cubic-bezier(.6,0,.4,1),opacity .35s}
+.low .hl.off{height:0;border-top-width:0}
 .low .hlt.f{transform:translateY(100%);opacity:0}
 .low .bt{height:50px;display:flex;align-items:stretch;background:var(--red)}
 .low .tkl{flex:none;display:flex;align-items:center;padding:0 18px;background:#fff;color:var(--red);font:800 24px/1 var(--f-c);letter-spacing:.5px;text-transform:uppercase}
@@ -891,7 +892,7 @@ window._jump=n=>{PIN=n||null;refreshAct();if(PIN){const k=ACT.findIndex(e=>e.dat
   if(!BREAK)go(slotIdx(),true);return true;};
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
-  HLX=c.hl||null;setHl();CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
+  HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
   const cs=!!c.csak;if(cs!==CSAK){CSAK=cs;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
   const pn=c.pin||null;if(pn!==(window._pinK||null)){window._pinK=pn;if(fix==null)setTimeout(()=>window._jump(pn),window._pinK0?0:1500);}window._pinK0=1;}

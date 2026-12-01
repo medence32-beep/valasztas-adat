@@ -239,9 +239,9 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         </div>
         <div class="card">
           <h2>Főcím</h2>
-          <p class="sub">A kék sáv szövege. Ha nem írsz be semmit, képernyőnként a saját szövege megy.</p>
+          <p class="sub">A kék sáv szövege. Ha nem írsz be semmit, képernyőnként a saját szövege megy. A „Főcím levétele” az egész kék sávot elteszi, amíg újra ki nem írsz valamit vagy vissza nem kapcsolod az automatikusat.</p>
           <div class="row"><input id="hlin" maxlength="70" placeholder="Pl. CESID-becslés: második forduló jön" aria-label="Főcím"></div>
-          <div class="row" style="margin-top:8px"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus főcím</button></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus főcím</button><button type="button" class="ghost" id="hloff">Főcím levétele</button></div>
         </div>
         <div class="card">
           <h2>Hírfolyam</h2>
@@ -432,11 +432,12 @@ $("mus").querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=
   if(!await sndSave({[k]:v},n+": "+(v?"bekapcsolva.":"kikapcsolva.")))$(id).checked=!v;}));
 /* ---- feliratok és bejelentés ---- */
 function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("skom").checked=sn.kom!==false;
-  if(document.activeElement!==$("hlin"))$("hlin").value=CUR.hl||"";if(document.activeElement!==$("tkin"))$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
+  if(document.activeElement!==$("hlin"))$("hlin").value=CUR.hl||"";$("hloff").classList.toggle("on",!!CUR.hloff);if(document.activeElement!==$("tkin"))$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
   const b=CUR.brk;if(document.activeElement!==$("bkin"))$("bkin").value=b&&b.x||"";}
 const need=(v,t)=>{if(!v){msg(t,"bad");return false;}return true;};
-$("hlset").addEventListener("click",e=>{const v=$("hlin").value.trim();if(need(v,"Írj be egy főcímet."))put({hl:v},"Főcím kiírva.",e.currentTarget);});
-$("hldel").addEventListener("click",e=>put({hl:null},"A főcím újra automatikus.",e.currentTarget));
+$("hlset").addEventListener("click",e=>{const v=$("hlin").value.trim();if(need(v,"Írj be egy főcímet."))put({hl:v,hloff:false},"Főcím kiírva.",e.currentTarget);});
+$("hldel").addEventListener("click",e=>put({hl:null,hloff:false},"A főcím újra automatikus.",e.currentTarget));
+$("hloff").addEventListener("click",e=>put({hloff:true},"A főcím levéve (a kék sáv eltűnt).",e.currentTarget));
 $("tkset").addEventListener("click",e=>{const L=$("tkin").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,20);if(need(L.length,"Írj be legalább egy hírt."))put({tk:L},"Hírfolyam frissítve ("+L.length+" hír).",e.currentTarget);});
 $("tkdel").addEventListener("click",e=>put({tk:null},"Az alapértelmezett hírek mennek.",e.currentTarget));
 $("bkset").addEventListener("click",e=>{const v=$("bkin").value.trim();if(need(v,"Írd be a rendkívüli csík szövegét."))put({brk:{x:v,t:Date.now(),ms:+$("bkms").value}},"Rendkívüli csík kint.",e.currentTarget);});
