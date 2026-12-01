@@ -505,7 +505,7 @@ async function putF(f,obj,sha,m){const r=await fetch(RAPI+f,{method:"PUT",header
 function kmerge(o,k){o=Object.assign({},o||{});const hiv=!!(o.jel&&o.jel.length&&!o.kezi);
   if(k.rvh&&k.rvh.length)o.rvh=k.rvh;else delete o.rvh;
   if(k.becs)o.becs=k.becs;else delete o.becs;
-  if(k.rv!=null&&(o.rv==null||k.elsobb||!hiv)){o.rv=k.rv;o.rvt=k.rvt||o.rvt;}
+  if(k.rv!=null&&(o.rv==null||k.elsobb||!hiv)){o.rv=k.rv;o.rvt=k.rvt||o.rvt;}else if(k.rv==null&&!hiv){delete o.rv;delete o.rvt;}
   const e=k.eredmeny||{};
   if(e.jel&&e.jel.length&&(!hiv||k.elsobb)){o.jel=e.jel;o.rp=e.rp!=null?e.rp:(o.rp||0);o.st=e.st||o.st||"szamlalas";o.kezi=true;}
   else if(o.kezi&&!(e.jel&&e.jel.length)){delete o.jel;delete o.rp;delete o.kezi;}
