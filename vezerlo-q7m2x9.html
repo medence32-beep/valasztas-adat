@@ -370,6 +370,9 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub" style="margin:6px 0 0">Elég a százalékot beírni: a szavazatszámot a program azonnal kiszámolja (dőlt betű) a névjegyzékből, a részvételből és a feldolgozottságból, az októberi választás arányai alapján. Ha tudod a pontos számot, írd át. Ha csak szavazatszámot írsz be, a százalékot számolja ki belőle.</p>
           <label class="chk"><input type="checkbox" id="kelso"> A kézi eredmény menjen a hivatalos helyett</label>
           <div class="row" style="margin-top:12px"><button type="button" id="keset">Eredmény kiírása</button><button type="button" class="ghost" id="kedel">Kézi eredmény törlése</button></div>
+          <div class="kst" style="margin-top:14px"><b>Kitöltés mindenhová (gyakorláshoz):</b> a fenti országos eredményből a program véletlenszerű, de az országossal összhangban lévő eredményt ír minden körzetbe és községbe, szavazatszámmal együtt. Kis feldolgozottságnál – mint a valóságban – először a kisebb, falusi helyekről van adat, a nagyvárosokból (Belgrád, Újvidék) később.</div>
+          <label class="chk"><input type="checkbox" id="keall"> Mindenhol legyen már eredmény, a feldolgozottságtól függetlenül</label>
+          <div class="row" style="margin-top:8px"><button type="button" id="kerand">Kitöltés mindenhová és kiírás</button><button type="button" class="ghost" id="kerdel">Körzetek és községek törlése</button></div>
         </div>
         <div class="card">
           <h2>Körzetek eredménye kézzel</h2>
@@ -665,6 +668,31 @@ $("kvset").onclick=e=>{const n=$("kvs").value,L=kvalsE("kv","kvv",false),f=num($
   const O=Object.assign({},KZ.opst||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({opst:O},"Mentve: "+kvLab(n)+".",e.currentTarget);};
 $("kvdel").onclick=e=>{const n=$("kvs").value,O=Object.assign({},KZ.opst||{});if(!O[n]){msg("Itt nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({opst:O},"Törölve: "+kvLab(n)+".",e.currentTarget);};
 $("kodel").onclick=e=>{const n=$("kos").value,O=Object.assign({},KZ.okr||{});if(!O[n]){msg("Ebben a körzetben nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({okr:O},"Körzet törölve: "+okLab(n)+".",e.currentTarget);};
+/* véletlen kitöltés: az országos százalék körül szóródó körzeti/községi eredmények; kis feldolgozottságnál a kis helyek jönnek előbb */
+const rnorm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const r2=x=>Math.round(x*100)/100;
+function kGen(L,rp,mind){const nat=BIR.nat,rvN=KZ.rv!=null?KZ.rv:nat[1]/nat[0]*100,rvK=rvN/(nat[1]/nat[0]*100),r=Math.min(1,Math.max(0,(rp==null?100:rp)/100));
+  const sumB=L.reduce((a,x)=>a+x[1],0);
+  function egy(e,med,lean){const g=Math.min(2.2,Math.max(.35,Math.pow(e[2]/med,.6)));let f=r>=1?100:100*Math.pow(r,g)*(.85+.3*Math.random());f=Math.min(100,f);
+    if(f<1||(f<8&&Math.random()>f/8)){if(!mind)return null;f=Math.max(f,1+Math.random()*3);}
+    const sw=lean+rnorm()*3;let P=L.map((x,i)=>{let p=x[1]*Math.exp(rnorm()*(i<2?.08:.3));if(i===0)p+=sw;if(i===1)p-=sw;return Math.max(.2,p);});
+    const k=sumB/P.reduce((a,b)=>a+b,0);P=P.map(p=>p*k);
+    const rv=Math.min(95,Math.max(25,e[1]/e[0]*100*rvK+rnorm()*2)),V=ervenyes(e,rv,f);
+    return {p:L.map((x,i)=>[x[0],r2(P[i]),null,Math.round(P[i]/100*V)]).sort((a,b)=>b[1]-a[1]),f:r2(f),v:r2(rv),rnd:1};}
+  const med=a=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]||1;};
+  const O={},okm=med(Object.values(BIR.okr).map(e=>e[2])),leanO={};
+  OKN.forEach(([n])=>{const e=BIR.okr[n];if(!e||!e[0])return;leanO[n]=rnorm()*6;const x=egy(e,okm,leanO[n]);if(x)O[n]=x;});
+  const P={},opm=med(Object.values(BIR.opst).map(e=>e[2]));
+  Object.keys(BIR.opst).forEach(n=>{const e=BIR.opst[n];if(!e||!e[0])return;const x=egy(e,opm,rnorm()*6);if(x)P[n]=x;});
+  /* Vajdaság összesen a vajdasági körzetekből, szavazattal súlyozva */
+  const vs={};let vf=0,vw=0;VOJO.forEach(n=>{const x=O[n];if(!x)return;x.p.forEach(y=>vs[y[0]]=(vs[y[0]]||0)+y[3]);vf+=x.f*BIR.okr[n][2];vw+=BIR.okr[n][2];});
+  const vt=Object.values(vs).reduce((a,b)=>a+b,0);if(vt)P["Vajdaság"]={p:Object.keys(vs).map(n=>[n,r2(vs[n]/vt*sumB),null,vs[n]]).sort((a,b)=>b[1]-a[1]),f:r2(vf/vw),rnd:1};
+  return {O,P};}
+$("kerand").onclick=e=>{if(!BIR){msg("Még töltődik a névjegyzék, próbáld újra pár másodperc múlva.","bad");return;}
+  const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"||!L||!L.length||(rp!=null&&isNaN(rp))){msg("Előbb írd be fent az országos eredményt (legalább a jelöltek százalékát).","bad");return;}
+  const G=kGen(L,rp,$("keall").checked),no=Object.keys(G.O).length,np=Object.keys(G.P).length;
+  ksave({eredmeny:{rp:rp==null?100:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked,okr:G.O,opst:G.P},"Kiírva: országos eredmény, "+no+" körzet és "+np+" község (a többiből még nincs adat).",e.currentTarget);};
+$("kerdel").onclick=e=>ksave({okr:{},opst:{}},"A körzetek és községek kézi adatai törölve.",e.currentTarget);
 $("kedel").onclick=e=>ksave({eredmeny:null,elsobb:false},"Kézi eredmény törölve.",e.currentTarget);
 $("kelso").onchange=()=>{if(KZ.eredmeny)ksave({elsobb:$("kelso").checked},$("kelso").checked?"A kézi eredmény megy a hivatalos helyett.":"A hivatalos eredmény megy.");};
 let KL0=0;async function kload(){try{if(!KL0||document.activeElement&&!document.activeElement.closest('[data-pane="kezi"]')){const k=await getF("rs-kezi.json");KZ=k.d||{};kUI();KL0=1;}const el=await getF("rs-elo.json"),d=el.d;
