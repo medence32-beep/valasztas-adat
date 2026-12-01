@@ -943,6 +943,23 @@ function cfgPoll(api){if(fix!=null)return;
       if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
   else fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
 if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);setInterval(()=>cfgPoll(true),60000);}
+/* B terv: „adás-kulcs”. Ha az OBS-ben az adás címe végére egyszer odaírod: #kulcs=<GitHub-kulcs> (csak olvasási, a nyilvános
+   tárakhoz – semmilyen jog nem kell hozzá), az adás ezt a gépen megjegyzi, és bejelentkezve 4 mp-enként rákérdez a GitHubra, változott-e
+   a vezérlő állapota, a kommentátor vagy az eredmény. Bejelentkezve a „nem változott” (304) válasz nem fogy a keretből, így ez folyamatosan
+   mehet, és nem függ az ntfy napi keretétől. Kulcs nélkül marad az ntfy + a lassabb tartalék lekérdezés. */
+let AK="";try{const m=/[#&]kulcs=([A-Za-z0-9_]{20,})/.exec(location.hash);if(m){localStorage.setItem("vm-adas-kulcs",m[1]);history.replaceState(null,"",location.pathname+location.search);}AK=localStorage.getItem("vm-adas-kulcs")||"";}catch(_){}
+if(Q.get("kulcs")==="torles"){try{localStorage.removeItem("vm-adas-kulcs");}catch(_){}AK="";}
+const BT={adas:{et:"",sha:""},elo:{et:"",sha:""}};let BOK=0;
+function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"application/vnd.github.sha",Authorization:"Bearer "+AK};if(b.et)h["If-None-Match"]=b.et;
+  fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/commits/"+ag,{headers:h,cache:"no-store"}).then(r=>{
+    if(r.status===401){AK="";console.warn("adás-kulcs: érvénytelen");return null;}if(r.status===304){BOK=Date.now();return null;}if(!r.ok)return null;b.et=r.headers.get("etag")||"";BOK=Date.now();return r.text();}).then(sha=>{
+    sha=(sha||"").trim();if(!/^[0-9a-f]{40}$/.test(sha)||sha===b.sha)return;const elso=!b.sha;b.sha=sha;
+    if(ag==="elo"){loadRes(sha);return;}
+    const R="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/";
+    fetch(R+"adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});
+    if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
+      if(u&&u.sha&&/^[0-9a-f]{40}$/.test(u.sha)&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||""))komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});}).catch(()=>{});}
+if(!Q.get("sim")&&AK){bPoll("adas");bPoll("elo");setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
 /* kommentátor tartalék jelzése: ha az ntfy nem fogad több üzenetet, a gép a hang/utolso.json-ba írja az új hangfájlt */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
   if(!u||!u.sha||!/^[0-9a-f]{40}$/.test(u.sha)||!/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||"")||u.sha===UTK)return;UTK=u.sha;komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});},10000);
