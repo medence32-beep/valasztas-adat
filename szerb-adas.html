@@ -579,10 +579,8 @@ tset(tkBase());let TKL=performance.now();(function run(t){t=t||performance.now()
   $("tk").style.transform="translate("+tx.toFixed(1)+"px,-50%)";requestAnimationFrame(run);})();
 /* képernyők: a data-need-es (élő adatos) képernyők csak akkor kerülnek a körforgásba, ha van hozzájuk adat */
 let RES=null,MAPD=null,HLX=null,PIN=null;
-/* Meglepetés-kép: csak a győztes-bejelentésnél, ha a győztes neve „QWA”. A kép titkosítva van fent (assets/adas/m1.bin),
-   a kulcsa csak az OBS-ben az adás címének végén (#qk=…), így máshol senki nem tudja megnézni. */
-let QWAK="";try{const m=/[#&]qk=([A-Za-z0-9_-]{20,24})/.exec(location.hash);if(m&&crypto.subtle){const kb=Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));
-  fetch("assets/adas/m1.bin",{cache:"no-store"}).then(r=>r.arrayBuffer()).then(async b=>{const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));QWAK=URL.createObjectURL(new Blob([d],{type:"image/webp"}));qwaFris();}).catch(()=>{});}}catch(_){}
+/* Meglepetés-kép: csak a győztes-bejelentésnél jelenik meg, ha a győztes neve „QWA”. */
+const QWAK="assets/rs/qwa.png?v=1";
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
 let CSAK=false;const CSAKS=["res","duel","map","vaj","var","turn"];
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
