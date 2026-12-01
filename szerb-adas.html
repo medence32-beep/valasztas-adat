@@ -586,7 +586,8 @@ const opst=n=>{const r=RES&&RES.opst&&RES.opst[n];return r&&r.length?r.slice().s
 const okrRes0=n=>{const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
 /* kitűzött képernyő akkor is megjelenik, ha még nincs hozzá adat (üres állapotban, „Még nincs eredmény” jelzéssel) */
 /* „Csak eredmények”: csak az eredmény-képernyők; amelyiknek van adata, az megy, ha egyiknek sincs, mind (üresen, „Még nincs eredmény” jelzéssel) */
-const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(!CSAK)return okReal(e);if(!CSAKS.includes(e.dataset.s))return false;
+let KI=[];   /* a vezérlőben „kihagyott” képernyők: nem jönnek a körforgásban (kitűzve viszont megjelennek) */
+const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(!CSAK)return okReal(e);if(!CSAKS.includes(e.dataset.s))return false;
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
@@ -904,6 +905,7 @@ function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),8
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
   const cs=!!c.csak;if(cs!==CSAK){CSAK=cs;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
+  const ki=Array.isArray(c.ki)?c.ki.filter(x=>typeof x==="string"):[];if(ki.join()!==KI.join()){KI=ki;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
   const pn=c.pin||null;if(pn!==(window._pinK||null)){window._pinK=pn;if(fix==null)setTimeout(()=>window._jump(pn),window._pinK0?0:1500);}window._pinK0=1;}
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból

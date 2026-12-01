@@ -77,6 +77,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
 .pins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pins button{height:auto;min-height:48px;padding:8px 10px;font-size:15px;line-height:1.15}
 .pins button.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.pins button.off{opacity:.55;text-decoration:line-through}
 .pins button.on::before{content:"● ";font-size:11px;vertical-align:2px}
 
 /* zenék */
@@ -226,6 +227,11 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub" style="margin:-2px 0 8px">„Csak az eredmények”: a körforgásban csak az Eredmények sor képernyői mennek (amelyikhez már van adat); a műsor-képernyők és a becslés kimaradnak.</p>
           <div class="pins"><button type="button" class="ghost" data-csak="0">Minden képernyő</button><button type="button" class="ghost" data-csak="1">Csak az eredmények</button></div>
           <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
+        </div>
+        <div class="card">
+          <h2>Mi menjen a körforgásban?</h2>
+          <p class="sub">Kattints egy képernyőre, hogy kimaradjon a körforgásból (áthúzva jelenik meg); még egy kattintás, és visszakerül. Kitűzni a kimaradt képernyőt is lehet.</p>
+          <div class="pins" id="kis"></div>
         </div>
       </section>
 
@@ -396,7 +402,7 @@ const hdr=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json"
 let SHA=null,CUR={t:0,ads:true,show:null};
 const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function ui(){sched();soonUI();txUI();pinUI();musUI();hdUI();}
+function ui(){try{kiUI();}catch(_){}sched();soonUI();txUI();pinUI();musUI();hdUI();}
 async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);ui();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});msg("Küldés…");
@@ -560,6 +566,12 @@ $("kelso").onchange=()=>{if(KZ.eredmeny)ksave({elsobb:$("kelso").checked},$("kel
 let KL0=0;async function kload(){try{if(!KL0||document.activeElement&&!document.activeElement.closest('[data-pane="kezi"]')){const k=await getF("rs-kezi.json");KZ=k.d||{};kUI();KL0=1;}const el=await getF("rs-elo.json"),d=el.d;
   $("kforras").innerHTML=!d||!d.jel||!d.jel.length?"Most: <b>még nincs eredmény</b> az adásban.":"Most az adásban: <b>"+(d.kezi?"kézi eredmény":"hivatalos eredmény")+"</b>, "+hu(d.rp||0)+"% feldolgozva"+(d.upd?", frissítve "+new Date(d.upd).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"}):"")+".";}
   catch(e){$("kforras").textContent="Nem sikerült betölteni ("+e+").";}}
+/* ---- kihagyott képernyők ---- */
+const KIL=[...document.querySelectorAll("[data-pin]")].map(b=>[b.dataset.pin,b.textContent]);
+$("kis").innerHTML=KIL.map(([k,n])=>'<button type="button" class="ghost" data-ki="'+k+'">'+n+'</button>').join("");
+function kiUI(){const K=CUR.ki||[];document.querySelectorAll("[data-ki]").forEach(b=>{const off=K.includes(b.dataset.ki);b.classList.toggle("off",off);b.setAttribute("aria-pressed",off?"false":"true");b.title=off?"Kimarad a körforgásból":"Megy a körforgásban";});}
+document.querySelectorAll("[data-ki]").forEach(b=>b.addEventListener("click",e=>{const k=b.dataset.ki,K=CUR.ki||[],off=K.includes(k),nk=off?K.filter(x=>x!==k):K.concat(k);
+  put({ki:nk},(PINN[k]||k)+(off?": újra megy a körforgásban.":": kimarad a körforgásból."),e.currentTarget);}));
 /* ---- belépés ---- */
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
