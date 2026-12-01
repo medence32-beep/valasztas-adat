@@ -648,15 +648,18 @@ function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTi
 function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
 function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
   KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
-function komAdd(sha,path,t){const k=sha+path;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;KOMQ.push({url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t});komNext();}
+function komAdd(sha,path,t){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t};
+  if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
+/* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
+function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK){setTimeout(komNext,2000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
-  try{const buf=await loadBuf(it.url);const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
+  try{const buf=await(it.p||loadBuf(it.url));const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
     clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{KOMP=false;komAfter(it.t);setTimeout(komNext,600);};s_.start(a.currentTime+.35);}
   catch(_){KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
 /* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();}).catch(()=>{});});
-window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
+window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komU=komU;window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
 function unmuteAd(){const v=$("adv");if(BREAK&&v.muted&&!Q.get("nohang")){v.muted=false;}}
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
 window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
@@ -962,12 +965,11 @@ function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"applicatio
     if(ag==="elo"){loadRes(sha);return;}
     const R="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/";
     fetch(R+"adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});
-    if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
-      if(u&&u.sha&&/^[0-9a-f]{40}$/.test(u.sha)&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||""))komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});}).catch(()=>{});}
+    if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(komU).catch(()=>{});}).catch(()=>{});}
 if(!Q.get("sim")&&AK){bPoll("adas");bPoll("elo");setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
 /* a kommentátor az új hangfájlt a hang/utolso.json-ba írja (az ntfy napi kerete így csak a vezérlő gombjaié) – 6 mp-enként megnézzük */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
-  if(!u||!u.sha||!/^[0-9a-f]{40}$/.test(u.sha)||!/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||"")||u.sha===UTK)return;UTK=u.sha;komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});},6000);
+  if(!u||(u.t+u.sha)===UTK)return;UTK=u.t+u.sha;komU(u);}).catch(()=>{});},6000);
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
 setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
