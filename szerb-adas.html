@@ -579,6 +579,9 @@ tset(tkBase());let TKL=performance.now();(function run(t){t=t||performance.now()
   $("tk").style.transform="translate("+tx.toFixed(1)+"px,-50%)";requestAnimationFrame(run);})();
 /* képernyők: a data-need-es (élő adatos) képernyők csak akkor kerülnek a körforgásba, ha van hozzájuk adat */
 let RES=null,MAPD=null,HLX=null,PIN=null;
+/* Meglepetés-kép: csak a győztes-bejelentésnél, ha a győztes neve „QWA”. A kép nincs fent sehol: az OBS-ben az adás címe
+   végén van (#qwa=…), így csak azon a gépen létezik, ahol az OBS fut. */
+let QWAK="";try{const m=/[#&]qwa=([A-Za-z0-9+/=_-]{100,})/.exec(location.hash);if(m)QWAK="data:image/webp;base64,"+m[1];}catch(_){}
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
 let CSAK=false;const CSAKS=["res","duel","map","vaj","var","turn"];
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
@@ -672,7 +675,7 @@ function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(sl
 let BASEH=null,UPD=false;
 async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"});if(!r.ok)return;const tx=await r.text();
   let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;if(BASEH===null)BASEH=h;else if(h!==BASEH)UPD=h;}catch(_){}}
-function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString());}
+function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString()+location.hash);}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false;
 const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=5",j_saicic:"assets/adas/jelolt-saicic.mp4?v=4",j_karic:"assets/adas/jelolt-karic.mp4?v=4",j_nestorovic:"assets/adas/jelolt-nestorovic.mp4?v=4"};
@@ -897,7 +900,7 @@ function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");re
   if(a.k==="win")h='<span class="tg">Eredmény</span><h1>'+(a.a||"")+'</h1><div class="bar">Szerbia új elnöke'+(pc(a.a)?'<b>'+pc(a.a)+'</b>':'')+'</div>';
   else if(a.k==="r2")h='<span class="tg">Második forduló</span><h1>Második forduló jön</h1><div class="vs"><div style="--c:'+cl(a.a)+'"><b>'+(a.a||"")+'</b>'+(pc(a.a)?'<em>'+pc(a.a)+'</em>':'')+'</div><div style="--c:'+cl(a.b)+'"><b>'+(a.b||"")+'</b>'+(pc(a.b)?'<em>'+pc(a.b)+'</em>':'')+'</div></div><div class="bar">15 napon belül újra szavaznak</div>';
   $("annb").classList.toggle("wp",a.k==="win");
-  const P=$("annp");if(a.k==="win"){P.style.setProperty("--c",cl(a.a));P.innerHTML=pic(a.a,true);P.hidden=false;}else{P.hidden=true;P.innerHTML="";}
+  const P=$("annp");if(a.k==="win"){P.style.setProperty("--c",cl(a.a));P.innerHTML=QWAK&&/^\s*qwa\s*$/i.test(a.a||"")?'<img src="'+QWAK+'" alt="">':pic(a.a,true);P.hidden=false;}else{P.hidden=true;P.innerHTML="";}
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");if(!a.t||Date.now()-a.t<15000)fx("announce",1);}
 window._st=(c)=>applyState(c);
 window._res=o=>applyRes(o);/* próbaüzemhez: adat közvetlen átadása */
