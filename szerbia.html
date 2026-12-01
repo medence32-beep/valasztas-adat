@@ -199,7 +199,7 @@ const k0=1;
 function seo(desc,canon,noidx){const h=document.head,q=s=>h.querySelector(s);if(desc){let m=q('meta[name="description"]');m.content=desc;const o=q('meta[property="og:description"]');if(o)o.content=desc;}if(canon){let l=q('link[rel="canonical"]');if(!l){l=document.createElement("link");l.rel="canonical";h.appendChild(l);}l.href=canon;}if(noidx){const r=document.createElement("meta");r.name="robots";r.content="noindex";h.appendChild(r);}}
 function results(c){const esc=x=>String(x).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));const f=x=>String(x).replace(".",",");
   const MH=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
-  fetch("assets/data/orszag/"+c.code.toLowerCase()+".json?v="+(c.code==="US"?Math.floor(Date.now()/3e5):4)).then(r=>r.json()).then(d=>{const dt=new Date(d.d+"T12:00:00"),maj=Math.floor(d.n/2)+1;
+  fetch("assets/data/orszag/"+c.code.toLowerCase()+".json?v="+(c.code==="US"?Math.floor(Date.now()/3e5):5)).then(r=>r.json()).then(d=>{const dt=new Date(d.d+"T12:00:00"),maj=Math.floor(d.n/2)+1;
     const P=d.p.slice().sort((a,b)=>b[3]-a[3]||b[2]-a[2]),mx=Math.max(...P.map(p=>p[2]));
     /* kétpárti patkó (mint az USA 2026 oldalon): balra demokraták, jobbra republikánusok, szaggatott vonal a többségnél */
     const usvg=b=>{const rows=b.rows,R0=b.R0,R1=b.R1,N=b.n,radii=[];for(let i=0;i<rows;i++)radii.push(R0+(R1-R0)*i/(rows-1));const sum=radii.reduce((a,c)=>a+c,0);
