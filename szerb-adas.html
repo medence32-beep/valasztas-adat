@@ -857,15 +857,17 @@ function renderTurn(fresh){if(!RES||!RES.rvh)return;const URES=!!RES._rvh0;const
   /* a skála a legnagyobb értékhez igazodik (legalább 70%), fölötte hely marad a feliratnak – így 100% sem lóg ki */
   const mx=Math.max(70,...H.map(x=>x[1]),...H.map(x=>R22H[x[0]]||0))*1.14,ht=v=>(v/mx*100).toFixed(1)+"%";
   let uj=0;
-  /* ha a meglévő oszlopok órái nem egyeznek (pl. kimaradt óra utólag jött), újrarajzoljuk */
-  const egyezik=[...C.children].every((d,i)=>H[i]&&d.dataset.h===H[i][0]);
-  if(fresh||!egyezik||C.childElementCount!==H.length){
-    if(fresh||!egyezik||C.childElementCount>H.length){C.innerHTML="";}
-    const kezd=C.childElementCount;uj=kezd;
-    H.slice(kezd).forEach(([h])=>{const o=R22H[h],d=document.createElement("div");d.className="h";d.dataset.h=h;
-      d.innerHTML='<i class="a" style="height:0%"><em></em></i>'+(o!=null?'<i class="b" style="height:0%"><em></em></i>':'')+'<span>'+h+'</span>';C.appendChild(d);});}
-  [...C.children].forEach((d,i)=>{const r=H[i];if(!r)return;const [h,v]=r,o=R22H[h],a=d.querySelector(".a"),b=d.querySelector(".b"),u=i>=uj;
-    d.querySelector("span").textContent=h;
+  /* oszlopok óra szerint: a törölt óra oszlopa leúszik és eltűnik, az új beúszik, a meglévők a helyükön frissülnek – nem kell képernyőt váltani */
+  if(fresh)C.innerHTML="";
+  const van={};[...C.children].forEach(d=>{if(!d.dataset.gone)van[d.dataset.h]=d;});
+  Object.keys(van).forEach(h=>{if(!H.some(x=>x[0]===h)){const d=van[h];d.dataset.gone="1";d.querySelectorAll("i").forEach(i=>i.style.height="0%");d.querySelectorAll("em").forEach(e=>{e.dataset.v="";e.textContent="";});
+    d.style.transition="opacity .5s .3s";d.style.opacity="0";setTimeout(()=>{d.remove();},850);}});
+  let elozo=null;const ujak=new Set();
+  H.forEach(([h],i)=>{let d=van[h];if(!d){const o=R22H[h];d=document.createElement("div");d.className="h";d.dataset.h=h;
+      d.innerHTML='<i class="a" style="height:0%"><em></em></i>'+(o!=null?'<i class="b" style="height:0%"><em></em></i>':'')+'<span>'+h+'</span>';ujak.add(d);}
+    let hova=elozo?elozo.nextSibling:C.firstChild;while(hova&&hova.dataset&&hova.dataset.gone)hova=hova.nextSibling;/* az eltűnő oszlop a helyén marad */
+    if(hova!==d)C.insertBefore(d,hova);elozo=d;});
+  H.forEach(([h,v],i)=>{const d=van[h]||[...ujak].find(x=>x.dataset.h===h);if(!d)return;const o=R22H[h],a=d.querySelector(".a"),b=d.querySelector(".b"),u=ujak.has(d);
     setTimeout(()=>{a.style.height=ht(v);const ae=a.querySelector("em");if(URES){ae.dataset.v="";ae.textContent="";}else countTo(ae,v,2,"%",900);if(b&&o!=null){b.style.height=ht(o);countTo(b.querySelector("em"),o,2,"%",900);}},u?(fresh?250+i*160:60):0);});
   const last=H[H.length-1],o=R22H[last[0]],G=$("tlg"),key=last[0];
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML='<div class="r in"><small>Részvétel '+last[0]+'-ig</small><b></b></div>'+(o!=null?'<div class="in" style="animation-delay:.1s"><small>2022-ben ugyanekkor</small><b></b></div>':'')+
