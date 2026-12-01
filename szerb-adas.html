@@ -513,6 +513,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div id="sc"><div class="k2">Az adás kezdetéig</div><div class="dg" id="scd"></div></div>
     <div class="ft">Eredmények, térkép és részvétel élőben: voksmero.hu</div>
   </div>
+  <script>try{if(!/[?&]sim=/.test(location.search)&&localStorage.getItem("vm-adas-soon")){const e=document.getElementById("soon");e.style.transition="none";e.classList.add("on");}}catch(_){}</script>
   <div id="adl"><video id="adv" playsinline preload="auto"></video></div>
   <div id="wipe"><i class="w1"></i><i class="w2"></i><i class="w3"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></span></i></div>
 </div></div>
@@ -720,7 +721,12 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(f
 setInterval(()=>{if(fix==null&&!PIN&&!BREAK&&!document.hidden&&ACT[slotIdx()]!==cur&&(Date.now()%DUR)>1500)show(slotIdx());},1000);
 /* „Mindjárt kezdünk” + visszaszámláló */
 let SOON=null;
-function applySoon(o){SOON=o&&o.on?o:null;$("soon").classList.toggle("on",!!SOON);soonTick();}
+function applySoon(o){SOON=o&&o.on?o:null;const el=$("soon");
+  /* az első állapotnál (betöltéskor) nincs áttűnés, hogy a „Mindjárt kezdünk” mögül ne látsszon ki az adás */
+  if(!window._soon0){window._soon0=1;el.style.transition="none";el.classList.toggle("on",!!SOON);void el.offsetWidth;setTimeout(()=>{el.style.transition="";},50);}
+  else el.classList.toggle("on",!!SOON);
+  if(!Q.get("sim"))try{SOON?localStorage.setItem("vm-adas-soon",JSON.stringify(SOON)):localStorage.removeItem("vm-adas-soon");}catch(_){}
+  soonTick();}
 function soonTick(){const sc=$("sc");if(!SOON||!SOON.at){sc.classList.remove("on");return;}
   const t=SOON.at-now().getTime();if(t<=0){sc.classList.remove("on");return;}
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
