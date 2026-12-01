@@ -936,6 +936,8 @@ function onSig(e){let sha="",tm=Date.now()/1000;try{const o=JSON.parse(e.data);s
     if(SEEN.has(sha))return;SEEN.set(sha,Date.now());
     const m=/^rs ([0-9a-f]{40})$/.exec(sha);if(m){loadRes(m[1]);return;}
     const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){komAdd(h[1],h[2],tm);return;}
+    /* „hangu <commit>”: a folyamatos kommentátor egyszerre több hangot küld; a commithoz tartozó utolso.json mindig friss (a raw ágcím percekig gyorsítótáraz) */
+    const hu=/^hangu ([0-9a-f]{40})$/.exec(sha);if(hu){fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+hu[1]+"/hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(komU).catch(()=>{});return;}
     if(!/^[0-9a-f]{40}$/.test(sha))return;
     fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(cfgIn).catch(()=>{});}
 function esOpen(h){try{const es=ESS[h]=new EventSource("https://"+h+"/"+TOPIC+"/sse?since=2m");es.onmessage=onSig;es.onerror=()=>{};}catch(_){}}
