@@ -665,7 +665,7 @@ function summ(nat,rp,st){if(!(st==="vege"||rp>=99.5)||!nat.length)return;let el=
 
 /* ---------- párbaj: az első két helyezett (eredmény előtt: Saičić és Karić) ---------- */
 function duel(){const nat=E.nat||[];let A=nat[0],B=nat[1];const has=!!(A&&B);if(!has){A=[JL[0].n,null,null];B=[JL[1].n,null,null];}
-  const side=(s,x)=>{const n=x[0];$("hc"+s).style.setProperty("--c",cl(n));const ph=$("ph"+s),src=foto(n);if(src&&ph.getAttribute("src")!==src)ph.setAttribute("src",src);ph.alt=n;
+  const side=(s,x)=>{const n=x[0];$("hc"+s).style.setProperty("--c",cl(n));const ph=$("ph"+s),src=foto(n);if(src&&ph.getAttribute("src")!==src)ph.setAttribute("src",src);ph.style.visibility=src?"":"hidden";ph.alt=n;
     $("nm"+s).textContent=n;$("pd"+s).textContent=JM[n]?JM[n].s:"";$("dp"+s).textContent=x[2]==null?"–":f2(x[2])+"%";$("ds"+s).textContent=x[2]==null?"Még nincs eredmény":(x[1]?fi(x[1])+" szavazat":"");};
   side("L",A);side("R",B);$("dbL").style.background=cl(A[0]);$("dbR").style.background=cl(B[0]);$("dbL").style.width=(A[2]||0)+"%";$("dbR").style.width=(B[2]||0)+"%";
   $("dsrc").textContent=has?(E.st==="vege"?"Előzetes végeredmény":"Részeredmény · "+f1(E.rp||0)+"% feldolgozva"):"Az első eredmények 21:00 után érkeznek";$("dlL").textContent=has?"Jelenlegi állás":"";}
@@ -758,9 +758,10 @@ function cands(){const res={};(E.nat||[]).forEach(r=>res[r[0]]=r[2]);const has=O
   $("jg").innerHTML=J.map(j=>'<div class="jc" style="--c:'+j.c+'"><div class="jph"><img src="assets/rs/'+j.k+'" alt="'+esc(j.n)+'" loading="lazy"></div><div class="jtx"><b>'+esc(j.n)+'</b><small>'+esc(j.s)+'</small>'+(res[j.n]!=null?'<em>'+f1(res[j.n])+'%</em>':'')+'</div></div>').join("");}
 
 /* ---------- élő adatok betöltése (mint a spanyolnál: GitHub API, tartaléknak a raw) ---------- */
-const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/rs-elo.json"];
-const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/rs-elo.json?ref=elo";
-let AET="",AMAR=60,ARESET=0,ALAST=0;const Q=new URLSearchParams(location.search);
+const Q=new URLSearchParams(location.search),FN=Q.get("proba")?"rs-proba.json":"rs-elo.json";   /* ?proba=1: az október 25-i parlamenti választás adataival (a feldolgozó próbája) */
+const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/"+FN];
+const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/"+FN+"?ref=elo";
+let AET="",AMAR=60,ARESET=0,ALAST=0;
 function apply(j){if(!j)throw 0;if(E&&E.upd&&j.upd&&j.upd<E.upd)return;E=conv(j);all();}
 function all(){turnout();results();paintMap();vaj();cands();}
 function loadRaw(){let i=0;(function next(){if(i>=SRC.length)return;fetch(SRC[i++]+"?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(apply).catch(next);})();}
@@ -769,7 +770,7 @@ function load(){if(Q.get("demo"))return;const now=Date.now()/1000,koz=AMAR>0?Mat
   ALAST=now;const h={"Accept":"application/vnd.github.raw+json"};if(AET)h["If-None-Match"]=AET;
   fetch(API,{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining"),t=r.headers.get("x-ratelimit-reset");if(m!=null)AMAR=+m;if(t)ARESET=+t;
     if(r.status===304)return null;if(!r.ok)throw 0;AET=r.headers.get("etag")||"";return r.json();}).then(j=>{if(j)apply(j);}).catch(()=>loadRaw());}
-function loop(){load();const n=new Date();setTimeout(loop,n>NYIT-36e5&&n<NAPV?15000:600000);}
+function loop(){load();const n=new Date();setTimeout(loop,(n>NYIT-36e5&&n<NAPV)||Q.get("proba")?15000:600000);}
 all();loop();
 
 /* ---------- bemutató: ?demo=1 – gyorsított választási este kitalált számokkal ---------- */

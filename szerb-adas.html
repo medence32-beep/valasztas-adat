@@ -710,7 +710,8 @@ function rsRow(){const el=$("rs"),o=RES||{};
   else if(o.rv!=null){const key="rv|"+(o.rvt||"");if(el.dataset.k!==key){if(el.dataset.k)fx("update",.8);el.dataset.k=key;el.innerHTML='<span class="p" style="margin-left:0">Részvétel'+(o.rvt?" "+o.rvt+"-ig":"")+' <b></b></span>';}
     const b=el.querySelector(".p b"),old=b.dataset.v;countTo(b,o.rv,2,"%");if(old!=null&&+old!==o.rv)flash(el.querySelector(".p"));}
   else{el.dataset.k="";el.innerHTML="";}}
-function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+ref+"/rs-elo.json"+(ref==="elo"?"?t="+Date.now():""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyRes).catch(()=>{});}
+const RSFN=Q.get("proba")?"rs-proba.json":"rs-elo.json";   /* ?proba=1: a feldolgozó próbája az október 25-i adatokkal */
+function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+ref+"/"+RSFN+(ref==="elo"?"?t="+Date.now():""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyRes).catch(()=>{});}
 
 /* ---- élő eredmény-képernyők rajzolása ---- */
 const ezer=x=>fmt(Math.round(x),0);
