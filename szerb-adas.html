@@ -263,7 +263,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .turn{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:8px;padding:8px;background:var(--panel)}
 .turn .ch{position:relative;display:flex;align-items:stretch;justify-content:space-around;gap:20px;padding:60px 40px 70px;background:var(--row)}
 .turn .h{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative}
-.turn .h i{display:block;width:44%;position:relative;transform-origin:bottom}
+.turn .h i{display:block;width:44%;max-width:170px;position:relative;transform-origin:bottom}
 .on .turn .h i{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:scaleY(0)}}
 .turn .h i.a{background:#fff}.turn .h i.b{background:rgba(255,255,255,.28)}
@@ -712,7 +712,7 @@ function countTo(el,v,d,suf,ms){if(!el)return;const from=el.dataset.v!=null?+el.
 function flash(el){if(!el)return;el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");}
 let SHOWN=0;
 function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.jel=JEL.map(j=>[j.n,0,j.c,0]);if(b.rp==null)b.rp=0;
-  b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length))b.rvh=[["10:00",0],["12:00",0],["16:00",0],["18:00",0]];return b;}
+  b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=Object.keys(R22H).map(h=>[h,0]);b._rvh0=1;}return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
 function rerender0(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
@@ -853,17 +853,24 @@ function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};
   G.querySelectorAll("div").forEach((d,i)=>{if(L[i])countTo(d.querySelector("b"),L[i][1],0,"",fresh?1400:600);});
   $("mnt").innerHTML='Vezet ennyi körzetben ('+tot+' / '+names.length+' körzetből van adat)<br><i></i>Vajdaság<br><u></u>Még nincs adat';}
 
-function renderTurn(fresh){if(!RES||!RES.rvh)return;const H=RES.rvh,mx=70,C=$("tch");
-  if(fresh||C.childElementCount!==H.length){const had=fresh?0:C.childElementCount;
-    if(fresh)C.innerHTML="";
-    H.slice(had).forEach(([h,v],k)=>{const i=had+k,o=R22H[h],d=document.createElement("div");d.className="h";
-      d.innerHTML='<i class="a" style="height:0%"><em></em></i>'+(o!=null?'<i class="b" style="height:0%"><em></em></i>':'')+'<span>'+h+'</span>';C.appendChild(d);
-      setTimeout(()=>{const a=d.querySelector(".a"),b=d.querySelector(".b");a.style.height=(v/mx*100).toFixed(1)+"%";countTo(a.querySelector("em"),v,2,"%",900);
-        if(b){b.style.height=(o/mx*100).toFixed(1)+"%";countTo(b.querySelector("em"),o,2,"%",900);}},(fresh?250+i*160:60));});}
+function renderTurn(fresh){if(!RES||!RES.rvh)return;const URES=!!RES._rvh0;const H=RES.rvh.map(([h,v])=>[h,Math.max(0,Math.min(100,+v||0))]),C=$("tch");
+  /* a skála a legnagyobb értékhez igazodik (legalább 70%), fölötte hely marad a feliratnak – így 100% sem lóg ki */
+  const mx=Math.max(70,...H.map(x=>x[1]),...H.map(x=>R22H[x[0]]||0))*1.14,ht=v=>(v/mx*100).toFixed(1)+"%";
+  let uj=0;
+  /* ha a meglévő oszlopok órái nem egyeznek (pl. kimaradt óra utólag jött), újrarajzoljuk */
+  const egyezik=[...C.children].every((d,i)=>H[i]&&d.dataset.h===H[i][0]);
+  if(fresh||!egyezik||C.childElementCount!==H.length){
+    if(fresh||!egyezik||C.childElementCount>H.length){C.innerHTML="";}
+    const kezd=C.childElementCount;uj=kezd;
+    H.slice(kezd).forEach(([h])=>{const o=R22H[h],d=document.createElement("div");d.className="h";d.dataset.h=h;
+      d.innerHTML='<i class="a" style="height:0%"><em></em></i>'+(o!=null?'<i class="b" style="height:0%"><em></em></i>':'')+'<span>'+h+'</span>';C.appendChild(d);});}
+  [...C.children].forEach((d,i)=>{const r=H[i];if(!r)return;const [h,v]=r,o=R22H[h],a=d.querySelector(".a"),b=d.querySelector(".b"),u=i>=uj;
+    d.querySelector("span").textContent=h;
+    setTimeout(()=>{a.style.height=ht(v);const ae=a.querySelector("em");if(URES){ae.dataset.v="";ae.textContent="";}else countTo(ae,v,2,"%",900);if(b&&o!=null){b.style.height=ht(o);countTo(b.querySelector("em"),o,2,"%",900);}},u?(fresh?250+i*160:60):0);});
   const last=H[H.length-1],o=R22H[last[0]],G=$("tlg"),key=last[0];
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML='<div class="r in"><small>Részvétel '+last[0]+'-ig</small><b></b></div>'+(o!=null?'<div class="in" style="animation-delay:.1s"><small>2022-ben ugyanekkor</small><b></b></div>':'')+
     '<p class="in" style="animation-delay:.2s"><i style="background:#fff"></i>2026</p><p class="in" style="animation-delay:.25s"><i style="background:rgba(255,255,255,.28)"></i>2022 (RIK)</p>';}
-  const B=G.querySelectorAll("b");countTo(B[0],last[1],2,"%",fresh?1100:700);if(B[1]&&o!=null)countTo(B[1],o,2,"%",fresh?1100:700);}
+  const B=G.querySelectorAll("b");if(URES){B[0].dataset.v="";B[0].textContent="–";const sm=$("tlg").querySelectorAll("small");sm[0].textContent="Részvétel 2026";if(sm[1])sm[1].textContent="2022-ben "+last[0]+"-ig";}else countTo(B[0],last[1],2,"%",fresh?1100:700);if(B[1]&&o!=null)countTo(B[1],o,2,"%",fresh?1100:700);}
 fetch("assets/rs/okruzi.json?v=2").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;MAPD=d;refreshAct();if(fix==="map"){const k=ACT.findIndex(e=>e.dataset.s==="map");if(k>=0){document.querySelectorAll(".in,.ph").forEach(e=>e.style.animation="none");show(k);}}}).catch(()=>{});
 
 /* ---- vezérlőből: főcím, hírfolyam, rendkívüli csík, bejelentés ---- */
