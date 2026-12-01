@@ -923,16 +923,21 @@ function cfgIn(c){
       const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}
 const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now(),BEST=0,SCHED=[];
 /* csak az utolsó 2 perc jelzéseit kérjük vissza; a teljes állapotot (ütemezést is) induláskor és a tartalék lekérdezéssel magából az adas.json-ból olvassuk */
-let ES=null;setInterval(()=>{if(ES&&ES.readyState===2&&fix==null)ctl();},15000);
-function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=2m");
-  es.onmessage=e=>{let sha="";try{sha=(JSON.parse(e.data).message||"").trim();}catch(_){return;}
+/* Azonnali jelzés: az ntfy.sh mellett közösségi ntfy-szerverekre is figyelünk (mindnek külön napi kerete van).
+   A vezérlő az elsőre küld, ami fogadja; itt mindet hallgatjuk, és minden jelzést csak egyszer dolgozunk fel. */
+const NTFY=["ntfy.sh","ntfy.adminforge.de","ntfy.envs.net","ntfy.tedomum.fr","ntfy.mzte.de"];
+const ESS={},SEEN=new Map();
+setInterval(()=>{if(fix!=null)return;NTFY.forEach(h=>{if(ESS[h]&&ESS[h].readyState===2)esOpen(h);});const n=Date.now();SEEN.forEach((v,k)=>{if(n-v>6e5)SEEN.delete(k);});},15000);
+function onSig(e){let sha="",tm=Date.now()/1000;try{const o=JSON.parse(e.data);sha=(o.message||"").trim();tm=o.time||tm;}catch(_){return;}
+    if(sha==="hangjon"||sha==="hangmegse"){(sha==="hangjon"?komJon:komMegse)(tm);return;}
+    if(SEEN.has(sha))return;SEEN.set(sha,Date.now());
     const m=/^rs ([0-9a-f]{40})$/.exec(sha);if(m){loadRes(m[1]);return;}
-    const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}komAdd(h[1],h[2],tm);return;}
-    if(sha==="hangjon"||sha==="hangmegse"){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}(sha==="hangjon"?komJon:komMegse)(tm);return;}
+    const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){komAdd(h[1],h[2],tm);return;}
     if(!/^[0-9a-f]{40}$/.test(sha))return;
-    fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(cfgIn).catch(()=>{});};
-  es.onerror=()=>{};}catch(_){}
-  fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
+    fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(cfgIn).catch(()=>{});}
+function esOpen(h){try{const es=ESS[h]=new EventSource("https://"+h+"/"+TOPIC+"/sse?since=2m");es.onmessage=onSig;es.onerror=()=>{};}catch(_){}}
+function ctl(){NTFY.forEach(h=>{if(!ESS[h]||ESS[h].readyState===2)esOpen(h);});
+  fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
     if(c&&c.t&&c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];applyState(c);}}).catch(()=>{});}
 /* Tartalék: ha az azonnali jelzés (ntfy) nem jön – pl. elfogyott a napi kerete –, magunk is lekérdezzük az állapotot:
    a GitHub API-n ETag-gel percenként (óránként 60 lekérés a keret), közben a raw fájlt 15 mp-enként (az néha pár percet késhet). */

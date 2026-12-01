@@ -86,7 +86,7 @@ jobs:
               sha=$(python3 /tmp/feltolt.py "$f" || true)
               echo "feltöltve: $f $sha"
               # azonnali jelzés az adásnak legfeljebb percenként (az ntfy napi kerete miatt); közben az adás magától is lekérdez 45 mp-enként
-              if [ -n "$sha" ] && [ "$MOD" = "eles" ] && [ $(( $(date +%s) - ${utolsojel:-0} )) -ge 60 ]; then curl -s -d "rs $sha" https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC >/dev/null || true; utolsojel=$(date +%s); fi
+              if [ -n "$sha" ] && [ "$MOD" = "eles" ] && [ $(( $(date +%s) - ${utolsojel:-0} )) -ge 60 ]; then for h in ntfy.sh ntfy.adminforge.de ntfy.envs.net; do curl -sf -m 8 -d "rs $sha" "https://$h/voksmero-adas-7V12KDauEMwSl9RC" >/dev/null && break; done || true; utolsojel=$(date +%s); fi
             fi
             if [ "$MOD" = "proba" ]; then break; fi
             sleep 20

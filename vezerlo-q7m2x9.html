@@ -415,11 +415,18 @@ function ui(){try{kiUI();}catch(_){}sched();soonUI();txUI();pinUI();musUI();hdUI
 async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);ui();}
   catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
 /* azonnali jelzés az adásnak (ntfy). Ha nem megy át (pl. elfogyott a napi keret: 429), az adás magától is lekérdezi az állapotot. */
-async function jelez(m){try{const r=await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:m});return r.ok;}catch(_){return false;}}
+/* az ntfy.sh-ra küldünk; ha elfogyott a napi kerete (429) vagy nem elérhető, a következő közösségi ntfy-szerverre – az adás mindet hallgatja.
+   Amelyik ma már elutasított, azt a nap hátralévő részében átugorjuk, így nincs késés. */
+const NTFY=["ntfy.sh","ntfy.adminforge.de","ntfy.envs.net","ntfy.tedomum.fr","ntfy.mzte.de"];
+async function jelez(m){const nap=new Date().toISOString().slice(0,10);let tilt={};try{tilt=JSON.parse(localStorage.getItem("vm-ntfy-tilt")||"{}");}catch(_){}
+  for(const h of NTFY){if(tilt[h]===nap)continue;
+    try{const r=await fetch("https://"+h+"/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:m,signal:AbortSignal.timeout(6000)});if(r.ok)return true;
+      if(r.status===429){tilt[h]=nap;try{localStorage.setItem("vm-ntfy-tilt",JSON.stringify(tilt));}catch(_){}}}catch(_){}}
+  return false;}
 async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});msg("Küldés…");
   for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
     if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;
-      if(await jelez(j.commit.sha))msg(ok,"ok");else msg(ok+" A mai azonnali jelzések elfogytak, ezért az adás 15–60 másodpercen belül veszi át.","bad");ui();return true;}
+      if(await jelez(j.commit.sha))msg(ok,"ok");else msg(ok+" Egyik azonnali jelző sem fogadta, ezért az adás 15–60 másodpercen belül veszi át.","bad");ui();return true;}
     if(r.status===409||r.status===422){await load();continue;}
     msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return false;}
   msg("Nem sikerült menteni, próbáld újra.","bad");return false;}
