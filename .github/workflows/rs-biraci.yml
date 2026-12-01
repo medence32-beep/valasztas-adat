@@ -1,0 +1,44 @@
+name: Szerb névjegyzék (kézi szavazatszámokhoz)
+
+# Egyszeri: a 2026. októberi parlamenti választás szavazóköreiből kiszámolja a névjegyzéket, a szavazók és az érvényes
+# szavazatok számát országosan, körzetenként és községenként (assets/rs/biraci.json). Ebből számol a vezérlő
+# szavazatszámot, ha csak százalékot írnak be. A munkafolyamat ennek a fájlnak a módosításakor magától lefut.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/rs-biraci.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  biraci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          path: _forras
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Névjegyzék kiszámolása
+        run: |
+          ln -sfn _forras/tools tools
+          for i in 1 2 3; do python3 tools/rs_elo.py --biraci assets/rs/biraci.json && break; sleep 20; done
+          test -s assets/rs/biraci.json
+      - name: Mentés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add assets/rs/biraci.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Szerb névjegyzék körzetenként (2026. októberi választás alapján)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
