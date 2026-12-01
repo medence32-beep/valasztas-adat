@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>voksmérő. – Belépés</title>
+<style>
+html,body{margin:0;background:#061632;color:#E8EEF9;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+form{width:100%;max-width:440px}
+.br{font:700 26px/1 system-ui,sans-serif;margin-bottom:22px}.br i{color:#F5B83D;font-style:normal}
+h1{font:700 24px/1.2 system-ui,sans-serif;margin:0 0 8px}
+p{color:#A9B8D6;margin:0 0 20px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:8px;border:1px solid #2A4A86;background:#0D2655;color:#fff;font:inherit}
+button{margin-top:14px;padding:11px 22px;border:0;border-radius:8px;background:#F5B83D;color:#1A1200;font:700 16px system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+.err{margin-top:12px;color:#FF9B8F;min-height:1.5em}
+</style>
+</head>
+<body>
+<main><form id="f" autocomplete="on">
+  <div class="br">voksmérő<i>.</i></div>
+  <h1>Belépés</h1>
+  <p>Ez az oldal csak a tulajdonosnak érhető el. Lépj be a valasztas-adat tárhoz készített GitHub-kulccsal. Ha a vezérlőben vagy a statisztikánál már beléptél ebben a böngészőben, automatikusan továbbenged.</p>
+  <label for="t">GitHub-kulcs</label>
+  <input id="t" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+  <button id="b" type="submit">Belépés</button>
+  <div class="err" id="e" role="alert"></div>
+</form></main>
+<script>
+const KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",$=id=>document.getElementById(id);
+const jel=x=>x?x.length+":"+x.slice(-6):"";
+/* csak saját oldalra lehet visszaküldeni */
+let vissza=new URLSearchParams(location.search).get("vissza")||"szerb-adas";
+if(!/^\/?[A-Za-z0-9._\-\/]*(\?[^#]*)?$/.test(vissza)||vissza.startsWith("//"))vissza="szerb-adas";
+async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
+  if(r.status===401||r.status===403)return false;if(!r.ok)return null;const j=await r.json();return !!(j&&j.login&&j.login.toLowerCase()===OWN);}catch(e){return null;}}
+function tovabb(t){try{localStorage.setItem(KEY,t);localStorage.setItem(OKK,jel(t));}catch(_){}location.replace(vissza);}
+$("f").addEventListener("submit",async e=>{e.preventDefault();const t=$("t").value.trim();if(!t)return;$("b").disabled=true;$("e").textContent="Ellenőrzés…";
+  const v=await check(t);$("b").disabled=false;if(v)tovabb(t);else $("e").textContent=v===null?"Nincs kapcsolat a GitHubbal. Próbáld újra.":"Ez a kulcs nem érvényes, vagy nem a tulajdonosé.";});
+(async()=>{let t=null;try{t=localStorage.getItem(KEY);}catch(_){}if(!t)return;$("e").textContent="Ellenőrzés…";
+  const v=await check(t);if(v)tovabb(t);else{$("e").textContent=v===null?"Nincs kapcsolat a GitHubbal. Add meg a kulcsot, vagy próbáld újra később.":"A mentett kulcs lejárt vagy érvénytelen. Add meg újra.";if(v===false)try{localStorage.removeItem(OKK);}catch(_){}}})();
+</script>
+</body>
+</html>

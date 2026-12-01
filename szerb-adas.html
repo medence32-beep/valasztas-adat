@@ -2,6 +2,18 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
+<script>/* belépés: csak a tulajdonos GitHub-kulcsával (ugyanaz, mint a vezérlőben és a statisztikánál) */
+(function(){var KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",t=null,ok=null;
+try{t=localStorage.getItem(KEY);ok=localStorage.getItem(OKK);}catch(e){}
+function jel(x){return x?x.length+":"+x.slice(-6):"";}
+if(t&&ok===jel(t)){ /* korábban már ellenőrzött kulcs: azonnal indul; a háttérben újra megnézzük (hálózati hibánál NEM zárunk ki, hogy adás közben ne álljon le) */
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
+    if(r.status===401||r.status===403)return false;if(!r.ok)return null;return r.json().then(function(j){return !!(j&&j.login&&j.login.toLowerCase()===OWN);});},function(){return null;})
+  .then(function(v){if(v===false){try{localStorage.removeItem(OKK);}catch(e){}location.reload();}});return;}
+/* nincs ellenőrzött kulcs: semmi ne látsszon, irány a belépés */
+document.documentElement.style.display="none";
+location.replace("zar-belepes.html?vissza="+encodeURIComponent(location.pathname+location.search));
+})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>voksmérő. – Szerb elnökválasztás 2026</title>
