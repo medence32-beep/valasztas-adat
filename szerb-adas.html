@@ -910,6 +910,17 @@ function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),8
 /* A vezérlő minden gombnyomásnál új commitot ír az „adas” ágra, és a commit azonosítóját
    „csengőként” elküldi az ntfy.sh-n. Itt azonnal megkapjuk, a parancsot pedig magából a commitból
    olvassuk ki (raw.githubusercontent, nincs lekérési keret) – így csak a tár tulajdonosa tud parancsot adni. */
+/* egy vezérlő-állapot (adas.json) feldolgozása – a jelzésből (ntfy) és a tartalék lekérdezésből is ide jön */
+function cfgIn(c){
+      if(!c||!c.t)return;
+      if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];
+        /* ha az intró indításával együtt kapcsolják ki a „Mindjárt kezdünk”-et, csak a videó mögött tűnjön el */
+        applyState(c,!!(SOON&&!(c.soon&&c.soon.on)&&(c.show||(c.list&&c.list.length))&&Date.now()-c.t<180000));}
+      if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
+      if(c.skip==="one"){window._adSkip&&window._adSkip();return;}
+      if(c.skip==="all"){window._adStop&&window._adStop();return;}
+      if(c.skip==="scene"){if(!BREAK)next();return;}
+      const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}
 const TOPIC="voksmero-adas-7V12KDauEMwSl9RC";let LASTT=Date.now(),BEST=0,SCHED=[];
 /* az elmúlt 12 óra jelzéseit is visszakérjük (since=12h), így újratöltés után is megvan az ütemezés */
 let ES=null;setInterval(()=>{if(ES&&ES.readyState===2&&fix==null)ctl();},15000);
@@ -919,19 +930,19 @@ function ctl(){try{const es=ES=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?si
     const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec(sha);if(h){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}komAdd(h[1],h[2],tm);return;}
     if(sha==="hangjon"||sha==="hangmegse"){let tm=Date.now()/1000;try{tm=JSON.parse(e.data).time||tm;}catch(_){}(sha==="hangjon"?komJon:komMegse)(tm);return;}
     if(!/^[0-9a-f]{40}$/.test(sha))return;
-    fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
-      if(!c||!c.t)return;
-      if(c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];
-        /* ha az intró indításával együtt kapcsolják ki a „Mindjárt kezdünk”-et, csak a videó mögött tűnjön el */
-        applyState(c,!!(SOON&&!(c.soon&&c.soon.on)&&(c.show||(c.list&&c.list.length))&&Date.now()-c.t<180000));}
-      if(!(c.t>LASTT)||Date.now()-c.t>180000)return;LASTT=c.t;
-      if(c.skip==="one"){window._adSkip&&window._adSkip();return;}
-      if(c.skip==="all"){window._adStop&&window._adStop();return;}
-      if(c.skip==="scene"){if(!BREAK)next();return;}
-      const L=Array.isArray(c.list)?c.list.filter(k=>AD[k]).slice(0,10):null;if(L&&L.length)adBreak(L);else if(c.show&&SEQ[c.show])adBreak(SEQ[c.show]);}).catch(()=>{});};
+    fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(cfgIn).catch(()=>{});};
   es.onerror=()=>{};}catch(_){}
   fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{
     if(c&&c.t&&c.t>BEST){BEST=c.t;SCHED=Array.isArray(c.sched)?c.sched:[];applyState(c);}}).catch(()=>{});}
+/* Tartalék: ha az azonnali jelzés (ntfy) nem jön – pl. elfogyott a napi kerete –, magunk is lekérdezzük az állapotot:
+   a GitHub API-n ETag-gel percenként (óránként 60 lekérés a keret), közben a raw fájlt 15 mp-enként (az néha pár percet késhet). */
+let CET="",CREM=60;
+function cfgPoll(api){if(fix!=null)return;
+  if(api){if(CREM<8)return;const h={Accept:"application/vnd.github.raw+json"};if(CET)h["If-None-Match"]=CET;
+    fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas",{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining");if(m!=null)CREM=+m;
+      if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
+  else fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
+if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);setInterval(()=>cfgPoll(true),60000);}
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
 setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
