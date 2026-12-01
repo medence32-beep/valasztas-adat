@@ -941,8 +941,11 @@ function cfgPoll(api){if(fix!=null)return;
   if(api){if(CREM<8)return;const h={Accept:"application/vnd.github.raw+json"};if(CET)h["If-None-Match"]=CET;
     fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas",{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining");if(m!=null)CREM=+m;
       if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
-  else fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
+  else fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
 if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);setInterval(()=>cfgPoll(true),60000);}
+/* kommentátor tartalék jelzése: ha az ntfy nem fogad több üzenetet, a gép a hang/utolso.json-ba írja az új hangfájlt */
+let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
+  if(!u||!u.sha||!/^[0-9a-f]{40}$/.test(u.sha)||!/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||"")||u.sha===UTK)return;UTK=u.sha;komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});},10000);
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
 setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
@@ -976,9 +979,9 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
     applyRes(o);},1000);}
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");const fi=isNaN(+fix)?ACT.findIndex(e=>e.dataset.s===fix):+fix;if(fi>=0)show(fi);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
-else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("elo");
+else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("refs/heads/elo");
     /* tartalék: ha az értesítő kiesik, a választás estéjén 45 mp-enként, máskor 5 percenként olvassuk az eredményt */
-    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("elo");poll();},est?45000:300000);})();}
+    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("refs/heads/elo");poll();},est?45000:300000);})();}
   else{/* próbaüzemben is halljuk a kommentátort (a vezérlő parancsait viszont nem vesszük át) */
     try{const es=new EventSource("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC/sse?since=3m");es.onmessage=e=>{let o={};try{o=JSON.parse(e.data);}catch(_){return;}
       const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec((o.message||"").trim());if(h)komAdd(h[1],h[2],o.time||Date.now()/1000);const mm=(o.message||"").trim();if(mm==="hangjon")komJon(o.time||Date.now()/1000);if(mm==="hangmegse")komMegse(o.time||Date.now()/1000);};}catch(_){}}
