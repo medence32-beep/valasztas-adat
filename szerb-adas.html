@@ -582,7 +582,7 @@ let RES=null,MAPD=null,HLX=null,PIN=null;
 /* Meglepetés-kép: csak a győztes-bejelentésnél, ha a győztes neve „QWA”. A kép titkosítva van fent (assets/adas/m1.bin),
    a kulcsa csak az OBS-ben az adás címének végén (#qk=…), így máshol senki nem tudja megnézni. */
 let QWAK="";try{const m=/[#&]qk=([A-Za-z0-9_-]{20,24})/.exec(location.hash);if(m&&crypto.subtle){const kb=Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));
-  fetch("assets/adas/m1.bin",{cache:"no-store"}).then(r=>r.arrayBuffer()).then(async b=>{const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));QWAK=URL.createObjectURL(new Blob([d],{type:"image/webp"}));}).catch(()=>{});}}catch(_){}
+  fetch("assets/adas/m1.bin",{cache:"no-store"}).then(r=>r.arrayBuffer()).then(async b=>{const k=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));QWAK=URL.createObjectURL(new Blob([d],{type:"image/webp"}));qwaFris();}).catch(()=>{});}}catch(_){}
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
 let CSAK=false;const CSAKS=["res","duel","map","vaj","var","turn"];
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
@@ -895,7 +895,9 @@ fetch("assets/rs/okruzi.json?v=2").then(r=>r.ok?r.json():null).then(d=>{if(!d)re
 /* ---- vezérlőből: főcím, hírfolyam, rendkívüli csík, bejelentés ---- */
 function applyBrk(b){clearTimeout(window._bt);if(b&&b.x&&(!b.ms||Date.now()<b.t+b.ms)){$("brkt").textContent=b.x;if(window._brkT!==b.t){window._brkT=b.t;if(Date.now()-b.t<15000)fx("breaking",.9);}$("brk").classList.add("on");
     if(b.ms)window._bt=setTimeout(()=>$("brk").classList.remove("on"),b.t+b.ms-Date.now());}else $("brk").classList.remove("on");}
-function applyAnn(a){const el=$("ann");if(!a||!a.k){el.classList.remove("on");return;}
+/* ha a kép csak a bejelentés után készült el (a visszafejtés pár tized másodperc), utólag betesszük */
+let ANNA=null;function qwaFris(){if(ANNA&&ANNA.k==="win"&&QWAK&&/^\s*qwa\s*$/i.test(ANNA.a||"")){const P=$("annp");if(P)P.innerHTML='<img src="'+QWAK+'" alt="">';}}
+function applyAnn(a){ANNA=a;const el=$("ann");if(!a||!a.k){el.classList.remove("on");return;}
   const J=n=>(RES&&RES.jel||[]).find(j=>j[0]===n),cl=n=>{const j=J(n);return j&&j[2]||(jelInfo(n).c)||"#1546A0";},pc=n=>{const j=J(n);return j?fmt(j[1],2)+"%":"";};
   let h="";
   if(a.k==="win")h='<span class="tg">Eredmény</span><h1>'+(a.a||"")+'</h1><div class="bar">Szerbia új elnöke'+(pc(a.a)?'<b>'+pc(a.a)+'</b>':'')+'</div>';
