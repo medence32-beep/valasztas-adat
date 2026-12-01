@@ -381,6 +381,16 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <div class="row" style="margin-top:12px"><button type="button" id="koset">Körzet mentése</button><button type="button" class="ghost" id="kodel">Körzet törlése</button></div>
           <ul class="kl" id="kol"></ul>
         </div>
+        <div class="card">
+          <h2>Vajdasági községek kézzel</h2>
+          <p class="sub">A Vajdaság-képernyőhöz és a szerb oldal magyarlakta községeihez: a nyolc magyarlakta község, Újvidék és a Vajdaság összesen. Ugyanúgy működik, mint a körzeteknél: elég a százalék, a szavazatszámot a program kiszámolja.</p>
+          <select id="kvs" aria-label="Község" style="width:100%;margin-bottom:6px"></select>
+          <div class="kg"><label for="kvf">Feldolgozottság, %</label><input id="kvf" inputmode="decimal" placeholder="pl. 45,2"></div>
+          <div class="kg"><label for="kvr">Részvétel, % (nem kötelező)</label><input id="kvr" inputmode="decimal" placeholder="pl. 58,4"></div>
+          <div class="kg kg3" id="kvg"></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="kvset">Község mentése</button><button type="button" class="ghost" id="kvdel">Község törlése</button></div>
+          <ul class="kl" id="kvl"></ul>
+        </div>
       </section>
       <!-- Hang és zene -->
       <section class="pane" data-pane="snd" role="tabpanel" hidden>
@@ -570,6 +580,13 @@ function kmerge(o,k){o=Object.assign({},o||{});const hiv=!!(o.jel&&o.jel.length&
     OF.forEach(f=>{o[f]=o[f]||{};});const p=x.p.slice().sort((a,b)=>b[1]-a[1]);o.okr[n]=p[0][0];o.okrp[n]=p;o.okrf[n]=x.f!=null?x.f:100;if(x.v!=null)o.okrv[n]=x.v;kk.push(n);});
   if(kk.length)o.okrk=kk;else delete o.okrk;
   OF.forEach(f=>{if(o[f]&&!Object.keys(o[f]).length)delete o[f];});
+  /* vajdasági községek és a Vajdaság összesen kézzel */
+  const PF=["opst","opstf"];PF.forEach(f=>{if(o[f])o[f]=Object.assign({},o[f]);});
+  (o.opstk||[]).forEach(n=>PF.forEach(f=>{if(o[f])delete o[f][n];}));if(o.vajk){delete o.vaj;delete o.vajk;}
+  const pk=[],kp=k.opst||{};Object.keys(kp).forEach(n=>{const x=kp[n];if(!x||!x.p||!x.p.length)return;const p=x.p.slice().sort((a,b)=>b[1]-a[1]);
+    if(n==="Vajdaság"){if(o.vaj&&o.vaj.length&&!k.elsobb)return;o.vaj=p;o.vajk=true;return;}
+    if(o.opst&&o.opst[n]&&!k.elsobb)return;PF.forEach(f=>{o[f]=o[f]||{};});o.opst[n]=p;o.opstf[n]=x.f!=null?x.f:100;pk.push(n);});
+  if(pk.length)o.opstk=pk;else delete o.opstk;PF.forEach(f=>{if(o[f]&&!Object.keys(o[f]).length)delete o[f];});
   o.upd=Date.now();return o;}
 async function ksave(patch,ok,btn){if(btn)btn.disabled=true;msg("Küldés…");
   try{for(let i=0;i<2;i++){try{const cur=await getF("rs-kezi.json");KZ=Object.assign({},cur.d||{},patch,{t:Date.now()});await putF("rs-kezi.json",KZ,cur.sha,"Kézi adat: "+ok);break;}catch(e){if(e===409&&i===0)continue;throw e;}}
@@ -590,16 +607,27 @@ function kUI(){const k=KZ||{};
   const ko=k.okr||{},kn=OKN.filter(([n])=>ko[n]&&ko[n].p&&ko[n].p.length);
   $("kol").innerHTML=kn.length?kn.map(([n,l])=>{const p=ko[n].p.slice().sort((a,b)=>b[1]-a[1])[0];return '<li>'+l+': <b>'+p[0].split(" ").pop()+' '+hu(p[1])+'%</b><button type="button" class="ghost" data-ok="'+n+'" aria-label="'+l+' törlése">✕</button></li>';}).join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs kézzel beírt körzet</li>';
   $("kol").querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const O=Object.assign({},KZ.okr||{});delete O[b.dataset.ok];ksave({okr:O},"Körzet törölve: "+okLab(b.dataset.ok)+".",b);});
-  koFill();kAuto();}
+  koFill();kAuto();
+  const kp=k.opst||{},kvn=VKN.filter(([n])=>kp[n]&&kp[n].p&&kp[n].p.length);
+  $("kvl").innerHTML=kvn.length?kvn.map(([n,l])=>{const p=kp[n].p.slice().sort((a,b)=>b[1]-a[1])[0];return '<li>'+l+': <b>'+p[0].split(" ").pop()+' '+hu(p[1])+'%</b><button type="button" class="ghost" data-kv="'+n+'" aria-label="'+l+' törlése">✕</button></li>';}).join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs kézzel beírt község</li>';
+  $("kvl").querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>{const O=Object.assign({},KZ.opst||{});delete O[b.dataset.kv];ksave({opst:O},"Törölve: "+kvLab(b.dataset.kv)+".",b);});
+  kvFill();}
 /* a térkép körzetei: kulcs (ahogy a térkép és a feldolgozó nevezi) és magyar felirat */
 const OKN=[["Grad Beograd","Belgrád"],["Severnobački okrug","Észak-bácskai (Szabadka)"],["Severnobanatski okrug","Észak-bánsági (Nagykikinda)"],["Srednjebanatski okrug","Közép-bánsági (Nagybecskerek)"],["Južnobački okrug","Dél-bácskai (Újvidék)"],["Zapadnobački okrug","Nyugat-bácskai (Zombor)"],["Južnobanatski okrug","Dél-bánsági (Pancsova)"],["Sremski","Szerémségi (Mitrovica)"],
   ...["Borski okrug","Braničevski okrug","Jablanički okrug","Kolubarski okrug","Kosovski okrug","Kosovskomitrovički okrug","Kosovsko-Pomoravski okrug","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pčinjski okrug","Pećki okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Prizrenski okrug","Rasinski okrug","Raški okrug","Šumadijski okrug","Toplički okrug","Zaječarski","Zlatiborski okrug"].map(n=>[n,n.replace(/ okrug$/,"")])];
 const okLab=n=>(OKN.find(x=>x[0]===n)||[n,n])[1];
+const VKN=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"],["Ada","Ada"],["Bačka Topola","Topolya"],["Mali Iđoš","Kishegyes"],["Čoka","Csóka"],["Bečej","Óbecse"],["Novi Sad","Újvidék"],["Vajdaság","Vajdaság összesen"]];
+const VOJO=["Severnobački okrug","Severnobanatski okrug","Srednjebanatski okrug","Južnobački okrug","Zapadnobački okrug","Južnobanatski okrug","Sremski"];
+const kvLab=n=>(VKN.find(x=>x[0]===n)||[n,n])[1];
+function kvFill(){const x=((KZ||{}).opst||{})[$("kvs").value]||{},pv={},vv={};(x.p||[]).forEach(y=>{pv[y[0]]=y[1];vv[y[0]]=y[3];});
+  KJEL.forEach(([n],i)=>{$("kv"+i).value=pv[n]!=null?hu(pv[n]):"";$("kvv"+i).value=vv[n]!=null?ezr(vv[n]):"";$("kvv"+i).dataset.kezi="";});$("kvf").value=x.f!=null?hu(x.f):"";$("kvr").value=x.v!=null?hu(x.v):"";if(typeof kvAuto==="function")kvAuto();}
 function koFill(){const x=((KZ||{}).okr||{})[$("kos").value]||{},pv={};(x.p||[]).forEach(y=>pv[y[0]]=y[1]);
   const vv={};(x.p||[]).forEach(y=>vv[y[0]]=y[3]);
   KJEL.forEach(([n],i)=>{$("ko"+i).value=pv[n]!=null?hu(pv[n]):"";$("kow"+i).value=vv[n]!=null?ezr(vv[n]):"";$("kow"+i).dataset.kezi="";});$("kof").value=x.f!=null?hu(x.f):"";$("kov").value=x.v!=null?hu(x.v):"";if(typeof koAuto==="function")koAuto();}
 $("kbg").innerHTML=KJEL.map(([n,c],i)=>'<label for="kb'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kb'+i+'" inputmode="decimal" placeholder="%">').join("");
 $("kos").innerHTML=OKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kos").onchange=koFill;
+$("kvs").innerHTML=VKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kvs").onchange=kvFill;
+$("kvg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="kv'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kv'+i+'" inputmode="decimal" placeholder="%"><input id="kvv'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a községben">').join("");
 $("kog").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ko'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ko'+i+'" inputmode="decimal" placeholder="%"><input id="kow'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a körzetben">').join("");
 $("keg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ke'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ke'+i+'" inputmode="decimal" placeholder="%"><input id="kev'+i+'" inputmode="numeric" placeholder="pl. 1 250 000" aria-label="'+n+' szavazatai">').join("");
 $("kradd").onclick=e=>{const h=$("krh").value,v=num($("krv").value);if(v==null||isNaN(v)){msg("Írd be a részvételt százalékban (0 és 100 között).","bad");return;}
@@ -616,19 +644,26 @@ function kvalsE(pp,vp,col){pp=pp||"ke";vp=vp||"kev";const R=[];for(let i=0;i<KJE
   if(R.some(x=>x[1]==null)){if(R.some(x=>x[3]==null))return "vegyes";const sum=R.reduce((a,x)=>a+x[3],0);if(!sum)return "vegyes";R.forEach(x=>{if(x[1]==null)x[1]=Math.round(x[3]/sum*10000)/100;});}
   return R.sort((a,b)=>b[1]-a[1]);}
 /* szavazatszám a százalékból: névjegyzék × részvétel × feldolgozottság × az érvényes szavazatok aránya (az októberi választás alapján) */
-let BIR=null;fetch("assets/rs/biraci.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{BIR=j;kAuto();koAuto();}).catch(()=>{});
+let BIR=null;fetch("assets/rs/biraci.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{BIR=j;kAuto();koAuto();kvAuto();}).catch(()=>{});
 function ervenyes(e,rv,f){if(!e||!e[0])return null;const rv0=e[1]/e[0]*100,va=e[1]?e[2]/e[1]:.97;return e[0]*((rv!=null?rv:rv0)/100)*((f!=null?f:100)/100)*va;}
 function autoVotes(pp,vp,V){KJEL.forEach((_,i)=>{const vi=$(vp+i);if(vi.dataset.kezi==="1")return;const p=num($(pp+i).value);vi.value=V&&p!=null&&!isNaN(p)?ezr(p/100*V):"";vi.classList.toggle("auto",!!vi.value);});}
 const nn=x=>x==null||isNaN(x)?null:x;
 function kAuto(){if(!BIR)return;autoVotes("ke","kev",ervenyes(BIR.nat,nn(KZ&&KZ.rv),nn(num($("krp").value))));}
 function koAuto(){if(!BIR)return;const n=$("kos").value;autoVotes("ko","kow",ervenyes((BIR.okr||{})[n],nn(num($("kov").value)),nn(num($("kof").value))));}
 function kAutoBe(pp,vp,f){KJEL.forEach((_,i)=>{$(pp+i).addEventListener("input",f);const vi=$(vp+i);vi.addEventListener("input",()=>{vi.dataset.kezi=vi.value.trim()?"1":"";vi.classList.remove("auto");if(!vi.value.trim())f();});});}
+function kvAuto(){if(!BIR)return;const n=$("kvs").value;let e=(BIR.opst||{})[n];if(n==="Vajdaság"){e=[0,0,0];VOJO.forEach(o=>{const x=(BIR.okr||{})[o];if(x)for(let j=0;j<3;j++)e[j]+=x[j];});}
+  autoVotes("kv","kvv",ervenyes(e,nn(num($("kvr").value)),nn(num($("kvf").value))));}
+kAutoBe("kv","kvv",kvAuto);$("kvf").addEventListener("input",kvAuto);$("kvr").addEventListener("input",kvAuto);
 kAutoBe("ke","kev",kAuto);kAutoBe("ko","kow",koAuto);$("krp").addEventListener("input",kAuto);$("kof").addEventListener("input",koAuto);$("kov").addEventListener("input",koAuto);
 $("keset").onclick=e=>{const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}if(!L||(rp!=null&&isNaN(rp))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   ksave({eredmeny:{rp:rp==null?0:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked},"Kézi eredmény kiírva.",e.currentTarget);};
 $("koset").onclick=e=>{const n=$("kos").value,L=kvalsE("ko","kow",false),f=num($("kof").value),v=num($("kov").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
   if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   const O=Object.assign({},KZ.okr||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({okr:O},"Körzet mentve: "+okLab(n)+".",e.currentTarget);};
+$("kvset").onclick=e=>{const n=$("kvs").value,L=kvalsE("kv","kvv",false),f=num($("kvf").value),v=num($("kvr").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
+  if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  const O=Object.assign({},KZ.opst||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({opst:O},"Mentve: "+kvLab(n)+".",e.currentTarget);};
+$("kvdel").onclick=e=>{const n=$("kvs").value,O=Object.assign({},KZ.opst||{});if(!O[n]){msg("Itt nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({opst:O},"Törölve: "+kvLab(n)+".",e.currentTarget);};
 $("kodel").onclick=e=>{const n=$("kos").value,O=Object.assign({},KZ.okr||{});if(!O[n]){msg("Ebben a körzetben nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({okr:O},"Körzet törölve: "+okLab(n)+".",e.currentTarget);};
 $("kedel").onclick=e=>ksave({eredmeny:null,elsobb:false},"Kézi eredmény törölve.",e.currentTarget);
 $("kelso").onchange=()=>{if(KZ.eredmeny)ksave({elsobb:$("kelso").checked},$("kelso").checked?"A kézi eredmény megy a hivatalos helyett.":"A hivatalos eredmény megy.");};
