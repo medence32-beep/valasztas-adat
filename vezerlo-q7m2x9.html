@@ -329,6 +329,15 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
             <div class="ib"><b>Földgömb, Szerbia, cím</b><small>12 másodperc. Az első gomb a „Mindjárt kezdünk” képernyőt is kikapcsolja, így utána már az adás jön.</small>
               <div class="row"><button type="button" id="ign">Intró, utána indul az adás</button><button type="button" class="ghost" data-show="musor">Csak az intró</button></div></div></div>
         </div>
+              <div class="card">
+          <h2>B terv: adás-kulcs</h2>
+          <p class="sub">A gombok jelzése egy ingyenes szolgáltatáson (ntfy) megy, aminek napi kerete van; ha elfogy, az adás csak kb. egy perc késéssel veszi át a változást. Adás-kulccsal az adás 4 másodpercenként maga kérdez rá a GitHubra, és ez nem függ semmilyen napi kerettől. Egyszer kell beállítani.</p>
+          <ol class="kst" style="padding-left:20px;line-height:1.6">
+            <li>GitHubon: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Repository access: <b>Public repositories (read-only)</b>, jogosultság nem kell. Lejárat: legalább 2027. január.</li>
+            <li>OBS-ben a böngészőforrás címének a végére írd oda: <b>#kulcs=</b> és utána a kulcsot, például: <span style="font-family:monospace">https://voksmero.hu/szerb-adas#kulcs=github_pat_…</span></li>
+            <li>Az adás megjegyzi a kulcsot ezen a gépen, és eltünteti a címből. Ha törölni akarod: <span style="font-family:monospace">szerb-adas?kulcs=torles</span></li>
+          </ol>
+        </div>
       </section>
 
 
