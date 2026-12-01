@@ -80,6 +80,16 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
 .pins button.on::before{content:"● ";font-size:11px;vertical-align:2px}
 
 /* zenék */
+/* kézi adatok */
+.kh2{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center}
+.kl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kl li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--plate2);border:1px solid var(--line);font:600 14px var(--f-b)}
+.kl li button{height:26px;width:26px;padding:0;border-radius:50%;font-size:13px}
+.kg{display:grid;grid-template-columns:1fr 110px;gap:6px 10px;align-items:center;margin-top:6px}
+.kg label{font:600 15px var(--f-b);color:var(--ink);display:flex;align-items:center;gap:8px}.kg label i{width:10px;height:10px;border-radius:3px;flex:none}
+.kg input{height:38px;text-align:right;font-variant-numeric:tabular-nums}
+.kst{margin-top:8px;font-size:14px;color:var(--mist)}.kst b{color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font:600 15px var(--f-b);color:var(--ink);cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--gold)}
 .mus{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mu{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--plate2);border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left;height:auto;color:var(--ink)}
 .mu:hover{border-color:rgba(255,255,255,.3)}
@@ -198,6 +208,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         <button type="button" role="tab" data-tab="ads" aria-selected="false">Reklámok</button>
         <button type="button" role="tab" data-tab="start" aria-selected="false">Kezdés</button>
         <button type="button" role="tab" data-tab="snd" aria-selected="false">Hang és zene</button>
+        <button type="button" role="tab" data-tab="kezi" aria-selected="false">Kézi adatok</button>
       </div>
 
       <!-- Képernyők -->
@@ -298,6 +309,36 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         </div>
       </section>
 
+
+      <!-- Kézi adatok -->
+      <section class="pane" data-pane="kezi" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Honnan jönnek a számok?</h2>
+          <p class="sub" style="margin:0">Választás este az eredmények maguktól jönnek a Köztársasági Választási Bizottság oldaláról, 20 másodpercenként. Amit itt beírsz, azonnal megjelenik az adásban és a szerb oldalon is. A napközbeni részvételt és a becslést mindig innen kell megadni; az eredményt csak akkor, ha a hivatalos adat akadozik.</p>
+          <p class="kst" id="kforras">Betöltés…</p>
+        </div>
+        <div class="card">
+          <h2>Részvétel napközben</h2>
+          <p class="sub">A választási bizottság napközben többször közli a részvételt. Írd be, amikor megjelenik; az adás összeveti a 2022-es adattal.</p>
+          <div class="kh2"><select id="krh" aria-label="Időpont"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select><input id="krv" inputmode="decimal" placeholder="Részvétel, % (pl. 31,2)" aria-label="Részvétel százalékban"><button type="button" id="kradd">Hozzáadás</button></div>
+          <ul class="kl" id="krl"></ul>
+        </div>
+        <div class="card">
+          <h2>Becslés urnazárás után</h2>
+          <p class="sub">A CeSID vagy az Ipsos becslése, ha közlik. A hivatalos eredmény előtt jelenik meg.</p>
+          <div class="kh2" style="grid-template-columns:1fr 120px"><input id="kbf" placeholder="Ki közölte? (pl. CeSID)" aria-label="A becslés forrása"><input id="kbt" placeholder="Idő (21:00)" aria-label="A becslés ideje"></div>
+          <div class="kg" id="kbg"></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="kbset">Becslés kiírása</button><button type="button" class="ghost" id="kbdel">Becslés levétele</button></div>
+        </div>
+        <div class="card">
+          <h2>Eredmény kézzel</h2>
+          <p class="sub">Csak ha a hivatalos adat nem jön vagy elakad. Amíg van hivatalos adat, az élvez elsőbbséget, kivéve ha bepipálod lent.</p>
+          <div class="kg"><label for="krp">Feldolgozottság, %</label><input id="krp" inputmode="decimal" placeholder="pl. 45,2"></div>
+          <div class="kg" id="keg"></div>
+          <label class="chk"><input type="checkbox" id="kelso"> A kézi eredmény menjen a hivatalos helyett</label>
+          <div class="row" style="margin-top:12px"><button type="button" id="keset">Eredmény kiírása</button><button type="button" class="ghost" id="kedel">Kézi eredmény törlése</button></div>
+        </div>
+      </section>
       <!-- Hang és zene -->
       <section class="pane" data-pane="snd" role="tabpanel" hidden>
         <div class="card">
@@ -324,7 +365,7 @@ const $=id=>document.getElementById(id),OWN="medence32-beep",KEY="vm-gh";
 let TOK=null;
 async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
   if(!r.ok)return false;const j=await r.json();return j&&j.login&&j.login.toLowerCase()===OWN?j.login:false;}catch(e){return null;}}
-function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent=login;load();}
+function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent=login;load();kload();setInterval(kload,30000);}
 /* ---- fülek ---- */
 function tab(k){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k?"true":"false"));
   document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==k);try{localStorage.setItem("vm-vez-tab",k);}catch(_){}}
@@ -453,6 +494,53 @@ $("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){m
 $("ign").addEventListener("click",async()=>{$("ign").disabled=true;
   await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
+/* ---- kézi adatok: rs-kezi.json az „elo” ágon; azonnal beleírjuk az rs-elo.json-ba is (ugyanaz az összefésülés, mint a feldolgozóban) ---- */
+const KJEL=[["Radomir Saičić","#B8452A"],["Bogoljub Karić","#2459A8"],["Branko Pavlović","#4F607D"],["Branimir Nestorović","#6E3A8C"],["Nemanja Šarović","#8E2F2A"],["Aleksandar Vulin","#A8501C"],["Zorana Mihajlović","#167766"],["Dušan Komazec","#4A5566"]];
+const RAPI="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/";
+let KZ={},KSHA=null;
+const num=v=>{v=String(v||"").trim().replace(",",".");if(!v)return null;const x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?Math.round(x*100)/100:NaN;};
+const hu=x=>String(x).replace(".",",");
+async function getF(f){const r=await fetch(RAPI+f+"?ref=elo&t="+Date.now(),{headers:hdr(),cache:"no-store"});if(r.status===404)return {d:null,sha:null};if(!r.ok)throw r.status;const j=await r.json();return {d:dec(j.content),sha:j.sha};}
+async function putF(f,obj,sha,m){const r=await fetch(RAPI+f,{method:"PUT",headers:hdr(),body:JSON.stringify({message:m,branch:"elo",content:enc(obj),...(sha?{sha}:{})})});if(!r.ok)throw r.status;return r.json();}
+function kmerge(o,k){o=Object.assign({},o||{});const hiv=!!(o.jel&&o.jel.length&&!o.kezi);
+  if(k.rvh&&k.rvh.length)o.rvh=k.rvh;else delete o.rvh;
+  if(k.becs)o.becs=k.becs;else delete o.becs;
+  if(k.rv!=null&&(o.rv==null||k.elsobb||!hiv)){o.rv=k.rv;o.rvt=k.rvt||o.rvt;}
+  const e=k.eredmeny||{};
+  if(e.jel&&e.jel.length&&(!hiv||k.elsobb)){o.jel=e.jel;o.rp=e.rp!=null?e.rp:(o.rp||0);o.st=e.st||o.st||"szamlalas";o.kezi=true;}
+  else if(o.kezi&&!(e.jel&&e.jel.length)){delete o.jel;delete o.rp;delete o.kezi;}
+  o.upd=Date.now();return o;}
+async function ksave(patch,ok,btn){if(btn)btn.disabled=true;msg("Küldés…");
+  try{for(let i=0;i<2;i++){try{const cur=await getF("rs-kezi.json");KZ=Object.assign({},cur.d||{},patch,{t:Date.now()});await putF("rs-kezi.json",KZ,cur.sha,"Kézi adat: "+ok);break;}catch(e){if(e===409&&i===0)continue;throw e;}}
+    let sha=null;for(let i=0;i<2;i++){try{const el=await getF("rs-elo.json");const j=await putF("rs-elo.json",kmerge(el.d,KZ),el.sha,"Kézi adat: "+ok);sha=j.commit.sha;break;}catch(e){if(e===409&&i===0)continue;throw e;}}
+    try{await fetch("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:"rs "+sha});}catch(_){}
+    msg(ok,"ok");kUI();}
+  catch(e){msg(e===403||e===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+e+"). Próbáld újra.","bad");}
+  if(btn)btn.disabled=false;}
+function kUI(){const k=KZ||{};
+  const rh=(k.rvh||[]).slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
+  $("krl").innerHTML=rh.length?rh.map(x=>'<li>'+x[0]+': <b>'+hu(x[1])+'%</b><button type="button" class="ghost" data-rh="'+x[0]+'" aria-label="'+x[0]+' törlése">✕</button></li>').join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs beírt részvétel</li>';
+  $("krl").querySelectorAll("[data-rh]").forEach(b=>b.onclick=()=>{const L=(KZ.rvh||[]).filter(x=>x[0]!==b.dataset.rh),l=L.slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0])).pop();ksave({rvh:L,rv:l?l[1]:null,rvt:l?l[0]:null},"Részvétel törölve ("+b.dataset.rh+").",b);});
+  const bv={},ev={};((k.becs||{}).v||[]).forEach(x=>bv[x[0]]=x[1]);((k.eredmeny||{}).jel||[]).forEach(x=>ev[x[0]]=x[1]);
+  $("kbf").value=(k.becs||{}).f||"";$("kbt").value=(k.becs||{}).t||"";
+  KJEL.forEach(([n],i)=>{$("kb"+i).value=bv[n]!=null?hu(bv[n]):"";$("ke"+i).value=ev[n]!=null?hu(ev[n]):"";});
+  $("krp").value=(k.eredmeny||{}).rp!=null?hu(k.eredmeny.rp):"";$("kelso").checked=!!k.elsobb;}
+$("kbg").innerHTML=KJEL.map(([n,c],i)=>'<label for="kb'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kb'+i+'" inputmode="decimal" placeholder="%">').join("");
+$("keg").innerHTML=KJEL.map(([n,c],i)=>'<label for="ke'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ke'+i+'" inputmode="decimal" placeholder="%">').join("");
+$("kradd").onclick=e=>{const h=$("krh").value,v=num($("krv").value);if(v==null||isNaN(v)){msg("Írd be a részvételt százalékban (0 és 100 között).","bad");return;}
+  const L=(KZ.rvh||[]).filter(x=>x[0]!==h).concat([[h,v]]),l=L.slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0])).pop();$("krv").value="";
+  ksave({rvh:L,rv:l[1],rvt:l[0]},"Részvétel "+h+": "+hu(v)+"%.",e.currentTarget);};
+function kvals(p){const L=[];for(let i=0;i<KJEL.length;i++){const v=num($(p+i).value);if(v===null)continue;if(isNaN(v))return null;L.push([KJEL[i][0],v,KJEL[i][1],null]);}return L.sort((a,b)=>b[1]-a[1]);}
+$("kbset").onclick=e=>{const L=kvals("kb");if(!L){msg("A becslésnél csak 0 és 100 közötti számok lehetnek.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  ksave({becs:{f:$("kbf").value.trim()||"Becslés",t:$("kbt").value.trim()||"",v:L.map(x=>[x[0],x[1]])}},"Becslés kiírva.",e.currentTarget);};
+$("kbdel").onclick=e=>ksave({becs:null},"Becslés levéve.",e.currentTarget);
+$("keset").onclick=e=>{const L=kvals("ke"),rp=num($("krp").value);if(!L||(rp!=null&&isNaN(rp))){msg("Csak 0 és 100 közötti számok lehetnek.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  ksave({eredmeny:{rp:rp==null?0:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked},"Kézi eredmény kiírva.",e.currentTarget);};
+$("kedel").onclick=e=>ksave({eredmeny:null,elsobb:false},"Kézi eredmény törölve.",e.currentTarget);
+$("kelso").onchange=()=>{if(KZ.eredmeny)ksave({elsobb:$("kelso").checked},$("kelso").checked?"A kézi eredmény megy a hivatalos helyett.":"A hivatalos eredmény megy.");};
+let KL0=0;async function kload(){try{if(!KL0||document.activeElement&&!document.activeElement.closest('[data-pane="kezi"]')){const k=await getF("rs-kezi.json");KZ=k.d||{};kUI();KL0=1;}const el=await getF("rs-elo.json"),d=el.d;
+  $("kforras").innerHTML=!d||!d.jel||!d.jel.length?"Most: <b>még nincs eredmény</b> az adásban.":"Most az adásban: <b>"+(d.kezi?"kézi eredmény":"hivatalos eredmény")+"</b>, "+hu(d.rp||0)+"% feldolgozva"+(d.upd?", frissítve "+new Date(d.upd).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"}):"")+".";}
+  catch(e){$("kforras").textContent="Nem sikerült betölteni ("+e+").";}}
 /* ---- belépés ---- */
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
   $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
