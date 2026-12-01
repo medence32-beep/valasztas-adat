@@ -250,6 +250,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .mapw .call .rw b,.mapw .call .rw em{position:relative}
 .mapw .call .rw b{font:800 40px/1 var(--f-c);text-transform:uppercase}
 .mapw .call .rw em{font:800 48px/1 var(--f-c);font-style:normal;font-variant-numeric:tabular-nums}
+.mapw .call .rw em small{display:block;margin-top:4px;font:700 20px/1 var(--f-c);opacity:.85;text-align:right;letter-spacing:.3px}
 .mapw .call .rw:nth-of-type(2){height:104px}.mapw .call .rw:nth-of-type(2) b{font-size:48px}.mapw .call .rw:nth-of-type(2) em{font-size:62px}
 .on .mapw .call.sw .hd2,.on .mapw .call.sw .rw{animation:in .45s cubic-bezier(.2,.8,.2,1) both}
 .on .mapw .call.sw .rw:nth-of-type(2){animation-delay:.06s}.on .mapw .call.sw .rw:nth-of-type(3){animation-delay:.12s}.on .mapw .call.sw .rw:nth-of-type(4){animation-delay:.18s}
@@ -833,7 +834,7 @@ function mapCall(redraw){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;c
   mxSet(n);
   C.classList.remove("sw");void C.offsetWidth;C.classList.add("sw");const mx=r[0][1]||1;
   const rv=RES.okrv&&RES.okrv[n];
-  C.innerHTML='<div class="k">Körzeti eredmény</div><div class="hd2"><b>'+(OKHU[n]||n)+'</b><small>'+(OKI+1)+' / '+names.length+'</small></div>'+(rv!=null?'<div class="rv2">Részvétel a körzetben <b>'+fmt(rv,2)+'%</b></div>':'')+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+';--w:0%"><s></s><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+(x[1]!=null?fmt(x[1],2)+'%':'vezet')+'</em></div>').join("");
+  C.innerHTML='<div class="k">Körzeti eredmény</div><div class="hd2"><b>'+(OKHU[n]||n)+'</b><small>'+(OKI+1)+' / '+names.length+'</small></div>'+(rv!=null?'<div class="rv2">Részvétel a körzetben <b>'+fmt(rv,2)+'%</b></div>':'')+r.map(x=>'<div class="rw" style="--c:'+(col[x[0]]||"#55657F")+';--w:0%"><s></s><b>'+x[0].split(" ").slice(-1)[0]+'</b><em>'+(x[1]!=null?fmt(x[1],2)+'%':'vezet')+(x[3]!=null?'<small>'+fmt(x[3])+' szavazat</small>':'')+'</em></div>').join("");
   setTimeout(()=>C.querySelectorAll(".rw").forEach((e,i)=>e.style.setProperty("--w",(r[i][1]!=null?r[i][1]/mx*100:100).toFixed(1)+"%")),120);}
 setInterval(()=>{if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))mapCall();},3000);
 const VOJ=["Severnobački okrug","Srednjebanatski okrug","Severnobanatski okrug","Južnobanatski okrug","Južnobački okrug","Zapadnobački okrug","Sremski"];
