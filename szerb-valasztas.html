@@ -724,7 +724,7 @@ function legend(){const D=E.raw;let h="";
   else{h='<span style="--c:color-mix(in srgb,#34C778 25%,var(--card))"><i></i>kevés</span><span style="--c:#34C778"><i></i>sok szavazókör feldolgozva</span><span style="--c:var(--empty)"><i></i>nincs adat</span>';$("msub").textContent="Feldolgozottság körzetenként";}
   const m=$("mlg");if(m)m.innerHTML=h;}
 function vbLive(r){const e=(r||[]).slice(0,8);if(!e.length)return '';const mx=e[0][1]||1;
-  return '<div class="vb vbm vbl">'+e.map(x=>'<div data-p="'+esc(x[0])+'" style="--c:'+cl(x[0])+'">'+pcell(x[0])+'<em style="width:'+(x[1]!=null?x[1]/mx*100:100)+'%"></em><b class="vlr"><span class="vl1">'+(x[1]!=null?f1(x[1])+'%':'vezet')+'</span></b></div>').join('')+'</div>';}
+  return '<div class="vb vbm vbl">'+e.map(x=>'<div data-p="'+esc(x[0])+'" style="--c:'+cl(x[0])+'">'+pcell(x[0])+'<em style="width:'+(x[1]!=null?x[1]/mx*100:100)+'%"></em><b class="vlr"><span class="vl1">'+(x[1]!=null?f1(x[1])+'%':'vezet')+'</span>'+(x[3]!=null?'<small class="vl2">'+Number(x[3]).toLocaleString("hu-HU")+' szavazat</small>':'')+'</b></div>').join('')+'</div>';}
 function detail(n,user){SEL=n;const D=E.raw,r=okr(n),f=D.okrf&&D.okrf[n],v=D.okrv&&D.okrv[n];
   $("ghl").innerHTML='<path class="ma-sel" d="'+MAPD.d[n]+'"/>';
   let h='<h3>Körzet'+(VOJ.includes(n)?' · Vajdaság':'')+'</h3><div class="dn">'+esc(OKHU[n]||n)+'</div>';
