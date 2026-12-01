@@ -577,7 +577,9 @@ const MAG=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"
 const opst=n=>{const r=RES&&RES.opst&&RES.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
 const okrRes0=n=>{const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
 /* kitűzött képernyő akkor is megjelenik, ha még nincs hozzá adat (üres állapotban, „Még nincs eredmény” jelzéssel) */
-const okScene=e=>(PIN&&e.dataset.s===PIN)||((!CSAK||CSAKS.includes(e.dataset.s))&&okReal(e));
+/* „Csak eredmények”: csak az eredmény-képernyők; amelyiknek van adata, az megy, ha egyiknek sincs, mind (üresen, „Még nincs eredmény” jelzéssel) */
+const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(!CSAK)return okReal(e);if(!CSAKS.includes(e.dataset.s))return false;
+  return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
