@@ -87,7 +87,8 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
 .kl li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--plate2);border:1px solid var(--line);font:600 14px var(--f-b)}
 .kl li button{height:26px;width:26px;padding:0;border-radius:50%;font-size:13px}
 .kg{display:grid;grid-template-columns:1fr 110px;gap:6px 10px;align-items:center;margin-top:6px}
-.kg.kg3{grid-template-columns:1fr 90px 130px}.kg3 .kgh{font-size:12px;color:var(--dim);text-align:right}.kg3 input.auto{color:var(--dim);font-style:italic}@media(max-width:520px){.kg.kg3{grid-template-columns:1fr 72px 104px}}
+.kg.kg3{grid-template-columns:1fr 90px 130px}.kg3 .kgh{font-size:12px;color:var(--dim);text-align:right}.kg3 input.auto{color:var(--dim);font-style:italic}
+.ksum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.04);font-size:14px}.ksum b{font-variant-numeric:tabular-nums}.ksum.ok{color:#7ED6A0}.ksum.bad{color:#F5B83D}.ksum button{padding:6px 12px;font-size:13px}.ksum.ok button{visibility:hidden}@media(max-width:520px){.kg.kg3{grid-template-columns:1fr 72px 104px}}
 .kg label{font:600 15px var(--f-b);color:var(--ink);display:flex;align-items:center;gap:8px}.kg label i{width:10px;height:10px;border-radius:3px;flex:none}
 .kg input{height:38px;text-align:right;font-variant-numeric:tabular-nums}
 .kst{margin-top:8px;font-size:14px;color:var(--mist)}.kst b{color:var(--ink)}
@@ -360,6 +361,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub">A CeSID vagy az Ipsos becslése, ha közlik. A hivatalos eredmény előtt jelenik meg.</p>
           <div class="kh2" style="grid-template-columns:1fr 120px"><input id="kbf" placeholder="Ki közölte? (pl. CeSID)" aria-label="A becslés forrása"><input id="kbt" placeholder="Idő (21:00)" aria-label="A becslés ideje"></div>
           <div class="kg" id="kbg"></div>
+          <div class="ksum" id="kbsum"><span></span><button type="button" class="ghost" data-norm="kb">Igazítás 100%-ra</button></div>
           <div class="row" style="margin-top:12px"><button type="button" id="kbset">Becslés kiírása</button><button type="button" class="ghost" id="kbdel">Becslés levétele</button></div>
         </div>
         <div class="card">
@@ -367,6 +369,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub">Csak ha a hivatalos adat nem jön vagy elakad. Amíg van hivatalos adat, az élvez elsőbbséget, kivéve ha bepipálod lent.</p>
           <div class="kg"><label for="krp">Feldolgozottság, %</label><input id="krp" inputmode="decimal" placeholder="pl. 45,2"></div>
           <div class="kg kg3" id="keg"></div>
+          <div class="ksum" id="kesum"><span></span><button type="button" class="ghost" data-norm="ke">Igazítás 100%-ra</button></div>
           <p class="sub" style="margin:6px 0 0">Elég a százalékot beírni: a szavazatszámot a program azonnal kiszámolja (dőlt betű) a névjegyzékből, a részvételből és a feldolgozottságból, az októberi választás arányai alapján. Ha tudod a pontos számot, írd át. Ha csak szavazatszámot írsz be, a százalékot számolja ki belőle.</p>
           <label class="chk"><input type="checkbox" id="kelso"> A kézi eredmény menjen a hivatalos helyett</label>
           <div class="row" style="margin-top:12px"><button type="button" id="keset">Eredmény kiírása</button><button type="button" class="ghost" id="kedel">Kézi eredmény törlése</button></div>
@@ -381,6 +384,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <div class="kg"><label for="kof">Feldolgozottság, %</label><input id="kof" inputmode="decimal" placeholder="pl. 45,2"></div>
           <div class="kg"><label for="kov">Részvétel, % (nem kötelező)</label><input id="kov" inputmode="decimal" placeholder="pl. 58,4"></div>
           <div class="kg kg3" id="kog"></div>
+          <div class="ksum" id="kosum"><span></span><button type="button" class="ghost" data-norm="ko">Igazítás 100%-ra</button></div>
           <div class="row" style="margin-top:12px"><button type="button" id="koset">Körzet mentése</button><button type="button" class="ghost" id="kodel">Körzet törlése</button></div>
           <ul class="kl" id="kol"></ul>
         </div>
@@ -391,6 +395,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <div class="kg"><label for="kvf">Feldolgozottság, %</label><input id="kvf" inputmode="decimal" placeholder="pl. 45,2"></div>
           <div class="kg"><label for="kvr">Részvétel, % (nem kötelező)</label><input id="kvr" inputmode="decimal" placeholder="pl. 58,4"></div>
           <div class="kg kg3" id="kvg"></div>
+          <div class="ksum" id="kvsum"><span></span><button type="button" class="ghost" data-norm="kv">Igazítás 100%-ra</button></div>
           <div class="row" style="margin-top:12px"><button type="button" id="kvset">Község mentése</button><button type="button" class="ghost" id="kvdel">Község törlése</button></div>
           <ul class="kl" id="kvl"></ul>
         </div>
@@ -614,7 +619,7 @@ function kUI(){const k=KZ||{};
   const kp=k.opst||{},kvn=VKN.filter(([n])=>kp[n]&&kp[n].p&&kp[n].p.length);
   $("kvl").innerHTML=kvn.length?kvn.map(([n,l])=>{const p=kp[n].p.slice().sort((a,b)=>b[1]-a[1])[0];return '<li>'+l+': <b>'+p[0].split(" ").pop()+' '+hu(p[1])+'%</b><button type="button" class="ghost" data-kv="'+n+'" aria-label="'+l+' törlése">✕</button></li>';}).join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs kézzel beírt község</li>';
   $("kvl").querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>{const O=Object.assign({},KZ.opst||{});delete O[b.dataset.kv];ksave({opst:O},"Törölve: "+kvLab(b.dataset.kv)+".",b);});
-  kvFill();}
+  kvFill();if(typeof kSumAll==="function")kSumAll();}
 /* a térkép körzetei: kulcs (ahogy a térkép és a feldolgozó nevezi) és magyar felirat */
 const OKN=[["Grad Beograd","Belgrád"],["Severnobački okrug","Észak-bácskai (Szabadka)"],["Severnobanatski okrug","Észak-bánsági (Nagykikinda)"],["Srednjebanatski okrug","Közép-bánsági (Nagybecskerek)"],["Južnobački okrug","Dél-bácskai (Újvidék)"],["Zapadnobački okrug","Nyugat-bácskai (Zombor)"],["Južnobanatski okrug","Dél-bánsági (Pancsova)"],["Sremski","Szerémségi (Mitrovica)"],
   ...["Borski okrug","Braničevski okrug","Jablanički okrug","Kolubarski okrug","Kosovski okrug","Kosovskomitrovički okrug","Kosovsko-Pomoravski okrug","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pčinjski okrug","Pećki okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Prizrenski okrug","Rasinski okrug","Raški okrug","Šumadijski okrug","Toplički okrug","Zaječarski","Zlatiborski okrug"].map(n=>[n,n.replace(/ okrug$/,"")])];
@@ -628,8 +633,8 @@ function koFill(){const x=((KZ||{}).okr||{})[$("kos").value]||{},pv={};(x.p||[])
   const vv={};(x.p||[]).forEach(y=>vv[y[0]]=y[3]);
   KJEL.forEach(([n],i)=>{$("ko"+i).value=pv[n]!=null?hu(pv[n]):"";$("kow"+i).value=vv[n]!=null?ezr(vv[n]):"";$("kow"+i).dataset.kezi="";});$("kof").value=x.f!=null?hu(x.f):"";$("kov").value=x.v!=null?hu(x.v):"";if(typeof koAuto==="function")koAuto();}
 $("kbg").innerHTML=KJEL.map(([n,c],i)=>'<label for="kb'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kb'+i+'" inputmode="decimal" placeholder="%">').join("");
-$("kos").innerHTML=OKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kos").onchange=koFill;
-$("kvs").innerHTML=VKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kvs").onchange=kvFill;
+$("kos").innerHTML=OKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kos").onchange=()=>{koFill();kSumUI("ko");};
+$("kvs").innerHTML=VKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kvs").onchange=()=>{kvFill();kSumUI("kv");};
 $("kvg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="kv'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kv'+i+'" inputmode="decimal" placeholder="%"><input id="kvv'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a községben">').join("");
 $("kog").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ko'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ko'+i+'" inputmode="decimal" placeholder="%"><input id="kow'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a körzetben">').join("");
 $("keg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ke'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ke'+i+'" inputmode="decimal" placeholder="%"><input id="kev'+i+'" inputmode="numeric" placeholder="pl. 1 250 000" aria-label="'+n+' szavazatai">').join("");
@@ -637,7 +642,18 @@ $("kradd").onclick=e=>{const h=$("krh").value,v=num($("krv").value);if(v==null||
   const L=(KZ.rvh||[]).filter(x=>x[0]!==h).concat([[h,v]]),l=L.slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0])).pop();$("krv").value="";
   ksave({rvh:L,rv:l[1],rvt:l[0]},"Részvétel "+h+": "+hu(v)+"%.",e.currentTarget);};
 function kvals(p){const L=[];for(let i=0;i<KJEL.length;i++){const v=num($(p+i).value);if(v===null)continue;if(isNaN(v))return null;L.push([KJEL[i][0],v,KJEL[i][1],null]);}return L.sort((a,b)=>b[1]-a[1]);}
-$("kbset").onclick=e=>{const L=kvals("kb");if(!L){msg("A becslésnél csak 0 és 100 közötti számok lehetnek.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+/* a százalékok összege: kijelzés és arányos igazítás 100%-ra (mentéskor magától is) */
+const VPF={ke:"kev",ko:"kow",kv:"kvv"},AFN={ke:()=>kAuto(),ko:()=>koAuto(),kv:()=>kvAuto()};
+function kOssz(pp){let t=0,db=0;KJEL.forEach((_,i)=>{const v=num($(pp+i).value);if(v!=null&&!isNaN(v)){t+=v;db++;}});return [Math.round(t*100)/100,db];}
+function kSumUI(pp){const el=$(pp+"sum");if(!el)return;const [t,db]=kOssz(pp),d=Math.round((100-t)*100)/100;el.classList.toggle("ok",db>0&&Math.abs(d)<.005);el.classList.toggle("bad",db>0&&Math.abs(d)>=.005);
+  el.querySelector("span").innerHTML=!db?"Összesen: –":"Összesen: <b>"+hu(t)+"%</b>"+(Math.abs(d)<.005?" ✓":d>0?" · még <b>"+hu(d)+"%</b> hiányzik":" · <b>"+hu(-d)+"%</b>-kal több");}
+function kNorm(pp){const [t,db]=kOssz(pp);if(!db||!t||Math.abs(t-100)<.005)return false;const R=[];KJEL.forEach((_,i)=>{const v=num($(pp+i).value);if(v!=null&&!isNaN(v))R.push([i,Math.round(v/t*10000)/100]);});
+  const diff=Math.round((100-R.reduce((a,x)=>a+x[1],0))*100)/100;if(diff){const m=R.reduce((a,x)=>x[1]>a[1]?x:a);m[1]=Math.round((m[1]+diff)*100)/100;}
+  R.forEach(([i,v])=>{$(pp+i).value=hu(v);});if(VPF[pp])KJEL.forEach((_,i)=>{const vi=$(VPF[pp]+i);if(vi)vi.dataset.kezi="";});if(AFN[pp])AFN[pp]();kSumUI(pp);return true;}
+["kb","ke","ko","kv"].forEach(pp=>{KJEL.forEach((_,i)=>$(pp+i).addEventListener("input",()=>kSumUI(pp)));kSumUI(pp);});
+document.querySelectorAll("[data-norm]").forEach(b=>b.onclick=()=>{if(kNorm(b.dataset.norm))msg("Arányosan igazítva 100%-ra.","ok");});
+const kSumAll=()=>["kb","ke","ko","kv"].forEach(kSumUI);
+$("kbset").onclick=e=>{kNorm("kb");const L=kvals("kb");if(!L){msg("A becslésnél csak 0 és 100 közötti számok lehetnek.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   ksave({becs:{f:$("kbf").value.trim()||"Becslés",t:$("kbt").value.trim()||"",v:L.map(x=>[x[0],x[1]])}},"Becslés kiírva.",e.currentTarget);};
 $("kbdel").onclick=e=>ksave({becs:null},"Becslés levéve.",e.currentTarget);
 const ezr=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
@@ -658,12 +674,12 @@ function kvAuto(){if(!BIR)return;const n=$("kvs").value;let e=(BIR.opst||{})[n];
   autoVotes("kv","kvv",ervenyes(e,nn(num($("kvr").value)),nn(num($("kvf").value))));}
 kAutoBe("kv","kvv",kvAuto);$("kvf").addEventListener("input",kvAuto);$("kvr").addEventListener("input",kvAuto);
 kAutoBe("ke","kev",kAuto);kAutoBe("ko","kow",koAuto);$("krp").addEventListener("input",kAuto);$("kof").addEventListener("input",koAuto);$("kov").addEventListener("input",koAuto);
-$("keset").onclick=e=>{const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}if(!L||(rp!=null&&isNaN(rp))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+$("keset").onclick=e=>{kNorm("ke");const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}if(!L||(rp!=null&&isNaN(rp))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   ksave({eredmeny:{rp:rp==null?0:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked},"Kézi eredmény kiírva.",e.currentTarget);};
-$("koset").onclick=e=>{const n=$("kos").value,L=kvalsE("ko","kow",false),f=num($("kof").value),v=num($("kov").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
+$("koset").onclick=e=>{kNorm("ko");const n=$("kos").value,L=kvalsE("ko","kow",false),f=num($("kof").value),v=num($("kov").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
   if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   const O=Object.assign({},KZ.okr||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({okr:O},"Körzet mentve: "+okLab(n)+".",e.currentTarget);};
-$("kvset").onclick=e=>{const n=$("kvs").value,L=kvalsE("kv","kvv",false),f=num($("kvf").value),v=num($("kvr").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
+$("kvset").onclick=e=>{kNorm("kv");const n=$("kvs").value,L=kvalsE("kv","kvv",false),f=num($("kvf").value),v=num($("kvr").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
   if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
   const O=Object.assign({},KZ.opst||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({opst:O},"Mentve: "+kvLab(n)+".",e.currentTarget);};
 $("kvdel").onclick=e=>{const n=$("kvs").value,O=Object.assign({},KZ.opst||{});if(!O[n]){msg("Itt nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({opst:O},"Törölve: "+kvLab(n)+".",e.currentTarget);};
@@ -688,7 +704,7 @@ function kGen(L,rp,mind){const nat=BIR.nat,rvN=KZ.rv!=null?KZ.rv:nat[1]/nat[0]*1
   const vs={};let vf=0,vw=0;VOJO.forEach(n=>{const x=O[n];if(!x)return;x.p.forEach(y=>vs[y[0]]=(vs[y[0]]||0)+y[3]);vf+=x.f*BIR.okr[n][2];vw+=BIR.okr[n][2];});
   const vt=Object.values(vs).reduce((a,b)=>a+b,0);if(vt)P["Vajdaság"]={p:Object.keys(vs).map(n=>[n,r2(vs[n]/vt*sumB),null,vs[n]]).sort((a,b)=>b[1]-a[1]),f:r2(vf/vw),rnd:1};
   return {O,P};}
-$("kerand").onclick=e=>{if(!BIR){msg("Még töltődik a névjegyzék, próbáld újra pár másodperc múlva.","bad");return;}
+$("kerand").onclick=e=>{if(!BIR){msg("Még töltődik a névjegyzék, próbáld újra pár másodperc múlva.","bad");return;}kNorm("ke");
   const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"||!L||!L.length||(rp!=null&&isNaN(rp))){msg("Előbb írd be fent az országos eredményt (legalább a jelöltek százalékát).","bad");return;}
   const G=kGen(L,rp,$("keall").checked),no=Object.keys(G.O).length,np=Object.keys(G.P).length;
   ksave({eredmeny:{rp:rp==null?100:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked,okr:G.O,opst:G.P},"Kiírva: országos eredmény, "+no+" körzet és "+np+" község (a többiből még nincs adat).",e.currentTarget);};
