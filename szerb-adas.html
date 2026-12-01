@@ -960,9 +960,9 @@ function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"applicatio
     if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
       if(u&&u.sha&&/^[0-9a-f]{40}$/.test(u.sha)&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||""))komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});}).catch(()=>{});}
 if(!Q.get("sim")&&AK){bPoll("adas");bPoll("elo");setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
-/* kommentátor tartalék jelzése: ha az ntfy nem fogad több üzenetet, a gép a hang/utolso.json-ba írja az új hangfájlt */
+/* a kommentátor az új hangfájlt a hang/utolso.json-ba írja (az ntfy napi kerete így csak a vezérlő gombjaié) – 6 mp-enként megnézzük */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
-  if(!u||!u.sha||!/^[0-9a-f]{40}$/.test(u.sha)||!/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||"")||u.sha===UTK)return;UTK=u.sha;komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});},10000);
+  if(!u||!u.sha||!/^[0-9a-f]{40}$/.test(u.sha)||!/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(u.path||"")||u.sha===UTK)return;UTK=u.sha;komAdd(u.sha,u.path,u.t||Date.now()/1000);}).catch(()=>{});},6000);
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
 setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
