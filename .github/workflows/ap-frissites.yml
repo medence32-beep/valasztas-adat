@@ -79,7 +79,7 @@ jobs:
             if [ $erc -eq 0 ] || [ $crc -eq 0 ]; then
               rm -rf /tmp/elo && mkdir -p /tmp/elo
               # a másik választás már feltöltött adatai megmaradnak
-              if git fetch -q origin elo 2>/dev/null; then for f in es-elo.json cv-elo.json es-kezi.json; do git show FETCH_HEAD:$f > /tmp/elo/$f 2>/dev/null || rm -f /tmp/elo/$f; done; fi
+              if git fetch -q origin elo 2>/dev/null; then for f in es-elo.json cv-elo.json es-kezi.json rs-elo.json rs-kezi.json rs-proba.json; do git show FETCH_HEAD:$f > /tmp/elo/$f 2>/dev/null || rm -f /tmp/elo/$f; done; fi
               cp es-elo.json cv-elo.json /tmp/elo/ 2>/dev/null || true
               ( cd /tmp/elo && git init -q && git checkout -q -b elo && git add -A \
                 && git -c user.name="eredmenyfrissito[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "élő adatok" \

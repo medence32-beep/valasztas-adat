@@ -1,0 +1,98 @@
+name: Szerb élő eredmények
+
+# A szerb elnökválasztás (2026. dec. 27.) estéjén 20 másodpercenként lehozza a Köztársasági Választási Bizottság (RIK)
+# eredményeit, és az „elo” ág rs-elo.json fájljába írja (Pages-építés nélkül). Minden frissítés után „rs <commit>”
+# üzenetet küld az adásnak (ntfy), így az azonnal átveszi. A kézi bevitel (adásvezérlő) az rs-kezi.json-ból jön.
+# Próba: „mod: proba” – a 2026. október 25-i parlamenti választás végleges adataival, a kimenet rs-proba.json
+# (az élő oldalakat nem érinti; megnézhető: szerb-valasztas?proba=1, szerb-adas?proba=1).
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "Mód"
+        type: choice
+        options: ["eles", "proba"]
+        default: "eles"
+      perc:
+        description: "Meddig fusson (perc, legfeljebb 345)"
+        default: "340"
+  schedule:
+    - cron: "40 18 27 12 *"   # dec. 27. 19:40 (magyar idő), urnazárás előtt
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rs-elo-${{ inputs.mod || 'eles' }}
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          path: _forras
+      - name: Eszközök bekötése
+        run: ln -sfn _forras/tools tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Frissítés
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD: ${{ inputs.mod || 'eles' }}
+          PERC: ${{ inputs.perc || '340' }}
+        run: |
+          cat > /tmp/feltolt.py <<'PY'
+          import base64, json, os, sys, urllib.request
+          fajl, repo, tok = sys.argv[1], os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+          url = "https://api.github.com/repos/%s/contents/%s" % (repo, os.path.basename(fajl))
+          H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "rs-elo"}
+          def req(m, u, d=None):
+              r = urllib.request.Request(u, data=json.dumps(d).encode() if d else None, method=m, headers=H)
+              with urllib.request.urlopen(r, timeout=30) as x:
+                  return json.load(x)
+          try:
+              sha = req("GET", url + "?ref=elo")["sha"]
+          except Exception:
+              sha = None
+          d = {"message": "élő adatok (RIK)", "branch": "elo", "content": base64.b64encode(open(fajl, "rb").read()).decode()}
+          if sha:
+              d["sha"] = sha
+          print(req("PUT", url, d)["commit"]["sha"])
+          PY
+          perc=$(( PERC > 345 ? 345 : PERC )); end=$(( $(date +%s) + perc*60 ))
+          nyers() { curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/nyers/rs-nyers.json?t=$(date +%s)" -o /tmp/rs-nyers.json; }
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git -C _forras pull -q --ff-only || true
+            if [ "$MOD" = "proba" ]; then
+              set +e; python3 tools/rs_elo.py --proba; rc=$?; set -e; f=rs-proba.json
+            else
+              curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/elo/rs-kezi.json?t=$(date +%s)" -o rs-kezi.json || rm -f rs-kezi.json
+              set +e; python3 tools/rs_elo.py --mindig; rc=$?; set -e; f=rs-elo.json
+              # ha a RIK a GitHub gépeit tiltja: az otthoni továbbító nyers adataiból
+              if [ $rc -eq 2 ] && nyers; then set +e; python3 tools/rs_elo.py --mindig --nyers /tmp/rs-nyers.json; rc=$?; set -e; fi
+            fi
+            if [ $rc -eq 0 ]; then
+              sha=$(python3 /tmp/feltolt.py "$f" || true)
+              echo "feltöltve: $f $sha"
+              if [ -n "$sha" ] && [ "$MOD" = "eles" ]; then curl -s -d "rs $sha" https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC >/dev/null || true; fi
+            fi
+            if [ "$MOD" = "proba" ]; then break; fi
+            sleep 20
+          done
+      - name: Következő futás (ha még tart a választási este)
+        if: always() && (inputs.mod || 'eles') == 'eles'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 tools/rs_elo.py --aktiv; then gh workflow run rs-elo.yml --ref main -f mod=eles -f perc=340; fi
