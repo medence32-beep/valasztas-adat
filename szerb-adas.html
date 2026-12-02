@@ -402,7 +402,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   background-image:linear-gradient(rgba(160,190,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.05) 1px,transparent 1px);background-size:60px 60px;
   -webkit-mask-image:radial-gradient(75% 65% at 50% 38%,#000 10%,transparent 78%);mask-image:radial-gradient(75% 65% at 50% 38%,#000 10%,transparent 78%)}
 .studio i{opacity:.32}
-.studio::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-40%;background:linear-gradient(100deg,transparent,rgba(120,170,255,.10) 45%,rgba(255,255,255,.06) 50%,transparent 60%);animation:sweep 18s linear infinite}
+.studio::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-40%;background:linear-gradient(100deg,transparent,rgba(120,170,255,.10) 45%,rgba(255,255,255,.06) 50%,transparent 60%);display:none}
 @keyframes sweep{to{transform:translateX(380%)}}
 
 /* bal fent: műsorcím + állapotcímke (mi látszik most: szavazás / becslés / előzetes eredmény) */
@@ -429,7 +429,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .ph .x b{color:var(--hi)}
 .tg{background:linear-gradient(180deg,#E8363F,#B71C24)}
 /* panelek: üveg, vékony keret, mély árnyék */
-.pb,.steps,.line-up,.nums,.qa,.sched,.duel,.vg8,.vr2,.mapw,.turn{background:var(--glass);border:1px solid var(--line);border-top:0;box-shadow:0 28px 60px rgba(0,0,0,.38),inset 0 -3px 0 rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pb,.steps,.line-up,.nums,.qa,.sched,.duel,.vg8,.vr2,.mapw,.turn{background:var(--glass);border:1px solid var(--line);border-top:0;box-shadow:0 28px 60px rgba(0,0,0,.38),inset 0 -3px 0 rgba(255,255,255,.05)}
 .pb{border-bottom:1px solid var(--line)}
 .foot{font:500 21px/1.2 var(--f-b);letter-spacing:0;text-transform:none;color:var(--dim)}
 
