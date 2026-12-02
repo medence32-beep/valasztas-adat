@@ -1,0 +1,32 @@
+name: Szerb 2022 elnökválasztás – RZS-kiadvány letöltése
+
+# Egyszeri: a Statisztikai Hivatal (RZS) 2022-es elnökválasztási kiadványát (községenkénti eredmények)
+# letölti, és a „nyers” ágra teszi (rs-2022/), ebből készül a szerb térkép 2022-es rétege.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/rs-2022-letoltes.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  letoltes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Letöltés és feltöltés a „nyers” ágra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir w && cd w
+          curl -fsSL -A "Mozilla/5.0" -o G20226009.pdf https://publikacije.stat.gov.rs/G2022/Pdf/G20226009.pdf
+          ls -la
+          git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin nyers && git checkout -q -b nyers FETCH_HEAD
+          mkdir -p rs-2022 && mv ../w/G20226009.pdf rs-2022/ 2>/dev/null || true
+          ls rs-2022
+          git -c user.name="eredmenyfrissito[bot]" -c user.email="bot@voksmero.hu" add rs-2022
+          git -c user.name="eredmenyfrissito[bot]" -c user.email="bot@voksmero.hu" commit -q -m "RZS: 2022-es elnökválasztás községenként (G20226009.pdf)"
+          git push -q origin nyers
