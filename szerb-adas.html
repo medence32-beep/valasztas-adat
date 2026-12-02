@@ -1192,7 +1192,7 @@ if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);setInterval(()=>cfgPoll(
    tárakhoz – semmilyen jog nem kell hozzá), az adás ezt a gépen megjegyzi, és bejelentkezve 4 mp-enként rákérdez a GitHubra, változott-e
    a vezérlő állapota, a kommentátor vagy az eredmény. Bejelentkezve a „nem változott” (304) válasz nem fogy a keretből, így ez folyamatosan
    mehet, és nem függ az ntfy napi keretétől. Kulcs nélkül marad az ntfy + a lassabb tartalék lekérdezés. */
-let AK="";try{const m=/[#&]kulcs=([A-Za-z0-9_]{20,})/.exec(location.hash);if(m){localStorage.setItem("vm-adas-kulcs",m[1]);history.replaceState(null,"",location.pathname+location.search);}AK=localStorage.getItem("vm-adas-kulcs")||"";}catch(_){}
+let AK="";try{const m=/[#&]kulcs=([A-Za-z0-9_]{20,})/.exec(location.hash);if(m){localStorage.setItem("vm-adas-kulcs",m[1]);history.replaceState(null,"",location.pathname+location.search);}AK=localStorage.getItem("vm-adas-kulcs")||localStorage.getItem("vm-gh")||"";/* ha nincs külön adás-kulcs, a belépéshez használt GitHub-kulccsal kérdezünk: így a kommentátor hangja akkor is azonnal megjön, ha az ntfy napi kerete elfogyott */}catch(_){}
 if(Q.get("kulcs")==="torles"){try{localStorage.removeItem("vm-adas-kulcs");}catch(_){}AK="";}
 const BT={adas:{et:"",sha:""},elo:{et:"",sha:""}};let BOK=0;
 function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"application/vnd.github.sha",Authorization:"Bearer "+AK};if(b.et)h["If-None-Match"]=b.et;
