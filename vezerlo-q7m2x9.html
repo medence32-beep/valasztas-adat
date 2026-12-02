@@ -301,6 +301,19 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
             <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-nestorovic.mp4?v=4#t=4" controls muted preload="metadata"></video></div>
               <div class="in"><div><b>Branimir Nestorović</b><small>Jelöltbemutató, 1:08</small></div><label class="pick"><input type="checkbox" data-pick="j_nestorovic">Kijelöl</label><button type="button" class="ghost" data-show="j_nestorovic">Indítás</button></div></div>
           </div>
+          <h3 style="margin:22px 0 6px">Háttérvideók</h3>
+          <p class="sub">Zenés, narráció nélküli töltelékvideók a szünetekre. Kijelölhetők a reklámok közé is.</p>
+          <div class="adbar"><button type="button" class="ghost" data-show="toltelek">Mind a négy egymás után<small>Miért most? → Így választ Szerbia → Visszatekintés → Magyarok Szerbiában, kb. 3,2 perc</small></button></div>
+          <div class="ads">
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-miert.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Miért most?</b><small>Az út a választásig, 0:45</small></div><label class="pick"><input type="checkbox" data-pick="t_miert">Kijelöl</label><button type="button" class="ghost" data-show="t_miert">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-igy.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Így választ Szerbia</b><small>A szabályok és az este menete, 0:56</small></div><label class="pick"><input type="checkbox" data-pick="t_igy">Kijelöl</label><button type="button" class="ghost" data-show="t_igy">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-vissza.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Visszatekintés</b><small>Elnökök és a 2022-es választás, 0:46</small></div><label class="pick"><input type="checkbox" data-pick="t_vissza">Kijelöl</label><button type="button" class="ghost" data-show="t_vissza">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-magyar.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Magyarok Szerbiában</b><small>Számok, Vajdaság, VMSZ, 0:43</small></div><label class="pick"><input type="checkbox" data-pick="t_magyar">Kijelöl</label><button type="button" class="ghost" data-show="t_magyar">Indítás</button></div></div>
+          </div>
         </div>
         <div class="card">
           <h2>Ütemezés</h2>
@@ -511,19 +524,19 @@ $("anrset").addEventListener("click",e=>{const a=$("ana").value.trim(),b=$("anb"
 $("andel").addEventListener("click",e=>put({ann:null},"Bejelentés levéve.",e.currentTarget));
 $("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
 /* ---- reklámok ---- */
-let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_nestorovic:68};
+let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató",t_miert:"Miért most?",t_igy:"Így választ Szerbia",t_vissza:"Visszatekintés",t_magyar:"Magyarok Szerbiában"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_nestorovic:68,t_miert:45,t_igy:56,t_vissza:46,t_magyar:43};
 function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
   $("go").disabled=!PICK.length;if($("selall"))$("selall").textContent=PICK.length&&ALL.every(k=>PICK.includes(k))?"Kijelölés törlése":"Mind kijelölése";$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
 document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
 $("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
-const ALL=[...document.querySelectorAll("[data-pick]")].map(c=>c.dataset.pick).filter(k=>!k.startsWith("j_"));
+const ALL=[...document.querySelectorAll("[data-pick]")].map(c=>c.dataset.pick).filter(k=>!k.startsWith("j_")&&!k.startsWith("t_"));
 upd();
 $("goall").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;await save({show:null,list:ALL.slice()},"Összes reklám indítva: "+ALL.map(k=>NAMES[k]).join(" → ")+".");b.disabled=false;});
 $("selall").addEventListener("click",()=>{PICK=ALL.every(k=>PICK.includes(k))?[]:ALL.slice();upd();});
 const SKN={one:"Reklám átugorva.",all:"Reklámok leállítva.",scene:"Továbbléptél a következő képernyőre."};
 document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
 document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;b.disabled=true;
-  await save({show:k,list:null},(k==="musor"?"Műsor-intró":k==="jeloltek"?"Jelöltbemutatók":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Alap reklámblokk")+": indítva.");b.disabled=false;}));
+  await save({show:k,list:null},(k==="musor"?"Műsor-intró":k==="jeloltek"?"Jelöltbemutatók":k==="toltelek"?"Háttérvideók":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Alap reklámblokk")+": indítva.");b.disabled=false;}));
 /* ---- ütemezés ---- */
 const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
