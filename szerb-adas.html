@@ -1203,7 +1203,7 @@ function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"applicatio
     const R="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/";
     fetch(R+"adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});
     if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(komU).catch(()=>{});}).catch(()=>{});}
-if(!Q.get("sim")&&AK){bPoll("adas");bPoll("elo");setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
+if(!Q.get("sim")&&AK){setTimeout(()=>{bPoll("adas");bPoll("elo");},0);setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
 /* a kommentátor az új hangfájlt a hang/utolso.json-ba írja (az ntfy napi kerete így csak a vezérlő gombjaié) – 6 mp-enként megnézzük */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
   if(!u||(u.t+u.sha)===UTK)return;UTK=u.t+u.sha;komU(u);}).catch(()=>{});},6000);
