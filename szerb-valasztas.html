@@ -460,14 +460,16 @@ img.fej{background:transparent!important;object-fit:cover}
   <div class="sh2 nl"><h2>Térkép</h2><small id="msub">30 körzet · kattints egy körzetre a részletekért</small></div>
   <div class="mapw">
     <div class="card mapc" id="mapc">
-      <div class="mbar"><div class="seg" id="mode" role="group" aria-label="Nézet"><button type="button" class="on" data-m="res">Eredmény</button><button type="button" data-m="rv">Részvétel</button><button type="button" data-m="rp">Feldolgozottság</button></div>
-        <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Körzet keresése, pl. Belgrád, Észak-Bácska" autocomplete="off" aria-label="Körzet keresése"><div class="sug" id="sug" hidden></div></div></div>
-      <div class="stage" id="stage"><svg id="map" viewBox="0 0 688 1000" role="img" aria-label="Szerbia körzetei"><g class="pr" id="gpr"></g><g class="pv" id="gpv"></g><g id="gx"></g><g class="hl" id="ghl"></g></svg>
-        <div class="mload" id="mload">Térkép betöltése…</div><div class="mtip" id="mtip"></div></div>
+      <div class="mbar"><div class="seg" id="mode" role="group" aria-label="Nézet"><button type="button" class="on" data-m="res">Eredmény</button><button type="button" data-m="rv">Részvétel</button><button type="button" data-m="rp">Feldolgozottság</button></div><button type="button" class="kkb" id="kk" aria-pressed="false" title="Községek megjelenítése a kiválasztott körzetben"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg>Közelkép: községek</button>
+        <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Község vagy körzet, pl. Szabadka, Belgrád" autocomplete="off" aria-label="Község vagy körzet keresése"><div class="sug" id="sug" hidden></div></div></div>
+      <div class="stage" id="stage"><svg id="map" viewBox="0 0 688 1000" role="img" aria-label="Szerbia körzetei"><g class="pr" id="gpr"></g><g class="mu" id="gmu"></g><g class="pv" id="gpv"></g><g id="gx"></g><g class="hl" id="ghl"></g></svg>
+        <div class="mload" id="mload">Térkép betöltése…</div>
+        <div class="ctl" id="ctl"><button type="button" data-z="in" aria-label="Nagyítás"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="out" aria-label="Kicsinyítés" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" data-z="home" aria-label="Teljes nézet" disabled><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button></div>
+        <div class="mhint" id="mhint"></div><div class="mtip" id="mtip"></div></div>
     </div>
-    <div class="card det" id="det"><h3>Kiválasztva</h3><div class="dn">Szerbia</div><p id="dtx">Kattints egy körzetre. A választás estéjén a körzetek a vezető jelölt színét kapják – minél nagyobb a fölény, annál erősebbet.</p><div id="dch"></div><div class="mlg" id="mlg"></div></div>
+    <div class="card det" id="det"><h3>Kiválasztva</h3><div class="dn">Szerbia</div><p id="dtx">Kattints egy körzetre. A „Közelkép” gombbal a kiválasztott körzet községei is megjelennek. A választás estéjén a körzetek a vezető jelölt színét kapják – minél nagyobb a fölény, annál erősebbet.</p><div id="dch"></div><div class="mlg" id="mlg"></div></div>
   </div>
-  <p class="rn" id="msrc">Forrás: Köztársasági Választási Bizottság (RIK). Térkép: Szerbia közigazgatási körzetei.</p>
+  <p class="rn" id="msrc">Forrás: Köztársasági Választási Bizottság (RIK). Térkép: Szerbia közigazgatási körzetei és községei (GeoSrbija / RGZ).</p>
 </div></section>
 
 <section class="sec2" id="vajdasag"><div class="wrap">
@@ -702,48 +704,130 @@ async function shareImg(){try{await document.fonts.ready;}catch(e){}
 function alertBox(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:400;background:#0B1630;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px system-ui";document.body.appendChild(t);setTimeout(()=>t.remove(),3500);}
 if($("shimg")){$("shimg").onclick=shareImg;$("shx").onclick=()=>{$("shm").hidden=true;};$("shm").addEventListener("click",e=>{if(e.target===$("shm"))$("shm").hidden=true;});}
 
-/* ---------- térkép ---------- */
-let MAPD=null,MODE="res",SEL=null;
+/* ---------- térkép ----------
+   Alapból a 30 körzet látszik. A „Közelkép” bekapcsolásakor a kiválasztott körzet községei (opštine) is
+   kirajzolódnak; nagyítás: gombok, Ctrl/⌘ + görgő, dupla kattintás, telefonon két ujjal (mint a spanyol oldalon). */
+let MAPD=null,MODE="res",SEL=null,MUND=null,munP=null,KK=false,CP=null;
+const svg=$("map"),stage=$("stage");let B=[0,0,688,1000];
+const MHU={"Subotica":"Szabadka","Kanjiža":"Magyarkanizsa","Senta":"Zenta","Ada":"Ada","Bačka Topola":"Topolya","Mali Iđoš":"Kishegyes","Čoka":"Csóka","Bečej":"Óbecse",
+  "Novi Sad":"Újvidék","Sombor":"Zombor","Zrenjanin":"Nagybecskerek","Kikinda":"Nagykikinda","Novi Kneževac":"Törökkanizsa","Temerin":"Temerin","Pančevo":"Pancsova","Vršac":"Versec",
+  "Bela Crkva":"Fehértemplom","Novi Bečej":"Törökbecse","Kovin":"Kevevára","Srbobran":"Szenttamás","Vrbas":"Verbász","Odžaci":"Hódság","Apatin":"Apatin","Kula":"Kúla","Žabalj":"Zsablya",
+  "Titel":"Titel","Bač":"Bács","Sremska Mitrovica":"Szávaszentdemeter","Sremski Karlovci":"Karlóca","Plandište":"Zichyfalva","Sečanj":"Torontálszécsány","Nova Crnja":"Magyarcsernye","Žitište":"Begaszentgyörgy"};
 const okr=n=>{const D=E.raw,r=D.okrp&&D.okrp[n];if(r&&r.length)return r.slice().sort((a,b)=>b[1]-a[1]);const w=D.okr&&D.okr[n];return w?[[w,null]]:null;};
+const ops=n=>{const D=E.raw,r=D.opst&&D.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
 const shade=(c,p)=>{const o=p==null?1:Math.max(.42,Math.min(1,.42+(p-22)/36*.58));return [c,o];};
-function drawMap(){const vb=MAPD.vb||[0,0,688,1000];$("map").setAttribute("viewBox",vb.join(" "));
+const mnev=n=>MHU[n]?MHU[n]+" ("+n+")":n;
+function drawMap(){B=(MAPD.vb||[0,0,688,1000]).slice();svg.setAttribute("viewBox",B.join(" "));
   $("gpr").innerHTML=Object.keys(MAPD.d).map(n=>'<path data-p="'+esc(n)+'" d="'+MAPD.d[n]+'"/>').join("");
-  $("mload").style.display="none";if(window.MapAnim)MapAnim.intro($("gpr").querySelectorAll("path"),{svg:$("map")});paintMap();}
+  $("mload").style.display="none";if(window.MapAnim)MapAnim.intro($("gpr").querySelectorAll("path"),{svg:svg});paintMap();ctl();}
+function loadMun(){if(munP)return munP;$("kk").classList.add("busy");
+  munP=fetch("assets/rs/opstine.json?v=1").then(r=>r.json()).then(j=>{MUND=j;$("kk").classList.remove("busy");return j;})
+    .catch(e=>{munP=null;$("kk").classList.remove("busy");hint("A községek most nem tölthetők be.");throw e;});return munP;}
+const okrOf=n=>MUND&&MUND.o[n];
+function openOkr(n,noZoom){if(!MAPD||!MAPD.d[n])return Promise.resolve();return loadMun().then(()=>{CP=n;const L=Object.keys(MUND.d).filter(m=>MUND.o[m]===n);
+    $("gmu").innerHTML=L.map(m=>'<path data-m="'+esc(m)+'" class="e" d="'+MUND.d[m]+'"/>').join("");if(window.MapAnim)MapAnim.intro($("gmu").querySelectorAll("path"),{now:true,spread:.5});
+    $("gpr").querySelectorAll("path").forEach(p=>p.classList.toggle("dim",p.dataset.p!==n));paintMap();
+    if(!noZoom){const el=$("gpr").querySelector('path[data-p="'+CSS.escape(n)+'"]');if(el){const b=el.getBBox();anim(fitBox([b.x,b.y,b.width,b.height],1.15));}}
+    $("msub").textContent=(OKHU[n]||n)+" · "+L.length+" község · kattints egy másik körzetre a váltáshoz";});}
+function closeOkr(){CP=null;$("gmu").innerHTML="";$("gpr").querySelectorAll(".dim").forEach(p=>p.classList.remove("dim"));paintMap();}
+function setKK(on){KK=on;const b=$("kk");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+  if(on){loadMun().catch(()=>{});if(SEL&&SEL.t==="p")openOkr(SEL.n);else if(SEL&&SEL.t==="m")openOkr(okrOf(SEL.n));else hint("Kattints egy körzetre a községeihez");}
+  else{closeOkr();if(SEL&&SEL.t==="m"){SEL=null;highlight(null);$("det").innerHTML=DET0;}anim(B);}legend();}
+$("kk").addEventListener("click",()=>setKK(!KK));
 function paintMap(){if(!MAPD)return;const D=E.raw;
   $("gpr").querySelectorAll("path").forEach(p=>{const n=p.dataset.p;let c=null,o=1;
+    if(KK&&CP===n){p.style.fill="var(--empty)";p.style.fillOpacity=1;return;}   /* a megnyitott körzet alapszíne ne látsszon át a községek között */
     if(MODE==="res"){const r=okr(n);if(r){const s=shade(cl(r[0][0]),r[0][1]);c=s[0];o=s[1];if(window.MapAnim&&p.dataset.w&&p.dataset.w!==r[0][0])MapAnim.flash(p,c,$("gx"));p.dataset.w=r[0][0];}}
     else if(MODE==="rv"){const v=D.okrv&&D.okrv[n];if(v!=null){c="var(--acc)";o=Math.max(.15,Math.min(1,(v-30)/45));}}
     else{const v=D.okrf&&D.okrf[n];if(v!=null){c="#34C778";o=Math.max(.12,Math.min(1,v/100));}}
     p.style.fill=c||"var(--empty)";p.style.fillOpacity=o;});
+  $("gmu").querySelectorAll("path").forEach(p=>{const n=p.dataset.m;let c=null,o=1;
+    if(MODE==="res"){const r=ops(n);if(r){const s=shade(cl(r[0][0]),r[0][1]);c=s[0];o=s[1];if(window.MapAnim&&p.dataset.w&&p.dataset.w!==r[0][0])MapAnim.flash(p,c,$("gx"));p.dataset.w=r[0][0];}}
+    else if(MODE==="rp"){const v=D.opstf&&D.opstf[n];if(v!=null){c="#34C778";o=Math.max(.12,Math.min(1,v/100));}}
+    if(c){p.classList.remove("e");p.style.fill=c;p.style.fillOpacity=o;}else{p.classList.add("e");p.style.fill="";p.style.fillOpacity="";}});
   legend();if(SEL)detail(SEL,false);}
-function legend(){const D=E.raw;let h="";
-  if(MODE==="res"){const cnt={};let t=0;Object.keys(MAPD.d).forEach(n=>{const r=okr(n);if(r){cnt[r[0][0]]=(cnt[r[0][0]]||0)+1;t++;}});
-    h=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,k])=>'<span style="--c:'+cl(n)+'"><i></i>'+esc(last(n))+' – '+k+' körzet</span>').join("")+'<span style="--c:var(--empty)"><i></i>Még nincs eredmény</span>';
-    $("msub").textContent=t?"Körzetek eredménnyel: "+t+" / "+Object.keys(MAPD.d).length+" · erősebb szín: nagyobb fölény":"30 körzet · kattints egy körzetre a részletekért";}
-  else if(MODE==="rv"){h='<span style="--c:color-mix(in srgb,var(--acc) 25%,var(--card))"><i></i>alacsony</span><span style="--c:var(--acc)"><i></i>magas részvétel</span><span style="--c:var(--empty)"><i></i>nincs adat</span>';$("msub").textContent="Részvétel körzetenként";}
-  else{h='<span style="--c:color-mix(in srgb,#34C778 25%,var(--card))"><i></i>kevés</span><span style="--c:#34C778"><i></i>sok szavazókör feldolgozva</span><span style="--c:var(--empty)"><i></i>nincs adat</span>';$("msub").textContent="Feldolgozottság körzetenként";}
+function legend(){const D=E.raw;let h="";const mun=KK&&CP;
+  if(MODE==="res"){const cnt={};let t=0;
+    if(mun)$("gmu").querySelectorAll("path").forEach(p=>{const r=ops(p.dataset.m);if(r){cnt[r[0][0]]=(cnt[r[0][0]]||0)+1;t++;}});
+    else Object.keys(MAPD.d).forEach(n=>{const r=okr(n);if(r){cnt[r[0][0]]=(cnt[r[0][0]]||0)+1;t++;}});
+    const u=mun?"község":"körzet";
+    h=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([n,k])=>'<span style="--c:'+cl(n)+'"><i></i>'+esc(last(n))+' – '+k+' '+u+'</span>').join("")+'<span style="--c:var(--empty)"><i></i>Még nincs eredmény</span>';
+    if(!mun)$("msub").textContent=t?"Körzetek eredménnyel: "+t+" / "+Object.keys(MAPD.d).length+" · erősebb szín: nagyobb fölény":"30 körzet · a községekhez kapcsold be a Közelképet";}
+  else if(MODE==="rv"){h='<span style="--c:color-mix(in srgb,var(--acc) 25%,var(--card))"><i></i>alacsony</span><span style="--c:var(--acc)"><i></i>magas részvétel</span><span style="--c:var(--empty)"><i></i>nincs adat</span>';if(!mun)$("msub").textContent="Részvétel körzetenként";}
+  else{h='<span style="--c:color-mix(in srgb,#34C778 25%,var(--card))"><i></i>kevés</span><span style="--c:#34C778"><i></i>sok szavazókör feldolgozva</span><span style="--c:var(--empty)"><i></i>nincs adat</span>';if(!mun)$("msub").textContent="Feldolgozottság körzetenként";}
   const m=$("mlg");if(m)m.innerHTML=h;}
 function vbLive(r){const e=(r||[]).slice(0,8);if(!e.length)return '';const mx=e[0][1]||1;
   return '<div class="vb vbm vbl">'+e.map(x=>'<div data-p="'+esc(x[0])+'" style="--c:'+cl(x[0])+'">'+pcell(x[0])+'<em style="width:'+(x[1]!=null?x[1]/mx*100:100)+'%"></em><b class="vlr"><span class="vl1">'+(x[1]!=null?f1(x[1])+'%':'vezet')+'</span>'+(x[3]!=null?'<small class="vl2">'+Number(x[3]).toLocaleString("hu-HU")+' szavazat</small>':'')+'</b></div>').join('')+'</div>';}
-function detail(n,user){SEL=n;const D=E.raw,r=okr(n),f=D.okrf&&D.okrf[n],v=D.okrv&&D.okrv[n];
-  $("ghl").innerHTML='<path class="ma-sel" d="'+MAPD.d[n]+'"/>';
-  let h='<h3>Körzet'+(VOJ.includes(n)?' · Vajdaság':'')+'</h3><div class="dn">'+esc(OKHU[n]||n)+'</div>';
-  if(f!=null||v!=null)h+='<div class="mst">'+(f!=null?'<span><small>Feldolgozva</small><b>'+f1(f)+'%</b></span>':'')+(v!=null?'<span><small>Részvétel</small><b>'+f1(v)+'%</b></span>':'')+'</div>';
-  h+=r?vbLive(r):'<p class="nodata">Még nincs eredmény</p><p>A körzet eredményei december 27-én az urnazárás (20:00) után, a számlálás során érkeznek.</p>';
+function highlight(d){$("ghl").innerHTML=d?'<path class="ma-sel" d="'+d+'"/>':"";}
+const DET0=$("det").innerHTML;
+function detail(o,user){SEL=o;const D=E.raw;let h;
+  if(o.t==="m"){const n=o.n,r=ops(n),f=D.opstf&&D.opstf[n],ok=okrOf(n);highlight(MUND&&MUND.d[n]);
+    h='<h3>Község'+(ok?' · '+esc(OKHU[ok]||ok):'')+'</h3><div class="dn">'+esc(MHU[n]||n)+'</div>'+(MHU[n]?'<p class="src" style="margin:2px 0 0">'+esc(n)+'</p>':'');
+    if(f!=null)h+='<div class="mst"><span><small>Feldolgozva</small><b>'+f1(f)+'%</b></span></div>';
+    h+=r?vbLive(r):(D.opst&&Object.keys(D.opst).length?'<p class="nodata">Ebből a községből nincs adat</p>':'<p class="nodata">Még nincs eredmény</p><p>A községek eredményei december 27-én az urnazárás (20:00) után, a számlálás során érkeznek.</p>');}
+  else{const n=o.n,r=okr(n),f=D.okrf&&D.okrf[n],v=D.okrv&&D.okrv[n];highlight(MAPD.d[n]);
+    h='<h3>Körzet'+(VOJ.includes(n)?' · Vajdaság':'')+'</h3><div class="dn">'+esc(OKHU[n]||n)+'</div>';
+    if(f!=null||v!=null)h+='<div class="mst">'+(f!=null?'<span><small>Feldolgozva</small><b>'+f1(f)+'%</b></span>':'')+(v!=null?'<span><small>Részvétel</small><b>'+f1(v)+'%</b></span>':'')+'</div>';
+    h+=r?vbLive(r):'<p class="nodata">Még nincs eredmény</p><p>A körzet eredményei december 27-én az urnazárás (20:00) után, a számlálás során érkeznek.</p>';
+    if(!KK)h+='<p class="src">A „Közelkép” gombbal a körzet községei is megjelennek.</p>';}
   $("det").innerHTML=h+'<div class="mlg" id="mlg"></div>';legend();if(user&&window.MapAnim)MapAnim.panel($("det"));}
-const tip=$("mtip");
-$("gpr").addEventListener("click",e=>{const p=e.target.closest("path[data-p]");if(p)detail(p.dataset.p,true);});
-$("gpr").addEventListener("mousemove",e=>{const p=e.target.closest("path[data-p]");if(!p){tip.classList.remove("on");return;}const n=p.dataset.p,r=okr(n),st=$("stage").getBoundingClientRect();
-  tip.innerHTML='<b>'+esc(OKHU[n]||n)+'</b>'+(r?esc(last(r[0][0]))+(r[0][1]!=null?' '+f1(r[0][1])+'%':' vezet'):'<small>Még nincs eredmény</small>');tip.style.left=Math.min(st.width-280,e.clientX-st.left+14)+"px";tip.style.top=(e.clientY-st.top+14)+"px";tip.classList.add("on");});
-$("gpr").addEventListener("mouseleave",()=>tip.classList.remove("on"));
+function pick(t){if(!t||!t.closest)return null;const m=t.closest("#gmu path");if(m)return {t:"m",n:m.dataset.m};const p=t.closest("#gpr path");if(p)return {t:"p",n:p.dataset.p};return null;}
+const tip=$("mtip");function tipOff(){tip.classList.remove("on");}
+function tipHTML(o){if(o.t==="m"){const r=ops(o.n);return '<b>'+esc(mnev(o.n))+'</b>'+(r?esc(last(r[0][0]))+' '+f1(r[0][1])+'%':'<small>Még nincs eredmény</small>');}
+  const r=okr(o.n);return '<b>'+esc(OKHU[o.n]||o.n)+'</b>'+(r?esc(last(r[0][0]))+(r[0][1]!=null?' '+f1(r[0][1])+'%':' vezet'):'<small>Még nincs eredmény</small>');}
+svg.addEventListener("pointermove",e=>{if(e.pointerType==="touch"||M&&M.mv)return;const o=pick(e.target);if(!o){tipOff();return;}tip.innerHTML=tipHTML(o);const r=stage.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+280>r.width)x=e.clientX-r.left-284;if(y+120>r.height)y=e.clientY-r.top-120;tip.style.left=Math.max(4,x)+"px";tip.style.top=Math.max(4,y)+"px";tip.classList.add("on");});
+svg.addEventListener("pointerleave",tipOff);
+svg.addEventListener("click",e=>{if(supp)return;const o=pick(e.target);if(!o)return;if(o.t==="p"&&KK&&CP!==o.n)openOkr(o.n);detail(o,true);});
 $("mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;MODE=b.dataset.m;$("mode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));paintMap();});
-(function(){const q=$("q"),sug=$("sug");const all=()=>MAPD?Object.keys(MAPD.d):[];
-  function go(n){q.value=OKHU[n]||n;sug.hidden=true;detail(n,true);}
-  q.addEventListener("input",()=>{const v=norm(q.value.trim());if(v.length<2){sug.hidden=true;return;}
-    const L=all().filter(n=>norm(OKHU[n]||n).includes(v)||norm(n).includes(v)).slice(0,8);
-    sug.innerHTML=L.length?L.map(n=>'<button type="button" data-n="'+esc(n)+'">'+esc(OKHU[n]||n)+'<small>'+esc(n)+'</small></button>').join(""):'<button type="button" disabled>Nincs ilyen körzet</button>';sug.hidden=false;});
-  sug.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(b)go(b.dataset.n);});
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=sug.querySelector("button[data-n]");if(b){e.preventDefault();go(b.dataset.n);}}if(e.key==="Escape")sug.hidden=true;});
+
+/* nagyítás / húzás (a spanyol oldaléval azonos) */
+const getV=()=>{const b=svg.viewBox.baseVal;return [b.x,b.y,b.width,b.height];};
+const setV=v=>{svg.setAttribute("viewBox",v.map(n=>n.toFixed(2)).join(" "));ctl();};
+const LIM=24,Z=()=>B[2]/getV()[2];
+function clampV(v){const R=B[2]/B[3];let w=Math.min(B[2],Math.max(B[2]/LIM,v[2])),h=w/R;let cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;const hx=(B[2]-w)/2,hy=(B[3]-h)/2,bx=B[0]+B[2]/2,by=B[1]+B[3]/2;cx=Math.min(bx+hx,Math.max(bx-hx,cx));cy=Math.min(by+hy,Math.max(by-hy,cy));return [cx-w/2,cy-h/2,w,h];}
+function toSvg(x,y){const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(x,y).matrixTransform(m.inverse());return [p.x,p.y];}
+function zoomedV(v,P,f){const nw=Math.min(B[2],Math.max(B[2]/LIM,v[2]*f));f=nw/v[2];return clampV([P[0]-(P[0]-v[0])*f,P[1]-(P[1]-v[1])*f,v[2]*f,v[3]*f]);}
+let raf=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function anim(to){cancelAnimationFrame(raf);const f=getV();if(reduce){setV(to);return;}const t0=performance.now(),DUR=600;const st=n=>{const k=Math.min(1,(n-t0)/DUR),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setV(f.map((a,i)=>a+(to[i]-a)*e));if(k<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);}
+function zoomAt(x,y,f){const P=toSvg(x,y);if(P)setV(zoomedV(getV(),P,f));}
+function panBy(dx,dy){const m=svg.getScreenCTM();if(!m||!m.a)return;const v=getV();setV(clampV([v[0]-dx/m.a,v[1]-dy/m.d,v[2],v[3]]));}
+function ctl(){const z=Z(),c=$("ctl");if(!c)return;c.querySelector('[data-z="in"]').disabled=z>=LIM-.01;c.querySelector('[data-z="out"]').disabled=z<=1.01;c.querySelector('[data-z="home"]').disabled=z<=1.01;}
+function fitBox(b,pad){pad=pad||2.2;const R=B[2]/B[3];let w=Math.max(b[2]*pad,B[2]/LIM*3),h=Math.max(b[3]*pad,w/R);if(w/h<R)w=h*R;else h=w/R;return clampV([b[0]+b[2]/2-w/2,b[1]+b[3]/2-h/2,w,h]);}
+let supp=false;const suppress=()=>{supp=true;setTimeout(()=>supp=false,380);};
+let hT=0;function hint(t){const h=$("mhint");h.textContent=t;h.classList.add("on");clearTimeout(hT);hT=setTimeout(()=>h.classList.remove("on"),1300);}
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+stage.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey||Z()>1.02)){hint("Nagyításhoz tartsd lenyomva a "+(isMac?"⌘":"Ctrl")+" billentyűt görgetés közben");return;}
+  e.preventDefault();cancelAnimationFrame(raf);let d=e.deltaY;if(e.deltaMode===1)d*=16;else if(e.deltaMode===2)d*=400;zoomAt(e.clientX,e.clientY,Math.exp(Math.max(-1,Math.min(1,d*(e.ctrlKey&&!e.metaKey&&Math.abs(d)<50?0.012:0.0022)))));},{passive:false});
+let M=null;
+stage.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.button!==0||!e.target.closest("#map"))return;M={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:false};});
+addEventListener("pointermove",e=>{if(!M||e.pointerType==="touch")return;if(!M.mv){if(Math.hypot(e.clientX-M.x0,e.clientY-M.y0)<5)return;if(Z()<=1.02){M=null;return;}M.mv=true;cancelAnimationFrame(raf);stage.classList.add("drag");tipOff();}panBy(e.clientX-M.x,e.clientY-M.y);M.x=e.clientX;M.y=e.clientY;});
+addEventListener("pointerup",()=>{if(M){if(M.mv)suppress();M=null;stage.classList.remove("drag");}});
+stage.addEventListener("dblclick",e=>{if(!e.target.closest("#map"))return;e.preventDefault();const P=toSvg(e.clientX,e.clientY);if(P)anim(zoomedV(getV(),P,0.45));});
+let T=null;const tm=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2],td=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
+stage.addEventListener("touchstart",e=>{if(e.touches.length>=2){e.preventDefault();cancelAnimationFrame(raf);T={p:1,d:td(e.touches),c:tm(e.touches),mv:true};tipOff();}else if(e.touches.length===1){const t=e.touches[0];T={p:0,x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY,mv:false};}},{passive:false});
+stage.addEventListener("touchmove",e=>{if(!T)return;if(T.p&&e.touches.length>=2){e.preventDefault();const d=td(e.touches),c=tm(e.touches);zoomAt(T.c[0],T.c[1],T.d/d);panBy(c[0]-T.c[0],c[1]-T.c[1]);T.d=d;T.c=c;return;}
+  if(!T.p&&e.touches.length===1){const t=e.touches[0];if(Z()<=1.02)return;e.preventDefault();if(!T.mv){if(Math.hypot(t.clientX-T.x0,t.clientY-T.y0)<7)return;T.mv=true;}panBy(t.clientX-T.x,t.clientY-T.y);T.x=t.clientX;T.y=t.clientY;}},{passive:false});
+const tend=e=>{if(!T)return;if(e.touches.length===1&&T.p){const t=e.touches[0];T={p:0,x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY,mv:true};suppress();return;}if(!e.touches.length){if(T.mv)suppress();T=null;}};
+stage.addEventListener("touchend",tend);stage.addEventListener("touchcancel",tend);
+$("ctl").addEventListener("click",e=>{const b=e.target.closest("button[data-z]");if(!b)return;e.stopPropagation();const k=b.dataset.z,v=clampV(getV()),c=[v[0]+v[2]/2,v[1]+v[3]/2];
+  if(k==="in")anim(zoomedV(v,c,0.5));else if(k==="out")anim(zoomedV(v,c,2));else anim(B);});
+
+/* keresés: községek (magyar névvel is) és körzetek */
+(function(){const q=$("q"),sug=$("sug");let SH=[],SA=0;
+  function lista(){const L=[];if(MAPD)Object.keys(MAPD.d).forEach(n=>L.push({t:"p",n:n,k:norm(OKHU[n]||n)+" "+norm(n),c:"körzet"}));
+    if(MUND)Object.keys(MUND.d).forEach(n=>L.push({t:"m",n:n,k:norm(MHU[n]||"")+" "+norm(n),c:"község · "+(OKHU[MUND.o[n]]||MUND.o[n])}));return L;}
+  function go(o){sug.hidden=true;q.value=o.t==="m"?(MHU[o.n]||o.n):(OKHU[o.n]||o.n);
+    if(o.t==="p"){detail(o,true);if(KK)openOkr(o.n);else{const el=$("gpr").querySelector('path[data-p="'+CSS.escape(o.n)+'"]');if(el){const b=el.getBBox();anim(fitBox([b.x,b.y,b.width,b.height],1.3));}}return;}
+    if(!KK){KK=true;$("kk").classList.add("on");$("kk").setAttribute("aria-pressed",true);}
+    openOkr(okrOf(o.n),true).then(()=>{const el=$("gmu").querySelector('path[data-m="'+CSS.escape(o.n)+'"]');if(el){const b=el.getBBox();anim(fitBox([b.x,b.y,b.width,b.height]));}detail(o,true);});}
+  function suggest(){const v=norm(q.value.trim());if(v.length<2){sug.hidden=true;return;}
+    if(!MUND){sug.innerHTML='<button type="button" disabled>Községek betöltése…</button>';sug.hidden=false;loadMun().then(suggest).catch(()=>{});return;}
+    const L=lista(),a=L.filter(o=>o.k.split(" ").some(w=>w.startsWith(v))),b=L.filter(o=>!a.includes(o)&&o.k.includes(v));SH=a.concat(b).slice(0,8);SA=0;
+    sug.innerHTML=SH.length?SH.map((o,i)=>'<button type="button" data-i="'+i+'" class="'+(i?'':'a')+'">'+esc(o.t==="m"?(MHU[o.n]||o.n):(OKHU[o.n]||o.n))+'<small>'+esc((o.t==="m"&&MHU[o.n]?o.n+" · ":o.t==="p"&&OKHU[o.n]?o.n+" · ":"")+o.c)+'</small></button>').join(""):'<button type="button" disabled>Nincs találat</button>';sug.hidden=false;}
+  q.addEventListener("focus",()=>loadMun().catch(()=>{}));q.addEventListener("input",suggest);
+  sug.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(SH[+b.dataset.i]);});
+  q.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!SH.length)return;SA=(SA+(e.key==="ArrowDown"?1:-1)+SH.length)%SH.length;sug.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("a",i===SA));}
+    else if(e.key==="Enter"){if(SH[SA]){e.preventDefault();go(SH[SA]);}}else if(e.key==="Escape")sug.hidden=true;});
   document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=true;});})();
 fetch("assets/rs/okruzi.json?v=2").then(r=>r.json()).then(j=>{MAPD=j;drawMap();}).catch(()=>{$("mload").textContent="A térkép most nem tölthető be.";});
 
