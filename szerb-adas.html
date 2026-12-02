@@ -537,6 +537,34 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .low .tkc{gap:12px;background:#0F2A62;padding:0 22px;font-weight:700}
 .low .tkc::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-out infinite}
 
+/* eredmények mellett kis térkép, térkép mellett kis eredmény */
+.rsw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:10px}
+.rsw .pb{min-height:0}
+.rsw .tr2{grid-template-columns:72px minmax(0,470px) 1fr 200px}
+.mm{min-height:0;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-top:0;box-shadow:0 28px 60px rgba(0,0,0,.38);padding:16px 18px 14px}
+.mmh{font:800 30px/1 var(--f-c);text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:baseline;justify-content:space-between}
+.mmh small{font:700 20px/1 var(--f-c);color:var(--mist);letter-spacing:.6px}
+.mms{position:relative;flex:1;min-height:0;margin:10px 0 12px}
+.mms svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.mms .na2{position:absolute;inset:0;display:grid;place-items:center}
+.mms path{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linejoin:round;fill:#22355C;transition:fill .7s ease}
+.mms path.vg{fill:none;stroke:var(--gold);stroke-width:7}
+.mms .na2{font:700 24px/1.2 var(--f-c);text-transform:uppercase;color:var(--dim);text-align:center}
+.mml{display:flex;flex-direction:column;gap:6px}
+.mml div{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.06);border-left:8px solid var(--c);font:800 24px/1 var(--f-c);text-transform:uppercase}
+.mml div b{margin-left:auto;font:800 30px/1 var(--f-c);font-variant-numeric:tabular-nums}
+.mml div small{font:700 16px/1 var(--f-c);color:var(--mist);margin-left:6px}
+.mres{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-top:5px solid var(--red)}
+.mres .k{display:flex;align-items:baseline;justify-content:space-between;font:800 24px/1 var(--f-c);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.mres .k small{font:700 18px/1 var(--f-c);color:var(--mist)}.mres .k small b{color:var(--hi)}
+.mres .r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:44px;padding:0 12px;background:rgba(255,255,255,.06);overflow:hidden}
+.mres .r s{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--c);opacity:.85;text-decoration:none;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.mres .r b,.mres .r em{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mres .r b{font:800 25px/1 var(--f-c);text-transform:uppercase}
+.mres .r em{font:800 30px/1 var(--f-c);font-style:normal;font-variant-numeric:tabular-nums}
+.mapw .side{gap:8px}
+.mapw .lg2 div{padding:10px 14px;font-size:25px;border-left-width:8px}.mapw .lg2 div b{font-size:34px}
+.mapw .nt{font-size:18px}
 /* bejelentés, mindjárt kezdünk */
 #ann .vs div{background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--line);border-left:16px solid var(--c)}
 #ann .vs em{color:color-mix(in srgb,var(--c) 55%,#fff)}
@@ -622,7 +650,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 
   <section class="scene" data-s="res" data-need="res">
     <div class="ph"><span class="tg">Előzetes eredmény</span><span class="t">Elnökválasztás, első forduló</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
-    <div class="pb tbl" id="rtab"></div>
+    <div class="rsw"><div class="pb tbl" id="rtab"></div><div class="mm" id="rmm"><div class="mmh">Ki vezet hol? <small>körzetek</small></div><div class="mms"></div><div class="mml"></div></div></div>
     <div class="foot">Forrás: Köztársasági Választási Bizottság (RIK)</div>
   </section>
 
@@ -633,7 +661,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 
   <section class="scene" data-s="map" data-need="okr">
     <div class="ph"><span class="tg">Ki vezet hol?</span><span class="t">Körzetek szerint</span><span class="x" id="mx">Feldolgozottság: <b>–</b></span></div>
-    <div class="mapw"><div class="m" id="map"></div><div class="call" id="mcall"></div><div class="side"><div class="lg2" id="mlg"></div><div class="nt" id="mnt"></div></div></div>
+    <div class="mapw"><div class="m" id="map"></div><div class="call" id="mcall"></div><div class="side"><div class="mres" id="mres"></div><div class="lg2" id="mlg"></div><div class="nt" id="mnt"></div></div></div>
   </section>
 
   <section class="scene" data-s="vaj" data-need="vaj">
@@ -960,7 +988,7 @@ function renderBec(fresh){const b=RES&&RES.becs;
     T.innerHTML=L.map((r,i)=>{const j=jelInfo(r[0]);return '<div class="tr2'+(i===0?" w":"")+' in" style="--w:0%;--c:'+(col[r[0]]||j.c||"#55657F")+';animation-delay:'+(i*.06)+'s"><span class="rk">'+(i+1)+'.</span><div class="nm"><b>'+r[0]+'</b>'+(j.s?'<small>'+j.s+'</small>':'')+'</div><div class="br"><i></i><s class="h50"></s></div><span class="vt"><em></em></span></div>';}).join("");void T.offsetWidth;}
   const x50=50/mx*96;[...T.children].forEach((row,i)=>{const r=L[i];if(!r)return;setTimeout(()=>row.style.setProperty("--w",(r[1]/mx*96).toFixed(1)+"%"),fresh?150+i*60:0);
     const h=row.querySelector(".h50");if(h){h.style.left=x50.toFixed(1)+"%";h.hidden=x50>100;}countTo(row.querySelector("em"),r[1],1,"%",fresh?1100:700);});}
-function renderRes(fresh){const L=sorted().slice(0,8);rspSet();if(!L.length)return;const mx=L[0][1]||1,T=$("rtab"),key=L.map(r=>r[0]).join("|");
+function renderRes(fresh){const L=sorted().slice(0,8);rspSet();try{miniMap();}catch(_){}if(!L.length)return;const mx=L[0][1]||1,T=$("rtab"),key=L.map(r=>r[0]).join("|");
   if(fresh||T.dataset.k!==key){T.dataset.k=key;T.classList.toggle("many",L.length>6);
     T.innerHTML=L.map((r,i)=>{const j=jelInfo(r[0]);
       return '<div class="tr2'+(i===0?" w":"")+(fresh?" in":" in q")+'" style="--w:0%;--c:'+(r[2]||"#55657F")+';animation-delay:'+(i*.06)+'s"><span class="rk">'+(i+1)+'.</span><div class="nm"><b>'+r[0]+'</b>'+(j.s?'<small>'+j.s+'</small>':'')+'</div><div class="br"><i></i><s class="h50"></s></div><span class="vt"><em></em>'+(r[3]!=null?'<small></small>':'')+'</span></div>';}).join("");
@@ -1028,8 +1056,24 @@ setInterval(()=>{if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))map
 const VOJ=["Severnobački okrug","Srednjebanatski okrug","Severnobanatski okrug","Južnobanatski okrug","Južnobački okrug","Zapadnobački okrug","Sremski"];
 /* a vezető színe a fölény szerint telítettebb: szoros körzet halványabb, nagy fölény erős szín */
 const shade=(c,p)=>"color-mix(in srgb, "+c+" "+Math.round(Math.max(38,Math.min(100,38+(p-30)*2.4)))+"%, #F1F4F9)";
+/* kis térkép az eredmény-képernyőn: ki vezet melyik körzetben (ugyanaz a színezés, mint a nagy térképen) */
+function miniMap(){const W=$("rmm");if(!W)return;const S=W.querySelector(".mms"),Lg=W.querySelector(".mml");
+  if(!MAPD){S.innerHTML="";Lg.innerHTML="";return;}
+  if(!S.querySelector("svg")){const names=Object.keys(MAPD.d),vo=names.filter(n=>VOJ.includes(n)),rest=names.filter(n=>!VOJ.includes(n));
+    S.innerHTML='<svg viewBox="'+MAPD.vb.join(" ")+'" aria-label="Szerbia körzetei">'+rest.map(n=>'<path data-n="'+n+'" d="'+MAPD.d[n]+'"/>').join("")+vo.map(n=>'<path class="vg" d="'+MAPD.d[n]+'"/>').join("")+vo.map(n=>'<path data-n="'+n+'" d="'+MAPD.d[n]+'"/>').join("")+'</svg>';}
+  const col={},cnt={},okr=(RES&&RES.okr)||{};(RES&&RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
+  S.querySelectorAll("path[data-n]").forEach(p=>{const n=p.dataset.n,w=okr[n],r=okrRes(n);if(w)cnt[w]=(cnt[w]||0)+1;p.style.fill=w?shade(col[w]||"#55657F",r&&r[0][1]!=null?r[0][1]:55):"";});
+  const T=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3),n=Object.keys(okr).length;
+  Lg.innerHTML=T.length?T.map(([k,v])=>'<div style="--c:'+(col[k]||"#55657F")+'">'+k.split(" ").slice(-1)[0]+'<b>'+v+'<small>körzet</small></b></div>').join(""):'<div style="--c:#55657F">Még nincs körzeti adat</div>';
+  W.querySelector(".mmh small").textContent=n?n+" / "+Object.keys(MAPD.d).length+" körzet":"körzetek";}
+/* kis országos eredmény a térkép-képernyőn */
+function miniRes(){const E=$("mres");if(!E)return;const L=sorted().slice(0,4);if(!L.length){E.innerHTML="";return;}const mx=Math.max(50,L[0][1]||1);
+  const key=L.map(r=>r[0]).join("|");if(E.dataset.k!==key){E.dataset.k=key;
+    E.innerHTML='<div class="k">Országosan<small>Feldolgozva: <b></b></small></div>'+L.map(r=>'<div class="r" style="--c:'+(r[2]||"#55657F")+'"><s></s><b>'+r[0].split(" ").slice(-1)[0]+'</b><em></em></div>').join("");}
+  E.querySelector(".k b").textContent=RES&&RES.rp!=null?fmt(RES.rp,2)+"%":"–";
+  [...E.querySelectorAll(".r")].forEach((row,i)=>{const r=L[i];row.style.setProperty("--w",(r[1]/mx*100).toFixed(1)+"%");row.querySelector("em").textContent=fmt(r[1],2)+"%";});}
 const CITY=[["Belgrád",20.4573,44.8125,-1]];
-function renderMap(fresh){rspSet();if(!MAPD||!RES||!RES.okr)return;const col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");const cnt={},M=$("map");
+function renderMap(fresh){rspSet();try{miniRes();}catch(_){}if(!MAPD||!RES||!RES.okr)return;const col={};(RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");const cnt={},M=$("map");
   const names=Object.keys(MAPD.d),vo=names.filter(n=>VOJ.includes(n)),rest=names.filter(n=>!VOJ.includes(n));
   if(fresh||!M.querySelector("svg")){const pr=MAPD.pr,P=(lo,la)=>[(lo-pr[0])*pr[2]*pr[3],(pr[1]-la)*pr[3]];let di=0;
     const path=n=>'<path data-n="'+n+'" class="na" style="animation-delay:'+(.05+(di++)*.022).toFixed(3)+'s" d="'+MAPD.d[n]+'"/>';
