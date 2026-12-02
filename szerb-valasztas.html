@@ -848,7 +848,7 @@ $("ctl").addEventListener("click",e=>{const b=e.target.closest("button[data-z]")
   q.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!SH.length)return;SA=(SA+(e.key==="ArrowDown"?1:-1)+SH.length)%SH.length;sug.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("a",i===SA));}
     else if(e.key==="Enter"){if(SH[SA]){e.preventDefault();go(SH[SA]);}}else if(e.key==="Escape")sug.hidden=true;});
   document.addEventListener("click",e=>{if(!e.target.closest(".srch"))sug.hidden=true;});})();
-fetch("assets/rs/okruzi.json?v=2").then(r=>r.json()).then(j=>{MAPD=j;drawMap();}).catch(()=>{$("mload").textContent="A térkép most nem tölthető be.";});
+fetch("assets/rs/okruzi.json?v=3").then(r=>r.json()).then(j=>{MAPD=j;drawMap();}).catch(()=>{$("mload").textContent="A térkép most nem tölthető be.";});
 
 /* ---------- Vajdaság ---------- */
 function vaj(){const D=E.raw,op=n=>D.opst&&D.opst[n],lst=(r,top)=>{r=r.slice().sort((a,b)=>b[1]-a[1]).slice(0,top);return r.map(x=>'<div class="mr" style="--c:'+cl(x[0])+'"><span>'+esc(last(x[0]))+'</span><em><i style="width:'+Math.min(100,x[1])+'%"></i></em><b>'+f1(x[1])+'%</b></div>').join("");};

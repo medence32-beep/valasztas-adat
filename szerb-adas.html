@@ -907,7 +907,7 @@ function renderTurn(fresh){if(!RES||!RES.rvh)return;const URES=!!RES._rvh0;const
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML='<div class="r in"><small>Részvétel '+last[0]+'-ig</small><b></b></div>'+(o!=null?'<div class="in" style="animation-delay:.1s"><small>2022-ben ugyanekkor</small><b></b></div>':'')+
     '<p class="in" style="animation-delay:.2s"><i style="background:#fff"></i>2026</p><p class="in" style="animation-delay:.25s"><i style="background:rgba(255,255,255,.28)"></i>2022 (RIK)</p>';}
   const B=G.querySelectorAll("b");if(URES){B[0].dataset.v="";B[0].textContent="–";const sm=$("tlg").querySelectorAll("small");sm[0].textContent="Részvétel 2026";if(sm[1])sm[1].textContent="2022-ben "+last[0]+"-ig";}else countTo(B[0],last[1],2,"%",fresh?1100:700);if(B[1]&&o!=null)countTo(B[1],o,2,"%",fresh?1100:700);}
-fetch("assets/rs/okruzi.json?v=2").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;MAPD=d;refreshAct();if(fix==="map"){const k=ACT.findIndex(e=>e.dataset.s==="map");if(k>=0){document.querySelectorAll(".in,.ph").forEach(e=>e.style.animation="none");show(k);}}}).catch(()=>{});
+fetch("assets/rs/okruzi.json?v=3").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;MAPD=d;refreshAct();if(fix==="map"){const k=ACT.findIndex(e=>e.dataset.s==="map");if(k>=0){document.querySelectorAll(".in,.ph").forEach(e=>e.style.animation="none");show(k);}}}).catch(()=>{});
 
 /* ---- vezérlőből: főcím, hírfolyam, rendkívüli csík, bejelentés ---- */
 function applyBrk(b){clearTimeout(window._bt);if(b&&b.x&&(!b.ms||Date.now()<b.t+b.ms)){$("brkt").textContent=b.x;if(window._brkT!==b.t){window._brkT=b.t;if(Date.now()-b.t<15000)fx("breaking",.9);}$("brk").classList.add("on");
