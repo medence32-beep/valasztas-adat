@@ -576,7 +576,7 @@ let E={st:"elott",rp:0,nat:[],part:{},raw:{}};
 function conv(D){const nat=(D.jel||[]).filter(r=>r&&r[1]!=null).map(r=>{if(r[2])COL[r[0]]=COL[r[0]]||r[2];return [r[0],r[3]!=null?r[3]:0,+r[1]];}).sort((a,b)=>b[2]-a[2]);
   const part={};(D.rvh||[]).forEach(([h,v])=>{const k=String(parseInt(h,10));if(P22[k]!=null)part[k]=v;});
   const fin=D.st==="vege"||(D.rp>=99.5)||(D.rvt&&/^(20|21|22|23|vég)/i.test(D.rvt)&&D.rp>0);if(D.rv!=null&&fin)part.vege=D.rv;
-  return {st:D.st||(D.rp>=100?"vege":nat.length?"szamlalas":"elott"),rp:+D.rp||0,upd:D.upd,nat,part,becs:D.becs,raw:D};}
+  return {st:nat.length?(D.st||(D.rp>=100?"vege":"szamlalas")):"elott",rp:+D.rp||0,upd:D.upd,nat,part,becs:D.becs,raw:D};}
 
 /* ---------- állapot és visszaszámlálás ---------- */
 const STL={elott:"Választás előtt",szavazas:"Szavazás folyik",szamlalas:"Számlálás folyik",vege:"Előzetes végeredmény"};
@@ -846,7 +846,7 @@ if(Q.get("demo")){let k=0;const FIN=[["Radomir Saičić",47.2],["Bogoljub Karić
 </style>
 <script>
 (function(){
-const LK="vm-rs-hirlog",SK="vm-rs-hirlatott";
+const PRB=new URLSearchParams(location.search).get("proba")?"-proba":"",LK="vm-rs-hirlog"+PRB,SK="vm-rs-hirlatott"+PRB;
 function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function hhmm(iso){try{return new Date(iso).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
@@ -860,6 +860,8 @@ window.rsHirek=function(E){
   if(part.vege!=null)ev.push({id:"pv",t:"20:00",o:20.1,h:"Végleges részvétel: "+nf(part.vege)+"%",s:"2022-ben 58,63% volt."});
   const X=E.becs;if(X&&X.v&&X.v.length){const m=X.v.slice().sort((a,b)=>b[1]-a[1]).slice(0,4);ev.push({id:"x"+(X.f||""),t:X.t||"21:00",o:20.5,h:"Becslés – "+(X.f||""),s:m.map(r=>r[0].split(" ").slice(-1)[0]+" "+nf(r[1])+"%").join(", ")+" (mintavételes becslés)."});}
   let log=demo?[]:ls(LK,[]);const rp=+E.rp||0,nat=E.nat||[];
+  /* betöltött, de eredmény nélküli adat: a korábbi (pl. próbából maradt) eredmény-bejegyzések nem érvényesek */
+  if(E.raw&&!nat.length&&log.length){log=[];if(!demo)ss(LK,[]);}
   if(rp>0&&nat.length){
     const top=nat.slice(0,3).map(r=>r[0].split(" ").slice(-1)[0]+" "+nf(r[2])+"%").join(", ");
     const mk=[0,10,25,50,75,90,99],lep=mk.filter(x=>rp>x).pop(),id="r"+lep;

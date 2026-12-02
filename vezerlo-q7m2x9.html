@@ -580,7 +580,8 @@ function kmerge(o,k){o=Object.assign({},o||{});const hiv=!!(o.jel&&o.jel.length&
   if(k.rv!=null&&(o.rv==null||k.elsobb||!hiv)){o.rv=k.rv;o.rvt=k.rvt||o.rvt;}else if(k.rv==null&&!hiv){delete o.rv;delete o.rvt;}
   const e=k.eredmeny||{};
   if(e.jel&&e.jel.length&&(!hiv||k.elsobb)){o.jel=e.jel;o.rp=e.rp!=null?e.rp:(o.rp||0);o.st=e.st||o.st||"szamlalas";o.kezi=true;}
-  else if(o.kezi&&!(e.jel&&e.jel.length)){delete o.jel;delete o.rp;delete o.kezi;}
+  else if(o.kezi&&!(e.jel&&e.jel.length)){delete o.jel;delete o.rp;delete o.kezi;delete o.st;}
+  if(!(o.jel&&o.jel.length))delete o.st;   /* eredmény nélkül nincs „vége” állapot */
   /* körzetek kézzel: a korábban kézzel beírtakat levesszük, aztán rátesszük az aktuálisakat (ahol nincs hivatalos, vagy elsőbbség van) */
   const OF=["okr","okrp","okrf","okrv"];OF.forEach(f=>{if(o[f])o[f]=Object.assign({},o[f]);});
   (o.okrk||[]).forEach(n=>OF.forEach(f=>{if(o[f])delete o[f][n];}));const kk=[],ko=k.okr||{};
