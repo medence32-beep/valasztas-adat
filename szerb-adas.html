@@ -537,6 +537,33 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .low .tkc{gap:12px;background:#0F2A62;padding:0 22px;font-weight:700}
 .low .tkc::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-out infinite}
 
+/* Út az 50%-hoz */
+.ut{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:10px;background:var(--glass);border:1px solid var(--line);border-top:0;box-shadow:0 28px 60px rgba(0,0,0,.38)}
+.ut .hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:26px 30px;background:rgba(255,255,255,.05);border-left:12px solid var(--c)}
+.ut .hero .pic{width:220px;height:260px;overflow:hidden;background:#0B1F4A;display:grid;place-items:center;font:800 80px/1 var(--f-c)}
+.ut .hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.ut .hero .nm{font:800 46px/1 var(--f-c);text-transform:uppercase;letter-spacing:.4px}
+.ut .hero .lb{font:600 30px/1.25 var(--f-b);color:var(--mist);margin-top:14px}
+.ut .hero .big{font:800 190px/.9 var(--f-c);color:var(--hi);font-variant-numeric:tabular-nums;letter-spacing:-3px;margin:6px 0 2px}
+.ut .hero .big.ok{color:#5FD08A;font-size:150px}.ut .hero .big.no{color:#FF6A6F;font-size:150px}
+.ut .hero .lb2{font:700 32px/1.2 var(--f-b);color:#fff}
+.ut .side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.ut .k{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:12px 24px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.ut .k small{font:700 24px/1 var(--f-c);text-transform:uppercase;letter-spacing:.6px;color:var(--mist)}
+.ut .k b{font:800 60px/1 var(--f-c);font-variant-numeric:tabular-nums;margin-top:8px}
+.ut .k.v{border-left:10px solid var(--hi)}.ut .k.v{flex:1.5}.ut .k.v b{font-size:30px;line-height:1.2;font-family:var(--f-b);font-weight:700}
+.ut .bar{grid-column:1/-1;padding:18px 26px 22px;background:rgba(255,255,255,.05)}
+.ut .bar .tt{display:flex;justify-content:space-between;font:700 24px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;color:var(--mist);margin-bottom:12px}
+.ut .trk{position:relative;height:64px;background:rgba(255,255,255,.08);display:flex}
+.ut .trk i{height:100%;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.ut .trk .a{background:var(--c)}.ut .trk .o{background:rgba(255,255,255,.18)}
+.ut .trk .n{background:repeating-linear-gradient(135deg,var(--c) 0 12px,color-mix(in srgb,var(--c) 45%,transparent) 12px 24px)}
+.ut .trk .r{flex:1}
+.ut .trk .m50{position:absolute;left:50%;top:-14px;bottom:-14px;width:6px;margin-left:-3px;background:var(--hi);box-shadow:0 0 14px rgba(255,198,46,.7)}
+.ut .trk .m50::after{content:"50%";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font:800 24px/1 var(--f-c);color:var(--hi)}
+.ut .trk .cut{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+.ut .lg{display:flex;gap:28px;margin-top:14px;font:600 24px/1 var(--f-b);color:var(--mist)}
+.ut .lg span{display:flex;align-items:center;gap:10px}.ut .lg span::before{content:"";width:24px;height:16px;background:var(--b)}
 /* eredmények mellett kis térkép, térkép mellett kis eredmény */
 .rsw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:10px}
 .rsw .pb{min-height:0}
@@ -657,6 +684,12 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   <section class="scene" data-s="duel" data-need="res">
     <div class="ph"><span class="tg">Fej fej mellett</span><span class="t">Az első két helyezett</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
     <div class="duel" id="duel"></div>
+  </section>
+
+  <section class="scene" data-s="ut" data-need="ut">
+    <div class="ph"><span class="tg">Út az 50%-hoz</span><span class="t">Elkerülhető a második forduló?</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
+    <div class="ut" id="ut"></div>
+    <div class="foot">Számítás a feldolgozottság alapján: feltételezi, hogy a még fel nem dolgozott rész a szavazatok ugyanakkora hányadát adja. Forrás: RIK</div>
   </section>
 
   <section class="scene" data-s="map" data-need="okr">
@@ -791,7 +824,7 @@ let RES=null,MAPD=null,HLX=null,PIN=null;
 /* Meglepetés-kép: csak a győztes-bejelentésnél jelenik meg, ha a győztes neve „QWA”. */
 const QWAK="assets/rs/qwa.png?v=1";
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
-let CSAK=false;const CSAKS=["res","duel","map","vaj","var","turn"];
+let CSAK=false;const CSAKS=["res","duel","ut","map","vaj","var","turn"];
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
 const MAG=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"],["Ada","Ada"],["Bačka Topola","Topolya"],["Mali Iđoš","Kishegyes"],["Čoka","Csóka"],["Bečej","Óbecse"]];
 const opst=n=>{const r=RES&&RES.opst&&RES.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
@@ -804,7 +837,7 @@ const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
-  if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);return false;};
+  if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
 function refreshAct(){ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);}
 function setHl(){if(!cur)return;const id=cur.dataset.s,h=$("hlt");
@@ -944,7 +977,7 @@ function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.
   b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=Object.keys(R22H).map(h=>[h,0]);b._rvh0=1;}return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
-function rerender0(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
+function rerender0(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
@@ -976,6 +1009,7 @@ function autoHl(id){if(id==="bec"){const b=RES&&RES.becs;if(!b||!b.v||!b.v.lengt
     return (b.f||"Becslés")+": "+B[0][0]+" "+fmt(B[0][1],1)+"%"+(B[0][1]<50?", második forduló jöhet":"");}const L=sorted();if(!L.length)return "";
   if(id==="res")return L[0][0]+" vezet, "+fmt(L[0][1],2)+"%";
   if(id==="duel")return L.length>1?L[0][0]+" és "+L[1][0]+" a két éllovas":"";
+  if(id==="ut"){const c=utCalc();if(!c)return "";return c.st==="fin_ok"?c.a[0]+" 50% fölött végzett":c.st==="fin_no"?"Senki sem érte el az 50%-ot, második forduló jön":c.st==="need"?c.a[0]+": a hátralévő szavazatok "+fmt(c.x,1)+"%-a kell az 50%-hoz":c.st==="ok"?c.a[0]+" a feldolgozottság alapján 50% fölött marad":c.a[0]+" már nem érheti el az 50%-ot, második forduló jöhet";}
   if(id==="map")return "Így oszlanak meg a körzetek";
   if(id==="vaj"){const v=RES.vaj&&RES.vaj.length?RES.vaj.slice().sort((a,b)=>b[1]-a[1]):null;if(v)return "Vajdaságban "+v[0][0]+" vezet, "+fmt(v[0][1],2)+"%";
     const sz=opst("Subotica");return sz?"Szabadkán "+sz[0][0]+" vezet, "+fmt(sz[0][1],2)+"%":"Így szavaznak a magyarlakta községek";}
@@ -998,6 +1032,26 @@ function renderRes(fresh){const L=sorted().slice(0,8);rspSet();try{miniMap();}ca
     const h=row.querySelector(".h50");if(h){h.style.left=x50.toFixed(1)+"%";h.hidden=x50>100;}
     const em=row.querySelector("em"),old=em.dataset.v;countTo(em,r[1],2,"%",fresh?1100:700);const sm=row.querySelector(".vt small");if(sm&&r[3]!=null)countTo(sm,r[3],0," szavazat",fresh?1100:700);
     if(!fresh&&old!=null&&Math.abs(+old-r[1])>=.01)flash(row.querySelector(".vt"));});}
+/* Út az 50%-hoz: a még fel nem dolgozott rész hány százalékát kell megszereznie az élen állónak */
+function utCalc(){const L=sorted();if(!L.length||!RES||RES.rp==null)return null;const a=L[0],p=+a[1],f=Math.max(0,Math.min(1,RES.rp/100));
+  const x=f>=.9999?null:(50-p*f)/(1-f);return {a,p,f,x,st:x==null?(p>50?"fin_ok":"fin_no"):x<=0?"ok":x>100?"no":"need"};}
+function renderUt(fresh){rspSet();const U=$("ut"),c=utCalc();if(!U)return;
+  if(!c){U.innerHTML='<div class="na2" style="grid-column:1/-1;margin:auto;font:700 40px/1 var(--f-c);text-transform:uppercase;color:var(--dim)">Még nincs eredmény</div>';U.dataset.k="";return;}
+  const {a,p,f,x,st}=c,col=a[2]||"#55657F",key=a[0]+"|"+st;
+  if(fresh||U.dataset.k!==key){U.dataset.k=key;U.style.setProperty("--c",col);
+    U.innerHTML='<div class="hero"><div class="pic">'+pic(a[0],0)+'</div><div><div class="nm">'+a[0]+'</div>'+
+      (st==="need"?'<div class="lb">a még fel nem dolgozott szavazatok</div><div class="big"></div><div class="lb2">'+(p>50?"kell ahhoz, hogy 50% fölött maradjon":"kell ahhoz, hogy 50% fölé jusson")+'</div>'
+       :st==="fin_ok"?'<div class="big ok">50% fölött</div><div class="lb2">a teljes feldolgozás után: első fordulóban nyert</div>'
+       :st==="fin_no"?'<div class="big no">50% alatt</div><div class="lb2">a teljes feldolgozás után: második forduló jön</div>'
+       :st==="ok"?'<div class="big ok">Megvan</div><div class="lb2">a feldolgozottság alapján már a hátralévő szavazatok nélkül is 50% fölött marad</div>'
+       :'<div class="big no">Nem elég</div><div class="lb2">a hátralévő szavazatok mindegyikével sem érné el az 50%-ot: második forduló jöhet</div>')+'</div></div>'+
+      '<div class="side"><div class="k"><small>Eddigi eredménye</small><b class="up"></b></div><div class="k"><small>Feldolgozottság</small><b class="uf"></b></div><div class="k v"><small>Mit jelent ez?</small><b class="uv"></b></div></div>'+
+      '<div class="bar"><div class="tt"><span>Az összes szavazat</span><span>50% fölött: győzelem az első fordulóban</span></div><div class="trk"><i class="a"></i><i class="n"></i><i class="o"></i><i class="r"></i><s class="m50"></s></div>'+
+      '<div class="lg"><span style="--b:var(--c)">'+a[0].split(" ").slice(-1)[0]+', eddig</span>'+(st==="need"?'<span style="--b:repeating-linear-gradient(135deg,var(--c) 0 6px,transparent 6px 12px)">ennyi kell még a hátralévőből</span>':'')+'<span style="--b:rgba(255,255,255,.18)">többi jelölt, eddig</span>'+(f<.9999?'<span style="--b:rgba(255,255,255,.08)">még fel nem dolgozott</span>':'')+'</div></div>';}
+  const ms=fresh?1200:700;countTo(U.querySelector(".up"),p,2,"%",ms);countTo(U.querySelector(".uf"),RES.rp,2,"%",ms);if(st==="need")countTo(U.querySelector(".big"),x,1,"%",ms);
+  U.querySelector(".uv").textContent=st==="fin_ok"?"Első fordulós győzelem: nem kell második forduló.":st==="fin_no"?"Senki sem kapta meg a szavazatok több mint felét.":st!=="need"?(st==="ok"?"Ha nem fordul nagyot a számlálás, első fordulóban nyer.":"Ha nem fordul nagyot a számlálás, két hét múlva második forduló."):(x<p?"Eddig "+fmt(p,1)+"%-ot kapott: ha így folytatódik, nem kell második forduló.":"Eddig "+fmt(p,1)+"%-ot kapott: ennél jobban kell szerepelnie a hátralévő részben.");
+  const W=(sel,w)=>{const e=U.querySelector(sel);setTimeout(()=>e.style.width=Math.max(0,w).toFixed(2)+"%",fresh?150:0);};
+  W(".a",f*p);W(".n",st==="need"?(1-f)*x:0);W(".o",f*(100-p));}
 function renderDuel(fresh){const L=sorted();rspSet();if(L.length<2)return;const [a,b]=L,D=$("duel"),key=a[0]+"|"+b[0];
   if(fresh||D.dataset.k!==key){D.dataset.k=key;
     const card=(r,s)=>'<div class="cd2 '+s+'" style="--c:'+(r[2]||"#55657F")+'"><div class="pic">'+pic(r[0],1)+'</div><div class="tx"><b>'+r[0]+'</b><em></em><small></small></div></div>';
