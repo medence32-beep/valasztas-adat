@@ -36,7 +36,7 @@ jobs:
         id: rik
         run: |
           set +e
-          python3 _forras/tools/rs_jeloltek.py --gyoker .
+          python3 _forras/tools/rs_jeloltek.py --gyoker . ${{ github.event_name == 'workflow_dispatch' && '--tiszta' || '' }}
           k=$?
           echo "kod=$k" >> "$GITHUB_OUTPUT"
           if [ "$k" = "2" ]; then echo "::warning::A RIK oldala most nem érhető el (lehet, hogy a GitHub gépeit tiltja)."; fi
