@@ -1,0 +1,41 @@
+/* Voksmérő – új dizájn: választási oldalak (szerb, spanyol). Nyitás: nagy címkártya + mellette sárga visszaszámláló,
+   alatta a párharc nagy kártyán, a szakaszok nagy címekkel, vonalak nélkül. */
+section.eh>.wrap{background:none!important;border:0!important;box-shadow:none!important;padding:0 20px!important;overflow:visible}
+.es2 .ehg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:18px!important;align-items:stretch!important;margin-top:26px}
+.es2 .ehg>div:first-child{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);padding:36px 38px 32px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:radial-gradient(90% 130% at 100% 0%,var(--uj-a,rgba(229,51,42,.22)),transparent 55%),radial-gradient(70% 100% at 0% 100%,var(--uj-b,rgba(74,124,255,.18)),transparent 60%),var(--s1)}
+.es2 .ehg>div:first-child::after{content:"";position:absolute;z-index:-1;right:-30px;top:-20px;bottom:-20px;width:45%;background:var(--uj-img,none) no-repeat right center/contain;opacity:.10}
+.es2 .ek{align-self:flex-start;background:rgba(255,255,255,.08);padding:6px 12px 6px 6px;border-radius:999px;color:var(--ink)!important;font:700 12px var(--fc)!important;letter-spacing:.08em!important}
+.es2 .ek img{width:28px!important;height:28px!important;border-radius:50%!important}
+.es2 .ek .eb{background:var(--amber);color:#1A1405;padding:3px 9px;border-radius:999px}
+.es2 .eh h1{font-size:clamp(58px,7.2vw,110px)!important;margin:16px 0 12px!important}
+.es2 .eh .lead{font-size:17.5px;max-width:54ch;color:var(--ink2)}
+.es2 .eh .eu{color:var(--ink3);font-size:13px}
+/* visszaszámláló: a főoldal sárga kártyája */
+.es2 .ehg>.cdn{display:flex!important;flex-direction:column;justify-content:space-between;gap:18px;margin:0!important;padding:28px 28px 26px!important;border-radius:var(--r-lg)!important;border:0!important;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(160deg,#F5B83D,#E0782B)!important;color:#1A1405!important}
+.es2 .ehg>.cdn .kicker{background:rgba(26,20,5,.12)!important;color:#1A1405!important}.es2 .ehg>.cdn .kicker::before{background:#1A1405!important}
+.es2 .ehg>.cdn b#cdb{font:900 clamp(30px,3vw,42px)/1 var(--fd)!important;color:#1A1405!important;margin:12px 0 0!important}
+.es2 .ehg>.cdn .cdt{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+.es2 .ehg>.cdn .cdt div{min-width:0!important;background:rgba(26,20,5,.12)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important}
+.es2 .ehg>.cdn .cdt b{font:900 42px/1 var(--fd)!important;color:#1A1405!important}
+.es2 .ehg>.cdn .cdt span{color:rgba(26,20,5,.7)!important;font:700 11px var(--fc)!important}
+.es2 .ehg>.cdn p{color:rgba(26,20,5,.75)!important;margin:0!important;font-size:14px}
+/* párharc: egy nagy kártyán */
+.es2 .duel>.wrap{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px 22px!important;margin-top:18px}
+.es2 .hc{border-radius:var(--r-md)!important;border:0!important;padding:18px!important}
+.es2 .hc .ph{border-radius:50%!important;width:128px!important;height:128px!important}
+.es2 .hc .hi b{font:900 clamp(26px,2.6vw,38px)/1 var(--fd)!important;text-transform:uppercase}
+.es2 .hc .hn b{font:900 clamp(36px,4vw,60px)/1 var(--fd)!important}
+.es2 .vs{font:900 30px var(--fd)!important;color:var(--ink3)}
+.es2 .dbar{height:12px!important;border-radius:999px!important;overflow:hidden}
+/* szakaszok */
+.es2 .sec2{padding-block:26px!important}
+.es2 .sh2.nl{border-top:0!important;padding-top:0!important;margin-top:24px!important}
+.es2 .sh2 h2{font-size:clamp(34px,3.6vw,48px)!important}
+.es2 .sh2 small{font-size:14px!important;color:var(--ink2)!important}
+.es2 .card{border-radius:var(--r-md)!important}
+.es2 .jc{border-radius:var(--r-md)!important;background:var(--s1)!important;border:1px solid var(--line)!important;overflow:hidden}
+.es2 details{border-radius:var(--r-sm)!important;background:var(--s1)!important;border:1px solid var(--line)!important;padding:4px 18px!important;margin-bottom:10px}
+@media(max-width:900px){.es2 .ehg{grid-template-columns:minmax(0,1fr)!important}.es2 .ehg>div:first-child{min-height:0;padding:24px 20px}.es2 .eh h1{font-size:54px!important}
+  .es2 .duel>.wrap{padding:18px 14px!important}.es2 .hc .ph{width:84px!important;height:84px!important}}

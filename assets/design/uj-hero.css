@@ -1,0 +1,55 @@
+/* Voksmérő – új dizájn: nagy nyitóképes oldalak (naptár, Magyarország, szimulátorok, választási rendszer).
+   A nyitókártya két hasábos: balra a cím, jobbra a legfontosabb számok / a következő választás. */
+main>section.hero>.wrap{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:34px;align-items:end;min-height:340px}
+main>section.hero>.wrap>*{grid-column:1;min-width:0}
+main>section.hero>.wrap::after{content:"";position:absolute;z-index:-1;right:-40px;top:-30px;bottom:-30px;width:50%;background:var(--uj-img,none) no-repeat right center/contain;opacity:.08;pointer-events:none}
+main>section.hero .kicker{justify-self:start}
+main>section.hero .lead{font-size:17.5px!important;max-width:54ch}
+/* jobb hasáb */
+main>section.hero>.wrap>#next,main>section.hero>.wrap>.facts,main>section.hero>.wrap>.kf,main>section.hero>.wrap>.steps{grid-column:2;grid-row:1/span 4;align-self:stretch;margin:0!important}
+/* naptár: a következő választás sárga kártyán */
+#next{display:flex!important;flex-direction:column;justify-content:space-between;gap:18px;border-radius:var(--r-md)!important;border:0!important;padding:26px!important;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(160deg,#F5B83D,#E0782B)!important;color:#1A1405!important;box-shadow:none!important}
+#next>*{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#next *{color:#1A1405!important}
+#next .fl{width:56px!important;height:56px!important;border-radius:50%!important;object-fit:cover}
+#next h2{font:900 clamp(40px,4vw,58px)/1 var(--fd)!important;text-transform:uppercase;margin:6px 0!important}
+#next small{font:700 12px var(--fc)!important;letter-spacing:.08em;text-transform:uppercase}
+#next .hcal{display:flex;gap:8px;margin-top:12px!important}
+#next .hcal a,#next .hcal button{background:#1A1405!important;color:#F5B83D!important;border-radius:999px!important;border:0!important;padding:8px 14px!important;font:700 13px var(--fb)!important}
+#next .cd{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+#next .cd>*{background:rgba(26,20,5,.12)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
+#next .cd b{font:900 40px/1 var(--fd)!important}
+/* Magyarország: tények egymás alatt nagy csempéken, alatta pirulás alnavigáció */
+main>section.hero>.wrap>.facts{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+main>section.hero>.wrap>.facts .fact{position:relative;overflow:hidden;border-radius:var(--r-sm)!important;background:rgba(6,12,26,.42)!important;border:1px solid rgba(255,255,255,.07)!important;padding:16px 18px 14px 22px!important;display:flex!important;align-items:center;gap:16px}
+main>section.hero>.wrap>.facts .fact::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amber)}
+main>section.hero>.wrap>.facts .fact:nth-child(2)::before{background:var(--red)}main>section.hero>.wrap>.facts .fact:nth-child(3)::before{background:var(--green)}
+main>section.hero>.wrap>.facts .fact b{font:900 46px/1 var(--fd)!important;flex:none;min-width:3.2ch}
+main>section.hero>.wrap>.facts .fact span{font-size:13.5px;color:var(--ink2)}
+main>section.hero>.wrap>.subnav{grid-column:1/-1!important;margin-top:24px!important;display:flex;flex-wrap:wrap;gap:8px}
+main>section.hero>.wrap>.subnav a{border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:0!important;padding:9px 15px!important;color:var(--ink)!important;font-weight:600}
+main>section.hero>.wrap>.subnav a:hover{background:var(--amber)!important;color:#1A1405!important}
+main>section.hero h1 img{width:64px!important;height:64px!important;border-radius:50%!important;object-fit:cover;vertical-align:middle;margin-right:16px}
+/* választási rendszer: a kulcsszámok 2×2-es csempén */
+main>section.hero>.wrap>.kf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;list-style:none;padding:0!important}
+main>section.hero>.wrap>.kf li{border-radius:var(--r-sm)!important;background:rgba(6,12,26,.42)!important;border:1px solid rgba(255,255,255,.07)!important;padding:18px!important;display:flex;flex-direction:column;justify-content:flex-end}
+main>section.hero>.wrap>.kf li b{font:900 54px/1 var(--fd)!important}
+main>section.hero>.wrap>.kf li:nth-child(1) b{color:var(--amber)}main>section.hero>.wrap>.kf li:nth-child(4) b{color:var(--green)}
+/* szimulátor: a lépések számozott kártyákon */
+main>section.hero>.wrap>.steps{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;align-content:center}
+main>section.hero>.wrap>.steps span{display:flex!important;align-items:center;gap:14px;border-radius:var(--r-sm)!important;background:rgba(6,12,26,.42)!important;border:1px solid rgba(255,255,255,.07)!important;padding:14px 16px!important;font:700 16px var(--fb)}
+main>section.hero>.wrap>.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#1A1405;font:900 22px var(--fd)}
+/* a nyitás alatti szakaszfejek */
+.sec .sh h2,.sec>.wrap>h2{font-size:clamp(34px,3.6vw,48px)!important}
+@media(max-width:900px){main>section.hero>.wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  main>section.hero>.wrap>#next,main>section.hero>.wrap>.facts,main>section.hero>.wrap>.kf,main>section.hero>.wrap>.steps{grid-column:1;grid-row:auto;margin-top:18px!important}}
+
+/* Zöld-foki-szigetek: számcsempék színes felső sávval */
+.cvw>.cvst>div{position:relative;overflow:hidden;border-radius:var(--r-md)!important;background:var(--s1)!important;border:1px solid var(--line)!important;padding:22px 22px 18px!important}
+.cvw>.cvst>div::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--amber)}
+.cvw>.cvst>div:nth-child(2)::before{background:var(--blue)}.cvw>.cvst>div:nth-child(3)::before{background:var(--green)}.cvw>.cvst>div:nth-child(4)::before{background:var(--red)}
+.cvw>.cvst b{font:900 clamp(34px,3.6vw,50px)/1 var(--fd)!important}
+.cvw{max-width:1280px!important}
+.cvw>.cvh h1{font-size:clamp(58px,7.2vw,110px)!important}
+.cvw .cvc{border-radius:var(--r-md)!important;background:var(--s1)!important}
