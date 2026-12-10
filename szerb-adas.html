@@ -2065,7 +2065,7 @@ window._studio=on=>{NOST=on===false;msStApply(false);};
    annak a szája a hang erősségére mozog, a feje kicsit jár; a másik felé fordul és néha bólint. Mindketten pislognak.
    Az eredmény-tévé az első részeredményekkel suhan be a hátsó kijelző helyére; a győztest/második fordulót csak a számolás végén
    (vagy a vezérlő bejelentésére, de csak ha már jönnek az eredmények) írja ki. */
-const MS_PP={1:null,2:null,3:null};let MS_SZ=0,MS_LV=0;
+const MS_PP={1:null,2:null,3:null};let MS_RV=null,MS_MV=null;let MS_SZ=0,MS_LV=0;
 const RPM={"r":{"w":348,"h":1045,"m":[173.6,113.6,15.7],"e":[[152.9,70.7,8.6,4.3,"#c78b6e"],[195.1,71.5,8.6,4.3,"#d99f88"]],"j":[138.6,110.8,69,46]},"s1":{"w":500,"h":462,"m":[245.2,159.8,17.4],"e":[[221.5,106.4,7.8,3.7,"#ac7564"],[270.8,106.4,7.8,3.7,"#a6776b"]],"j":[206.8,158.0,76,50]},"s2":{"w":500,"h":453,"m":[248.9,155.4,17.8],"e":[[224.4,102.0,7.6,3.6,"#b28271"],[274.3,102.0,7.6,3.6,"#b58475"]],"j":[209.7,153.6,78,52]}};
 /* egész alakos szereplő (gép által generált, nem létező ember): kivágott kép + állkapocs-réteg + szemhéjak */
 function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("set");
@@ -2081,7 +2081,15 @@ function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("s
   /* 1 = műsorvezető, 2 = elemző a pult mögött (a kezük a pulton); 3 = a riporter egész alakban az eredmény-tévé alatt */
   MS_PP[3]=rpBuild("r",1198,838,174,false);
   MS_PP[1]=rpBuild("s1",1452,714,250,false);
-  MS_PP[2]=rpBuild("s2",1672,714,250,false);})();
+  MS_PP[2]=rpBuild("s2",1672,714,250,false);
+  /* valódi videók (Kling, zöld háttér kivágva): a riporter besétál, a műsorvezető beszél */
+  const rv=document.createElement("video");rv.className="rpv";rv.muted=true;rv.playsInline=true;rv.preload="auto";rv.src="assets/studio/riporter-be.webm?v=1";
+  rv.style.cssText="position:absolute;left:794px;top:313px;width:821px;height:538px;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 140px);mask-image:linear-gradient(90deg,transparent 0,#000 140px)";
+  set.insertBefore(rv,dk);MS_RV=rv;rv.addEventListener("error",()=>{MS_RV=null;rv.remove();});
+  const mv=document.createElement("video");mv.className="rpv";mv.muted=true;mv.playsInline=true;mv.preload="auto";mv.src="assets/studio/musor-beszel.webm?v=1";
+  mv.style.cssText="position:absolute;left:-7px;top:-6px;width:270px;height:237px;opacity:0;transition:opacity .3s";
+  const h1=MS_PP[1]&&MS_PP[1].querySelector(".hd");
+  if(h1){h1.appendChild(mv);mv.addEventListener("loadeddata",()=>{mv.currentTime=0;mv.style.opacity=1;[...h1.children].forEach(c=>{if(c!==mv)c.style.visibility="hidden";});MS_MV=mv;},{once:true});}})();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
 /* pislogás, bólintás, odafordulás; beszédnél a száj a hangerőre */
 (function ppBlink(){[1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;setTimeout(function b(){d.classList.add("bl");setTimeout(()=>d.classList.remove("bl"),140);setTimeout(b,2600+Math.random()*4200);},800+Math.random()*3000);});})();
@@ -2091,6 +2099,7 @@ setInterval(()=>{[1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const sp=KOMP
   if(ls)d.style.setProperty("--hr",(k===1?.6:k===2?-.6:.4)+"deg");
   else if(!sp)d.style.setProperty("--hr",(Math.random()*.8-.4).toFixed(2)+"deg");});},1700);
 (function ppMouth(){if(KOMP&&MS_SZ&&MS_AN&&MS_AD){MS_AN.getByteFrequencyData(MS_AD);let v=0;for(let i=1;i<12;i++)v+=MS_AD[i];v/=11*255;MS_LV=MS_LV*.55+v*.45;}else if(KOMP&&MS_SZ&&window._fakeLv){MS_LV=MS_LV*.5+(Math.random()*.4)*.5;}else MS_LV*=.7;
+  if(MS_MV){const on=KOMP&&MS_SZ===1;if(on){if(MS_MV.paused)MS_MV.play().catch(()=>{});if(MS_MV.currentTime>3.3)MS_MV.currentTime=.25;}else if(!MS_MV.paused){MS_MV.pause();MS_MV.currentTime=0;}}
   [1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const on=KOMP&&MS_SZ===k;const m=on?Math.min(1,MS_LV*2.6):0;d.style.setProperty("--m",m.toFixed(2));
     if(on)d.style.setProperty("--hr",((MS_LV-.2)*.8*(k===2?-1:1)).toFixed(2)+"deg");});
   requestAnimationFrame(ppMouth);})();
@@ -2111,7 +2120,7 @@ window._beszel=(k,ms)=>{window._fakeLv=1;msSzolo(k);KOMP=true;setTimeout(()=>{KO
 
 /* ===== BEVONULÁS (2026-12-10j): az első intró alatt a szereplők besétálnak és leülnek a helyükre.
    Indul: az intró képernyő első megjelenésekor, vagy a „Mindjárt kezdünk” után, legkésőbb 25 mp-cel a betöltés után.
-   Állóképből a séta nem hat valódinak, ezért egyelőre beúsznak; valódi sétához videó kell róluk. */
+   A riporter valódi videón sétál be (Kling, zöld háttér kivágva); akiről még nincs séta-videó, az finoman beúszik. */
 let MS_BEV=false;
 [1,2,3].forEach(k=>{const d=MS_PP[k];if(d)d.classList.add("ki");});
 function rpSeta(d,dx,ms,delay,ul){if(!d)return;const N=40,steps=Math.max(4,Math.round(ms/480)),fr=[];
@@ -2120,16 +2129,17 @@ function rpSeta(d,dx,ms,delay,ul){if(!d)return;const N=40,steps=Math.max(4,Math.
     fr.push({transform:"translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate("+r.toFixed(2)+"deg)",offset:t});}
   setTimeout(()=>{d.classList.remove("ki");try{d.animate(fr,{duration:ms,easing:"linear",fill:"backwards"});}catch(_){}},delay);}
 function msBevonul(){if(MS_BEV)return;MS_BEV=true;
-  if(!$("stage").classList.contains("st")){[1,2,3].forEach(k=>MS_PP[k]&&MS_PP[k].classList.remove("ki"));return;}
+  if(!$("stage").classList.contains("st")){[1,2,3].forEach(k=>{if(MS_PP[k]&&!(k===3&&MS_RV))MS_PP[k].classList.remove("ki");});if(MS_RV){const v=MS_RV;const f=()=>{v.currentTime=Math.max(0,(v.duration||5)-.05);v.style.opacity=1;};v.readyState>=1?f():v.addEventListener("loadedmetadata",f,{once:true});}return;}
   /* a csúsztatott „séta” állóképből nem hat valódinak: amíg nincs róluk videó, finoman beúsznak a helyükre (mint egy kameraváltásnál) */
-  [[1,0],[2,250],[3,500]].forEach(([k,dl])=>{const d=MS_PP[k];if(!d)return;setTimeout(()=>{d.classList.remove("ki");
+  if(MS_RV){const v=MS_RV;v.currentTime=0;v.style.opacity=1;v.play().catch(()=>{v.currentTime=Math.max(0,(v.duration||5)-.05);});}
+  [[1,600],[2,850],[3,500]].forEach(([k,dl])=>{const d=MS_PP[k];if(!d||(k===3&&MS_RV))return;setTimeout(()=>{d.classList.remove("ki");
     try{d.animate([{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0)"}],{duration:1100,easing:"ease-out"});}catch(_){}},dl);});}
 {const sh3=show;show=function(i){sh3(i);try{if(!MS_BEV&&cur&&cur.dataset.s==="intro")setTimeout(msBevonul,600);}catch(_){}};}
 setInterval(()=>{if(!MS_BEV&&!$("soon").classList.contains("on")&&Date.now()-MS_T0>25000)msBevonul();},1000);
 const MS_T0=Date.now();
 if(Q.get("beset"))setTimeout(msBevonul,1500);
 setTimeout(()=>{if(!MS_BEV&&cur&&cur.dataset.s==="intro"&&!$("soon").classList.contains("on"))msBevonul();},1200);
-window._bevonul=()=>{MS_BEV=false;[1,2,3].forEach(k=>MS_PP[k]&&MS_PP[k].classList.add("ki"));msBevonul();};
+window._bevonul=()=>{MS_BEV=false;[1,2,3].forEach(k=>MS_PP[k]&&MS_PP[k].classList.add("ki"));if(MS_RV)MS_RV.style.opacity=0;msBevonul();};
 })();
 </script>
 </body>
