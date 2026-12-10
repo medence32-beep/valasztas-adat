@@ -731,78 +731,22 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #tdk .tq{display:flex;flex-direction:column;justify-content:center;padding:0 28px 0 20px}
 #tdk .tq b{font:800 40px/1 var(--f-c);text-transform:uppercase}
 #tdk .tq small{margin-top:10px;font:700 26px/1 var(--f-c);color:var(--ink2);letter-spacing:.3px}
-/* ===== STÚDIÓ v2 (2026-12-11): fotóhű díszlet, valódi (felvett) szereplők, kamerarendező =====
-   Képek: g = teljes képernyős grafika (#scr), w = totál (díszlet, élő fal, pult mögött a két szereplő), k2 = kettes plán (ráközelítés a pultra),
-   ku = közeli a beszélőre (előre összerakott videó a homályos stúdió előtt) névfelirattal. Kemény vágások, mint egy valódi adásban. */
-#cam{position:absolute;inset:0;transform-origin:0 0}
-#scr{position:absolute;inset:0}
-#set{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden;background:#050b1c}
-#set .bg,#set .dsk{position:absolute;display:block}
-#set .bg{left:0;top:0;width:1920px;height:1080px}
-#set .dsk{left:543px;top:664px;width:832px;height:279px;z-index:3}
-#set .pv{position:absolute;z-index:2;display:block}
-#set .tvw{position:absolute;overflow:hidden;background:#0A1E4C}
-#wall{left:484px;top:346px;width:952px;height:338px;z-index:0}
-#sidetv{left:1624px;top:269px;width:196px;height:538px;z-index:0}
-/* LED-hatás: finom pixelrács és csillogás */
-#set .tvw::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(0,0,0,.28) 0.7px,transparent 1.1px) 0 0/4px 4px,linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%,transparent 70%,rgba(255,255,255,.04))}
-#wall .wb{position:absolute;inset:0;background:radial-gradient(90% 120% at 18% 0%,#2B5FC4 0%,#123274 40%,#071A45 85%)}
-#wall .wb i{position:absolute;top:-20%;bottom:-20%;width:120px;background:linear-gradient(90deg,transparent,rgba(140,190,255,.18),transparent);transform:skewX(-18deg);animation:wsw 9s linear infinite}
-#wall .wb i:nth-child(2){animation-delay:-4.5s;width:70px}
-@keyframes wsw{0%{left:-20%}100%{left:120%}}
-#wall .wc{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 40px 24px}
-#wall .wt{display:flex;align-items:center;gap:14px;font:800 22px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase;color:#CFE0FF}
-#wall .wt img{height:22px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-#wall .wt em{margin-left:auto;font-style:normal;color:#fff;background:var(--red);padding:5px 10px 4px;letter-spacing:1px}
-#wall .wh{margin-top:auto;margin-bottom:auto;font:800 92px/.9 var(--f-c);text-transform:uppercase;color:#fff;letter-spacing:-1px}
-#wall .wh small{display:block;margin-top:14px;font:700 28px/1 var(--f-c);letter-spacing:1px;color:#BFD3F7}
-#wall .fl3{height:10px;background:linear-gradient(90deg,#C6363C 0 33.3%,#1F4FB8 33.3% 66.6%,#fff 66.6%)}
-#wall .rr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;margin-top:14px}
-#wall .r{display:grid;grid-template-columns:10px 260px 1fr 150px;align-items:center;column-gap:18px}
-#wall .r i{align-self:stretch;background:var(--c)}
-#wall .r b{font:800 40px/1 var(--f-c);text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wall .r s{height:26px;background:rgba(255,255,255,.12);position:relative;text-decoration:none}
-#wall .r s::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-#wall .r em{font:800 46px/1 var(--f-c);font-style:normal;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
-#wall .wn{flex:1;display:flex;flex-direction:column;justify-content:center}
-#wall .wn small{font:800 30px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
-#wall .wn b{margin-top:12px;font:800 104px/.9 var(--f-c);text-transform:uppercase;color:#fff}
-#wall.fl .wc{animation:wfl .8s ease-out}
-@keyframes wfl{0%{filter:brightness(2)}100%{filter:none}}
-#sidetv .sb{position:absolute;inset:0;background:linear-gradient(180deg,#123274,#071A45 70%);display:flex;flex-direction:column;align-items:center;padding:26px 14px;gap:16px;color:#fff}
-#sidetv .lv{font:800 20px/1 var(--f-c);letter-spacing:2px;background:var(--red);padding:6px 12px 5px;text-transform:uppercase}
-#sidetv .ck{font:800 50px/1 var(--f-c);font-variant-numeric:tabular-nums}
-#sidetv .lgv{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;font:800 32px/1 var(--f-b);letter-spacing:-.5px}
-#sidetv .lgv i{font-style:normal;color:var(--gold)}
-#sidetv .lgv svg{width:46px;height:46px}
-#sidetv .kv{text-align:center;font:700 20px/1.15 var(--f-c);text-transform:uppercase;letter-spacing:.5px;color:#BFD3F7}
-#sidetv .kv b{display:block;font:800 52px/1 var(--f-c);color:#fff;margin-top:6px}
-#sidetv .fl3{width:100%;height:8px;background:linear-gradient(90deg,#C6363C 0 33.3%,#1F4FB8 33.3% 66.6%,#fff 66.6%)}
-/* közeli: előre összerakott videó (szereplő a homályos stúdió előtt) */
-#ku{position:absolute;inset:0;z-index:1;visibility:hidden;background:#050b1c;overflow:hidden}
-#ku video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
-#stage.sh-ku #ku{visibility:visible}
-#stage.sh-w #set,#stage.sh-k2 #set,#stage.sh-tv #set{visibility:visible}
-#stage.sh-ku #scr{visibility:hidden;opacity:0}
-#stage.sh-w .studio,#stage.sh-w .led,#stage.sh-w .glow2,#stage.sh-w .sweep,#stage.sh-k2 .studio,#stage.sh-k2 .led,#stage.sh-k2 .glow2,#stage.sh-k2 .sweep,#stage.sh-tv .studio,#stage.sh-tv .led,#stage.sh-tv .glow2,#stage.sh-tv .sweep,#stage.sh-ku .studio,#stage.sh-ku .led,#stage.sh-ku .glow2,#stage.sh-ku .sweep{visibility:hidden}
-/* eredmény-tévé a stúdióban: a teljes grafika (#scr) egy állványos tévén a pulttól balra */
-#stage.sh-w #scr,#stage.sh-k2 #scr,#stage.sh-tv #scr{transform-origin:0 0;transform:translate(56px,326px) perspective(2200px) rotateY(9deg) scale(.346);background:radial-gradient(120% 110% at 50% -10%,#1B4A9C 0%,#0D2C66 38%,#061632 80%);box-shadow:0 0 0 18px #0A1120,0 0 0 21px rgba(150,180,230,.45),0 60px 120px rgba(0,0,0,.7),0 0 160px rgba(60,120,255,.35)}
-#set .tvs{position:absolute;left:372px;top:700px;width:26px;height:200px;background:linear-gradient(90deg,#1A2338,#3A4766 50%,#141B2C);z-index:1}
-#set .tvs::after{content:"";position:absolute;left:-90px;top:186px;width:206px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#2A3550,#0B1020 80%,transparent)}
-/* kamera: tv = ráközelítés a tévére (olvasható grafika), w = stúdió a tévével, k2 = kettes plán a pultra */
-#cam{transition:none}
-#stage.sh-w #cam{transform:translate(0,-260px) scale(1.25)}
-#stage.sh-k2 #cam{transform:translate(-772px,-446px) scale(1.65)}
-#stage.sh-tv #cam{transform:translate(-91px,-856px) scale(2.71)}
-#stage.push #cam{transition:transform 1.6s cubic-bezier(.45,0,.2,1)}
-#stage.sh-ku #ku video{animation:cku 10s ease-in-out forwards}
-@keyframes cku{0%{transform:scale(1)}100%{transform:scale(1.035)}}
-/* névfelirat a közelin */
-#lt{position:absolute;left:80px;bottom:262px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
-#lt.on{clip-path:inset(0 0 0 0)}
-#lt b{display:block;background:#fff;color:var(--ink);font:800 50px/1 var(--f-c);text-transform:uppercase;letter-spacing:.3px;padding:14px 26px 12px 22px;border-left:10px solid var(--red)}
-#lt span{display:block;background:var(--tvb);color:#fff;font:700 28px/1 var(--f-c);letter-spacing:.6px;text-transform:uppercase;padding:10px 26px 9px 32px}
-#stage.lton #kom{opacity:0!important;transition:opacity .2s}
+/* ===== STÚDIÓ v3 (2026-12-11): letisztult hírstúdió, a teljes grafika folyamatosan a pult fölötti nagy képernyőn =====
+   A díszlet egy gépi kép (emberek nélkül), a képernyő helye kivágva; mögötte a #scr (az adás grafikája) pontosan a képernyő méretére kicsinyítve.
+   Friss eredménynél a kamera lassan ráközelít a képernyőre, utána vissza. A vezérlő „Teljes kép” gombja (vagy ?nost=1) kikapcsolja a stúdiót. */
+#cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.2s cubic-bezier(.45,0,.2,1)}
+#scr{position:absolute;inset:0;transform-origin:0 0}
+#set{position:absolute;inset:0;z-index:3;visibility:hidden;pointer-events:none}
+#set .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#stage.st #set{visibility:visible}
+#stage.st #cam{background:#060B18}
+#stage.st #scr{transform:translate(447px,106px) scale(.5338);background:radial-gradient(120% 110% at 50% -10%,#1B4A9C 0%,#0D2C66 38%,#061632 80%)}
+#stage.st .studio,#stage.st .led,#stage.st .glow2,#stage.st .sweep{visibility:hidden}
+/* lassú, alig észrevehető kameramozgás; friss eredménynél ráközelítés a képernyőre */
+#stage.st #cam{animation:cdr 40s ease-in-out infinite alternate}
+#stage.st.zm #cam{animation:none;transform:translate(-239px,-30px) scale(1.25)}
+#stage.st #scr .scene,#stage.st #scr #side{top:70px;bottom:70px}
+@keyframes cdr{0%{transform:none}100%{transform:translate(-29px,-12px) scale(1.03)}}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -2018,94 +1962,27 @@ let MS_TDNX=Date.now()+(+Q.get("td")||40)*1000;
 setInterval(()=>{if(Date.now()<MS_TDNX)return;MS_TDNX=Date.now()+(tdShow()?95000:15000);},1000);
 window._tudta=()=>{MS_TDNX=0;};
 
-/* ===== STÚDIÓ v2 (2026-12-11) =====
-   Fotóhű díszlet (gépi kép, emberek nélkül), a falon és az oldalsó képernyőn élő grafika; a pult mögött két valódi, felvett szereplő
-   (Pexels, szabad felhasználású videók; nevet nem írunk ki, csak a szerepet). A közelik előre összerakott videók (szereplő a homályos stúdió előtt).
-   Kamerarendező: beszédnél közeli a beszélőre névfelirattal vagy kettes plán, hosszabb beszédnél vágás a grafikára (alámondás),
-   beszéd nélkül grafika, néha egy totál. Friss eredménynél (odaugrás), Rendkívülinél és szünetben mindig grafika.
-   A vezérlő „Teljes kép” gombja (vagy ?nost=1) kikapcsolja a stúdióképeket. */
-let NOST=false,MS_SZ=0,MS_SHOT="g",MS_SHT=0,MS_SPK=0,MS_LASTW=Date.now(),MS_KUN=0;
-const ST2="assets/studio2/";
-/* szereplők a totálban (1920-as koordináták); a videók alfa-csatornás webm-ek */
-const MS_PV={1:{src:["p1-a.webm"],x:769,y:510,w:330,h:281},2:{src:["p2-a.webm"],x:1120,y:484,w:222,h:249}};
-/* közelik szereplőnként: 1 = műsorvezető, 2 = elemző, 3 = riporter */
-const MS_KU={1:["ku1-a.mp4","ku1-b.mp4","ku1-c.mp4"],2:["ku2-a.mp4","ku2-b.mp4"],3:["ku3-a.mp4","ku3-b.mp4"]};
-const MS_LT={1:["Műsorvezető","Választási est · voksmérő"],2:["Elemző","Választási szakértő"],3:["Riporter","Az eredményfalnál"]};
+/* ===== STÚDIÓ v3 (2026-12-11) =====
+   Letisztult hírstúdió szereplők nélkül: az adás teljes grafikája folyamatosan a pult fölötti nagy képernyőn megy.
+   Friss eredménynél (odaugrás) a kamera ráközelít a képernyőre, kb. 8 mp múlva vissza. „Teljes kép” (vezérlő vagy ?nost=1): stúdió nélkül. */
+let NOST=false,MS_SZ=0;
+const ST3="assets/studio3/";
 (function msStudioBuild(){const S=$("stage");if(!S||$("cam"))return;const cam=document.createElement("div");cam.id="cam";
   const set=document.createElement("div");set.id="set";set.setAttribute("aria-hidden","true");
-  const logo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg>';
-  set.innerHTML='<div class="tvw" id="wall"><div class="wb"><i></i><i></i></div><div class="wc" id="wallc"></div></div>'+
-    '<div class="tvw" id="sidetv"><div class="sb"><span class="lv">Élő</span><span class="ck" id="sck">--:--</span><div class="fl3"></div><div class="kv" id="skv"></div><div class="lgv">'+logo+'<span>voksmérő<i>.</i></span></div></div></div>'+
-    '<img class="bg" src="'+ST2+'studio-bg.webp" alt="">'+
-    '<i class="tvs"></i>'+Object.keys(MS_PV).map(k=>'<video class="pv" id="pv'+k+'" muted playsinline loop preload="auto"></video>').join("")+
-    '<img class="dsk" src="'+ST2+'studio-desk.webp" alt="">';
+  set.innerHTML='<img class="bg" src="'+ST3+'studio-bg.webp" alt="">';
   const scr=document.createElement("div");scr.id="scr";
-  const side=$("side"),first=S.querySelector(".scene");S.insertBefore(cam,side||first);cam.appendChild(set);cam.appendChild(scr);
-  if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
-  const ku=document.createElement("div");ku.id="ku";ku.setAttribute("aria-hidden","true");ku.innerHTML='<video id="kuv" muted playsinline preload="none"></video>';
-  cam.after(ku);
-  const lt=document.createElement("div");lt.id="lt";lt.setAttribute("aria-hidden","true");lt.innerHTML='<b></b><span></span>';ku.after(lt);
-  Object.keys(MS_PV).forEach(k=>{const P=MS_PV[k],v=$("pv"+k);v.src=ST2+P.src[0];v.style.cssText="left:"+P.x+"px;top:"+P.y+"px;width:"+P.w+"px;height:"+P.h+"px";});})();
+  const side=$("side"),first=S.querySelector(".scene");S.insertBefore(cam,side||first);cam.appendChild(scr);cam.appendChild(set);
+  if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);})();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
-/* fal + oldalsó képernyő tartalma */
-let MS_WK="";
-function wallRender(){const W=$("wallc"),K=$("skv");if(!W)return;const o=RES||{},van=!!(o.jel&&o.jel.length&&+o.rp>0),L=sorted(),nv=n=>n.split(" ").slice(-1)[0];
-  let h='<div class="wt"><img src="https://flagcdn.com/w40/rs.png" alt="">Szerbia · Elnökválasztás 2026<em>'+(van?"Feldolgozva "+fmt(+o.rp||0,1)+"%":"Élő")+'</em></div>';
-  const win=(o.st==="vege"&&L[0]&&L[0][1]>50)?L[0][0]:(van&&ANNA&&ANNA.k==="win"&&ANNA.a)?ANNA.a:null;
-  const r2=!win&&van&&((o.st==="vege"&&L[1])||(ANNA&&ANNA.k==="r2"));
-  if(win){const j=L.find(x=>x[0]===win)||L[0];h+='<div class="wn"><small>Szerbia új elnöke</small><b>'+win+(j?' · '+fmt(j[1],1)+'%':'')+'</b></div>';}
-  else if(r2){const a=ANNA&&ANNA.k==="r2"?[ANNA.a,ANNA.b]:[L[0][0],L[1][0]];h+='<div class="wn"><small>Második forduló</small><b>'+nv(a[0]||"")+' – '+nv(a[1]||"")+'</b></div>';}
-  else if(van){const mx=Math.max(50,L[0]?L[0][1]:50);h+='<div class="rr">'+L.slice(0,3).map(j=>'<div class="r" style="--c:'+(j[2]||"#7E8FAF")+';--w:'+(j[1]/mx*100).toFixed(1)+'%"><i></i><b>'+nv(j[0])+'</b><s></s><em>'+fmt(j[1],1)+'%</em></div>').join("")+'</div>';}
-  else h+='<div class="wh">Szerbia választ<small>Elnökválasztás · 2026. december 27.</small></div><div class="fl3"></div>';
-  if(h!==MS_WK){MS_WK=h;W.innerHTML=h;const T=$("wall");T.classList.remove("fl");void T.offsetWidth;T.classList.add("fl");}
-  if(K)K.innerHTML=van?'Feldolgozva<b>'+fmt(+o.rp||0,0)+'%</b>':(o.rv!=null?'Részvétel<b>'+fmt(+o.rv,1)+'%</b>':'Választási<br>est');}
-{const ar6=applyRes;applyRes=function(o){ar6(o);try{wallRender();}catch(e){console.warn(e);}};}
-{const aa0=applyAnn;applyAnn=function(a){aa0(a);try{wallRender();}catch(_){}};}
-try{wallRender();}catch(_){}
-setInterval(()=>{const c=$("sck");if(c)try{c.textContent=new Date().toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Belgrade"});}catch(_){}},1000);
-/* ---- kamerarendező ---- */
-function msPV(on){Object.keys(MS_PV).forEach(k=>{const v=$("pv"+k);if(!v)return;if(on){if(v.paused){if(!v._o){v._o=1;try{v.currentTime=Math.random()*5;}catch(_){}}v.play().catch(()=>{});}}else if(!v.paused)v.pause();});}
-function msKU(k){const v=$("kuv"),L=MS_KU[k]||MS_KU[1];if(!v)return false;let i=Math.floor(Math.random()*L.length);if(L.length>1&&(k*10+i)===MS_KUN)i=(i+1)%L.length;MS_KUN=k*10+i;
-  const src=ST2+L[i];if(!v.src.endsWith(src)){v.preload="auto";v.src=src;v.load();}
-  v.loop=true;const go=()=>{try{const d=v.duration||10;v.currentTime=Math.random()*Math.max(0,d-8.5);}catch(_){}};
-  v.readyState>=1?go():v.addEventListener("loadedmetadata",go,{once:true});v.play().catch(()=>{});
-  const lt=$("lt");lt.querySelector("b").textContent=MS_LT[k][0];lt.querySelector("span").textContent=MS_LT[k][1];
-  clearTimeout(lt._t1);clearTimeout(lt._t2);lt.classList.remove("on");$("stage").classList.remove("lton");
-  lt._t1=setTimeout(()=>{if(MS_SHOT==="ku"){lt.classList.add("on");$("stage").classList.add("lton");}},900);
-  lt._t2=setTimeout(()=>{lt.classList.remove("on");setTimeout(()=>$("stage").classList.remove("lton"),500);},5400);return true;}
-let MS_PEND=0,MS_GT=Date.now(),MS_GH=0;
-function msShot(s,dur,k){const S=$("stage");if(!S)return;if(s===MS_SHOT&&s!=="ku"){MS_SHT=Date.now()+(dur||0);return;}
-  if(s==="ku"){if(!msKU(k||MS_SZ||1))s="g";else{const v=$("kuv");if(v.readyState<3){/* csak akkor vágunk, ha a közeli már megy */
-    const id=++MS_PEND;MS_SHT=Date.now()+(dur||0);const f=()=>{if(id===MS_PEND)msShotDo("ku",dur);};v.addEventListener("playing",f,{once:true});setTimeout(()=>{if(id===MS_PEND&&MS_SHOT!=="ku"&&v.readyState<3){MS_PEND++;}},2500);return;}}}
-  MS_PEND++;msShotDo(s,dur);}
-function msShotDo(s,dur){const S=$("stage");
-  if(s==="g"&&MS_SHOT!=="g")MS_GT=Date.now();MS_SHOT=s;MS_SHT=Date.now()+(dur||0);
-  const prev=[...S.classList].find(c=>c.startsWith("sh-"));const push=(s==="tv"&&prev==="sh-w")||(s==="w"&&prev==="sh-tv");S.classList.toggle("push",push);S.classList.remove("sh-g","sh-w","sh-k2","sh-ku","sh-tv");S.classList.add("sh-"+s);S.classList.toggle("st",s!=="g");
-  msPV(s==="w"||s==="k2"||s==="tv");if(s!=="ku"){const v=$("kuv");if(v&&!v.paused)v.pause();const lt=$("lt");lt.classList.remove("on");S.classList.remove("lton");}
-  if(s==="w")MS_LASTW=Date.now();}
-function msStApply(){if(NOST||Q.get("nost"))msShot("g",0);}
+function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",!(NOST||Q.get("nost")));}
 window._studio=on=>{NOST=on===false;msStApply();};
-window._shotNow=()=>MS_SHOT;window._noug=()=>{NOUG=true;FOC=null;};let MS_FORCE=0;window._shot=(s,k)=>{MS_FORCE=Date.now()+600000;msShot(s,600000,k);};
-const rnd=(a,b)=>a+Math.random()*(b-a);
-setInterval(()=>{const now=Date.now(),off=NOST||Q.get("nost");if(now<MS_FORCE)return;
-  if(off||BREAK||$("soon").classList.contains("on")){if(MS_SHOT!=="g")msShot("g",0);MS_SPK=0;return;}
-  /* friss eredmény vagy Rendkívüli: a kamera a tévére megy, hogy olvasható legyen */
-  const rk=$("rk");if(FOC||(rk&&rk.classList.contains("on"))){if(MS_SHOT!=="tv")msShot("tv",4000);return;}
-  const sp=KOMP&&MS_SZ?MS_SZ:0;
-  if(sp&&!MS_SPK){MS_SPK=sp;const r=Math.random();
-    if(sp===3||r<.62)msShot("ku",rnd(5500,8500),sp);else msShot("k2",rnd(4500,7000));return;}
-  if(!sp&&MS_SPK){MS_SPK=0;if(MS_SHOT==="ku"||MS_SHOT==="k2")MS_SHT=Math.min(MS_SHT,now+900);}
-  if(now<MS_SHT)return;
-  if(sp){/* hosszabb beszéd: a tévén a grafika (alámondás), aztán vissza a beszélőre */
-    if(MS_SHOT==="tv")msShot(Math.random()<.65?"ku":"k2",rnd(4500,7000),sp);else msShot("tv",rnd(7000,11000));return;}
-  /* beszéd nélkül: a grafika a tévén (ráközelítve), közben a stúdió a tévével, néha kettes plán */
-  if(MS_SHOT==="tv")msShot(Math.random()<.75?"w":"k2",rnd(5500,8500));else msShot("tv",rnd(11000,18000));},250);
-/* új képernyőnél, ha nem beszél senki: rá a tévére, hogy olvasható legyen */
-{const sh4=show;show=function(i){sh4(i);try{if(!KOMP&&!(NOST||Q.get("nost"))&&MS_SHOT!=="tv"&&MS_SHOT!=="g"&&Date.now()>MS_FORCE)setTimeout(()=>{if(!KOMP)msShot("tv",rnd(11000,16000));},1800);}catch(_){}};}
+msStApply();setInterval(msStApply,500);
+let MS_ZT=0,MS_ZF=null;
+setInterval(()=>{const S=$("stage");if(!S)return;
+  if(FOC&&FOC!==MS_ZF&&S.classList.contains("st")){MS_ZF=FOC;S.classList.add("zm");MS_ZT=Date.now();}
+  else if(S.classList.contains("zm")&&Date.now()-MS_ZT>8000)S.classList.remove("zm");},400);
+window._zoom2=on=>$("stage").classList.toggle("zm",!!on);
 window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||4000);};
-msShot((NOST||Q.get("nost"))?"g":"tv",12000);
-/* a közeliket a háttérben előre letöltjük (egymás után, hogy ne terhelje az adást) */
-setTimeout(async()=>{if(NOST||Q.get("nost"))return;for(const k of [1,3,2])for(const f of MS_KU[k]){try{await fetch(ST2+f,{priority:"low"});}catch(_){}}},15000);
 
 })();
 </script>
