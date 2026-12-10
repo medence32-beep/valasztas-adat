@@ -235,6 +235,9 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="grp" style="margin-top:14px">Kommentátor-felirat</p>
           <p class="sub" style="margin:-2px 0 8px">Amit a kommentátor mond, az a „Kommentár” fülben feliratként is megjelenik.</p>
           <div class="pins"><button type="button" class="ghost" data-nofel="0">Felirat be</button><button type="button" class="ghost" data-nofel="1">Felirat ki</button></div>
+          <p class="grp" style="margin-top:14px">Virtuális stúdió</p>
+          <p class="sub" style="margin:-2px 0 8px">Blokkváltáskor néhány másodpercre stúdiókép: a grafika a stúdió LED-falán, utána a kamera ráközelít.</p>
+          <div class="pins"><button type="button" class="ghost" data-nost="0">Stúdió be</button><button type="button" class="ghost" data-nost="1">Stúdió ki</button></div>
           <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
         </div>
         <div class="card">
@@ -491,8 +494,9 @@ function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.is
   $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
 /* ---- képernyő kitűzése ---- */
 function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));
-  const nf=CUR.nofel?"1":"0";document.querySelectorAll("[data-nofel]").forEach(b=>b.classList.toggle("on",b.dataset.nofel===nf));const ng=CUR.noug?"1":"0";document.querySelectorAll("[data-noug]").forEach(b=>b.classList.toggle("on",b.dataset.noug===ng));const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
+  const ns=CUR.nost?"1":"0";document.querySelectorAll("[data-nost]").forEach(b=>b.classList.toggle("on",b.dataset.nost===ns));const nf=CUR.nofel?"1":"0";document.querySelectorAll("[data-nofel]").forEach(b=>b.classList.toggle("on",b.dataset.nofel===nf));const ng=CUR.noug?"1":"0";document.querySelectorAll("[data-noug]").forEach(b=>b.classList.toggle("on",b.dataset.noug===ng));const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
 document.querySelectorAll("[data-csak]").forEach(b=>b.addEventListener("click",e=>put({csak:b.dataset.csak==="1"},b.dataset.csak==="1"?"Körforgás: csak az eredmények.":"Körforgás: minden képernyő.",e.currentTarget)));
+document.querySelectorAll("[data-nost]").forEach(b=>b.addEventListener("click",e=>put({nost:b.dataset.nost==="1"},b.dataset.nost==="1"?"Virtuális stúdió: kikapcsolva.":"Virtuális stúdió: bekapcsolva.",e.currentTarget)));
 document.querySelectorAll("[data-nofel]").forEach(b=>b.addEventListener("click",e=>put({nofel:b.dataset.nofel==="1"},b.dataset.nofel==="1"?"Kommentátor-felirat: kikapcsolva.":"Kommentátor-felirat: bekapcsolva.",e.currentTarget)));
 document.querySelectorAll("[data-noug]").forEach(b=>b.addEventListener("click",e=>put({noug:b.dataset.noug==="1"},b.dataset.noug==="1"?"Új adatnál: marad a körforgás.":"Új adatnál: odaugrik az adás.",e.currentTarget)));
 document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
