@@ -450,3 +450,15 @@ html.mob .apqr,.apqr[hidden]{display:none}
 .xg .crd{top:auto;bottom:9px;right:12px;font-size:8.5px}
 .xg span.crd{position:absolute;top:auto;bottom:9px;right:12px;font:600 9px/1 var(--fb);opacity:.55;min-height:0;margin:0;white-space:nowrap}
 @media(min-width:1081px){.xarch{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v8 – főoldali átrendezés */
+.fdz{display:none!important}
+.xnl li:nth-child(n+5){display:none}
+@media(min-width:1081px){
+  .xmost{align-items:stretch}
+  .xbento{grid-template-rows:1fr auto}
+  .xfeed{display:flex;flex-direction:column}
+  .xfeed .xnl{flex:1}
+}
+.xcountries{padding-top:8px}
+.xfoot .wrap .app-link{margin-top:4px}

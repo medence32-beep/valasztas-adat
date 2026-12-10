@@ -481,7 +481,7 @@ img.fej{background:transparent!important;object-fit:cover}
 </div></section>
 
 <section class="sec2"><div class="wrap">
-  <div class="sh2 nl"><h2>A jelöltek</h2><small id="jelsub">Akik eddig bejelentették az indulásukat · a végleges listát december 6. után hirdetik ki</small></div>
+  <div class="sh2 nl"><h2>A jelöltek</h2><small id="jelsub">Négy jelöltet már kihirdettek, Nestorović jelöltségéről még döntenek · a szavazólapi sorrendet sorsolják</small></div>
   <div class="jg" id="jg"></div>
 </div></section>
 
@@ -868,7 +868,7 @@ function vaj(){const D=E.raw,op=n=>D.opst&&D.opst[n],lst=(r,top)=>{r=r.slice().s
 
 /* ---------- jelöltek ---------- */
 function cands(){const res={};(E.nat||[]).forEach(r=>res[r[0]]=r[2]);const has=Object.keys(res).length,J=JL.slice();if(has)J.sort((a,b)=>(res[b.n]||0)-(res[a.n]||0));
-  $("jelsub").textContent=HIV?"A Köztársasági Választási Bizottság által nyilvántartásba vett jelöltek":"Akik eddig bejelentették az indulásukat · a végleges listát december 6. után hirdetik ki";
+  $("jelsub").textContent=HIV?"A Köztársasági Választási Bizottság által nyilvántartásba vett jelöltek":"Négy jelöltet már kihirdettek, Nestorović jelöltségéről még döntenek · a szavazólapi sorrendet sorsolják";
   $("jg").innerHTML=J.map(j=>'<div class="jc" style="--c:'+j.c+'"><div class="jph"><img src="assets/rs/'+j.k+'" alt="'+esc(j.n)+'" loading="lazy"></div><div class="jtx"><b>'+esc(j.n)+'</b><small>'+esc(j.s)+'</small>'+(res[j.n]!=null?'<em>'+f1(res[j.n])+'%</em>':'')+'</div></div>').join("");}
 
 /* ---------- élő adatok betöltése (mint a spanyolnál: GitHub API, tartaléknak a raw) ---------- */

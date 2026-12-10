@@ -2,8 +2,8 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<script src="assets/zar.js?v=1"></script>
 <meta name="robots" content="noindex,nofollow">
+<script src="assets/zar.js?v=1"></script>
 <script id="tiszta-url">document.documentElement.setAttribute("data-theme","dark");try{localStorage.removeItem("ve-theme")}catch(e){}document.write("<style>#theme{display:none!important}</style>");if(/\.html$/.test(location.pathname)&&history.replaceState)history.replaceState(history.state,"",location.pathname.replace(/index\.html$/,"").replace(/\.html$/,"")+location.search+location.hash);var A=/ValasztasokApp/.test(navigator.userAgent),L=A||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);if(A)document.documentElement.classList.add("in-apk");if(A&&window.AppBridge){try{if(AppBridge.megoszt)navigator.share=function(d){d=d||{};AppBridge.megoszt(d.title||"",d.text||"",d.url||"");return Promise.resolve();}}catch(e){}addEventListener("touchstart",function(e){try{var t=e.target;AppBridge.huzhat(window.scrollY<=0&&!(t&&t.closest&&t.closest("svg,canvas,input,textarea,select,[data-nopull],.brd,.kb,.map,#stage,#mapc,.chart")))}catch(x){}},{passive:true,capture:true})}addEventListener("load",function(){var s=document.createElement("script");s.src="assets/ajanlo.js?v=7";document.head.appendChild(s)});if(A)addEventListener("load",function(){var s=document.createElement("script");s.src="assets/apk.js?h="+Math.floor(Date.now()/36e5);document.head.appendChild(s)});if(A&&window.AppBridge)try{if(AppBridge.verzio()<14){var F=+localStorage.getItem("vm-fr")||0;if(Date.now()-F>18e5){localStorage.setItem("vm-fr",Date.now());setTimeout(function(){AppBridge.frissites()},3000)}}}catch(e){}addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.src="assets/sz.js?n=4&h="+Math.floor(Date.now()/36e5);s.async=true;document.head.appendChild(s)},1200)});addEventListener("DOMContentLoaded",function(){var m=document.querySelector("main");if(!m)return;if(!m.id)m.id="tartalom";var a=document.createElement("a");a.href="#"+m.id;a.textContent="Ugrás a tartalomra";a.style.cssText="position:fixed;left:12px;top:-60px;z-index:1000;background:#F5B83D;color:#14100a;padding:10px 14px;border-radius:10px;font:700 15px system-ui,sans-serif;text-decoration:none;transition:top .15s";a.onfocus=function(){a.style.top="12px"};a.onblur=function(){a.style.top="-60px"};document.body.insertBefore(a,document.body.firstChild)});addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.src="assets/frissit.js?v=1";s.async=true;document.head.appendChild(s)},2000)});if(L){document.documentElement.classList.add("lite");document.write("<style>.lite *,.lite *::before,.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.lite svg *{filter:none!important}.lite .sec-anim{animation:none!important}.lite .live-dot,.lite .lv,.lite .pill.live i{animation:none!important}</style>")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&family=Barlow:wght@800;900&display=swap">
-<link rel="stylesheet" href="assets/design/uj.css?v=7">
+<link rel="stylesheet" href="assets/design/uj.css?v=8">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -317,6 +317,19 @@ html.mob .apqr,.apqr[hidden]{display:none}
   </div>
 </section>
 
+<div class="xw"><div id="favpanel"></div></div>
+
+<section class="xsec xcountries" id="orszagok" aria-labelledby="h-c">
+  <div class="xw">
+    <div class="xcount-h"><div><h2 id="h-c">Országok</h2><p>Kattints egy országra. Ahol még nincs kész az oldal, ott ezt jelezzük.</p></div>
+      <label class="xfilter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Szűrés név szerint</span><input id="f" type="search" placeholder="Szűrés név szerint" autocomplete="off"></label></div>
+    <div class="chips" id="chips" role="group" aria-label="Földrész szerinti szűrés"></div>
+    <p class="cnt" id="cnt"></p>
+    <div id="clist"></div>
+    <div class="xmore"><button class="xbtn ghost" type="button" onclick="document.getElementById('orszagok').classList.add('all')">Mind a 197 ország megjelenítése</button></div>
+  </div>
+</section>
+
 <section class="xsec xgames" id="jatekok" aria-labelledby="h-j">
   <div class="xw">
     <div class="xsh"><h2 id="h-j">Játékok</h2><a href="napi-szo">Napi szó</a></div>
@@ -335,8 +348,8 @@ html.mob .apqr,.apqr[hidden]{display:none}
   <div class="xw xtwo">
     <div id="ujdonsag"><div class="xsh"><h2 id="h-uj">Új a Voksmérőn</h2></div>
       <div class="xlist">
-        <a href="spanyol-valasztas#utana"><small>Spanyol választás</small><b>Mi jön a választás után?</b><span>Hogyan lesz kormány, és mikor kell újra választani.</span></a>
-        <a href="spanyol-szimulator#utolso"><small>Spanyol szimulátor</small><b>Hol dől el az utolsó hely?</b><span>A legszorosabb tartományi mandátumok a te tipped szerint.</span></a>
+        <a href="szerb-valasztas#jg"><small>Szerb választás</small><b>Kik indulnak?</b><span>Az elnökjelöltek, a kutatások és a választás menete.</span></a>
+        <a href="uj-valasztasok"><small>Választások</small><b>Lezajlott választások</b><span>Spanyolország, a Zöld-foki-szigetek és az USA eredményei egy helyen.</span></a>
         <a href="telepulesem"><small>Településem</small><b>Hasonlítsd össze!</b><span>Két település 2026-os eredménye egymás mellett.</span></a>
         <a href="fogalomtar"><small>Új oldal</small><b>Választási fogalomtár</b><span>D'Hondt, küszöb, elektor – röviden, kalkulátorral.</span></a>
       </div></div>
@@ -347,19 +360,6 @@ html.mob .apqr,.apqr[hidden]{display:none}
         <a href="magyar-valasztasok-tortenete"><small>Idővonal</small><b>Magyar választások 1990–2026</b><span>Kormányok, botrányok és érdekességek.</span></a>
         <a href="valasztasi-rendszer"><small>Magyarázat</small><b>A választási rendszer</b><span>Hogyan lesz a szavazatokból mandátum?</span></a>
       </div></div>
-  </div>
-</section>
-
-<div class="xw"><div id="favpanel"></div></div>
-
-<section class="xsec xcountries" id="orszagok" aria-labelledby="h-c">
-  <div class="xw">
-    <div class="xcount-h"><div><h2 id="h-c">Országok</h2><p>Kattints egy országra. Ahol még nincs kész az oldal, ott ezt jelezzük.</p></div>
-      <label class="xfilter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Szűrés név szerint</span><input id="f" type="search" placeholder="Szűrés név szerint" autocomplete="off"></label></div>
-    <div class="chips" id="chips" role="group" aria-label="Földrész szerinti szűrés"></div>
-    <p class="cnt" id="cnt"></p>
-    <div id="clist"></div>
-    <div class="xmore"><button class="xbtn ghost" type="button" onclick="document.getElementById('orszagok').classList.add('all')">Mind a 197 ország megjelenítése</button></div>
   </div>
 </section>
 
@@ -405,7 +405,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
 
 <footer class="xfoot">
   <div class="xw xfoot-g">
-    <div><a class="xlogo" href="./"><span>voksmérő<i>.</i></span></a>
+    <div class="wrap"><a class="xlogo" href="./"><span>voksmérő<i>.</i></span></a>
       <p>Független, nem hivatalos választási adatoldal. Az eredményeket az AP, az NBC News és a hivatalos választási irodák adatai alapján közöljük; a győztest mindig a hivatalos forrás hirdeti ki.</p>
       <p class="xsoc"><a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener">TikTok</a></p></div>
     <div><h4>Oldalak</h4><ul><li><a href="./">Kezdőlap</a></li><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="fogalomtar">Választási fogalomtár</a></li><li><a href="magyarorszag">Választási térkép</a></li><li><a href="szimulator">Magyar szimulátor</a></li><li><a href="spanyol-szimulator">Spanyol szimulátor</a></li><li><a href="naptar">Választási naptár</a></li></ul></div>
