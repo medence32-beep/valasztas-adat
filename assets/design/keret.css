@@ -66,3 +66,4 @@ body{background:#0A1222}
 .xsearch{min-width:0}.xsearch input{width:100%}
 :root{--xhh:64px}@media(max-width:640px){:root{--xhh:56px}}
 .ebar{display:none!important}
+.xh .sr,.xfoot .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
