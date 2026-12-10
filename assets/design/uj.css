@@ -420,3 +420,33 @@ html.mob .apqr,.apqr[hidden]{display:none}
 @media(max-width:860px){.xupl{grid-template-columns:minmax(0,1fr)}.xarch{grid-template-columns:minmax(0,1fr)}.xnext{grid-template-columns:minmax(0,1fr)}.xnext .xcd{grid-column:1;grid-row:auto;margin-top:10px}}
 .xnl li:nth-child(n+6){display:none}
 @media(max-width:640px){.xcount{gap:12px}.xcd.big{width:100%}.xcd.big span{min-width:0;flex:1;padding:12px 8px}.xcd.big b{font-size:36px}}
+/* a régi Voksmérő-logó */
+.xlogo{gap:7px}
+.xlogo svg{width:21px;height:21px}
+.xlogo span{font:900 21px/1 "Barlow",var(--fb);letter-spacing:-.02em;text-transform:lowercase}
+.xlogo i{color:#F5B83D}
+.xfoot .xlogo span{font-size:24px}
+/* játékkártyák: az eredeti háttérképek az eredeti helyükön */
+.xg .bgi{inset:auto;opacity:1;background-size:contain;background-position:center;transform:none;width:auto;height:auto;right:auto;top:auto}
+.g1 .bgi{inset:0;background-image:url(../hatter/vilag.svg);background-size:170% auto;background-position:62% 38%;opacity:.12}
+.g2 .bgi{right:-34px;top:-26px;width:250px;height:250px;background-image:url(../hatter/szavak.svg);background-size:contain;opacity:.16;transform:rotate(-8deg)}
+.g3 .bgi{right:-36px;bottom:-12px;width:82%;height:80%;background-image:url(../hatter/magyar.svg);background-size:contain;background-position:right bottom;opacity:.13}
+.g4 .bgi{right:-28px;bottom:-6px;width:86%;height:80%;background-image:url(../hatter/usa.svg);background-size:contain;background-position:right bottom;opacity:.13}
+.g5 .bgi{right:-14px;bottom:-18px;width:60%;height:88%;background-image:url(../hatter/spanyol.svg);background-size:contain;background-position:right bottom;opacity:.14}
+.g6{background:linear-gradient(135deg,#2B1D6B,#5B2A86)}
+.g6 .bgi{right:0;top:0;bottom:0;width:62%;background-image:url(../hatter/gyurcsany.webp);background-size:cover;background-position:center 20%;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.xg .crd{position:absolute;right:12px;bottom:8px;font:600 9.5px var(--fb);opacity:.55;min-height:0!important;margin:0!important}
+.g1{background:linear-gradient(120deg,#0B2A3C 0%,#14506A 50%,#1B7F86 100%)}
+.g2{background:linear-gradient(140deg,#1C3320 0%,#2E6B3A 55%,#A8840F 100%)}
+.g3{background:linear-gradient(150deg,#16231C 0%,#24402E 55%,#5A3A12 100%)}
+.g4{background:linear-gradient(140deg,#0B1B45 0%,#13285C 55%,#3A1020 100%)}
+.g5{background:linear-gradient(150deg,#3A0A0E 0%,#7E1218 55%,#B07A00 100%)}
+.g6{background:linear-gradient(120deg,#1B1F5E 0%,#3A2A8C 45%,#7B3FA0 100%)}
+.g3 .bgi{opacity:.24}.g5 .bgi{opacity:.24}.g4 .bgi{opacity:.2}
+.xg .crd{top:10px;right:12px;bottom:auto;white-space:nowrap;font-size:9px}
+.g6 small{max-width:40%}
+.g3 .bgi,.g5 .bgi{top:-6px;bottom:auto;right:-18px;width:90%;height:62%;background-position:right top}
+.g4 .bgi{top:-4px;bottom:auto;right:-16px;width:100%;height:58%;background-position:right top}
+.xg .crd{top:auto;bottom:9px;right:12px;font-size:8.5px}
+.xg span.crd{position:absolute;top:auto;bottom:9px;right:12px;font:600 9px/1 var(--fb);opacity:.55;min-height:0;margin:0;white-space:nowrap}
+@media(min-width:1081px){.xarch{grid-template-columns:repeat(3,minmax(0,1fr))}}

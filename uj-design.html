@@ -39,8 +39,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/design/uj.css?v=5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&family=Barlow:wght@800;900&display=swap">
+<link rel="stylesheet" href="assets/design/uj.css?v=7">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -231,7 +231,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <body>
 <header class="xh">
   <div class="xw xh-in">
-    <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5z M9 11V4h6v7 M3 11h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>voksmérő<i>.</i></span></a>
+    <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a>
     <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
@@ -274,7 +274,6 @@ html.mob .apqr,.apqr[hidden]{display:none}
         <svg viewBox="0 0 500 500">
           <defs><radialGradient id="gfill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1F3D80"/><stop offset="1" stop-color="#081633"/></radialGradient></defs>
           <circle class="halo" cx="250" cy="250" r="214"/><circle class="sph" cx="250" cy="250" r="208"/><g id="glines"></g>
-          <g class="mk us" data-href="eredmenyek"><circle class="p" r="6"/><circle class="d" r="5"/><text x="11" y="5"><tspan x="11">USA</tspan></text></g>
 
         </svg>
         <div class="gtip" id="gtip"></div>
@@ -303,7 +302,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <a class="xt xt-ar" href="uj-valasztasok">
         <span class="xt-k"><span class="xtag">Archívum</span></span>
         <h3>Lezajlott választások</h3>
-        <ul class="xarl"><li><b>Spanyolország</b><span>nov. 29.</span></li><li><b>Zöld-foki-szigetek</b><span>nov. 15.</span></li><li><b>USA félidős választás</b><span>nov. 3.</span></li><li><b>Magyarország</b><span>ápr. 12.</span></li></ul>
+        <ul class="xarl"><li><b>Spanyolország</b><span>nov. 29.</span></li><li><b>Zöld-foki-szigetek</b><span>nov. 15.</span></li><li><b>USA félidős választás</b><span>nov. 3.</span></li></ul>
         <span class="xgo">Összes választás</span>
       </a>
       <div hidden><div id="usnums"></div><div id="usupd"></div><div id="cvres"></div><p id="cvt"></p></div>
@@ -326,7 +325,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <a class="xg g3" href="telepulesparbaj"><span class="bgi" aria-hidden="true"></span><small>Párbaj</small><b>Településpárbaj</b><span>Hol kapott többet a Tisza vagy a Fidesz?</span><em id="tpbest"></em></a>
       <a class="xg g4" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><small>Rajzolj</small><b>Saját USA-térkép</b><span>Ki ér el elsőként 270 elektort?</span><em></em></a>
       <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték · lezárult</small><b>Spanyol választás</b><span>Nézd meg, mennyire tippeltél jól.</span><em></em></a>
-      <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><small>1990–2026</small><b>Magyar választások</b><span>Tíz választás egy idővonalon.</span><em></em></a>
+      <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><span class="crd">Fotó: kremlin.ru, CC BY 4.0</span><small>1990–2026</small><b>Magyar választások</b><span>Tíz választás egy idővonalon.</span><em></em></a>
     </div>
   </div>
 </section>
@@ -463,7 +462,7 @@ V.themeBtn($("theme"));V.reveal();
     document.addEventListener("visibilitychange",gGo);
     /* telefonon nincs automatikus forgás (húzással továbbra is forgatható) – a folyamatos újrarajzolás lassította a görgetést */
     const LITE=document.documentElement.classList.contains("lite");
-    function tick(now){gRaf=0;if(LITE&&!drag)return;if(now-gLast<(LITE?60:33)){gGo();return;}gLast=now;if(!drag&&now>idle){const k=(now-t0)/1000;const tg=[18+Math.sin(k/7)*34,-38+Math.sin(k/11)*5];rot=[rot[0]+(tg[0]-rot[0])*.04,rot[1]+(tg[1]-rot[1])*.04,0];draw();}gGo();}
+    function tick(now){gRaf=0;if(LITE&&!drag)return;if(now-gLast<(LITE?60:33)){gGo();return;}gLast=now;if(false){const k=(now-t0)/1000;const tg=[18+Math.sin(k/7)*34,-38+Math.sin(k/11)*5];rot=[rot[0]+(tg[0]-rot[0])*.04,rot[1]+(tg[1]-rot[1])*.04,0];draw();}gGo();}
     draw();gGo();
     box.classList.add("real");
     const sph=svg.querySelector(".sph"),hal=svg.querySelector(".halo"),S0=208;
