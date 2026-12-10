@@ -483,9 +483,11 @@ body{letter-spacing:0}
 .xbtn{font-family:var(--fb)}
 .xg b{overflow-wrap:anywhere;hyphens:manual}
 
-/* v11 – tiszta földgömb: nincs fokhálózat, nincsenek kiemelt országok, a nagyított gömb nem lóg ki a dobozából */
+/* v12 – földgömb fokhálózat nélkül; a kész oldallal rendelkező országok (és az USA, Magyarország) zölden kiemelve; a nagyított gömb nem lóg ki */
 .globe .grat{display:none!important}
-.globe .land,.globe .land.rd,.globe .land.us,.globe .land.hu{fill:#2A4787!important;stroke:#3C5DA6!important;stroke-width:.5!important}
-.globe .land:hover,.globe .land.rd:hover,.globe .land.us:hover,.globe .land.hu:hover{fill:#46659F!important}
+.globe .land{fill:#2A4787;stroke:#3C5DA6;stroke-width:.5}
+.globe .land:hover{fill:#46659F}
+.globe .land.rd,.globe .land.us,.globe .land.hu{fill:#3DBB94!important;stroke:#7FDABD!important;stroke-width:.8!important}
+.globe .land.rd:hover,.globe .land.us:hover,.globe .land.hu:hover{fill:#5AD3AE!important}
 .globe{overflow:hidden;isolation:isolate}
 .globe svg{overflow:hidden!important}
