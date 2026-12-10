@@ -709,6 +709,28 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .mapw g.mun path{fill:transparent;stroke:rgba(255,255,255,.85);stroke-width:calc(2.2px * var(--zs,1));stroke-linejoin:round;transition:fill .7s}
 .mapw g.mun text{font:800 calc(42px * var(--zs,1)) var(--f-c);text-transform:uppercase;letter-spacing:.02em;fill:#fff;stroke:rgba(3,12,32,.75);stroke-width:calc(7px * var(--zs,1));paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 .mapw g.mun circle{fill:#fff;stroke:#071C44;stroke-width:calc(3px * var(--zs,1))}
+/* RENDKÍVÜLI: teljes képernyős bejátszó nagy fordulatnál */
+#rk{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;padding:0 140px;background:linear-gradient(180deg,rgba(4,12,32,.55),rgba(4,12,32,.88) 40%,rgba(4,12,32,.92));backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#rk.on{opacity:1;visibility:visible;transition:opacity .45s}
+#rk .rb{display:flex;align-items:stretch;height:84px;clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .15s}
+#rk.on .rb{clip-path:inset(0 0 0 0)}
+#rk .rb b{display:flex;align-items:center;gap:18px;padding:0 40px 0 30px;background:var(--red);color:#fff;font:800 58px/1 var(--f-c);text-transform:uppercase;letter-spacing:1px}
+#rk .rb b::before{content:"";width:20px;height:20px;border-radius:50%;background:#fff;animation:pulse 1.2s ease-out infinite}
+#rk .rb .rc{display:flex;align-items:center;padding:0 28px;background:#fff;color:var(--ink);font:800 30px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px}
+#rk h2{margin:34px 0 0;font:800 128px/.92 var(--f-c);text-transform:uppercase;letter-spacing:-1px;color:#fff;opacity:0;transform:translateY(30px);transition:opacity .5s .7s,transform .6s cubic-bezier(.2,.8,.2,1) .7s}
+#rk p{margin:26px 0 0;max-width:1400px;font:600 40px/1.25 var(--f-b);color:#C9D6EE;opacity:0;transition:opacity .5s 1.3s}
+#rk.on h2{opacity:1;transform:none}#rk.on p{opacity:1}
+#rk h2 em{font-style:normal;color:var(--gold)}
+/* TUDTA? kártya és QR-kód a bal alsó sarokban (ha a kommentátor épp nem beszél) */
+#tdk{position:absolute;left:80px;bottom:262px;z-index:5;display:flex;align-items:stretch;max-width:1100px;background:#fff;color:var(--ink);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tdk.on{opacity:1;transform:none}
+#tdk .tk{display:flex;align-items:center;padding:0 20px;background:var(--gold);color:#1A1200;font:800 28px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+#tdk .tt{padding:14px 24px;font:600 29px/1.22 var(--f-b);max-width:900px}
+#tdk.qr .tk{background:var(--tvb);color:#fff}
+#tdk img{width:150px;height:150px;display:block;margin:12px 0 12px 18px}
+#tdk .tq{display:flex;flex-direction:column;justify-content:center;padding:0 28px 0 20px}
+#tdk .tq b{font:800 40px/1 var(--f-c);text-transform:uppercase}
+#tdk .tq small{margin-top:10px;font:700 26px/1 var(--f-c);color:var(--ink2);letter-spacing:.3px}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -967,6 +989,8 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </div>
   <div id="rev" aria-live="polite"></div>
   <div id="blk" aria-hidden="true"><div class="bb"></div><div class="bt2"></div></div>
+  <div id="rk" aria-live="assertive"><div class="rb"><b>Rendkívüli</b><span class="rc">voksmérő · Választási est</span></div><h2></h2><p></p></div>
+  <div id="tdk" aria-live="polite"></div>
   <div id="kom" aria-hidden="true"><span class="kw"><i></i><i></i><i></i><i></i><i></i></span><b>Kommentár</b><small>voksmero.hu</small><span class="kc" id="kc"></span></div>
   <div id="nyit" aria-live="polite"><div class="ni"><div class="nk">voksmérő · Választási est</div><div class="nc">20:00</div><div><div class="nt">Szerbia választ</div><ul></ul></div></div></div>
   <div id="szun" aria-hidden="true"><div class="si"><div class="sk">Rövid szünet</div><div class="st">Hamarosan folytatjuk</div><div class="sl"></div></div></div>
@@ -1872,6 +1896,53 @@ function msMun(svg,n,zv){const zw=zv[2];let g=svg.querySelector("g.mun");if(g)g.
   if(n){MS_FQ=MS_FQ.filter(q=>q[0]!==n);MS_FQ.push([n,Date.now()]);if(MS_FQ.length>2)MS_FQ.shift();
     if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))setTimeout(()=>{try{mapCall();}catch(_){}},cur===ACT[0]?0:400);}};}
 msOpLoad();window._zoom=n=>{MS_FQ.push([n,Date.now()]);MS_ZG=0;mapCall();};
+
+/* ===== RENDKÍVÜLI + TUDTA? + QR (2026-12-10g) ===== */
+const MS_RKV=new Set();let MS_RKQ=[],MS_RKL=0,MS_RKT=0;
+function msOvl(){return BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("ann").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on");}
+function rkShow(cim,szov){const R=$("rk");R.querySelector("h2").innerHTML=cim;R.querySelector("p").textContent=szov||"";R.classList.remove("on");void R.offsetWidth;R.classList.add("on");fx("breaking",1);MS_RKL=Date.now();
+  clearTimeout(MS_RKT);MS_RKT=setTimeout(()=>{R.classList.remove("on");},8500);}
+function rkPump(){if(!MS_RKQ.length)return;MS_RKQ=MS_RKQ.filter(q=>Date.now()-q[2]<90000);if(!MS_RKQ.length)return;if(msOvl()||Date.now()-MS_RKL<20000){setTimeout(rkPump,3000);return;}const q=MS_RKQ.shift();rkShow(q[0],q[1]);if(MS_RKQ.length)setTimeout(rkPump,12000);}
+function rkAdd(k,cim,szov){if(MS_RKV.has(k)||Q.get("nork"))return;MS_RKV.add(k);MS_RKQ.push([cim,szov,Date.now()]);rkPump();}
+function rkCheck(p,o){if(!p||!o)return;const L=o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null,P=p.jel&&p.jel.length?p.jel.slice().sort((a,b)=>b[1]-a[1]):null;if(!L||!P)return;
+  const rp=+o.rp||0,nv=n=>n.split(" ").slice(-1)[0];
+  if(o.st==="vege"&&p.st!=="vege"){if(L[0][1]>50)rkAdd("vege","<em>"+nv(L[0][0])+"</em> nyert",nv(L[0][0])+" "+fmt(L[0][1],2)+"%-kal már az első fordulóban megnyerte a szerbiai elnökválasztást.");
+    else rkAdd("vege","Második forduló: <em>"+nv(L[0][0])+"</em> – <em>"+(L[1]?nv(L[1][0]):"")+"</em>","Senki sem érte el az 50%-ot. "+nv(L[0][0])+" "+fmt(L[0][1],2)+"%, "+(L[1]?nv(L[1][0])+" "+fmt(L[1][1],2)+"%.":""));return;}
+  if(rp>=3&&L[0][0]!==P[0][0]&&L[1])rkAdd("f:"+L[0][0]+":"+Math.floor(rp/10),"Fordulat: <em>"+nv(L[0][0])+"</em> vezet",nv(L[0][0])+" "+fmt(L[0][1],2)+"%-kal átvette a vezetést "+nv(L[1][0])+" ("+fmt(L[1][1],2)+"%) elől, "+fmt(rp,1)+"%-os feldolgozottságnál.");
+  if(rp>=25&&L[0][0]===P[0][0]){if(L[0][1]>50&&P[0][1]<=50)rkAdd("50u:"+L[0][0],"<em>"+nv(L[0][0])+"</em> 50% fölött",fmt(rp,1)+"%-os feldolgozottságnál "+fmt(L[0][1],2)+"%-on áll. Ha így marad, az első fordulóban nyer.");
+    if(L[0][1]<50&&P[0][1]>=50)rkAdd("50d:"+L[0][0],"<em>"+nv(L[0][0])+"</em> 50% alá csúszott",fmt(rp,1)+"%-os feldolgozottságnál "+fmt(L[0][1],2)+"%-on áll. Ha így marad, második forduló jön.");}}
+{const ar5=applyRes;applyRes=function(o){const p=RES;ar5(o);try{rkCheck(p,o);}catch(e){console.warn(e);}};}
+window._rk=(c,t)=>rkShow(c||"Fordulat: <em>Dačić</em> vezet",t||"Dačić 41,20%-kal átvette a vezetést Saičić (40,95%) elől, 62,4%-os feldolgozottságnál.");
+/* Tudta? kártyák: az élő adatokból és a 2022-es összevetésből; ugyanaz nem ismétlődik egymás után */
+let MS_TDI=0,MS_TDL={},MS_TDN=0;
+function msTudta(){const o=RES||{},out=[],nv=n=>n.split(" ").slice(-1)[0],L=sorted();
+  const hu=n=>{const m=MAG.find(x=>x[0]===n);return m?m[1]:n;};
+  if(L.length){
+    if(L[0][3]!=null&&L[1]&&L[1][3]!=null)out.push(["kul","Az első két jelölt között eddig "+fmt(L[0][3]-L[1][3],0)+" szavazat a különbség."]);
+    if(L[0][3]!=null)out.push(["szav",nv(L[0][0])+" eddig "+fmt(L[0][3],0)+" szavazatot kapott."]);
+    const b=okrRes0("Grad Beograd");if(b)out.push(["bg","Belgrádban "+nv(b[0][0])+" vezet "+fmt(b[0][1],1)+"%-kal"+(b[1]?", második "+nv(b[1][0])+" "+fmt(b[1][1],1)+"%-kal.":".")]);
+    const ns=opst("Novi Sad");if(ns)out.push(["ns","Újvidéken "+nv(ns[0][0])+" vezet "+fmt(ns[0][1],1)+"%-kal."]);
+    MAG.forEach(m=>{const r=opst(m[0]);if(r)out.push(["m:"+m[0],"A magyarlakta "+m[1]+" községben "+nv(r[0][0])+" vezet "+fmt(r[0][1],1)+"%-kal."]);});
+    if(o.okr){const c={};Object.values(o.okr).forEach(w=>c[w]=(c[w]||0)+1);const E=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(E.length)out.push(["okr",nv(E[0][0])+" "+E[0][1]+" körzetben vezet a "+Object.keys(o.okr).length+" eredménnyel rendelkező körzetből."]);}
+    if(o.okrv){const E=Object.entries(o.okrv).sort((a,b)=>b[1]-a[1]);if(E.length>2)out.push(["okrv","A legmagasabb részvétel eddig "+(OKHU[E[0][0]]||E[0][0])+" körzetben: "+fmt(E[0][1],1)+"%."]);}
+    out.push(["v22","2022-ben Aleksandar Vučić 58,59%-kal már az első fordulóban nyert; a második Zdravko Ponoš lett 18,39%-kal."]);}
+  else{
+    out.push(["v22","2022-ben Aleksandar Vučić 58,59%-kal már az első fordulóban megnyerte az elnökválasztást."]);
+    out.push(["r22","2022-ben a részvétel 58,63% volt az elnökválasztáson."]);
+    if(MS_BIR&&MS_BIR.nat)out.push(["bir","Az októberi parlamenti választáson "+fmt(MS_BIR.nat[0]/1e6,2)+" millió választópolgár szerepelt a névjegyzékben, közülük "+fmt(MS_BIR.nat[1]/1e6,2)+" millióan szavaztak."]);
+    out.push(["50","Az első fordulóban az nyer, aki a leadott szavazatok több mint felét megszerzi; különben az első két helyezett között második forduló jön."]);
+    if(o.rv!=null&&o.rvt&&R22H[o.rvt]!=null){const k=o.rv-R22H[o.rvt];out.push(["rv",o.rvt+"-ig "+fmt(o.rv,2)+"% szavazott, "+(Math.abs(k)<.3?"szinte pontosan annyi, mint 2022-ben.":fmt(Math.abs(k),2)+" ponttal "+(k>0?"több":"kevesebb")+", mint 2022-ben ugyanekkor.")]);}}
+  return out;}
+function tdShow(){const T=$("tdk");if(!T||msOvl()||KOMP||$("kom").classList.contains("on")||!cur||cur.dataset.s==="intro"||Q.get("notd"))return false;
+  MS_TDN++;
+  if(MS_TDN%4===0){T.className="qr";T.innerHTML='<span class="tk">Élőben</span><img src="assets/rs/qr-szerb.svg?v=1" alt=""><div class="tq"><b>Kövesd a voksmero.hu-n</b><small>voksmero.hu/szerb-valasztas · eredmények községenként</small></div>';}
+  else{const F=msTudta().filter(f=>!(MS_TDL[f[0]]&&Date.now()-MS_TDL[f[0]]<15*60000));if(!F.length)return false;const f=F[MS_TDI++%F.length];MS_TDL[f[0]]=Date.now();
+    T.className="";T.innerHTML='<span class="tk">Tudta?</span><div class="tt">'+f[1]+'</div>';}
+  void T.offsetWidth;T.classList.add("on");clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),T.classList.contains("qr")?15000:10000);return true;}
+setInterval(()=>{const T=$("tdk");if(T&&T.classList.contains("on")&&(KOMP||msOvl()))T.classList.remove("on");},500);
+let MS_TDNX=Date.now()+(+Q.get("td")||40)*1000;
+setInterval(()=>{if(Date.now()<MS_TDNX)return;MS_TDNX=Date.now()+(tdShow()?95000:15000);},1000);
+window._tudta=()=>{MS_TDNX=0;};
 })();
 </script>
 </body>
