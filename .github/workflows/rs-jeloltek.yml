@@ -1,0 +1,52 @@
+name: Szerb jelöltek (RIK)
+
+# A Köztársasági Választási Bizottság (RIK) közleményeiből 20 percenként frissíti a jelöltek hivatalos állapotát
+# (kihirdetve / elutasítva / szavazólapi sorrend): assets/data/rs-jeloltek.json és a Szerbia oldal „Kik indulnak?”
+# szövege. Ezt olvassa az adás (szerb-adas) és a szerb-valasztas oldal, így a jelölthirdetés kézi munka nélkül megjelenik.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * 10-27 12 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rs-jeloltek
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          path: _forras
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: RIK-közlemények feldolgozása
+        id: rik
+        run: |
+          set +e
+          python3 _forras/tools/rs_jeloltek.py --gyoker .
+          k=$?
+          echo "kod=$k" >> "$GITHUB_OUTPUT"
+          if [ "$k" = "2" ]; then echo "::warning::A RIK oldala most nem érhető el (lehet, hogy a GitHub gépeit tiltja)."; fi
+          exit 0
+      - name: Mentés
+        if: steps.rik.outputs.kod == '0'
+        run: |
+          git config user.name "voksmero-robot"
+          git config user.email "voksmero-robot@users.noreply.github.com"
+          git add assets/data/rs-jeloltek.json assets/data/orszag/rs.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Szerb jelöltek: a RIK közleményei alapján frissítve"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

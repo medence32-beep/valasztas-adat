@@ -531,7 +531,7 @@ img.fej{background:transparent!important;object-fit:cover}
 <section class="sec2" id="osszefoglalo"><div class="wrap"><div class="card pc seo"><h2>Szerb választás 2026 – a legfontosabb tudnivalók</h2>
 <p>Szerbiában <b>2026. december 27-én, vasárnap</b> köztársasági elnökválasztást tartanak. A választásra Aleksandar Vučić szeptember 27-i lemondása után kerül sor: Vučić a parlamenti választáson miniszterelnök-jelöltként indult, amelyet október 25-én a Diáklista nyert meg abszolút többséggel.</p>
 <p><b>Ki nyer?</b> Az első fordulóban az, aki a szavazáson részt vevők több mint felének szavazatát megszerzi. Ha ez senkinek sem sikerül, 15 napon belül második fordulót tartanak a két legtöbb szavazatot kapott jelölt között.</p>
-<p><b>Kik indulnak?</b> A Köztársasági Választási Bizottság eddig négy jelöltet hirdetett ki: Radomir Saičićot (a Diáklista jelöltje), Ivica Dačićot (SPS), Bogoljub Karićot és Zorana Mihajlovićot. Branimir Nestorović kandidálásáról a bizottság még dönt, mert pótolnia kellett az aláírásokat. A szavazólapon a sorrendet sorsolással döntik el.</p>
+<p id="kikind"><b>Kik indulnak?</b> A Köztársasági Választási Bizottság eddig négy jelöltet hirdetett ki: Radomir Saičićot (a Diáklista jelöltje), Ivica Dačićot (SPS), Bogoljub Karićot és Zorana Mihajlovićot. Branimir Nestorović kandidálásáról a bizottság még dönt, mert pótolnia kellett az aláírásokat. A szavazólapon a sorrendet sorsolással döntik el.</p>
 <h3>Gyakori kérdések</h3>
 <p><b>Mikor lesz a szerb elnökválasztás?</b> 2026. december 27-én, vasárnap; a szavazóhelyiségek 7 és 20 óra között tartanak nyitva.</p>
 <p><b>Mikor lesznek eredmények?</b> Urnazárás után, 21 óra körül jönnek az első becslések (CeSID, Ipsos), a választási bizottság részeredményei pedig az éjszaka folyamán. A Voksmérőn körzetenként és a magyarlakta községekben is követheted őket.</p>
@@ -572,6 +572,15 @@ const JL=[
   {n:"Bogoljub Karić",k:"karic.png?v=10",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
   {n:"Zorana Mihajlović",k:"mihajlovic.png?v=8",s:"volt miniszterelnök-helyettes",c:"#167766"},
   {n:"Branimir Nestorović",k:"nestorovic.png?v=8",s:"orvos, a Mi – a nép ereje vezetője",c:"#6E3A8C"}];
+/* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
+   kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
+const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
+const jstApply=(L,S)=>{if(!S||!Array.isArray(S.jeloltek))return L;const M={};S.jeloltek.forEach(j=>M[j.n]=j);
+  for(let i=L.length-1;i>=0;i--){const s=M[L[i].n];if(!s)continue;if(s.ki){L.splice(i,1);continue;}L[i].ok=s.ok?1:0;L[i].sor=s.sor||null;}
+  if(L.length&&L.every(j=>j.sor))L.sort((a,b)=>a.sor-b.sor);return L;};
+const jstSig=L=>JSON.stringify(L.map(j=>[j.n,j.ok?1:0,j.sor||0]));
+const rol=n=>{const v=String(n).split(" ").pop(),m=v.toLowerCase().match(/[aáoóuúöőüű](?=[^aáoóuúöőüű]*$)/);return v+(m&&/[aáoóuú]/.test(m[0])?"ról":"ről");};
+jstApply(JL,JST);
 const HIV=JL.every(j=>j.ok),JM={};JL.forEach(j=>JM[j.n]=j);
 const COL={};JL.forEach(j=>COL[j.n]=j.c);
 const cl=n=>COL[n]||"#9AA4B8",last=n=>String(n).split(" ").slice(-1)[0];
@@ -880,7 +889,8 @@ function vaj(){const D=E.raw,op=n=>D.opst&&D.opst[n],lst=(r,top)=>{r=r.slice().s
 
 /* ---------- jelöltek ---------- */
 function cands(){const res={};(E.nat||[]).forEach(r=>res[r[0]]=r[2]);const has=Object.keys(res).length,J=JL.slice();if(has)J.sort((a,b)=>(res[b.n]||0)-(res[a.n]||0));
-  $("jelsub").textContent=HIV?"A Köztársasági Választási Bizottság által nyilvántartásba vett jelöltek":"Négy jelöltet már kihirdettek, Nestorović jelöltségéről még döntenek · a szavazólapi sorrendet sorsolják";
+  $("jelsub").textContent=HIV?"A Köztársasági Választási Bizottság által kihirdetett jelöltek"+(JL.every(j=>j.sor)?", a szavazólap sorrendjében":""):JL.filter(j=>j.ok).length+" jelöltet már kihirdettek, "+JL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" és ")+" még döntenek · a szavazólapi sorrendet sorsolják";
+  if(JST&&JST.kik_indulnak){const p=$("kikind");if(p)p.innerHTML="<b>Kik indulnak?</b> "+esc(JST.kik_indulnak);}
   $("jg").innerHTML=J.map(j=>'<div class="jc" style="--c:'+j.c+'"><div class="jph"><img src="assets/rs/'+j.k+'" alt="'+esc(j.n)+'" loading="lazy"></div><div class="jtx"><b>'+esc(j.n)+'</b><small>'+esc(j.s)+'</small>'+(res[j.n]!=null?'<em>'+f1(res[j.n])+'%</em>':'')+'</div></div>').join("");}
 
 /* ---------- élő adatok betöltése (mint a spanyolnál: GitHub API, tartaléknak a raw) ---------- */

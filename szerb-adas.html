@@ -665,8 +665,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
 #fr b{display:flex;align-items:center;gap:14px;padding:0 34px 0 28px;background:var(--red);color:#fff;font:800 50px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
-#fr b::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;animation:frb .8s steps(2) infinite}
-@keyframes frb{50%{opacity:.2}}
+#fr b::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff}
 #fr span{flex:1;min-width:0;display:flex;align-items:center;padding:0 28px;font:800 50px/1 var(--f-c);text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fr::after{content:"";position:absolute;top:0;bottom:0;width:240px;left:-260px;background:linear-gradient(90deg,transparent,rgba(245,184,61,.55),transparent);transform:skewX(-20deg)}
 #fr.on::after{animation:phs2 1.2s .45s cubic-bezier(.4,0,.2,1) both}
@@ -868,15 +867,25 @@ const JEL=[
   {n:"Bogoljub Karić",d:"karic-d.png?v=3",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
   {n:"Zorana Mihajlović",k:"mihajlovic.png?v=8",ok:1,s:"volt miniszterelnök-helyettes",c:"#167766"},
   {n:"Branimir Nestorović",k:"nestorovic.png?v=8",s:"orvos, a Mi – a nép ereje vezetője",c:"#6E3A8C"}];
+/* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
+   kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
+const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
+const jstApply=(L,S)=>{if(!S||!Array.isArray(S.jeloltek))return L;const M={};S.jeloltek.forEach(j=>M[j.n]=j);
+  for(let i=L.length-1;i>=0;i--){const s=M[L[i].n];if(!s)continue;if(s.ki){L.splice(i,1);continue;}L[i].ok=s.ok?1:0;L[i].sor=s.sor||null;}
+  if(L.length&&L.every(j=>j.sor))L.sort((a,b)=>a.sor-b.sor);return L;};
+const jstSig=L=>JSON.stringify(L.map(j=>[j.n,j.ok?1:0,j.sor||0]));
+const rol=n=>{const v=String(n).split(" ").pop(),m=v.toLowerCase().match(/[aáoóuúöőüű](?=[^aáoóuúöőüű]*$)/);return v+(m&&/[aáoóuú]/.test(m[0])?"ról":"ről");};
+jstApply(JEL,JST);const JSIG=jstSig(JEL);
 const HIV=JEL.length&&JEL.every(j=>j.ok),SZAM=["nulla","Egy","Két","Három","Négy","Öt","Hat","Hét","Nyolc","Kilenc","Tíz","Tizenegy","Tizenkét","Tizenhárom","Tizennégy","Tizenöt"];
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.39,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.95,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.35,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.23,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
 const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
 const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos 21 óra körül közli","Eredmények, térkép és részvétel: voksmero.hu"];
-const HL={intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:HIV?(SZAM[JEL.length]||JEL.length)+" jelölt indul az elnöki posztért":"Négy hivatalos jelölt, Nestorovićról még döntenek",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók"};
+const HL={intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:HIV?(SZAM[JEL.length]||JEL.length)+" jelölt indul az elnöki posztért":(SZAM[JEL.filter(j=>j.ok).length]||"Nulla")+" hivatalos jelölt, "+JEL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" és ")+" még döntenek",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók"};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
 /* a jelöltek száma és állapota mindenhol a JEL listából jön: a jelöltállítás után elég a listát átírni (ok:1 = hivatalos) */
 (function(){const nj=$("njel");nj.querySelector("b").dataset.n=JEL.length;nj.querySelector("span").textContent=HIV?"hivatalos jelölt":"bejelentett jelölt";
-  if(HIV){nj.querySelector("small").textContent="a választási bizottság listája szerint";$("jelt").textContent="A hivatalos jelöltlista";}})();
+  const nok=JEL.filter(j=>j.ok).length;nj.querySelector("small").textContent=HIV?"a választási bizottság listája szerint":(nok?(SZAM[nok]||nok).toLowerCase()+" már hivatalos":"még egyiket sem hirdették ki");
+  $("jelt").textContent=HIV?(JEL.every(j=>j.sor)?"A hivatalos jelöltlista, a szavazólap sorrendjében":"A hivatalos jelöltlista"):(SZAM[nok]||nok)+" jelöltet kihirdettek, "+JEL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" és ")+" még döntenek";})();
 $("lineup").innerHTML=JEL.map((j,i)=>'<div class="cc in" style="--c:'+j.c+';animation-delay:'+(i*.04)+'s"><div class="pic">'+(j.k?'<img src="assets/rs/'+j.k+'" alt="">':ini(j.n))+'<span class="no">'+(i+1)+'.</span><span class="st'+(j.ok?" ok":"")+'">'+(j.ok?"Hivatalos jelölt":"Bejelentette")+'</span></div><div class="tx"><b>'+j.n.split(" ").map(w=>'<span>'+w+'</span>').join("")+'</b><small>'+j.s+'</small></div></div>').join("");
 const mx=R22[0][2];
 $("b22").innerHTML=R22.map((r,i)=>{const w=(r[2]/mx*96).toFixed(1);return '<div class="tr2'+(i===0?" w":"")+' in" style="--w:'+w+'%;--c:'+r[3]+';animation-delay:'+(i*.05)+'s"><span class="rk">'+(i<5?(i+1)+".":"–")+'</span><div class="nm"><b>'+r[0]+(i===0?'<span class="win">Győztes</span>':'')+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><div class="br"><i style="animation-delay:'+(i*.06)+'s"></i></div><span class="pc">'+fmt(r[2],2)+'%</span></div>';}).join("");
@@ -1495,6 +1504,12 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     revT.push(setTimeout(()=>{R.querySelector(".rv").textContent=B[0][1]>=50?B[0][0]+" az első fordulóban nyerhet":"Ha így marad, második forduló jön: "+vez(B[0][0])+" – "+vez(B[1]?B[1][0]:"");R.classList.add("v");},tEnd));
     revT.push(setTimeout(()=>{R.classList.remove("on");sdVis();},tEnd+7000));}
   window.becslesLeleplezes=()=>revShow(RES&&RES.becs);
+  /* jelölthirdetés: 3 percenként megnézzük a RIK-állást; változásnál bejelentjük, és az új listával töltjük újra a képet */
+  if(!Q.get("sim"))setInterval(()=>{fetch("assets/data/rs-jeloltek.json?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(S=>{
+    if(!S||!Array.isArray(S.jeloltek))return;const L=jstApply(JEL.map(j=>Object.assign({},j)),S);if(jstSig(L)===JSIG)return;
+    const was={};JEL.forEach(j=>was[j.n]=j);const nw=L.filter(j=>j.ok&&!(was[j.n]&&was[j.n].ok)).map(j=>j.n),out=JEL.filter(j=>!L.some(x=>x.n===j.n)).map(j=>j.n);
+    const t=out.length?"A választási bizottság elutasította "+out.join(" és ")+" jelöltségét":nw.length?"A választási bizottság kihirdette: "+nw.join(" és ")+(nw.length>1?" hivatalos jelöltek":" hivatalos jelölt"):L.every(j=>j.sor)?"Kisorsolták a szavazólap sorrendjét":"Frissült a jelöltlista";
+    if($("soon").classList.contains("on")||BREAK){reloadNow();return;}frShow(t);setTimeout(reloadNow,8000);}).catch(()=>{});},180000);
   /* ---- urnazárás: 10 mp-es visszaszámlálás, majd „Bezártak az urnák” ---- */
   let zLast=null;
   function zTick(){const n=now(),Z=$("zarc");if(!Z)return;const dt=ZAR-n,on=isDay()&&dt<=10500&&dt>-9000;
