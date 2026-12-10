@@ -140,7 +140,7 @@ button{font:inherit;color:inherit}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 
 /* top bar + ticker */
-.top{position:sticky;top:calc(34px + env(safe-area-inset-top,0px));z-index:50;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:calc(var(--xhh,64px) + env(safe-area-inset-top,0px));z-index:50;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .lite .top{background:var(--bg2)}
 .tip:empty{display:none!important}
 /* telefonon a megye eredménykártyája a térkép alatt jelenik meg (nem takarja a gombokat) */
@@ -632,7 +632,7 @@ footer{padding-block:24px 48px}
 /* news panel */
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .main{min-width:0}
-.news{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-height:0;margin-top:34px}
+.news{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-height:0;margin-top:var(--xhh,64px)}
 .nhd{padding:14px 14px 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
 .nh1{display:flex;align-items:center;gap:9px}
 .nh1 h3{font-size:24px;flex:1}
@@ -910,7 +910,27 @@ body.mapfs-on{overflow:hidden}
 .pnav .pdot{width:6px;height:6px;border-radius:50%;background:#FF5C50;box-shadow:0 0 0 3px rgba(255,92,80,.25);animation:none!important;opacity:1!important;transform:none!important}.pnav .pdot.es{background:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.25)}.pnav .pdot.cv{background:#2E9E57;box-shadow:0 0 0 3px rgba(46,158,87,.25)}
 </style>
 
-<nav class="pbar" aria-label="Voksmérő oldalai"><div class="wrap" style="display:flex;align-items:center;gap:4px"><a class="pbrand" href="./" aria-label="Voksmérő – kezdőlap"><span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg></span><b>Voksmérő</b></a><div class="pnav" style="flex:1"><a href="./#orszagok">Országok</a><a href="spanyol-valasztas"><i class="pdot es"></i>SPA 2026</a><a href="szimulatorok">Szimulátor</a><a href="naptar">Naptár</a></div></div></nav>
+<header class="xh">
+  <div class="xw xh-in">
+    <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a>
+    <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
+      <a href="./#orszagok">Országok</a>
+      <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
+      <a class="on" href="valasztasok" aria-current="page">Választások</a>
+      <a href="naptar">Naptár</a>
+      <a href="szimulatorok">Szimulátorok</a>
+      <a href="./#jatekok">Játékok</a>
+    </nav>
+    <form class="xsearch" id="xqs" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <label class="sr" for="xq">Ország vagy oldal keresése</label>
+      <input id="xq" type="search" placeholder="Ország vagy oldal…" aria-expanded="false" aria-controls="xsug">
+      <div class="xsug" id="xsug" role="listbox" hidden></div>
+    </form>
+    <button class="xmenu" type="button" aria-label="Menü" aria-expanded="false" onclick="var h=this.closest('.xh');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <button class="ibtn" id="theme" type="button" aria-label="Téma" hidden></button>
+  </div>
+</header>
 <div class="top">
   <div class="wrap">
     <a class="brand" href="eredmenyek" title="Az eredmények elejére" style="color:inherit;text-decoration:none"><span class="bars"><i></i><i></i><i></i></span>Választás 2026</a>
@@ -1101,6 +1121,16 @@ body.mapfs-on{overflow:hidden}
 <button class="newsfab" id="fab" type="button" aria-controls="news" aria-expanded="false">Hírek <b id="fab-n">0</b></button>
 <div class="nback" id="nback"></div>
 <footer class="wrap src">Nem hivatalos összesítés. Összehasonlításhoz nézd az AP és az állami választási hivatalok oldalát. · <a href="modszertan">Rólunk és módszertan</a> · <a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener" class="socl">Facebook</a> · <a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener">TikTok</a></footer>
+<footer class="xfoot">
+  <div class="xw xfoot-g">
+    <div class="wrap"><a class="xlogo" href="./"><span>voksmérő<i>.</i></span></a>
+      <p>Független, nem hivatalos választási adatoldal. Az eredményeket az AP, az NBC News és a hivatalos választási irodák adatai alapján közöljük; a győztest mindig a hivatalos forrás hirdeti ki.</p>
+      <p class="xsoc"><a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener">TikTok</a></p></div>
+    <div><h4>Oldalak</h4><ul><li><a href="./">Kezdőlap</a></li><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="fogalomtar">Választási fogalomtár</a></li><li><a href="magyarorszag">Választási térkép</a></li><li><a href="szimulator">Magyar szimulátor</a></li><li><a href="spanyol-szimulator">Spanyol szimulátor</a></li><li><a href="naptar">Választási naptár</a></li></ul></div>
+    <div><h4>Országok</h4><ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul></div>
+    <div><h4>Források</h4><ul><li><a href="https://www.ap.org/elections/" rel="noopener">AP Elections</a></li><li><a href="https://www.valasztas.hu/" rel="noopener">valasztas.hu (NVI)</a></li><li><a href="https://flagpedia.net/" rel="noopener">Zászlók: flagpedia.net</a></li></ul></div>
+  </div>
+</footer>
 
 <script src="assets/fastzoom.js?v=1"></script>
 <script src="assets/kedvencek.js?v=3"></script>
