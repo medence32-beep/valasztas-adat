@@ -246,7 +246,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .mapw path.vg{fill:none;stroke:#F5B83D;stroke-width:9;stroke-linejoin:round}
 .mapw .sh path{fill:#020A1C;stroke:none}
 .mapw path.hi{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,255,255,.75));animation:hip 1.6s ease-in-out infinite}
-@keyframes hip{50%{stroke-width:9}}
+@keyframes hip{50%{stroke-width:calc(var(--hw,6px) * 1.5 * var(--zs,1))}}
 .mapw text{font:800 40px var(--f-c);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(3,12,32,.6);stroke-width:6px}
 .mapw text.ct{font:800 30px var(--f-c);fill:#E8EEF8;text-anchor:start;text-transform:uppercase;letter-spacing:.5px}
 .mapw circle.ct{fill:#fff;stroke:#071C44;stroke-width:4}
@@ -700,10 +700,15 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #stage.sd .tlx .e span{font-size:29px}
 .low .nx em{font:700 20px/1 var(--f-c);font-style:normal;color:#9FB2D3;padding-left:10px;border-left:1px solid rgba(255,255,255,.2)}
 /* térkép-ráközelítés friss körzeti eredménynél: a vonalvastagság és a feliratok a nagyítással együtt arányosan maradnak */
-.mapw path[data-n]{stroke-width:calc(1.6px * var(--zs,1))}.mapw path.vg{stroke-width:calc(9px * var(--zs,1))}.mapw path.hi{stroke-width:calc(6px * var(--zs,1))}
+.mapw path[data-n]{stroke-width:calc(1.6px * var(--zs,1))}.mapw path.vg{stroke-width:calc(9px * var(--zs,1))}.mapw path.hi{--hw:6px;stroke-width:calc(var(--hw) * var(--zs,1))}.mapw svg.zm path.hi{--hw:5px}.mapw path[data-n]{transition:fill .7s ease,opacity .6s}.mapw svg.zm path[data-n]:not(.fo){opacity:.45}
 .mapw .sh{transition:opacity .4s}.mapw .cities{transition:opacity .4s}.mapw svg.zm .cities{opacity:0}
 .mapw .call .k.fr{align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:8px 14px 8px 12px;font-size:22px}
 .mapw .call .k.fr::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
+/* ráközelítéskor a körzet községei: határ, név, és ha van már eredmény, a vezető színe */
+.mapw g.mun{opacity:0;transition:opacity .6s .5s}.mapw svg.zm g.mun{opacity:1}
+.mapw g.mun path{fill:transparent;stroke:rgba(255,255,255,.85);stroke-width:calc(2.2px * var(--zs,1));stroke-linejoin:round;transition:fill .7s}
+.mapw g.mun text{font:800 calc(42px * var(--zs,1)) var(--f-c);text-transform:uppercase;letter-spacing:.02em;fill:#fff;stroke:rgba(3,12,32,.75);stroke-width:calc(7px * var(--zs,1));paint-order:stroke;text-anchor:middle;dominant-baseline:central}
+.mapw g.mun circle{fill:#fff;stroke:#071C44;stroke-width:calc(3px * var(--zs,1))}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -1835,11 +1840,27 @@ function msVB(svg,to,ms){const from=(svg.getAttribute("viewBox")||"").split(/\s+
   if(document.hidden||from.length!==4){set(to);return;}const t0=performance.now();
   (function f(t){const k=Math.min(1,(t-t0)/(ms||1000)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;set(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)svg._za=requestAnimationFrame(f);})(t0);}
 function msZoom(n){const M=$("map"),svg=M&&M.querySelector("svg");if(!svg||!MAPD)return;const V=MAPD.vb.slice();
-  if(!n){if(MS_ZN){MS_ZN=null;svg.classList.remove("zm");msVB(svg,V,1100);}return;}
+  if(!n){if(MS_ZN){MS_ZN=null;svg.classList.remove("zm");svg.querySelectorAll("path.fo").forEach(x=>x.classList.remove("fo"));msVB(svg,V,1100);const g=svg.querySelector("g.mun");if(g)setTimeout(()=>{if(!MS_ZN&&g.parentNode)g.remove();},700);}return;}
   const p=svg.querySelector('path[data-n="'+CSS.escape(n)+'"]');if(!p)return;const b=p.getBBox(),ar=V[2]/V[3];
-  let w=Math.max(b.width*1.9,V[2]/3.2),h=Math.max(b.height*1.9,V[3]/3.2);if(w/h>ar)h=w/ar;else w=h*ar;w=Math.min(w,V[2]);h=Math.min(h,V[3]);
+  let w=Math.max(b.width*1.35,V[2]/6),h=Math.max(b.height*1.35,V[3]/6);if(w/h>ar)h=w/ar;else w=h*ar;w=Math.min(w,V[2]);h=Math.min(h,V[3]);
   let x=b.x+b.width/2-w/2,y=b.y+b.height/2-h/2;x=Math.max(V[0],Math.min(V[0]+V[2]-w,x));y=Math.max(V[1],Math.min(V[1]+V[3]-h,y));
-  MS_ZN=n;svg.classList.add("zm");msVB(svg,[x,y,w,h],1100);}
+  svg.querySelectorAll("path.fo").forEach(x=>x.classList.remove("fo"));p.classList.add("fo");MS_ZN=n;svg.classList.add("zm");msVB(svg,[x,y,w,h],1100);msMun(svg,n,[x,y,w,h]);}
+/* a körzet községei (assets/rs/opstine.json, ugyanabban a vetületben, mint a körzetek) */
+let MS_OPD=null,MS_OPP=null;
+function msOpLoad(){if(!MS_OPP)MS_OPP=fetch("assets/rs/opstine.json?v=1").then(r=>r.ok?r.json():null).then(j=>{MS_OPD=j;return j;}).catch(()=>{MS_OPP=null;return null;});return MS_OPP;}
+function msMun(svg,n,zv){const zw=zv[2];let g=svg.querySelector("g.mun");if(g)g.remove();
+  if(!MS_OPD){msOpLoad().then(j=>{if(j&&MS_ZN===n)msMun(svg,n,zv);});return;}
+  g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","mun");
+  const hi=svg.querySelector("path.hi");svg.insertBefore(g,hi||svg.querySelector("g.lb"));
+  const L=Object.keys(MS_OPD.o).filter(k=>MS_OPD.o[k]===n&&MS_OPD.d[k]),col={};(RES&&RES.jel||[]).forEach(j=>col[j[0]]=j[2]||"#55657F");
+  const hu=k=>{const m=MAG.find(x=>x[0]===k);return m?m[1]:k.replace(/\s*\(.*\)$/,"");};
+  let h="";L.forEach(k=>{const r=opst(k);h+='<path data-o="'+k+'" d="'+MS_OPD.d[k]+'"'+(r?' style="fill:'+shade(col[r[0][0]]||"#55657F",r[0][1])+'"':'')+'/>';});g.innerHTML=h;
+  /* nevek a községek közepére; a túl kicsi községeknél csak pont, hogy ne fedjék egymást */
+  const T=[],placed=[],B=[...g.querySelectorAll("path")].map(p=>{const b=p.getBBox();return {k:p.dataset.o,cx:b.x+b.width/2,cy:b.y+b.height/2,sz:Math.max(b.width,b.height)};}).sort((a,b)=>b.sz-a.sz);
+  B.forEach(o=>{const lw=hu(o.k).length*zw*.031;o.cx=Math.max(zv[0]+lw/2+zw*.02,Math.min(zv[0]+zw-lw/2-zw*.02,o.cx));const free=o.sz>zw*.12&&!placed.some(q=>Math.abs(q.cx-o.cx)<(q.lw+lw)/2+zw*.01&&Math.abs(q.cy-o.cy)<zw*.075);
+    if(free){o.lw=lw;placed.push(o);T.push('<text x="'+o.cx.toFixed(1)+'" y="'+o.cy.toFixed(1)+'">'+hu(o.k)+'</text>');}
+    else T.unshift('<circle cx="'+o.cx.toFixed(1)+'" cy="'+o.cy.toFixed(1)+'" r="'+(zw*.007).toFixed(1)+'"/>');});
+  g.insertAdjacentHTML("beforeend",T.join(""));}
 {const mc0=mapCall;mapCall=function(redraw){const t=Date.now();MS_FQ=MS_FQ.filter(q=>t-q[1]<90000);
   if(MS_FQ.length&&t>=MS_ZG&&!redraw){const n=MS_FQ.shift()[0];if(okrRes(n)){LASTN=n;mc0(true);msZoom(n);MS_ZH=t+7000;MS_ZG=t+9000;
       const k=$("mcall").querySelector(".k");if(k){k.classList.add("fr");k.textContent="Friss körzeti eredmény";}fx("update",.6);return;}}
@@ -1850,7 +1871,7 @@ function msZoom(n){const M=$("map"),svg=M&&M.querySelector("svg");if(!svg||!MAPD
 {const ar4=applyRes;applyRes=function(o){const p=RES;let n=null;try{n=msOkrFriss(p,o);}catch(_){}ar4(o);
   if(n){MS_FQ=MS_FQ.filter(q=>q[0]!==n);MS_FQ.push([n,Date.now()]);if(MS_FQ.length>2)MS_FQ.shift();
     if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))setTimeout(()=>{try{mapCall();}catch(_){}},cur===ACT[0]?0:400);}};}
-window._zoom=n=>{MS_FQ.push([n,Date.now()]);MS_ZG=0;mapCall();};
+msOpLoad();window._zoom=n=>{MS_FQ.push([n,Date.now()]);MS_ZG=0;mapCall();};
 })();
 </script>
 </body>
