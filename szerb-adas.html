@@ -2072,7 +2072,7 @@ function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("s
   const d=document.createElement("div");d.className="rp rp-"+k;d.style.cssText="left:"+left+"px;top:"+(bottom-h)+"px;width:"+w+"px;height:"+h+"px";
   let lids="";M.e.forEach(e=>{lids+='<i class="lid" style="left:'+((e[0]-e[2]*1.25)*sc)+'px;top:'+((e[1]-e[3]*1.5)*sc)+'px;width:'+(e[2]*2.5*sc)+'px;height:'+(e[3]*3*sc)+'px;background:'+e[4]+'"></i>';});
   const mw=M.m[2]*1.6*sc,mh=Math.max(4,M.m[2]*.9*sc);
-  d.innerHTML='<div class="hd" style="--jm:'+(M.m[2]*.55*sc).toFixed(1)+'px"><img src="assets/studio/'+k+'-test.webp" alt="">'+
+  d.innerHTML='<div class="hd" style="--jm:'+(M.m[2]*.55*sc).toFixed(1)+'px"><img src="assets/studio/'+k+'-test.webp?v=2" alt="">'+
     '<i class="mo" style="left:'+(M.m[0]*sc-mw/2)+'px;top:'+(M.m[1]*sc-1)+'px;width:'+mw+'px;height:'+mh+'px"></i>'+
     '<img class="j" src="assets/studio/'+k+'-all.webp" alt="" style="left:'+(M.j[0]*sc)+'px;top:'+(M.j[1]*sc)+'px;width:'+(M.j[2]*sc)+'px;height:'+(M.j[3]*sc)+'px">'+lids+'</div>';
   set.insertBefore(d,elol?null:set.querySelector(".dk"));return d;}
@@ -2083,7 +2083,7 @@ function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("s
   MS_PP[1]=rpBuild("s1",1452,714,250,false);
   MS_PP[2]=rpBuild("s2",1672,714,250,false);
   /* valódi videók (Kling, zöld háttér kivágva): a riporter besétál, a műsorvezető beszél */
-  const rv=document.createElement("video");rv.className="rpv";rv.muted=true;rv.playsInline=true;rv.preload="auto";rv.src="assets/studio/riporter-be.webm?v=1";
+  const rv=document.createElement("video");rv.className="rpv";rv.muted=true;rv.playsInline=true;rv.preload="auto";rv.src="assets/studio/riporter-be.webm?v=2";
   rv.style.cssText="position:absolute;left:794px;top:313px;width:821px;height:538px;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 140px);mask-image:linear-gradient(90deg,transparent 0,#000 140px)";
   set.insertBefore(rv,dk);MS_RV=rv;rv.addEventListener("error",()=>{MS_RV=null;rv.remove();});
   const mv=document.createElement("video");mv.className="rpv";mv.muted=true;mv.playsInline=true;mv.preload="auto";mv.src="assets/studio/musor-beszel.webm?v=1";
