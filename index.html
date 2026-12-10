@@ -40,8 +40,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/portal.css?v=19">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/design/uj.css?v=9">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -230,189 +230,141 @@ html.mob .apqr,.apqr[hidden]{display:none}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Voksmérő kezdőlap"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg></span><span><b>Voksmérő</b><small>A világ választásai magyarul</small></span></a>
-    <nav class="nav" aria-label="Fő navigáció">
+<header class="xh">
+  <div class="xw xh-in">
+    <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a>
+    <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="#orszagok">Országok</a>
-      
-      <a href="spanyol-valasztas"><i class="live es"></i><span>SPA<span class="hide-s"> 2026</span></span></a>
-      <a href="szerb-valasztas"><i class="live"></i><span>SRB<span class="hide-s"> 2026</span></span></a>
-      <a href="szimulatorok">Szimulátor</a>
+      <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
+      <a href="valasztasok">Választások</a>
       <a href="naptar">Naptár</a>
+      <a href="szimulatorok">Szimulátorok</a>
+      <a href="#jatekok">Játékok</a>
     </nav>
-    <button class="ibtn" id="theme" type="button" aria-label="Világos vagy sötét téma" title="Téma váltása"><svg class="thi" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle class="ring" cx="13" cy="13" r="12.5" stroke-width="1" vector-effect="non-scaling-stroke"/><g stroke-width="2" transform="translate(5 5) scale(.66667)"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+    <form class="xsearch" id="qs" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <label class="sr" for="q">Ország vagy oldal keresése</label>
+      <input id="q" type="search" placeholder="Ország vagy oldal…" aria-expanded="false" aria-controls="sug">
+      <div class="xsug" id="sug" role="listbox" hidden></div>
+    </form>
+    <button class="xmenu" type="button" aria-label="Menü" aria-expanded="false" onclick="var h=this.closest('.xh');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <button class="ibtn" id="theme" type="button" aria-label="Téma" hidden></button>
   </div>
 </header>
 
-<main>
-<style>
-/* ---------- hírportál-főoldal ---------- */
-.mast{border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 5%,transparent),transparent)}
-.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-block:14px}
-.mast .dt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.mast .dt b{font:800 15px var(--f-body)}.mast .dt span{font-size:13px;color:var(--ink2)}
-.mast .qs{margin:0;flex:1;max-width:460px;min-width:240px}.mast .qs .box{border-radius:12px;padding:3px 4px 3px 14px;box-shadow:none}.mast .qs input{font-size:15px;padding:8px 0}
-.np{padding-top:22px}
-.np .sh2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:3px solid var(--ink);padding-top:8px;margin:0 0 12px}
-.np .sh2 h2{margin:0;font:900 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}.np .sh2 a{font:700 13px var(--f-body);color:var(--acc2);text-decoration:none}
-.lg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}.lcol{display:grid;gap:18px;min-width:0}
-@media(max-width:980px){.lg{grid-template-columns:minmax(0,1fr)}}
-.lead{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;border-radius:20px;padding:24px 24px 20px;color:#fff;text-decoration:none;background:linear-gradient(125deg,#3B080D 0%,#8E1219 48%,#C08200 100%)}
-.lead::before{content:"";position:absolute;right:-20px;bottom:-30px;width:min(58%,460px);aspect-ratio:480/250;background:url(assets/hatter/parlament.svg) no-repeat center/contain;opacity:.16;z-index:-1}
-.lead .kk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase}
-.lead .kk img{width:30px;height:20px;border-radius:3px;object-fit:cover}.lead .kk .lv{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:4px 9px;border-radius:999px;letter-spacing:.08em}
-.lead h2{margin:12px 0 8px;font:900 clamp(30px,3.6vw,46px)/.95 var(--f-display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;max-width:22ch}
-.lead .dek{margin:0;max-width:58ch;font-size:16px;line-height:1.5;opacity:.9}
-.lead .pb{display:grid;gap:7px;margin-top:18px;max-width:560px}
-.lead .pr{display:grid;grid-template-columns:118px minmax(0,1fr) 54px 64px;gap:10px;align-items:center;font:600 14px var(--f-body)}
-.lead .pr .br{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.lead .pr .br i{display:block;height:100%;border-radius:6px}
-.lead .pr b{font:800 16px var(--f-display);text-align:right;font-variant-numeric:tabular-nums}.lead .pr small{font-size:12px;opacity:.75;text-align:right;font-variant-numeric:tabular-nums}
-.lead .src{font-size:12px;opacity:.7;margin-top:8px}
-.lead .ft{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:auto;padding-top:18px;align-items:center}
-.lead .ft .cd{display:flex;gap:6px}.lead .ft .cd span{background:rgba(0,0,0,.28);border-radius:10px;padding:6px 10px;text-align:center;min-width:54px}.lead .ft .cd b{display:block;font:900 22px/1 var(--f-display);font-variant-numeric:tabular-nums}.lead .ft .cd small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.lead .ft .go{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.lead .ft .go a{color:#fff;text-decoration:none;font:700 13.5px var(--f-body);padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}.lead .ft .go a:hover{background:rgba(255,255,255,.24)}
-@media(max-width:560px){.lead{padding:18px}.lead .pr{grid-template-columns:92px minmax(0,1fr) 46px;}.lead .pr small{display:none}.lead .ft .go{margin-left:0}}
-.rail{display:grid;gap:18px;min-width:0}
-.nl{list-style:none;margin:0;padding:0}.nl li{border-top:1px solid var(--line)}.nl li:first-child{border-top:0}
-.nl a{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:10px 0;text-decoration:none;color:inherit}.nl a:hover b{color:var(--acc2)}
-.nl time{font:700 12px var(--f-mono,monospace);color:var(--ink3);padding-top:2px}.nl b{display:block;font:700 15px/1.3 var(--f-body);transition:color .15s}.nl small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-top:3px;font-size:12px;color:var(--ink2)}
-.nl small img{width:16px;height:11px;border-radius:2px;object-fit:cover}.nl .tg{font:700 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}.nl .tg.h{color:#2FA36B}.nl .tg.k{color:var(--acc2)}
-.up{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px}.up li{border-top:1px solid var(--line)}@media(max-width:760px){.up{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.up{grid-template-columns:minmax(0,1fr)}}
-.up a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;text-decoration:none;color:inherit}
-.up img{width:30px;height:20px;border-radius:3px;object-fit:cover}.up b{display:block;font:700 14.5px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up small{display:block;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.up em{font:900 20px/1 var(--f-display);font-style:normal;color:var(--acc);text-align:right;font-variant-numeric:tabular-nums}.up em small{display:block;font:600 10.5px var(--f-body);color:var(--ink3)}
-.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:980px){.st3{grid-template-columns:minmax(0,1fr)}}
-.st3 .fc{min-height:260px}.st3 .fc h3{font-size:clamp(22px,2.1vw,28px);max-width:16ch}.st3 .fc .mini{width:58%}
-.fc.cv{background:linear-gradient(135deg,#071F57 0%,#0B3A8C 55%,#7A1020 100%)}
-.fc.cv::after{content:"";position:absolute;left:0;right:0;bottom:34%;height:22px;z-index:-1;opacity:.22;background:linear-gradient(#fff 0 33%,#CF2027 33% 66%,#fff 66%)}
-.fc .res{margin-top:12px;display:grid;gap:7px;max-width:330px}.fc .res div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font:600 14px var(--f-body)}.fc .res b{font:800 17px var(--f-display);font-variant-numeric:tabular-nums}.fc .res i{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.fc .res i u{display:block;height:100%;background:#fff;border-radius:4px}
-.np .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px}@media(max-width:900px){.np .tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.np .tools{grid-template-columns:minmax(0,1fr)}}
-.np .tools a{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.np .tools a:hover b{color:var(--acc2)}
-.np .tools small{font:700 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}.np .tools b{display:block;font:800 18px/1.15 var(--f-display);text-transform:uppercase;margin:3px 0;transition:color .15s}.np .tools span{font-size:13.5px;color:var(--ink2);line-height:1.4}
-</style>
-<section class="mast" aria-label="Dátum és keresés"><div class="wrap"><div class="dt"><b id="npdate">Ma</b><span>Választások a világban – eredmények, kutatások, térképek</span></div>
-<form class="qs" id="qs" role="search" autocomplete="off">
-        <div class="box"><svg class="lup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Ország keresése, pl. Németország" aria-label="Ország keresése" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
-          <button class="btn go" type="submit">Keresés</button></div>
-        <div class="sug" id="sug" role="listbox" hidden></div>
-      </form>
-</div></section>
-<section class="np" aria-labelledby="h-lead"><div class="wrap">
-<div class="lg">
-<div class="lcol"><div class="lead" id="lead">
-  <div class="kk"><img src="https://flagcdn.com/w80/es.png" alt=""><span>Spanyolország · előrehozott választás</span><span class="lv" id="ldst">November 29.</span></div>
-  <h2 id="h-lead"><a href="spanyol-valasztas" style="color:inherit;text-decoration:none">Sánchez vagy Feijóo? <span id="ldd">Hamarosan</span> választ Spanyolország</a></h2>
-  <a class="ldh" href="spanyol-valasztas" aria-label="Pedro Sánchez és Alberto Núñez Feijóo"><span class="p" style="--c:#E30613"><img src="assets/es/sanchez.webp" alt="" width="58" height="58"><span><b><span class="fn">Pedro </span>Sánchez</b><small>PSOE · Miniszterelnök</small></span></span><i>VS</i><span class="p r" style="--c:#1D84CE"><span><b><span class="fn">Alberto Núñez </span>Feijóo</b><small>PP · Ellenzék Vezetője</small></span><img src="assets/es/feijoo.webp" alt="" width="58" height="58"></span></a>
-  <style>.lead .ldh{display:flex;align-items:center;gap:12px;margin:2px 0 12px;color:#fff;text-decoration:none;flex-wrap:nowrap}.lead .ldh .p{display:flex;align-items:center;gap:10px;min-width:0}.lead .ldh img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--c),0 0 0 4px rgba(255,255,255,.18);background:rgba(0,0,0,.18);flex:none}.lead .ldh b{display:block;font:800 15px/1.15 var(--f-body)}.lead .ldh small{display:block;font:600 11.5px var(--f-body);opacity:.75}.lead .ldh i{font:900 18px var(--f-display);font-style:normal;opacity:.7}.lead .ldh .r{text-align:right}@media(max-width:600px){.lead .ldh img{width:46px;height:46px}.lead .ldh b{font-size:13.5px}.lead .ldh small{display:none}.lead .ldh .fn{display:none}.lead .ldh{gap:8px}}</style>
-  <p class="dek">A Néppárt vezet, de a többséghez szükséges 176 mandátumhoz a Vox nélkül nem elég. Így áll a verseny a közvélemény-kutatások átlaga szerint.</p>
-  <div class="pb" id="ldpb"></div><div class="src" id="ldsrc"></div>
-  <div class="ft"><div class="cd" id="ldcd"></div><div class="go"><a href="szimulatorok">Szimulátor</a><a href="spanyol-tippjatek">Tippjáték</a><a href="spanyol-valasztas">Kutatások, térkép, eredmények →</a></div></div>
+<div class="xtick" aria-label="Következő választások">
+  <div class="xw xtick-in"><span class="xtick-l">Következő<b>választások</b></span><ul class="xup" id="up"></ul><a class="xtick-r" href="naptar">Teljes naptár</a></div>
 </div>
-<div class="upw"><div><div class="sh2"><h2>Következő választások</h2><a href="naptar">Naptár →</a></div><ul class="up" id="up"></ul></div></div></div>
-<aside class="rail">
-  <div><div class="sh2"><h2>Legfrissebb</h2><a href="naptar">Naptár →</a></div><ul class="nl" id="nl"><li><a href="eredmenyek"><time>–</time><span><b>Betöltés…</b></span></a></li></ul></div>
 
-</aside>
-</div>
-<div class="st3">
-<a class="fc cv" href="zold-foki-szigetek-valasztas">
-  <div class="tag"><img src="https://flagcdn.com/w80/cv.png" srcset="https://flagcdn.com/w160/cv.png 2x" alt=""><span class="pill" style="background:rgba(255,255,255,.16);color:#fff">Elnökválasztás</span></div>
-  <h3>Zöld-foki-szigetek</h3><p id="cvt">Előzetes végeredmény, minden szavazókör feldolgozva.</p>
-  <div class="res" id="cvres"><div><span>José Maria Neves</span><b>63,37%</b><i><u style="width:63.37%"></u></i></div><div><span>Joana Rosa</span><b>32,09%</b><i><u style="width:32.09%"></u></i></div></div>
-  <div class="cta"><span>Térkép és községek</span><i>→</i></div></a>
-<a class="fc us" href="eredmenyek">
-        <div class="tag"><img src="https://flagcdn.com/w80/us.png" srcset="https://flagcdn.com/w160/us.png 2x" alt=""><span class="pill live"><i></i>Élő</span></div>
-        <h3>Amerikai félidős választás 2026</h3>
-        <p>Szenátus, Képviselőház és kormányzók – államonként, megyénként és körzetenként.</p>
-        <div class="nums" id="usnums"><div><small>Szenátus</small><b>–</b></div><div><small>Képviselőház</small><b>–</b></div></div>
-        <div class="upd" id="usupd"></div>
-        <div class="cta"><span>Eredmények megnyitása</span><i>→</i></div>
-      </a>
-<a class="fc hu" href="magyarorszag">
-        <span class="band"></span>
-        <div class="tag"><img src="https://flagcdn.com/w80/hu.png" srcset="https://flagcdn.com/w160/hu.png 2x" alt=""><span class="pill ok" style="background:rgba(67,207,140,.18);color:#7BE3B0">Új</span></div>
+<main id="tartalom">
+<section class="xhero">
+  <div class="xw xhero-g">
+    <article class="xlead" id="rslead">
+      <div class="xlead-top"><p class="xdate" id="npdate"></p>
+        <div class="xkk"><img src="https://flagcdn.com/w80/rs.png" alt=""><span>Szerbia · előrehozott elnökválasztás</span><span class="xst">December 27.</span></div></div>
+      <h1><a href="szerb-valasztas">Szerbia új elnököt választ</a></h1>
+      <p class="xdek">Aleksandar Vučić szeptemberi lemondása után előrehozott elnökválasztást tartanak. A jelölteket, a kutatásokat és a választás estéjén az élő eredményeket is itt követheted.</p>
+      <div class="xboard xcount"><div class="xcd big" id="rscd"></div><p class="xsrc">A szavazókörök december 27-én reggel 7-kor nyitnak és este 8-kor zárnak.</p></div>
+      <div class="xlead-ft"><div class="go"><a class="xbtn" href="szerb-valasztas">A választás oldala</a><a class="xbtn ghost" href="szerbia">Szerbia</a><a class="xbtn ghost" href="valasztasok">Összes választás</a></div></div>
+      <script>(function(){var E=new Date("2026-12-27T07:00:00+01:00"),el=document.getElementById("rscd");function t(){var x=E-new Date();if(x<=0){el.innerHTML='<span><b>Ma</b><small>választanak</small></span>';return;}var d=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4);el.innerHTML='<span><b>'+d+'</b><small>nap</small></span><span><b>'+h+'</b><small>óra</small></span><span><b>'+String(m).padStart(2,"0")+'</b><small>perc</small></span>';}t();setInterval(t,30000);})();</script>
+    </article>
+    <div class="lead" id="lead" hidden><span id="ldst"></span><h2 id="h-lead"></h2><span id="ldd"></span><p class="dek"></p><div id="ldpb"></div><div id="ldsrc"></div><div id="ldcd"></div><div class="go"><a href="spanyol-valasztas"></a></div></div>
+
+    <aside class="xglobe-w">
+      <div class="globe" id="globe" role="img" aria-label="Földgömb – kattints egy országra">
+        <svg viewBox="0 0 500 500">
+          <defs><radialGradient id="gfill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1F3D80"/><stop offset="1" stop-color="#081633"/></radialGradient></defs>
+          <circle class="halo" cx="250" cy="250" r="214"/><circle class="sph" cx="250" cy="250" r="208"/><g id="glines"></g>
+
+        </svg>
+        <div class="gtip" id="gtip"></div>
+        <div class="gz" role="group" aria-label="Nagyítás"><button type="button" aria-label="Nagyítás" data-z="1.4">+</button><button type="button" aria-label="Kicsinyítés" data-z="0.714">−</button><button type="button" aria-label="Alaphelyzet" data-z="0" class="gz0">⟲</button></div>
+        <script>document.querySelectorAll("#globe .mk").forEach(function(m){m.addEventListener("click",function(){location.href=m.getAttribute("data-href")})})</script>
+      </div>
+      <p class="xglobe-cap"><b>197 ország</b> választásai egy helyen. Forgasd meg és nagyítsd a földgömböt, majd kattints egy országra.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="xsec" aria-labelledby="h-most">
+  <div class="xw xmost">
+    <div class="xfeed">
+      <div class="xsh"><h2 id="h-most">Legfrissebb</h2><a href="naptar">Naptár</a></div>
+      <ul class="xnl" id="nl"><li><a href="eredmenyek"><time>–</time><span><b>Betöltés…</b></span></a></li></ul>
+    </div>
+    <div class="xbento">
+      <a class="xt xt-hu" href="magyarorszag">
+        <span class="xt-k"><img src="https://flagcdn.com/w80/hu.png" alt=""></span>
         <h3>Magyarország</h3>
-        <p>Friss közvélemény-kutatások, a 106 egyéni körzet és mind a 3177 település 2026-os eredménye térképen.</p>
-        <div class="nums"><div><small>Egyéni körzet</small><b>106</b></div><div><small>Település</small><b>3177</b></div></div>
-        <svg class="mini" id="humini" viewBox="0 0 1000 618" role="img" aria-label="Magyarország egyéni választókerületeinek térképe"></svg>
-        <div class="cta"><span>Kutatások és térkép</span><i>→</i></div>
+        <p>A 106 egyéni körzet és mind a 3177 település 2026-os eredménye, friss kutatások.</p>
+        <svg class="xhumap" id="humini" aria-hidden="true"></svg>
+        <span class="xgo">Térkép és kutatások</span>
       </a>
-</div>
-</div></section>
-<section class="np" id="jatekok" aria-labelledby="h-j"><div class="wrap">
-<style>
-.feat.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fc .bgi{position:absolute;z-index:-1;pointer-events:none;background-repeat:no-repeat}
-.fc.rj .bgi{inset:0;background-image:url(assets/hatter/vilag.svg);background-size:170% auto;background-position:62% 38%;opacity:.12}
-.fc.sz .bgi{right:-34px;top:-26px;width:250px;height:250px;background-image:url(assets/hatter/szavak.svg);background-size:contain;opacity:.16;transform:rotate(-8deg)}
-.fc.tp .bgi{right:-36px;bottom:-12px;width:82%;height:80%;background-image:url(assets/hatter/magyar.svg);background-size:contain;background-position:right bottom;opacity:.13}
-.fc.tj .bgi{right:-14px;bottom:-18px;width:60%;height:88%;background-image:url(assets/hatter/spanyol.svg);background-size:contain;background-position:right bottom;opacity:.14}
-.fc.ut .bgi{right:-28px;bottom:-6px;width:86%;height:80%;background-image:url(assets/hatter/usa.svg);background-size:contain;background-position:right bottom;opacity:.13}
-.fc.iv .bgi{right:0;top:0;bottom:0;width:62%;background-image:url(assets/hatter/gyurcsany.webp);background-size:cover;background-position:center 20%;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.fc .crd{position:absolute;right:14px;top:12px;font:600 9.5px var(--f-body);opacity:.5;letter-spacing:.02em}
-.fc.es .bgi{right:-6px;bottom:52px;width:min(52%,360px);aspect-ratio:480/250;background-image:url(assets/hatter/parlament.svg);background-size:contain;opacity:.2}
-@media(max-width:560px){.fc.iv .bgi{width:70%;opacity:.38}.fc.es .bgi{opacity:.12}}
+      <a class="xt xt-ar" href="valasztasok">
+        <span class="xt-k"><span class="xtag">Archívum</span></span>
+        <h3>Lezajlott választások</h3>
+        <ul class="xarl"><li><b>Spanyolország</b><span>nov. 29.</span></li><li><b>Zöld-foki-szigetek</b><span>nov. 15.</span></li><li><b>USA félidős választás</b><span>nov. 3.</span></li></ul>
+        <span class="xgo">Összes választás</span>
+      </a>
+      <div hidden><div id="usnums"></div><div id="usupd"></div><div id="cvres"></div><p id="cvt"></p></div>
+      <a class="xt xt-sim" href="szimulator">
+        <span class="xt-k"><span class="xtag">Szimulátor</span></span>
+        <h3>Mi lenne, ha…?</h3>
+        <p>Add meg a saját eredményedet, és megmutatjuk, hány mandátum lenne belőle.</p>
+        <span class="xgo">Kipróbálom</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-.g3 .fc{min-height:196px;padding:18px}.g3 .fc h3{font-size:clamp(21px,1.9vw,25px);margin:12px 0 6px;max-width:13ch}.g3 .fc p{font-size:14px;max-width:30ch}
-.g3 .fc .cta{padding-top:12px;font-size:13.5px}.g3 .fc .cta i{width:32px;height:32px}
-.g3 .fc .meta{font:700 12px var(--f-body);opacity:.75;margin-top:8px;font-variant-numeric:tabular-nums}
-.fc.rj{background:linear-gradient(120deg,#0B2A3C 0%,#14506A 50%,#1B7F86 100%)}
-.fc.sz{background:linear-gradient(140deg,#1C3320 0%,#2E6B3A 55%,#A8840F 100%)}
-.fc.tp{background:linear-gradient(150deg,#16231C 0%,#24402E 55%,#5A3A12 100%)}
-.fc.tj{background:linear-gradient(150deg,#3A0A0E 0%,#7E1218 55%,#B07A00 100%)}
-.fc.ut{background:linear-gradient(140deg,#0B1B45 0%,#13285C 55%,#3A1020 100%)}
-.fc.iv{background:linear-gradient(120deg,#1B1F5E 0%,#3A2A8C 45%,#7B3FA0 100%)}
-.fc .tiles{position:absolute;right:18px;top:18px;display:grid;grid-template-columns:repeat(4,16px);gap:3px;z-index:-1;opacity:.85;transform:rotate(-6deg)}
-.fc .tiles i{width:16px;height:16px;border-radius:3px;background:rgba(255,255,255,.12)}
-.fc .tiles i.g{background:#3FA35C}.fc .tiles i.y{background:#C9A227}.fc .tiles i.o{background:#C46A1F}
-.fc .wl{position:absolute;right:18px;top:18px;display:flex;gap:3px;z-index:-1;opacity:.9}.fc .wl i{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;font:900 13px var(--f-display);font-style:normal;background:rgba(255,255,255,.14)}.fc .wl i.g{background:#3A9A57}.fc .wl i.y{background:#C49A1E}
-.fc .yrs{position:absolute;right:18px;top:18px;display:flex;align-items:flex-end;gap:3px;height:44px;z-index:-1;opacity:.8}.fc .yrs i{width:7px;border-radius:2px 2px 0 0}
-@media(max-width:980px){.feat.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feat.g3{grid-template-columns:minmax(0,1fr)}.g3 .fc{min-height:0}}
-</style>
-<div class="sh2" style="margin-top:6px"><h2 id="h-j">Játékok</h2><a href="napi-szo">Napi szó →</a></div>
-<div class="feat g3">
-<a class="fc rj" href="napi-rejtveny"><span class="bgi" aria-hidden="true"></span><div class="tag"><span class="pill" style="background:rgba(255,255,255,.18);color:#fff" id="rjno">Napi rejtvény</span></div>
-<h3>Melyik ország ez?</h3><p>Egy ország körvonala, hat tipp. Napi rejtvény, végtelen mód és 1v1 párbaj.</p><div class="meta" id="rjcd"></div><div class="cta"><span>Mai rejtvény</span><i>→</i></div></a>
-<a class="fc sz" href="napi-szo"><span class="bgi" aria-hidden="true"></span><div class="tag"><span class="pill" style="background:rgba(255,255,255,.18);color:#fff" id="szno">Napi szó</span></div>
-<h3>Találd ki a nap szavát</h3><p>Öt betű a választások világából, hat próbálkozás.</p><div class="meta">Napi szó · végtelen mód · 1v1 online</div><div class="cta"><span>Mai szó</span><i>→</i></div></a>
-<a class="fc tp" href="telepulesparbaj"><span class="bgi" aria-hidden="true"></span><div class="tag"><img src="https://flagcdn.com/w80/hu.png" srcset="https://flagcdn.com/w160/hu.png 2x" alt=""></div>
-<h3>Településpárbaj</h3><p>Két település, egy kérdés: hol kapott többet a Tisza vagy a Fidesz 2026-ban?</p><div class="meta" id="tpbest"></div><div class="cta"><span>Játék</span><i>→</i></div></a>
-<a class="fc tj" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><div class="tag"><img src="https://flagcdn.com/w80/es.png" srcset="https://flagcdn.com/w160/es.png 2x" alt=""><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">November 29.</span></div>
-<h3>Tippeld meg a spanyol választást</h3><p>A választás estéjén kiderül, mennyire voltál pontos.</p><div class="meta" id="jtnap"></div><div class="cta"><span>Tippelek</span><i>→</i></div></a>
-<a class="fc ut" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><div class="tag"><img src="https://flagcdn.com/w80/us.png" srcset="https://flagcdn.com/w160/us.png 2x" alt=""></div>
-<h3>Rajzold meg a saját térképed</h3><p>Színezd ki az államokat, és nézd, ki ér el elsőként 270 elektort.</p><div class="cta"><span>Rajzolás</span><i>→</i></div></a>
-<a class="fc iv" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><span class="crd">Fotó: kremlin.ru · CC BY 4.0 · módosítva</span><div class="tag"><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">1990–2026</span></div>
-<h3>A magyar választások története</h3><p>Tíz választás, egy idővonalon: parlament, pártok, részvétel.</p><div class="cta"><span>Idővonal</span><i>→</i></div></a>
-</div>
-<script>(function(){var d=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Budapest"}),n=Math.floor((Date.parse(d+"T00:00:00Z")-Date.UTC(2026,10,16))/864e5)+1;var e=document.getElementById("rjno");if(e)e.textContent="Napi rejtvény · #"+n;e=document.getElementById("szno");if(e)e.textContent="Napi szó · #"+n;
-var t=Math.max(0,Math.round((Date.parse("2026-11-29T00:00:00Z")-Date.parse(d+"T00:00:00Z"))/864e5)),k=document.getElementById("jtnap");if(k)k.textContent=t?"Még "+t+" napig tippelhetsz":"Ma zárul a tippelés";try{var tb=Math.max(+JSON.parse(localStorage.getItem("vm-tp-best-k")||"0")||0,+JSON.parse(localStorage.getItem("vm-tp-best-n")||"0")||0),te=document.getElementById("tpbest");if(te)te.textContent=tb?"A rekordod: "+tb+" egymás után":"Napi 10 · végtelen sorozat";}catch(e){}
-var c=document.getElementById("rjcd");function tk(){var b=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Budapest"})),s=86400-(b.getHours()*3600+b.getMinutes()*60+b.getSeconds());c.textContent="Új rejtvény "+Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+" múlva";}if(c){tk();setInterval(tk,30000);}})();</script>
-</div></section>
+<div class="xw"><div id="favpanel"></div></div>
 
+<section class="xsec xcountries" id="orszagok" aria-labelledby="h-c">
+  <div class="xw">
+    <div class="xcount-h"><div><h2 id="h-c">Országok</h2><p>Kattints egy országra. Ahol még nincs kész az oldal, ott ezt jelezzük.</p></div>
+      <label class="xfilter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Szűrés név szerint</span><input id="f" type="search" placeholder="Szűrés név szerint" autocomplete="off"></label></div>
+    <div class="chips" id="chips" role="group" aria-label="Földrész szerinti szűrés"></div>
+    <p class="cnt" id="cnt"></p>
+    <div id="clist"></div>
+    <div class="xmore"><button class="xbtn ghost" type="button" onclick="document.getElementById('orszagok').classList.add('all')">Mind a 197 ország megjelenítése</button></div>
+  </div>
+</section>
 
-<section class="np" id="ujdonsag" aria-labelledby="h-uj"><div class="wrap">
-<style>
-#ujdonsag .ujg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#ujdonsag .ujg a{display:grid;gap:4px;align-content:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
-#ujdonsag .ujg a:hover{border-color:var(--acc);transform:translateY(-2px)}
-#ujdonsag .ujg small{font:700 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-#ujdonsag .ujg b{font:800 16px/1.25 var(--f-body)}#ujdonsag .ujg span{font-size:13.5px;color:var(--ink2);line-height:1.45}
-@media(max-width:900px){#ujdonsag .ujg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){#ujdonsag .ujg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="sh2"><h2 id="h-uj">Új a Voksmérőn</h2></div>
-<div class="ujg">
-<a href="spanyol-valasztas#utana"><small>Spanyol választás</small><b>Mi jön a választás után?</b><span>Hogyan lesz kormány – és mikor kell újra választani.</span></a>
-<a href="spanyol-szimulator#utolso"><small>Spanyol szimulátor</small><b>Hol dől el az utolsó hely?</b><span>A legszorosabb tartományi mandátumok a te tipped szerint.</span></a>
-<a href="telepulesem"><small>Településem</small><b>Hasonlítsd össze!</b><span>Két település 2026-os eredménye egymás mellett.</span></a>
-<a href="fogalomtar"><small>Új oldal</small><b>Választási fogalomtár</b><span>D'Hondt, küszöb, elektor – röviden, kalkulátorral.</span></a>
-</div>
-</div></section>
-<section class="sec reveal" id="alkalmazas" aria-labelledby="h-app">
-  <div class="wrap">
+<section class="xsec xgames" id="jatekok" aria-labelledby="h-j">
+  <div class="xw">
+    <div class="xsh"><h2 id="h-j">Játékok</h2><a href="napi-szo">Napi szó</a></div>
+    <div class="xrow">
+      <a class="xg g1" href="napi-rejtveny"><span class="bgi" aria-hidden="true"></span><small id="rjno">Napi rejtvény</small><b>Melyik ország ez?</b><span>Egy körvonal, hat tipp.</span><em id="rjcd"></em></a>
+      <a class="xg g2" href="napi-szo"><span class="bgi" aria-hidden="true"></span><small id="szno">Napi szó</small><b>A nap szava</b><span>Öt betű, hat próbálkozás.</span><em></em></a>
+      <a class="xg g3" href="telepulesparbaj"><span class="bgi" aria-hidden="true"></span><small>Párbaj</small><b>Településpárbaj</b><span>Hol kapott többet a Tisza vagy a Fidesz?</span><em id="tpbest"></em></a>
+      <a class="xg g4" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><small>Rajzolj</small><b>Saját USA-térkép</b><span>Ki ér el elsőként 270 elektort?</span><em></em></a>
+      <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték · lezárult</small><b>Spanyol választás</b><span>Nézd meg, mennyire tippeltél jól.</span><em></em></a>
+      <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><span class="crd">Fotó: kremlin.ru, CC BY 4.0</span><small>1990–2026</small><b>Magyar választások</b><span>Tíz választás egy idővonalon.</span><em></em></a>
+    </div>
+  </div>
+</section>
+
+<section class="xsec" aria-labelledby="h-uj">
+  <div class="xw xtwo">
+    <div id="ujdonsag"><div class="xsh"><h2 id="h-uj">Új a Voksmérőn</h2></div>
+      <div class="xlist">
+        <a href="szerb-valasztas#jg"><small>Szerb választás</small><b>Kik indulnak?</b><span>Az elnökjelöltek, a kutatások és a választás menete.</span></a>
+        <a href="valasztasok"><small>Választások</small><b>Lezajlott választások</b><span>Spanyolország, a Zöld-foki-szigetek és az USA eredményei egy helyen.</span></a>
+        <a href="telepulesem"><small>Településem</small><b>Hasonlítsd össze!</b><span>Két település 2026-os eredménye egymás mellett.</span></a>
+        <a href="fogalomtar"><small>Új oldal</small><b>Választási fogalomtár</b><span>D'Hondt, küszöb, elektor – röviden, kalkulátorral.</span></a>
+      </div></div>
+    <div><div class="xsh"><h2 id="h-tools">Eszközök és háttér</h2></div>
+      <div class="xlist">
+        <a href="szimulator"><small>Szimulátor</small><b>Magyar választási szimulátor</b><span>Szavazókörről szavazókörre, pontos mandátumszámítással.</span></a>
+        <a href="spanyol-szimulator"><small>Szimulátor</small><b>Spanyol szimulátor</b><span>Tartományonkénti D'Hondt-számítás és koalíciókalkulátor.</span></a>
+        <a href="magyar-valasztasok-tortenete"><small>Idővonal</small><b>Magyar választások 1990–2026</b><span>Kormányok, botrányok és érdekességek.</span></a>
+        <a href="valasztasi-rendszer"><small>Magyarázat</small><b>A választási rendszer</b><span>Hogyan lesz a szavazatokból mandátum?</span></a>
+      </div></div>
+  </div>
+</section>
+
+<section class="xappsec" id="alkalmazas" aria-labelledby="h-app">
+  <div class="xw">
     <div class="appsec">
       <div>
         <span class="kicker">Telefonos alkalmazás</span>
@@ -449,38 +401,22 @@ var c=document.getElementById("rjcd");function tk(){var b=new Date(new Date().to
     </div>
   </div>
 </section>
-
-<section class="np" aria-labelledby="h-tools"><div class="wrap">
-<div class="sh2"><h2 id="h-tools">Eszközök és háttér</h2></div>
-<div class="tools">
-<a href="szimulator"><small>Szimulátor</small><b>Magyar választási szimulátor</b><span>Saját eredményekkel, szavazókörről szavazókörre, pontos mandátumszámítással.</span></a>
-<a href="spanyol-szimulator"><small>Szimulátor</small><b>Spanyol szimulátor</b><span>Tartományonkénti D'Hondt-számítás és koalíciókalkulátor.</span></a>
-<a href="magyar-valasztasok-tortenete"><small>Idővonal</small><b>Magyar választások 1990–2026</b><span>Tíz választás, kormányok, botrányok és érdekességek.</span></a>
-<a href="valasztasi-rendszer"><small>Magyarázat</small><b>A választási rendszer</b><span>Hogyan lesz a szavazatokból mandátum?</span></a>
-</div></div></section>
-<div class="wrap"><div id="favpanel"></div></div>
-<section class="sec reveal" id="orszagok" aria-labelledby="h-c">
-  <div class="wrap">
-    <div class="sh"><div><span class="kicker">Böngéssz</span><h2 id="h-c">Országok</h2><p>Kattints egy országra. Ahol még nincs kész az oldal, ott ezt jelezzük.</p></div></div>
-    <div class="ctl">
-      <label class="fbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Szűrés név szerint</span><input id="f" type="search" placeholder="Szűrés név szerint" autocomplete="off"></label>
-      <div class="chips" id="chips" role="group" aria-label="Földrész szerinti szűrés"></div>
-    </div>
-    <p class="cnt" id="cnt"></p>
-    <div id="clist"></div>
-  </div>
-</section>
-
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div><h4>Voksmérő</h4><p>Független, nem hivatalos választási adatoldal. Az eredményeket az AP, az NBC News és a hivatalos választási irodák adatai alapján közöljük; a győztest mindig a hivatalos forrás hirdeti ki.</p><p class="socl" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0"><a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;font:700 13px var(--f-body)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</a><a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;font:700 13px var(--f-body)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.9 3.9 4.1 4.2v3.3c-1.5 0-2.9-.4-4.1-1.2v6.3A5.6 5.6 0 1 1 11 10v3.4a2.3 2.3 0 1 0 2.3 2.3V3h3.3z"/></svg>TikTok</a></p></div>
-    <div><h4>Oldalak</h4><ul><li><a href="./">Kezdőlap</a></li><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="fogalomtar">Választási fogalomtár</a></li><li><a href="magyarorszag">Választási térkép</a></li><li><a href="szimulator">Magyar választási szimulátor</a></li><li><a href="spanyol-szimulator">Spanyol választási szimulátor</a></li><li><a href="valasztasi-rendszer">A választási rendszer</a></li><li><a href="eredmenyek">USA 2026 eredmények</a></li><li><a href="spanyol-valasztas">Spanyol választás 2026</a></li><li><a href="szerb-valasztas">Szerb választás 2026</a></li><li><a href="naptar">Választási naptár</a></li></ul></div><div><h4>Országok</h4><ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul></div>
-    <div><h4>Források</h4><ul><li><a href="https://apnews.com/projects/elections-2026/" target="_blank" rel="noopener">AP Elections</a></li><li><a href="https://www.valasztas.hu/" target="_blank" rel="noopener">valasztas.hu (NVI)</a></li><li><a href="https://flagpedia.net" target="_blank" rel="noopener">Zászlók: flagpedia.net</a></li></ul></div>
+<footer class="xfoot">
+  <div class="xw xfoot-g">
+    <div class="wrap"><a class="xlogo" href="./"><span>voksmérő<i>.</i></span></a>
+      <p>Független, nem hivatalos választási adatoldal. Az eredményeket az AP, az NBC News és a hivatalos választási irodák adatai alapján közöljük; a győztest mindig a hivatalos forrás hirdeti ki.</p>
+      <p class="xsoc"><a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener">TikTok</a></p></div>
+    <div><h4>Oldalak</h4><ul><li><a href="./">Kezdőlap</a></li><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="fogalomtar">Választási fogalomtár</a></li><li><a href="magyarorszag">Választási térkép</a></li><li><a href="szimulator">Magyar szimulátor</a></li><li><a href="spanyol-szimulator">Spanyol szimulátor</a></li><li><a href="naptar">Választási naptár</a></li></ul></div>
+    <div><h4>Országok</h4><ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul></div>
+    <div><h4>Források</h4><ul><li><a href="https://www.ap.org/elections/" rel="noopener">AP Elections</a></li><li><a href="https://www.valasztas.hu/" rel="noopener">valasztas.hu (NVI)</a></li><li><a href="https://flagpedia.net/" rel="noopener">Zászlók: flagpedia.net</a></li></ul></div>
   </div>
 </footer>
 
+<script>(function(){var d=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Budapest"}),n=Math.floor((Date.parse(d+"T00:00:00Z")-Date.UTC(2026,10,16))/864e5)+1;var e=document.getElementById("rjno");if(e)e.textContent="Napi rejtvény · #"+n;e=document.getElementById("szno");if(e)e.textContent="Napi szó · #"+n;
+var t=Math.max(0,Math.round((Date.parse("2026-11-29T00:00:00Z")-Date.parse(d+"T00:00:00Z"))/864e5)),k=document.getElementById("jtnap");if(k)k.textContent=t?"Még "+t+" napig tippelhetsz":"Ma zárul a tippelés";try{var tb=Math.max(+JSON.parse(localStorage.getItem("vm-tp-best-k")||"0")||0,+JSON.parse(localStorage.getItem("vm-tp-best-n")||"0")||0),te=document.getElementById("tpbest");if(te)te.textContent=tb?"A rekordod: "+tb+" egymás után":"Napi 10 · végtelen sorozat";}catch(e){}
+var c=document.getElementById("rjcd");function tk(){var b=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Budapest"})),s=86400-(b.getHours()*3600+b.getMinutes()*60+b.getSeconds());c.textContent="Új rejtvény "+Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+" múlva";}if(c){tk();setInterval(tk,30000);}})();</script>
 <script src="assets/orszagok.js?v=13"></script>
 <script>
 (function(){
@@ -527,12 +463,21 @@ V.themeBtn($("theme"));V.reveal();
     document.addEventListener("visibilitychange",gGo);
     /* telefonon nincs automatikus forgás (húzással továbbra is forgatható) – a folyamatos újrarajzolás lassította a görgetést */
     const LITE=document.documentElement.classList.contains("lite");
-    function tick(now){gRaf=0;if(LITE&&!drag)return;if(now-gLast<(LITE?60:33)){gGo();return;}gLast=now;if(!drag&&now>idle){const k=(now-t0)/1000;const tg=[18+Math.sin(k/7)*34,-38+Math.sin(k/11)*5];rot=[rot[0]+(tg[0]-rot[0])*.04,rot[1]+(tg[1]-rot[1])*.04,0];draw();}gGo();}
+    function tick(now){gRaf=0;if(LITE&&!drag)return;if(now-gLast<(LITE?60:33)){gGo();return;}gLast=now;if(false){const k=(now-t0)/1000;const tg=[18+Math.sin(k/7)*34,-38+Math.sin(k/11)*5];rot=[rot[0]+(tg[0]-rot[0])*.04,rot[1]+(tg[1]-rot[1])*.04,0];draw();}gGo();}
     draw();gGo();
-    box.classList.add("real");box.setAttribute("aria-label","Földgömb – kattints egy országra");
+    box.classList.add("real");
+    const sph=svg.querySelector(".sph"),hal=svg.querySelector(".halo"),S0=208;
+    const Z=s=>{s=Math.max(170,Math.min(1600,s));proj.scale(s);if(sph)sph.setAttribute("r",s);if(hal)hal.setAttribute("r",s+6);box.classList.toggle("zoomed",s>232);draw();};
+    box.querySelectorAll(".gz button").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.z;idle=performance.now()+5000;if(!k){Z(S0);rot=[18,-38,0];draw();}else Z(proj.scale()*k);}));
+    svg.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey&&!box.classList.contains("zoomed"))return;e.preventDefault();idle=performance.now()+5000;Z(proj.scale()*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0025)));},{passive:false});
+    svg.addEventListener("dblclick",e=>{e.preventDefault();idle=performance.now()+5000;Z(proj.scale()*1.6);});
+    const PT=new Map();let pd=0,ps=0;
+    svg.addEventListener("pointerdown",e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [a,b]=[...PT.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);ps=proj.scale();}});
+    svg.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2&&pd){drag=null;const [a,b]=[...PT.values()];Z(ps*Math.hypot(a[0]-b[0],a[1]-b[1])/pd);idle=performance.now()+5000;}});
+    const PE=e=>{PT.delete(e.pointerId);if(PT.size<2)pd=0;};svg.addEventListener("pointerup",PE);svg.addEventListener("pointercancel",PE);box.setAttribute("aria-label","Földgömb – kattints egy országra");
     /* húzás */
     svg.addEventListener("pointerdown",e=>{if(e.target.closest(".mk"))return;drag={x:e.clientX,y:e.clientY,r:rot.slice(),mv:false};box.classList.add("drag");try{svg.setPointerCapture(e.pointerId);}catch(_){}});
-    svg.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.mv=true;const k=0.35*500/svg.getBoundingClientRect().width;rot=[drag.r[0]+dx*k,Math.max(-80,Math.min(80,drag.r[1]-dy*k)),0];draw();tipOff();return;}
+    svg.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.mv=true;const k=0.35*500/svg.getBoundingClientRect().width*208/proj.scale();rot=[drag.r[0]+dx*k,Math.max(-80,Math.min(80,drag.r[1]-dy*k)),0];draw();tipOff();return;}
       const p=e.target.closest(".land");if(!p||!p.__f.c){tipOff();return;}const c=p.__f.c,t=$("gtip"),r=box.getBoundingClientRect();
       t.innerHTML=esc(c.name)+'<small>'+(c.ready?'Megnyitás →':'Fejlesztés alatt')+'</small>';t.style.left=(e.clientX-r.left)+"px";t.style.top=(e.clientY-r.top)+"px";t.classList.add("on");idle=performance.now()+2500;});
     const end=e=>{if(!drag)return;const mv=drag.mv;drag=null;box.classList.remove("drag");idle=performance.now()+4000;
