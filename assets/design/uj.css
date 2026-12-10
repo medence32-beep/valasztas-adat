@@ -481,3 +481,4 @@ body{letter-spacing:0}
 .xtag,.xg small,.xlist small,.xkk span,.xst{font-family:var(--fc);font-weight:700;letter-spacing:.06em}
 .xnav a{font-family:var(--fb);font-weight:600;font-size:15px}
 .xbtn{font-family:var(--fb)}
+.xg b{overflow-wrap:anywhere;hyphens:manual}
