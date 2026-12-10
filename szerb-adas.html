@@ -1645,9 +1645,8 @@ function msBlock(id){const b=MS_BLK[id]||"";const tg=document.querySelector(".lo
   MS_LB=b;}
 {const sh1=show;show=function(i){sh1(i);try{const id=cur&&cur.dataset.s;msBlock(id);if(id==="elem")renderElem(true);}catch(e){console.warn(e);}};}
 {const ar1=applyRes;applyRes=function(o){ar1(o);try{if(cur&&cur.dataset.s==="elem")renderElem(false);}catch(_){}};}
-/* óránkénti nyitány: egész órakor 20 mp, szignállal és a három legfontosabb hírrel */
-FXU.szignal="assets/hang/fx-szignal.m4a?v=1";
-function msSzig(){const a=ac();if(!a)return;if(FXB.szignal){fx("szignal",1);return;}loadBuf(FXU.szignal).then(b=>{FXB.szignal=b;fx("szignal",1);}).catch(()=>{});}
+/* óránkénti nyitány: egész órakor 20 mp, a bejelentés-hanggal és a három legfontosabb hírrel */
+function msSzig(){const a=ac();if(!a)return;if(FXB.announce){fx("announce",1);return;}loadBuf(FXU.announce).then(b=>{FXB.announce=b;fx("announce",1);}).catch(()=>{});}
 function msHirek(){const o=RES||{},J=sorted(),out=[];
   if(J.length){out.push(J[0][0]+" vezet, "+fmt(J[0][1],1)+"%-kal");if(J[1])out.push("Második: "+J[1][0]+", "+fmt(J[1][1],1)+"%");out.push("Feldolgozottság: "+fmt(+o.rp||0,1)+"%"+(o.rv!=null?" · részvétel "+fmt(o.rv,1)+"%":""));}
   else if(o.becs&&o.becs.v&&o.becs.v.length){const B=o.becs.v.slice().sort((a,b)=>b[1]-a[1]);out.push("Becslés: "+B[0][0]+" "+fmt(B[0][1],1)+"%");if(B[1])out.push(B[1][0]+" "+fmt(B[1][1],1)+"%");out.push("A részeredmények hamarosan érkeznek");}
