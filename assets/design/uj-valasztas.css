@@ -50,3 +50,4 @@ section.eh>.wrap{background:none!important;border:0!important;box-shadow:none!im
 /* jelöltek: egy sorban mind az öt */
 .es2 .jg{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:900px){.es2 .jg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.es2 .ek{display:inline-flex!important;width:auto!important;max-width:100%}
