@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/design/uj.css?v=3">
+<link rel="stylesheet" href="assets/design/uj.css?v=5">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -235,6 +235,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
     <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
+      <a href="uj-valasztasok">Választások</a>
       <a href="naptar">Naptár</a>
       <a href="szimulatorok">Szimulátorok</a>
       <a href="#jatekok">Játékok</a>
@@ -257,20 +258,16 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <main id="tartalom">
 <section class="xhero">
   <div class="xw xhero-g">
-    <article class="xlead lead" id="lead">
+    <article class="xlead" id="rslead">
       <div class="xlead-top"><p class="xdate" id="npdate"></p>
-        <div class="xkk"><img src="https://flagcdn.com/w80/es.png" alt=""><span>Spanyolország · előrehozott választás</span><span class="xst" id="ldst">November 29.</span></div></div>
-      <h1 id="h-lead"><a href="spanyol-valasztas">Sánchez vagy Feijóo? <span id="ldd">Hamarosan</span> választ Spanyolország</a></h1>
-      <a class="xduo" href="spanyol-valasztas" aria-label="Pedro Sánchez és Alberto Núñez Feijóo">
-        <span class="xp" style="--c:#E30613"><img src="assets/es/sanchez.webp" alt="" width="56" height="56"><span><b><span class="fn">Pedro </span>Sánchez</b><small>PSOE · miniszterelnök</small></span></span>
-        <i>vs</i>
-        <span class="xp" style="--c:#1D84CE"><img src="assets/es/feijoo.webp" alt="" width="56" height="56"><span><b><span class="fn">Alberto Núñez </span>Feijóo</b><small>PP · ellenzékvezető</small></span></span>
-      </a>
-      <p class="dek">A Néppárt vezet, de a többséghez szükséges 176 mandátumhoz a Vox nélkül nem elég. Így áll a verseny a közvélemény-kutatások átlaga szerint.</p>
-      <div class="xboard"><div class="pb" id="ldpb"></div><div class="xsrc" id="ldsrc"></div></div>
-      <div class="xlead-ft"><div class="xcd" id="ldcd"></div>
-        <div class="go"><a class="xbtn" href="spanyol-valasztas">Eredmények, térkép</a><a class="xbtn ghost" href="szimulatorok">Szimulátor</a><a class="xbtn ghost" href="spanyol-tippjatek">Tippjáték</a></div></div>
+        <div class="xkk"><img src="https://flagcdn.com/w80/rs.png" alt=""><span>Szerbia · előrehozott elnökválasztás</span><span class="xst">December 27.</span></div></div>
+      <h1><a href="szerb-valasztas">Szerbia új elnököt választ</a></h1>
+      <p class="xdek">Aleksandar Vučić szeptemberi lemondása után előrehozott elnökválasztást tartanak. A jelölteket, a kutatásokat és a választás estéjén az élő eredményeket is itt követheted.</p>
+      <div class="xboard xcount"><div class="xcd big" id="rscd"></div><p class="xsrc">A szavazókörök december 27-én reggel 7-kor nyitnak és este 8-kor zárnak.</p></div>
+      <div class="xlead-ft"><div class="go"><a class="xbtn" href="szerb-valasztas">A választás oldala</a><a class="xbtn ghost" href="szerbia">Szerbia</a><a class="xbtn ghost" href="uj-valasztasok">Összes választás</a></div></div>
+      <script>(function(){var E=new Date("2026-12-27T07:00:00+01:00"),el=document.getElementById("rscd");function t(){var x=E-new Date();if(x<=0){el.innerHTML='<span><b>Ma</b><small>választanak</small></span>';return;}var d=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4);el.innerHTML='<span><b>'+d+'</b><small>nap</small></span><span><b>'+h+'</b><small>óra</small></span><span><b>'+String(m).padStart(2,"0")+'</b><small>perc</small></span>';}t();setInterval(t,30000);})();</script>
     </article>
+    <div class="lead" id="lead" hidden><span id="ldst"></span><h2 id="h-lead"></h2><span id="ldd"></span><p class="dek"></p><div id="ldpb"></div><div id="ldsrc"></div><div id="ldcd"></div><div class="go"><a href="spanyol-valasztas"></a></div></div>
 
     <aside class="xglobe-w">
       <div class="globe" id="globe" role="img" aria-label="Földgömb – kattints egy országra">
@@ -296,13 +293,6 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <ul class="xnl" id="nl"><li><a href="eredmenyek"><time>–</time><span><b>Betöltés…</b></span></a></li></ul>
     </div>
     <div class="xbento">
-      <a class="xt xt-us" href="eredmenyek">
-        <span class="xt-k"><img src="https://flagcdn.com/w80/us.png" alt=""><span class="xlive"><i></i>Élő</span></span>
-        <h3>Amerikai félidős választás 2026</h3>
-        <p>Szenátus, Képviselőház és kormányzók – államonként, megyénként, körzetenként.</p>
-        <div class="xnums" id="usnums"><div><small>Szenátus</small><b>–</b></div><div><small>Képviselőház</small><b>–</b></div></div>
-        <span class="xupd" id="usupd"></span><span class="xgo">Eredmények</span>
-      </a>
       <a class="xt xt-hu" href="magyarorszag">
         <span class="xt-k"><img src="https://flagcdn.com/w80/hu.png" alt=""></span>
         <h3>Magyarország</h3>
@@ -310,12 +300,13 @@ html.mob .apqr,.apqr[hidden]{display:none}
         <svg class="xhumap" id="humini" aria-hidden="true"></svg>
         <span class="xgo">Térkép és kutatások</span>
       </a>
-      <a class="xt xt-cv" href="zold-foki-szigetek-valasztas">
-        <span class="xt-k"><img src="https://flagcdn.com/w80/cv.png" alt=""><span class="xtag">Elnökválasztás</span></span>
-        <h3>Zöld-foki-szigetek</h3>
-        <p class="xsm" id="cvt">Előzetes végeredmény, minden szavazókör feldolgozva.</p>
-        <div class="xres" id="cvres"><div><span>José Maria Neves</span><b>63,37%</b><i><u style="width:63.37%"></u></i></div><div><span>Joana Rosa</span><b>32,09%</b><i><u style="width:32.09%"></u></i></div></div>
+      <a class="xt xt-ar" href="uj-valasztasok">
+        <span class="xt-k"><span class="xtag">Archívum</span></span>
+        <h3>Lezajlott választások</h3>
+        <ul class="xarl"><li><b>Spanyolország</b><span>nov. 29.</span></li><li><b>Zöld-foki-szigetek</b><span>nov. 15.</span></li><li><b>USA félidős választás</b><span>nov. 3.</span></li><li><b>Magyarország</b><span>ápr. 12.</span></li></ul>
+        <span class="xgo">Összes választás</span>
       </a>
+      <div hidden><div id="usnums"></div><div id="usupd"></div><div id="cvres"></div><p id="cvt"></p></div>
       <a class="xt xt-sim" href="szimulator">
         <span class="xt-k"><span class="xtag">Szimulátor</span></span>
         <h3>Mi lenne, ha…?</h3>
@@ -331,11 +322,11 @@ html.mob .apqr,.apqr[hidden]{display:none}
     <div class="xsh"><h2 id="h-j">Játékok</h2><a href="napi-szo">Napi szó</a></div>
     <div class="xrow">
       <a class="xg g1" href="napi-rejtveny"><span class="bgi" aria-hidden="true"></span><small id="rjno">Napi rejtvény</small><b>Melyik ország ez?</b><span>Egy körvonal, hat tipp.</span><em id="rjcd"></em></a>
-      <a class="xg g2" href="napi-szo"><span class="bgi" aria-hidden="true"></span><small id="szno">Napi szó</small><b>Találd ki a nap szavát</b><span>Öt betű, hat próbálkozás.</span></a>
+      <a class="xg g2" href="napi-szo"><span class="bgi" aria-hidden="true"></span><small id="szno">Napi szó</small><b>A nap szava</b><span>Öt betű, hat próbálkozás.</span><em></em></a>
       <a class="xg g3" href="telepulesparbaj"><span class="bgi" aria-hidden="true"></span><small>Párbaj</small><b>Településpárbaj</b><span>Hol kapott többet a Tisza vagy a Fidesz?</span><em id="tpbest"></em></a>
-      <a class="xg g4" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><small>Rajzolj</small><b>A saját USA-térképed</b><span>Ki ér el elsőként 270 elektort?</span></a>
-      <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték</small><b>Spanyol választás</b><span>Lezajlott a választás: nézd meg, mennyire tippeltél jól.</span></a>
-      <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><small>1990–2026</small><b>A magyar választások története</b><span>Tíz választás egy idővonalon.</span></a>
+      <a class="xg g4" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><small>Rajzolj</small><b>Saját USA-térkép</b><span>Ki ér el elsőként 270 elektort?</span><em></em></a>
+      <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték · lezárult</small><b>Spanyol választás</b><span>Nézd meg, mennyire tippeltél jól.</span><em></em></a>
+      <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><small>1990–2026</small><b>Magyar választások</b><span>Tíz választás egy idővonalon.</span><em></em></a>
     </div>
   </div>
 </section>
@@ -372,16 +363,42 @@ html.mob .apqr,.apqr[hidden]{display:none}
   </div>
 </section>
 
-<section class="xapp" id="alkalmazas" aria-labelledby="h-app">
-  <div class="xw xapp-in">
-    <div><h2 id="h-app">A Voksmérő a zsebedben</h2>
-      <p>Élő eredmények, térképek és szimulátor egy koppintásra. Ingyenes, reklám és regisztráció nélkül, <span id="apsz">kis méretű letöltés</span>.</p>
-      <div class="xapp-b"><a class="xbtn" id="apdl" href="https://github.com/medence32-beep/valasztas-adat/releases/latest/download/Voksmero.apk">Letöltés Androidra</a><button class="xbtn ghost" type="button" id="apio">iPhone-ra</button></div>
-      <p class="xapp-m" id="apmeta">Android 7.0 vagy újabb · a tartalom az alkalmazás frissítése nélkül is mindig naprakész</p>
-      <div class="xapp-s" id="apsteps"><b>Telepítés Androidon:</b> töltsd le a Voksmero.apk fájlt, nyisd meg, és ha a telefon kéri, engedélyezd az ismeretlen forrásból való telepítést.</div>
-      <div class="xapp-s" id="apiossteps" hidden><b>iPhone-on (Safariban):</b> Megosztás gomb, majd Főképernyőhöz adás.</div>
+<section class="xappsec" id="alkalmazas" aria-labelledby="h-app">
+  <div class="xw">
+    <div class="appsec">
+      <div>
+        <span class="kicker">Telefonos alkalmazás</span>
+        <h2 id="h-app">A Voksmérő a zsebedben</h2>
+        <p class="lead2">Telepítsd a Voksmérő alkalmazást: élő eredmények, térképek és a választási szimulátor egy koppintásra, teljes képernyőn.</p>
+        <ul class="apfe">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ingyenes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mindig friss adatok</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="apsz">Kis méret, gyors letöltés</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nincs reklám, nincs regisztráció</li>
+        </ul>
+        <div class="apbt">
+          <a class="apdl" id="apdl" href="https://github.com/medence32-beep/valasztas-adat/releases/latest/download/Voksmero.apk">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            <span><small>Letöltés Androidra</small><b>Voksmero.apk</b></span></a>
+          <button class="apio" type="button" id="apio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.86-.76A4.23 4.23 0 0 0 5.3 9.77c-1.53 2.65-.39 6.57 1.1 8.72.73 1.05 1.6 2.23 2.73 2.19 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13a9.4 9.4 0 0 0 1.2-2.47 3.83 3.83 0 0 1-2.31-3.46zM14.2 6.13A3.82 3.82 0 0 0 15.1 3.4a3.9 3.9 0 0 0-2.52 1.3 3.64 3.64 0 0 0-.92 2.64 3.22 3.22 0 0 0 2.54-1.21z"/></svg>iPhone-ra</button>
+        </div>
+        <div class="apmeta" id="apmeta">Android 7.0 vagy újabb · a tartalom az alkalmazás frissítése nélkül is mindig naprakész</div>
+        <div class="apsteps" id="apsteps"><b>Telepítés Androidon:</b>
+          <ol><li>Töltsd le a <b>Voksmero.apk</b> fájlt, és nyisd meg.</li><li>Ha a telefon kéri, engedélyezd az <b>ismeretlen forrásból</b> való telepítést.</li><li>Kész – a <b>Voksmérő</b> ikon megjelenik a kezdőképernyőn.</li></ol></div>
+        <div class="apsteps" id="apiossteps" hidden><b>iPhone-on (Safariban):</b>
+          <ol><li>Koppints alul a <b>Megosztás</b> gombra (négyzet felfelé nyíllal).</li><li>Válaszd a <b>Főképernyőhöz adás</b> lehetőséget.</li><li>Kész – a <b>Voksmérő</b> ikon megjelenik a kezdőképernyőn.</li></ol></div>
+      </div>
+      <div class="apvis" aria-hidden="true">
+        <div class="phone"><div class="scr">
+          <div class="hd"><img src="assets/app/icon-192.png?v=3" alt="">Voksmérő</div>
+          <div class="bx"><i style="width:55%"></i><div class="r"><em style="width:56%;background:#2F6FE4"></em><em style="width:36%;background:#EE8410"></em><em style="width:8%;background:#5E8F22"></em></div><i style="width:80%"></i></div>
+          <div class="bx"><div class="hm" id="aphm"></div></div>
+          <div class="bx"><i style="width:70%"></i><i style="width:45%"></i><i style="width:60%"></i></div>
+        </div></div>
+        <img class="apico" src="assets/app/icon-192.png?v=3" alt="">
+        <div class="apqr" id="apqr" hidden><div id="apqrc"></div><small>Olvasd be a telefonoddal a letöltéshez</small></div>
+      </div>
     </div>
-    <div class="xapp-v" aria-hidden="true"><img src="assets/app/icon-192.png?v=3" alt=""><div class="hm" id="aphm" hidden></div><div class="apqr" id="apqr" hidden><div id="apqrc"></div><small>Olvasd be a telefonoddal</small></div></div>
   </div>
 </section>
 </main>
