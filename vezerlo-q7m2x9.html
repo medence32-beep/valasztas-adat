@@ -229,6 +229,9 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="grp">Körforgás</p>
           <p class="sub" style="margin:-2px 0 8px">„Csak az eredmények”: a körforgásban csak az Eredmények sor képernyői mennek (amelyikhez már van adat); a műsor-képernyők és a becslés kimaradnak.</p>
           <div class="pins"><button type="button" class="ghost" data-csak="0">Minden képernyő</button><button type="button" class="ghost" data-csak="1">Csak az eredmények</button></div>
+          <p class="grp" style="margin-top:14px">Új adat érkezésekor</p>
+          <p class="sub" style="margin:-2px 0 8px">Ha új eredmény jön (becslés, részeredmény, részvétel, vajdasági vagy belgrádi adat), az adás rögtön arra a képernyőre vált, ahol az látszik, és ott marad legalább 12 másodpercig.</p>
+          <div class="pins"><button type="button" class="ghost" data-noug="0">Odaugrik</button><button type="button" class="ghost" data-noug="1">Marad a körforgás</button></div>
           <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
         </div>
         <div class="card">
@@ -485,8 +488,9 @@ function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.is
   $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
 /* ---- képernyő kitűzése ---- */
 function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));
-  const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
+  const ng=CUR.noug?"1":"0";document.querySelectorAll("[data-noug]").forEach(b=>b.classList.toggle("on",b.dataset.noug===ng));const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
 document.querySelectorAll("[data-csak]").forEach(b=>b.addEventListener("click",e=>put({csak:b.dataset.csak==="1"},b.dataset.csak==="1"?"Körforgás: csak az eredmények.":"Körforgás: minden képernyő.",e.currentTarget)));
+document.querySelectorAll("[data-noug]").forEach(b=>b.addEventListener("click",e=>put({noug:b.dataset.noug==="1"},b.dataset.noug==="1"?"Új adatnál: marad a körforgás.":"Új adatnál: odaugrik az adás.",e.currentTarget)));
 document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
 ["pinoff","pinoff2"].forEach(id=>$(id).addEventListener("click",e=>put({pin:null},"Megy a körforgás.",e.currentTarget)));
 /* ---- zene ---- */
