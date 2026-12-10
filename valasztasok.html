@@ -236,7 +236,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
     <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="uj-design#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
-      <a href="uj-valasztasok" class="on">Választások</a>
+      <a href="valasztasok" class="on">Választások</a>
       <a href="naptar">Naptár</a>
       <a href="szimulatorok">Szimulátorok</a>
       <a href="uj-design#jatekok">Játékok</a>
@@ -296,6 +296,6 @@ const q=$("q"),sug=$("sug");if(q&&V){const show=()=>{const v=q.value.trim();if(!
   q.addEventListener("input",show);$("qs").addEventListener("submit",e=>{e.preventDefault();const c=V.search(q.value)[0];if(c)location.href=V.href(c);});document.addEventListener("click",e=>{if(!e.target.closest("#qs"))sug.hidden=true;});}
 })();</script>
 <script src="assets/app.js?v=10" defer></script>
-<nav class="dz-sw" aria-label="Design-teszt váltó"><b>Design-teszt</b><a href="uj-design">Új főoldal</a><a href="uj-valasztasok" class=on>Választások</a><a href="./">Jelenlegi</a></nav><link rel="stylesheet" href="assets/design/_kozos.css?v=1">
+<nav class="dz-sw" aria-label="Design-teszt váltó"><b>Design-teszt</b><a href="uj-design">Új főoldal</a><a href="valasztasok" class=on>Választások</a><a href="./">Jelenlegi</a></nav><link rel="stylesheet" href="assets/design/_kozos.css?v=1">
 </body>
 </html>
