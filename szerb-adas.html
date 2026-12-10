@@ -2066,7 +2066,7 @@ window._studio=on=>{NOST=on===false;msStApply(false);};
    Az eredmény-tévé az első részeredményekkel suhan be a hátsó kijelző helyére; a győztest/második fordulót csak a számolás végén
    (vagy a vezérlő bejelentésére, de csak ha már jönnek az eredmények) írja ki. */
 const MS_PP={1:null,2:null,3:null};let MS_RV=null,MS_MV={};
-const MS_KB={1:[{src:"assets/studio/musor-beszel-pp.webm?v=1",g:[-7,-6,270,237]}],2:[],3:[]};let MS_SZ=0,MS_LV=0;
+const MS_KB={1:[{src:"assets/studio/musor-beszel-pp.webm?v=2",g:[0,0,250,231],c:"b"}],2:[],3:[]};let MS_SZ=0,MS_LV=0;
 const RPM={"r":{"w":348,"h":1045,"m":[173.6,113.6,15.7],"e":[[152.9,70.7,8.6,4.3,"#c78b6e"],[195.1,71.5,8.6,4.3,"#d99f88"]],"j":[138.6,110.8,69,46]},"s1":{"w":500,"h":462,"m":[245.2,159.8,17.4],"e":[[221.5,106.4,7.8,3.7,"#ac7564"],[270.8,106.4,7.8,3.7,"#a6776b"]],"j":[206.8,158.0,76,50]},"s2":{"w":500,"h":453,"m":[248.9,155.4,17.8],"e":[[224.4,102.0,7.6,3.6,"#b28271"],[274.3,102.0,7.6,3.6,"#b58475"]],"j":[209.7,153.6,78,52]}};
 /* egész alakos szereplő (gép által generált, nem létező ember): kivágott kép + állkapocs-réteg + szemhéjak */
 function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("set");
@@ -2091,7 +2091,7 @@ function rpBuild(k,left,bottom,w,elol){const M=RPM[k],sc=w/M.w,h=M.h*sc,set=$("s
   Object.keys(MS_KB).forEach(k=>{const L=MS_KB[k],hd=MS_PP[k]&&MS_PP[k].querySelector(".hd");if(!hd||!L.length)return;
     const mk=(c,op)=>{const v=document.createElement("video");v.className="rpv";v.muted=true;v.playsInline=true;v.preload="auto";v.src=c.src;
       v.style.cssText="position:absolute;left:"+c.g[0]+"px;top:"+c.g[1]+"px;width:"+c.g[2]+"px;height:"+c.g[3]+"px;opacity:"+op+";transition:opacity .28s";hd.appendChild(v);return v;};
-    const idle=mk(L[0],0);const tv=L.map(c=>{const v=mk(c,0);v.loop=true;return v;});
+    const idle=mk(L[0],0);const tv=L.map(c=>{const v=mk(c,0);v.loop=c.c==="b";v._c=c.c;return v;});
     idle.addEventListener("loadeddata",()=>{idle.currentTime=0;idle.style.opacity=1;[...hd.children].forEach(c=>{if(c.tagName!=="VIDEO")c.style.visibility="hidden";});MS_MV[k]={idle,tv,cur:null,t:0};},{once:true});
     idle.addEventListener("error",()=>{delete MS_MV[k];});});})();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
@@ -2103,10 +2103,17 @@ setInterval(()=>{[1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const sp=KOMP
   if(ls)d.style.setProperty("--hr",(k===1?.6:k===2?-.6:.4)+"deg");
   else if(!sp)d.style.setProperty("--hr",(Math.random()*.8-.4).toFixed(2)+"deg");});},1700);
 (function ppMouth(){if(KOMP&&MS_SZ&&MS_AN&&MS_AD){MS_AN.getByteFrequencyData(MS_AD);let v=0;for(let i=1;i<12;i++)v+=MS_AD[i];v/=11*255;MS_LV=MS_LV*.55+v*.45;}else if(KOMP&&MS_SZ&&window._fakeLv){MS_LV=MS_LV*.5+(Math.random()*.4)*.5;}else MS_LV*=.7;
-  Object.keys(MS_MV).forEach(k=>{const B=MS_MV[k],on=KOMP&&MS_SZ===+k,now=performance.now();
-    if(on&&!B.cur){const v=B.tv[Math.floor(Math.random()*B.tv.length)];B.cur=v;const d=v.duration||8;v.currentTime=Math.random()*Math.max(0,d-1.5);v.playbackRate=.9+Math.random()*.2;v.play().catch(()=>{});v.style.opacity=1;B.t=now+5000+Math.random()*7000;}
-    else if(on&&now>B.t){B.cur.playbackRate=.88+Math.random()*.24;B.t=now+5000+Math.random()*7000;}
-    else if(!on&&B.cur){const v=B.cur;B.cur=null;v.style.opacity=0;setTimeout(()=>{if(B.cur!==v)v.pause();},320);}});
+  Object.keys(MS_MV).forEach(k=>{const B=MS_MV[k],on=KOMP&&MS_SZ===+k,mas=KOMP&&MS_SZ&&MS_SZ!==+k,now=performance.now();
+    const ki=()=>{const v=B.cur;B.cur=null;v.style.opacity=0;setTimeout(()=>{if(B.cur!==v)v.pause();},320);};
+    const be=(L,lp)=>{const v=L[Math.floor(Math.random()*L.length)];B.cur=v;const d=v.duration||8;v.currentTime=lp?Math.random()*Math.max(0,d-1.5):0;v.playbackRate=lp?.9+Math.random()*.2:.85+Math.random()*.25;v.play().catch(()=>{});v.style.opacity=1;B.t=now+5000+Math.random()*7000;};
+    const bL=B.tv.filter(v=>v._c==="b"),hL=B.tv.filter(v=>v._c==="h");
+    if(B.cur&&B.cur._c==="h"&&(on||B.cur.ended||B.cur.currentTime>(B.cur.duration||5)-.4))ki();
+    if(on&&B.cur&&B.cur._c!=="b")ki();
+    if(on&&!B.cur&&bL.length)be(bL,true);
+    else if(on&&B.cur&&now>B.t){B.cur.playbackRate=.88+Math.random()*.24;B.t=now+5000+Math.random()*7000;}
+    else if(!on&&B.cur&&B.cur._c==="b")ki();
+    /* aki hallgat: néha egy bólintós/odaforduló klip, nem minden mondatnál */
+    if(mas&&!B.cur&&hL.length&&now>(B.h||0)){B.h=now+9000+Math.random()*14000;if(Math.random()<.65)be(hL,false);}});
   [1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const on=KOMP&&MS_SZ===k;const m=on?Math.min(1,MS_LV*2.6):0;d.style.setProperty("--m",m.toFixed(2));
     if(on)d.style.setProperty("--hr",((MS_LV-.2)*.8*(k===2?-1:1)).toFixed(2)+"deg");});
   requestAnimationFrame(ppMouth);})();
