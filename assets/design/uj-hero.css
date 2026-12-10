@@ -7,18 +7,18 @@ main>section.hero .kicker{justify-self:start}
 main>section.hero .lead{font-size:17.5px!important;max-width:54ch}
 /* jobb hasáb */
 main>section.hero>.wrap>#next,main>section.hero>.wrap>.facts,main>section.hero>.wrap>.kf,main>section.hero>.wrap>.steps{grid-column:2;grid-row:1/span 4;align-self:stretch;margin:0!important}
-/* naptár: a következő választás sárga kártyán */
-#next{display:flex!important;flex-direction:column;justify-content:space-between;gap:18px;border-radius:var(--r-md)!important;border:0!important;padding:26px!important;
-  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(160deg,#F5B83D,#E0782B)!important;color:#1A1405!important;box-shadow:none!important}
+/* naptár: a következő választás sötét kártyán (sárga dobozok nélkül) */
+#next{display:flex!important;flex-direction:column;justify-content:space-between;gap:18px;border-radius:var(--r-md)!important;padding:26px!important;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(90,140,255,.16),transparent 55%),linear-gradient(160deg,#18284F,#0E1830)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important}
 #next>*{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-#next *{color:#1A1405!important}
+#next *{color:#fff!important}#next small,#next p{color:rgba(255,255,255,.72)!important}
 #next .fl{width:56px!important;height:56px!important;border-radius:50%!important;object-fit:cover}
 #next h2{font:900 clamp(40px,4vw,58px)/1 var(--fd)!important;text-transform:uppercase;margin:6px 0!important}
 #next small{font:700 12px var(--fc)!important;letter-spacing:.08em;text-transform:uppercase}
 #next .hcal{display:flex;gap:8px;margin-top:12px!important}
-#next .hcal a,#next .hcal button{background:#1A1405!important;color:#F5B83D!important;border-radius:999px!important;border:0!important;padding:8px 14px!important;font:700 13px var(--fb)!important}
+#next .hcal a,#next .hcal button{background:#fff!important;color:#0E1830!important;border-radius:999px!important;border:0!important;padding:8px 14px!important;font:700 13px var(--fb)!important}
 #next .cd{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
-#next .cd>*{background:rgba(26,20,5,.12)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
+#next .cd>*{background:rgba(255,255,255,.08)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
 #next .cd b{font:900 40px/1 var(--fd)!important}
 /* Magyarország: tények egymás alatt nagy csempéken, alatta pirulás alnavigáció */
 main>section.hero>.wrap>.facts{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
@@ -29,7 +29,7 @@ main>section.hero>.wrap>.facts .fact b{font:900 46px/1 var(--fd)!important;flex:
 main>section.hero>.wrap>.facts .fact span{font-size:13.5px;color:var(--ink2)}
 main>section.hero>.wrap>.subnav{grid-column:1/-1!important;margin-top:24px!important;display:flex;flex-wrap:wrap;gap:8px}
 main>section.hero>.wrap>.subnav a{border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:0!important;padding:9px 15px!important;color:var(--ink)!important;font-weight:600}
-main>section.hero>.wrap>.subnav a:hover{background:var(--amber)!important;color:#1A1405!important}
+main>section.hero>.wrap>.subnav a:hover{background:#fff!important;color:#0E1830!important}
 main>section.hero h1 img{width:64px!important;height:64px!important;border-radius:50%!important;object-fit:cover;vertical-align:middle;margin-right:16px}
 /* választási rendszer: a kulcsszámok 2×2-es csempén */
 main>section.hero>.wrap>.kf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;list-style:none;padding:0!important}
@@ -39,7 +39,7 @@ main>section.hero>.wrap>.kf li:nth-child(1) b{color:var(--amber)}main>section.he
 /* szimulátor: a lépések számozott kártyákon */
 main>section.hero>.wrap>.steps{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;align-content:center}
 main>section.hero>.wrap>.steps span{display:flex!important;align-items:center;gap:14px;border-radius:var(--r-sm)!important;background:rgba(6,12,26,.42)!important;border:1px solid rgba(255,255,255,.07)!important;padding:14px 16px!important;font:700 16px var(--fb)}
-main>section.hero>.wrap>.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#1A1405;font:900 22px var(--fd)}
+main>section.hero>.wrap>.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#0E1830;font:900 22px var(--fd)}
 /* a nyitás alatti szakaszfejek */
 .sec .sh h2,.sec>.wrap>h2{font-size:clamp(34px,3.6vw,48px)!important}
 @media(max-width:900px){main>section.hero>.wrap{grid-template-columns:minmax(0,1fr);min-height:0}

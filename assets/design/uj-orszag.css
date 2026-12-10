@@ -10,17 +10,17 @@
 .rw>.rh p,.rw>.rh .rsub{font-size:17px!important;color:var(--ink2);max-width:52ch}
 /* jobb oldali kártya: a következő választás visszaszámlálással, mint a főoldalon */
 .rw>.cdn{grid-column:2;display:flex!important;flex-direction:column;justify-content:space-between;gap:22px;margin:26px 0 8px!important;padding:24px 24px 22px!important;border-radius:var(--r-md)!important;
-  border:0!important;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(160deg,#F5B83D,#E0782B)!important;color:#1A1405!important;text-decoration:none;transition:transform .2s}
+  background:radial-gradient(120% 90% at 100% 0%,rgba(90,140,255,.16),transparent 55%),linear-gradient(160deg,#18284F,#0E1830)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;text-decoration:none;transition:transform .2s}
 .rw>a.cdn:hover{transform:translateY(-3px)}
-.rw>.cdn .kicker{background:rgba(26,20,5,.12)!important;color:#1A1405!important}
-.rw>.cdn .kicker::before{background:#1A1405!important}
-.rw>.cdn b{display:block;margin-top:14px;font:900 clamp(30px,3vw,44px)/.98 var(--fd)!important;text-transform:uppercase;color:#1A1405}
-.rw>.cdn p{color:rgba(26,20,5,.75)!important;margin:8px 0 0!important}
-.rw>.cdn .cdgo{display:inline-flex;margin-top:14px;padding:10px 16px;border-radius:999px;background:#1A1405;color:#F5B83D!important;font:700 14px var(--fb)}
+.rw>.cdn .kicker{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.rw>.cdn .kicker::before{background:#fff!important}
+.rw>.cdn b{display:block;margin-top:14px;font:900 clamp(30px,3vw,44px)/.98 var(--fd)!important;text-transform:uppercase;color:#fff}
+.rw>.cdn p{color:rgba(255,255,255,.72)!important;margin:8px 0 0!important}
+.rw>.cdn .cdgo{display:inline-flex;margin-top:14px;padding:10px 16px;border-radius:999px;background:#fff;color:#0E1830!important;font:700 14px var(--fb)}
 .rw>.cdn .cdt{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
-.rw>.cdn .cdt div{background:rgba(26,20,5,.12)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
-.rw>.cdn .cdt b{margin:0!important;font:900 40px/1 var(--fd)!important;color:#1A1405!important}
-.rw>.cdn .cdt span{color:rgba(26,20,5,.7)!important;font:700 11px var(--fc);letter-spacing:.08em;text-transform:uppercase}
+.rw>.cdn .cdt div{background:rgba(255,255,255,.08)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
+.rw>.cdn .cdt b{margin:0!important;font:900 40px/1 var(--fd)!important;color:#fff!important}
+.rw>.cdn .cdt span{color:rgba(255,255,255,.65)!important;font:700 11px var(--fc);letter-spacing:.08em;text-transform:uppercase}
 /* tudnivalók: bento-csempék */
 .rw>.cdi{gap:14px!important;margin:10px 0 0!important}
 .rw>.cdi .card,.rw>.rinfo .card{padding:22px 24px!important;border-radius:var(--r-md)!important}
