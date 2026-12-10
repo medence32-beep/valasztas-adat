@@ -1,0 +1,17 @@
+/* Voksmérő – új dizájn: játékok és eszközök. A nyitórész a főoldali játékkártya nagy változata (saját szín + rajz). */
+.jw{max-width:1280px!important}
+.jw>.jh{background:radial-gradient(110% 120% at 100% 0%,rgba(255,255,255,.18),transparent 55%),radial-gradient(80% 100% at 0% 100%,rgba(0,0,0,.25),transparent 60%),var(--uj-g,#1F4FBF)!important;
+  border:0!important;color:#fff!important;min-height:300px;display:flex!important;flex-direction:column;justify-content:flex-end;padding:40px 40px 34px!important}
+.jw>.jh::after{content:"";position:absolute;z-index:-1;right:-40px;top:-30px;bottom:-30px;width:52%;background:var(--uj-img,none) no-repeat right center/contain;opacity:.2;pointer-events:none}
+.jw>.jh h1{color:#fff!important;max-width:14ch;font-size:clamp(56px,7vw,104px)!important}
+.jw>.jh p,.jw>.jh .lead,.jw>.jh>p{color:rgba(255,255,255,.86)!important;font-size:17.5px!important;max-width:56ch}
+.jw>.jh .kicker,.jw>.jh .jk,.jw>.jh small{color:#fff!important}
+.jw>.jh .kicker{background:rgba(255,255,255,.16)!important}.jw>.jh .kicker::before{background:#fff!important}
+.jw>.jh a{color:#fff}
+.jw>.jh button,.jw>.jh .tab,.jw>.jh [role="tab"]{border-radius:999px!important}
+/* a játéktér: lekerekített, nyugodt kártyák */
+.jw .jc,.jw .card{border-radius:var(--r-md)!important;background:var(--s1)!important;border:1px solid var(--line)!important}
+@media(max-width:700px){.jw>.jh{min-height:0;padding:26px 20px 22px!important}.jw>.jh h1{font-size:50px!important}.jw>.jh::after{width:70%;opacity:.12}}
+.jw>.jh .modes a,.jw>.jh .modes button,.jw>.jh .seg button,.jw>.jh .tabs button{background:rgba(255,255,255,.14)!important;border-color:transparent!important;color:#fff!important}
+.jw>.jh .modes a.on,.jw>.jh .modes button.on,.jw>.jh [aria-pressed="true"],.jw>.jh [aria-selected="true"],.jw>.jh .on{background:#fff!important;color:#141B2E!important}
+.jw>.jh .jk{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.16);color:#fff!important;padding:6px 12px;border-radius:999px;font:700 12px var(--fc)!important;letter-spacing:.08em!important}

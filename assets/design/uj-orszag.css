@@ -1,0 +1,45 @@
+/* Voksmérő – új dizájn: országoldalak (a főoldal felépítése: nagy nyitókártya + mellette a következő választás,
+   alatta bento-csempék, nagy szakaszcímek, kártyás eredmények) */
+.rw{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:18px;align-items:stretch}
+.rw>*{grid-column:1/-1;min-width:0}
+/* nyitókártya: zászló nagyban, ország neve óriásin */
+.rw>.rh{grid-column:1;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-end;gap:14px!important;min-height:330px;padding:34px 36px!important}
+.rw:not(:has(>.cdn))>.rh{grid-column:1/-1;min-height:260px}
+.rw>.rh .rf{width:84px!important;height:84px!important;border-radius:50%!important;object-fit:cover;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 18px 40px -16px rgba(0,0,0,.8)!important;order:-1}
+.rw>.rh h1{font-size:clamp(56px,7.4vw,112px)!important;margin:12px 0 6px!important}
+.rw>.rh p,.rw>.rh .rsub{font-size:17px!important;color:var(--ink2);max-width:52ch}
+/* jobb oldali kártya: a következő választás visszaszámlálással, mint a főoldalon */
+.rw>.cdn{grid-column:2;display:flex!important;flex-direction:column;justify-content:space-between;gap:22px;margin:26px 0 8px!important;padding:28px 28px 26px!important;border-radius:var(--r-lg)!important;
+  border:0!important;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(160deg,#F5B83D,#E0782B)!important;color:#1A1405!important;text-decoration:none;transition:transform .2s}
+.rw>a.cdn:hover{transform:translateY(-3px)}
+.rw>.cdn .kicker{background:rgba(26,20,5,.12)!important;color:#1A1405!important}
+.rw>.cdn .kicker::before{background:#1A1405!important}
+.rw>.cdn b{display:block;margin-top:14px;font:900 clamp(30px,3vw,44px)/.98 var(--fd)!important;text-transform:uppercase;color:#1A1405}
+.rw>.cdn p{color:rgba(26,20,5,.75)!important;margin:8px 0 0!important}
+.rw>.cdn .cdgo{display:inline-flex;margin-top:14px;padding:10px 16px;border-radius:999px;background:#1A1405;color:#F5B83D!important;font:700 14px var(--fb)}
+.rw>.cdn .cdt{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+.rw>.cdn .cdt div{background:rgba(26,20,5,.12)!important;border:0!important;border-radius:16px!important;padding:12px 4px 10px!important;text-align:center}
+.rw>.cdn .cdt b{margin:0!important;font:900 40px/1 var(--fd)!important;color:#1A1405!important}
+.rw>.cdn .cdt span{color:rgba(26,20,5,.7)!important;font:700 11px var(--fc);letter-spacing:.08em;text-transform:uppercase}
+/* tudnivalók: bento-csempék */
+.rw>.cdi{gap:14px!important;margin:10px 0 0!important}
+.rw>.cdi .card,.rw>.rinfo .card{padding:22px 24px!important;border-radius:var(--r-md)!important}
+.rw>.cdi h4,.rw>.rinfo h4{font:900 22px/1 var(--fd)!important;letter-spacing:.01em!important;color:var(--ink)!important;margin:0 0 10px!important}
+.rw>.cdi p,.rw>.rinfo p{font-size:15px!important}
+/* szakaszcím: nagy, mint a főoldalon */
+.rw>.rsec{margin:50px 0 6px!important;font:900 clamp(30px,3.2vw,40px)/1 var(--fd)!important;letter-spacing:.01em!important;color:var(--ink)!important;text-transform:uppercase}
+/* számok: nagy csempék, színes felső sávval */
+.rw>.rk{gap:14px!important;margin:16px 0 18px!important}
+.rw>.rk div{position:relative;overflow:hidden;padding:22px 22px 18px!important;border-radius:var(--r-md)!important;background:var(--s1)!important}
+.rw>.rk div::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--uj-k,var(--amber))}
+.rw>.rk div:nth-child(2)::before{background:var(--blue,#7EA6FF)}.rw>.rk div:nth-child(3)::before{background:var(--green,#3CCB8A)}.rw>.rk div:nth-child(4)::before{background:var(--red,#E5332A)}
+.rw>.rk b{font:900 clamp(36px,4vw,54px)/1 var(--fd)!important;letter-spacing:0!important}
+.rw>.rk span{display:block;margin-top:6px;font-size:13.5px!important;color:var(--ink2)!important}
+.rw>.rg{gap:18px!important}
+.rw>.rg>.card{padding:24px!important;border-radius:var(--r-md)!important}
+.rw>.rhu{border-radius:var(--r-md)!important;padding:20px 24px!important}
+.rw>.rinfo{gap:14px!important;margin-top:18px!important}
+.sys .syc{border-radius:var(--r-lg)!important;padding:34px 36px!important;background:radial-gradient(80% 120% at 100% 0%,var(--uj-a,rgba(229,51,42,.14)),transparent 60%),var(--s1)!important}
+.sys .syc h2{font-size:clamp(32px,3.6vw,46px)!important}
+@media(max-width:900px){.rw{grid-template-columns:minmax(0,1fr)}.rw>.rh,.rw>.cdn{grid-column:1/-1}.rw>.rh{min-height:0;padding:24px 20px!important}.rw>.rh h1{font-size:52px!important}
+  .rw>.rk{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rw>.cdn .cdt b{font-size:32px!important}}
