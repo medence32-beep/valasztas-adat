@@ -749,13 +749,10 @@ const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82}
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
   {n:"Radomir Saičić",d:"saicic-d.png?v=2",k:"saicic.png?v=7",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",k:"dacic.png?v=1",s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
   {n:"Bogoljub Karić",d:"karic-d.png?v=3",k:"karic.png?v=10",s:"üzletember, Snaga Srbije – BK",c:"#2459A8"},
-  {n:"Branko Pavlović",k:"pavlovic.png?v=8",s:"ügyvéd, volt parlamenti képviselő",c:"#4F607D"},
-  {n:"Branimir Nestorović",k:"nestorovic.png?v=8",s:"orvos, politikus",c:"#6E3A8C"},
-  {n:"Nemanja Šarović",k:"sarovic.png?v=7",s:"Ljubav, vera, nada",c:"#8E2F2A"},
-  {n:"Aleksandar Vulin",k:"vulin.png?v=7",s:"Pokret socijalista",c:"#A8501C"},
-  {n:"Zorana Mihajlović",k:"mihajlovic.png?v=8",s:"volt miniszter",c:"#167766"},
-  {n:"Dušan Komazec",k:"komazec.png?v=6",s:"Jedina Srbija",c:"#4A5566"}];
+  {n:"Zorana Mihajlović",k:"mihajlovic.png?v=8",s:"volt miniszterelnök-helyettes",c:"#167766"},
+  {n:"Branimir Nestorović",k:"nestorovic.png?v=8",s:"orvos, a Mi – a nép ereje vezetője",c:"#6E3A8C"}];
 const HIV=JEL.length&&JEL.every(j=>j.ok),SZAM=["nulla","Egy","Két","Három","Négy","Öt","Hat","Hét","Nyolc","Kilenc","Tíz","Tizenegy","Tizenkét","Tizenhárom","Tizennégy","Tizenöt"];
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.39,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.95,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.35,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.23,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
 const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
@@ -1271,11 +1268,11 @@ if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić
   applyRes({rp:34.27,rv:47.10,rvt:"18:00",rvh:[["10:00",10.12],["12:00",21.30],["16:00",40.05],["18:00",47.10]],okr:ok,
     opst:{"Subotica":[["Radomir Saičić",44.2],["Bogoljub Karić",27.1],["Branimir Nestorović",8.3]],"Kanjiža":[["Radomir Saičić",51.4],["Bogoljub Karić",22.9]],"Senta":[["Radomir Saičić",49.8],["Bogoljub Karić",24.6]],"Bačka Topola":[["Bogoljub Karić",38.4],["Radomir Saičić",36.9]],"Novi Sad":[["Radomir Saičić",55.3],["Bogoljub Karić",18.2],["Zorana Mihajlović",8.1]]},
     vaj:[["Radomir Saičić",46.9],["Bogoljub Karić",23.8]],
-    jel:[["Radomir Saičić",48.12,"#B8452A",1203344],["Bogoljub Karić",21.40,"#2459A8",535120],["Branimir Nestorović",9.85,"#6E3A8C",246300],["Zorana Mihajlović",6.03,"#167766",150790],["Aleksandar Vulin",4.10,"#A8501C",102530],["Branko Pavlović",3.22,"#4F607D",80520]]});}
+    jel:[["Radomir Saičić",52.10,"#B8452A",1302700],["Ivica Dačić",18.40,"#9E1B32",460100],["Bogoljub Karić",13.20,"#2459A8",330060],["Zorana Mihajlović",9.10,"#167766",227540],["Branimir Nestorović",7.20,"#6E3A8C",180030]]});}
 if(Q.get("demo")==="2")applyRes({rv:31.40,rvt:"14:00"});
 /* ---- próbaüzem: ?sim=1 – gyorsított választási est kitalált számokkal (x=gyorsítás) ---- */
 if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
-  const FIN=[["Radomir Saičić",47.2,"#B8452A",-6],["Bogoljub Karić",21.8,"#2459A8",7],["Branimir Nestorović",9.6,"#6E3A8C",2],["Zorana Mihajlović",6.4,"#167766",-1],["Aleksandar Vulin",5.1,"#A8501C",1.5],["Branko Pavlović",3.7,"#4F607D",-1],["Nemanja Šarović",3.2,"#8E2F2A",-1.5],["Dušan Komazec",3.0,"#4A5566",-1]];
+  const FIN=[["Radomir Saičić",52.4,"#B8452A",-6],["Ivica Dačić",17.9,"#9E1B32",5],["Bogoljub Karić",13.6,"#2459A8",4],["Zorana Mihajlović",9.2,"#167766",-1],["Branimir Nestorović",6.9,"#6E3A8C",1.5]];
   const HRS=[["10:00",9.8],["12:00",21.1],["16:00",40.3],["18:00",49.6],["20:00",57.9]];
   const OK=["Grad Beograd","Južnobački okrug","Severnobački okrug","Sremski","Mačvanski okrug","Kolubarski okrug","Šumadijski okrug","Nišavski okrug","Zlatiborski okrug","Moravički okrug","Raški okrug","Rasinski okrug","Podunavski okrug","Braničevski okrug","Pomoravski okrug","Južnobanatski okrug","Srednjebanatski okrug","Severnobanatski okrug","Zapadnobački okrug","Borski okrug","Zaječarski","Pirotski okrug","Jablanički okrug","Pčinjski okrug","Toplički okrug"];
   const LEAD=n=>{const i=OK.indexOf(n);return i%6===2?"Bogoljub Karić":i%11===7?"Branimir Nestorović":"Radomir Saičić";};

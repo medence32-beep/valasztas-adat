@@ -260,7 +260,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         <div class="card">
           <h2>Bejelentés</h2>
           <p class="sub">Teljes képes grafika, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá.</p>
-          <datalist id="jl"><option value="Radomir Saičić"><option value="Bogoljub Karić"><option value="Branko Pavlović"><option value="Branimir Nestorović"><option value="Nemanja Šarović"><option value="Aleksandar Vulin"><option value="Zorana Mihajlović"><option value="Dušan Komazec"></datalist>
+          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"><option value="Zorana Mihajlović"><option value="Branimir Nestorović"></datalist>
           <label class="f" for="anw">Győztes</label>
           <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
           <label class="f" for="ana" style="margin-top:14px">Második forduló</label>
@@ -580,7 +580,7 @@ $("ign").addEventListener("click",async()=>{$("ign").disabled=true;
   await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
 /* ---- kézi adatok: rs-kezi.json az „elo” ágon; azonnal beleírjuk az rs-elo.json-ba is (ugyanaz az összefésülés, mint a feldolgozóban) ---- */
-const KJEL=[["Radomir Saičić","#B8452A"],["Bogoljub Karić","#2459A8"],["Branko Pavlović","#4F607D"],["Branimir Nestorović","#6E3A8C"],["Nemanja Šarović","#8E2F2A"],["Aleksandar Vulin","#A8501C"],["Zorana Mihajlović","#167766"],["Dušan Komazec","#4A5566"]];
+const KJEL=[["Radomir Saičić","#B8452A"],["Ivica Dačić","#9E1B32"],["Bogoljub Karić","#2459A8"],["Zorana Mihajlović","#167766"],["Branimir Nestorović","#6E3A8C"]];
 const RAPI="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/";
 let KZ={},KSHA=null;
 const num=v=>{v=String(v||"").trim().replace(",",".");if(!v)return null;const x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?Math.round(x*100)/100:NaN;};
