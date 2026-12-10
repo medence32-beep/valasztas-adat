@@ -155,10 +155,10 @@
 .syl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 @media (max-width:700px){.sysf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="assets/design/keret.css?v=1">
-<script src="assets/design/keret.js?v=1" defer></script>
-<link rel="stylesheet" href="assets/design/uj-lap.css?v=2">
-<link rel="stylesheet" href="assets/design/uj-orszag.css?v=1">
+<link rel="stylesheet" href="assets/design/keret.css?v=4">
+<script src="assets/design/keret.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/design/uj-lap.css?v=4">
+<link rel="stylesheet" href="assets/design/uj-orszag.css?v=3">
 <style id="uj-lap">:root{--uj-a:rgba(198,11,30,.24);--uj-b:rgba(255,196,0,.12)}</style>
 </head>
 <body>
@@ -166,7 +166,7 @@
   <div class="xw xh-in">
     <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a>
     <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
-      <a class="on" href="./#orszagok" aria-current="page">Országok</a>
+      <a href="./#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
       <a href="valasztasok">Választások</a>
       <a href="naptar">Naptár</a>
@@ -288,7 +288,7 @@ function trend(K,avg,d,E,ds,f1,esc){const ch=$("kchart");if(!ch)return;const DAY
     const H=nar?280:340,L=nar?34:46,R=nar?8:16,T=16,Bm=nar?28:34;X=t=>L+(t-x0)/(x1-x0)*(W-L-R);const Y=v=>T+(1-v/ymax)*(H-T-Bm);
     let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="A pártok támogatottságának alakulása a közvélemény-kutatásokban"><g class="gr">';
     for(let v=0;v<=ymax;v+=10)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>';
-    g+='</g><g class="ax">';const span=(x1-x0)/DAY,step=(nar?14:7)*(span>90?2:1);let t0=x0+((8-new Date(x0).getDay())%7)*DAY;for(let t=t0;t<x1;t+=step*DAY){const x=X(t);if(x<L+18||x>W-R-18)continue;g+='<text x="'+x.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle">'+ds(new Date(t).toISOString().slice(0,10))+'</text>';}
+    g+='</g><g class="ax">';const span=(x1-x0)/DAY,step=Math.max(nar?14:7,Math.ceil(span/(nar?5:9)/7)*7);let t0=x0+((8-new Date(x0).getDay())%7)*DAY;for(let t=t0;t<x1;t+=step*DAY){const x=X(t);if(x<L+18||x>W-R-18)continue;g+='<text x="'+x.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle">'+ds(new Date(t).toISOString().slice(0,10))+'</text>';}
     g+='</g>';
     if(up){const ex=X(KD);g+='<g class="elx"><line x1="'+ex+'" x2="'+ex+'" y1="'+T+'" y2="'+(H-Bm)+'"/><text x="'+(ex-6)+'" y="'+(T+10)+'" text-anchor="end">Választás</text></g>';}
     PS.forEach(p=>{let dd="";for(let t=first;t<=lastT;t+=DAY){let sw=0,sv=0;pts.forEach(q=>{const v=q.v[p.n];if(v==null)return;const w=Math.max(0,1-Math.abs(dt(q.d)-t)/(9*DAY));if(w>0){sw+=w;sv+=w*v;}});if(sw>0)dd+=(dd?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}

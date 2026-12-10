@@ -24,15 +24,9 @@ body{background:var(--paper,#0A1222)!important}
 .uj-hero h1{font-family:var(--fd,"Big Shoulders Display")!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.98!important}
 @media(max-width:700px){.uj-hero{border-radius:22px!important}}
 
-/* a nyitórészek, oldaltípusonként: országoldalak (.rh), játékok és eszközök (.jh), nagy nyitóképes oldalak (.hero),
-   választási oldalak (.eh), zöld-foki oldal (.cvh) – mind a főoldal nagy kártyáját kapják */
-.rw>.rh,.jw>.jh,main>section.hero>.wrap,section.eh>.wrap,.cvw>.cvh{position:relative;isolation:isolate;border-radius:var(--r-lg)!important;border:1px solid var(--line)!important;
-  background:radial-gradient(90% 130% at 100% 0%,var(--uj-a,rgba(229,51,42,.20)),transparent 55%),radial-gradient(70% 100% at 0% 100%,var(--uj-b,rgba(74,124,255,.14)),transparent 60%),var(--s1,#111C31)!important;
-  box-shadow:0 30px 60px -40px rgba(0,0,0,.7)!important;padding:34px 36px 32px!important;margin-top:26px!important;margin-bottom:8px!important;overflow:hidden}
-main>section.hero,section.eh{background:none!important;border:0!important;padding:0!important;min-height:0!important}
+/* a nyitórészek: nagy cím a lap hátterén, doboz nélkül (a főoldal után nem kell mindenhol nagy kártya) */
+.rw>.rh,.jw>.jh,main>section.hero>.wrap,section.eh>.wrap,.cvw>.cvh{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin-top:30px!important}
+main>section.hero,section.eh{background:none!important;border:0!important;min-height:0!important}
 main>section.hero::before,main>section.hero::after,section.eh::before,section.eh::after{display:none!important}
-.rw>.rh h1,.jw>.jh h1,main>section.hero h1,section.eh h1,.cvw>.cvh h1{font-family:var(--fd,"Big Shoulders Display")!important;font-weight:900!important;text-transform:uppercase;
-  font-size:clamp(46px,6vw,88px)!important;line-height:.98!important;letter-spacing:.005em!important;margin-top:16px!important}
+.rw>.rh h1,.jw>.jh h1,main>section.hero h1,section.eh h1,.cvw>.cvh h1{font-family:var(--fd,"Big Shoulders Display")!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.98!important}
 .tri{display:none!important}
-@media(max-width:700px){.rw>.rh,.jw>.jh,main>section.hero>.wrap,section.eh>.wrap,.cvw>.cvh{border-radius:22px!important;padding:22px 18px!important;margin-inline:0!important}
-  .rw>.rh h1,.jw>.jh h1,main>section.hero h1,section.eh h1,.cvw>.cvh h1{font-size:46px!important}}

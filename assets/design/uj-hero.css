@@ -1,8 +1,8 @@
 /* Voksmérő – új dizájn: nagy nyitóképes oldalak (naptár, Magyarország, szimulátorok, választási rendszer).
    A nyitókártya két hasábos: balra a cím, jobbra a legfontosabb számok / a következő választás. */
-main>section.hero>.wrap{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:34px;align-items:end;min-height:340px}
+main>section.hero>.wrap{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:40px;align-items:center;padding-block:10px!important}
 main>section.hero>.wrap>*{grid-column:1;min-width:0}
-main>section.hero>.wrap::after{content:"";position:absolute;z-index:-1;right:-40px;top:-30px;bottom:-30px;width:50%;background:var(--uj-img,none) no-repeat right center/contain;opacity:.08;pointer-events:none}
+main>section.hero>.wrap::after{display:none;content:"";position:absolute;z-index:-1;right:-40px;top:-30px;bottom:-30px;width:50%;background:var(--uj-img,none) no-repeat right center/contain;opacity:.08;pointer-events:none}
 main>section.hero .kicker{justify-self:start}
 main>section.hero .lead{font-size:17.5px!important;max-width:54ch}
 /* jobb hasáb */

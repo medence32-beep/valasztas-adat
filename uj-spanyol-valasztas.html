@@ -355,10 +355,10 @@ img.fej{background:transparent!important;object-fit:cover}
 .vbl .d23.dw{color:var(--bad,#E5484D);background:color-mix(in srgb,var(--bad,#E5484D) 14%,transparent)}
 .vbl b small.vl2{display:block;font:500 11px/1.2 var(--f-mono);color:var(--ink3)}
 </style>
-<link rel="stylesheet" href="assets/design/keret.css?v=1">
-<script src="assets/design/keret.js?v=1" defer></script>
-<link rel="stylesheet" href="assets/design/uj-lap.css?v=2">
-<link rel="stylesheet" href="assets/design/uj-valasztas.css?v=1">
+<link rel="stylesheet" href="assets/design/keret.css?v=4">
+<script src="assets/design/keret.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/design/uj-lap.css?v=4">
+<link rel="stylesheet" href="assets/design/uj-valasztas.css?v=3">
 <style id="uj-lap">:root{--uj-img:url(assets/hatter/spanyol.svg);--uj-a:rgba(198,11,30,.24);--uj-b:rgba(255,196,0,.12)}</style>
 </head>
 <body>
@@ -368,7 +368,7 @@ img.fej{background:transparent!important;object-fit:cover}
     <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="./#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
-      <a class="on" href="valasztasok" aria-current="page">Választások</a>
+      <a href="valasztasok">Választások</a>
       <a href="naptar">Naptár</a>
       <a href="szimulatorok">Szimulátorok</a>
       <a href="./#jatekok">Játékok</a>
@@ -1187,5 +1187,6 @@ document.getElementById("esback").onclick=()=>nyit(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")nyit(false);});
 })();
 </script>
+<script id="uj-kesz">setInterval(function(){var k=document.getElementById("cdk"),c=document.getElementById("cdn");if(k&&c)c.classList.toggle("kesz",/Lezárul/.test(k.textContent));},1000);</script>
 </body>
 </html>
