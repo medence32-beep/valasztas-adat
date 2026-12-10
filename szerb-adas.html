@@ -725,7 +725,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #tdk{position:absolute;left:80px;bottom:262px;z-index:5;display:flex;align-items:stretch;max-width:1100px;background:#fff;color:var(--ink);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 #tdk.on{opacity:1;transform:none}
 #tdk .tk{display:flex;align-items:center;padding:0 20px;background:var(--gold);color:#1A1200;font:800 28px/1 var(--f-c);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
-#tdk .tt{padding:14px 24px;font:600 29px/1.22 var(--f-b);max-width:900px}
+#tdk .tt{border-left:8px solid var(--gold);padding:14px 24px;font:600 29px/1.22 var(--f-b);max-width:900px}
 #tdk.qr .tk{background:var(--tvb);color:#fff}
 #tdk img{width:150px;height:150px;display:block;margin:12px 0 12px 18px}
 #tdk .tq{display:flex;flex-direction:column;justify-content:center;padding:0 28px 0 20px}
@@ -1937,7 +1937,7 @@ function tdShow(){const T=$("tdk");if(!T||msOvl()||KOMP||$("kom").classList.cont
   MS_TDN++;
   if(MS_TDN%4===0){T.className="qr";T.innerHTML='<span class="tk">Élőben</span><img src="assets/rs/qr-szerb.svg?v=1" alt=""><div class="tq"><b>Kövesd a voksmero.hu-n</b><small>voksmero.hu/szerb-valasztas · eredmények községenként</small></div>';}
   else{const F=msTudta().filter(f=>!(MS_TDL[f[0]]&&Date.now()-MS_TDL[f[0]]<15*60000));if(!F.length)return false;const f=F[MS_TDI++%F.length];MS_TDL[f[0]]=Date.now();
-    T.className="";T.innerHTML='<span class="tk">Tudta?</span><div class="tt">'+f[1]+'</div>';}
+    T.className="";T.innerHTML='<div class="tt">'+f[1]+'</div>';}
   void T.offsetWidth;T.classList.add("on");clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),T.classList.contains("qr")?15000:10000);return true;}
 setInterval(()=>{const T=$("tdk");if(T&&T.classList.contains("on")&&(KOMP||msOvl()))T.classList.remove("on");},500);
 let MS_TDNX=Date.now()+(+Q.get("td")||40)*1000;
