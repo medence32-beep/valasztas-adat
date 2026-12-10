@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<script src="assets/zar.js?v=1" data-mindig></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Voksmérő – adásvezérlő</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06142D;--plate:#0B2147;--plate2:#0F2A57;--line:rgba(255,255,255,.1);--ink:#F3F5F8;--mist:#B3C2D9;--dim:#7C8FAE;--red:#C6363C;--gold:#F5B83D;--green:#3DBE7A;--f-b:"Barlow",system-ui,sans-serif;--f-c:"Barlow Condensed",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--f-b)}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px/1 var(--f-b);letter-spacing:-.4px}
+.brand svg{width:28px;height:28px}.brand i{font-style:normal;color:var(--gold)}
+button{height:44px;padding:0 18px;border:0;background:var(--gold);color:#1A1200;font:700 16px var(--f-b);cursor:pointer;border-radius:6px;transition:background .15s,border-color .15s,opacity .15s}
+button.ghost{background:var(--plate2);color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:rgba(255,255,255,.3)}
+button.warn{background:transparent;color:#FF9A9E;border:1px solid rgba(198,54,60,.6)}
+button.warn:hover{background:rgba(198,54,60,.15)}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;background:var(--plate2);border:1px solid var(--line);color:var(--ink);font:500 16px var(--f-b);border-radius:6px}
+input,select{height:44px;padding:0 12px}
+textarea{padding:10px 12px;font:500 16px/1.4 var(--f-b);resize:vertical}
+select{cursor:pointer;font-weight:600}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.f{display:block;font:600 14px var(--f-b);color:var(--mist);margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input,.row>select{flex:1;min-width:160px}
+
+/* belépés */
+.gate{max-width:520px;margin:0 auto;padding:56px 24px}
+.gate h1{font:700 30px/1.15 var(--f-b);margin:30px 0 8px}
+.gate p{color:var(--mist)}
+.gate form{margin-top:26px}
+.err{min-height:24px;margin-top:12px;color:#FF8A8E}
+
+/* fejléc */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 24px;background:rgba(6,20,45,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .ttl{font:700 15px var(--f-b);color:var(--dim);padding-left:16px;border-left:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pill{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:16px;background:var(--plate);border:1px solid var(--line);font:600 14px var(--f-b);color:var(--mist);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.hot i{background:var(--gold)}.pill.red i{background:var(--red)}
+.hd .who{font-size:14px;color:var(--dim)}
+.hd button{height:34px;padding:0 12px;font-size:14px}
+
+/* elrendezés: bal oldalt az élő kép és a gyors gombok, jobbra a vezérlők */
+.lay{display:grid;grid-template-columns:minmax(380px,1fr) minmax(460px,1.05fr);gap:24px;max-width:1500px;margin:0 auto;padding:22px 24px 80px;align-items:start}
+.lay>*{min-width:0}
+.side{position:sticky;top:78px;display:flex;flex-direction:column;gap:14px}
+.scr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim)}
+.cap a{color:var(--mist)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{height:auto;white-space:normal;min-height:56px;padding:9px 12px;text-align:left;line-height:1.2}
+.quick small{display:block;font:500 13px var(--f-b);opacity:.75;margin-top:2px}
+h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4px}
+
+/* fülek */
+.tabs{display:flex;gap:4px;background:var(--plate);padding:4px;border-radius:10px;border:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;height:40px;padding:0 12px;background:transparent;color:var(--mist);font:700 15px var(--f-b);white-space:nowrap;border-radius:7px}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#1A1200}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:2px}
+.pane{margin-top:16px}
+.card{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.card h2{font:700 19px var(--f-b);margin-bottom:4px}
+.card .sub{color:var(--dim);font-size:14px;margin-bottom:14px}
+.card+.card{margin-top:0}
+.grp{font:600 14px var(--f-b);color:var(--mist);margin:14px 0 8px}
+.grp:first-of-type{margin-top:0}
+
+/* képernyő-gombok */
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pins button{height:auto;min-height:48px;padding:8px 10px;font-size:15px;line-height:1.15}
+.pins button.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.pins button.off{opacity:.55;text-decoration:line-through}
+.pins button.on::before{content:"● ";font-size:11px;vertical-align:2px}
+
+/* zenék */
+/* kézi adatok */
+.kh2{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center}
+.kl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kl li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--plate2);border:1px solid var(--line);font:600 14px var(--f-b)}
+.kl li button{height:26px;width:26px;padding:0;border-radius:50%;font-size:13px}
+.kg{display:grid;grid-template-columns:1fr 110px;gap:6px 10px;align-items:center;margin-top:6px}
+.kg.kg3{grid-template-columns:1fr 90px 130px}.kg3 .kgh{font-size:12px;color:var(--dim);text-align:right}.kg3 input.auto{color:var(--dim);font-style:italic}
+.ksum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.04);font-size:14px}.ksum b{font-variant-numeric:tabular-nums}.ksum.ok{color:#7ED6A0}.ksum.bad{color:#F5B83D}.ksum button{padding:6px 12px;font-size:13px}.ksum.ok button{visibility:hidden}@media(max-width:520px){.kg.kg3{grid-template-columns:1fr 72px 104px}}
+.kg label{font:600 15px var(--f-b);color:var(--ink);display:flex;align-items:center;gap:8px}.kg label i{width:10px;height:10px;border-radius:3px;flex:none}
+.kg input{height:38px;text-align:right;font-variant-numeric:tabular-nums}
+.kst{margin-top:8px;font-size:14px;color:var(--mist)}.kst b{color:var(--ink)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font:600 15px var(--f-b);color:var(--ink);cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.mus{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mu{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--plate2);border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left;height:auto;color:var(--ink)}
+.mu:hover{border-color:rgba(255,255,255,.3)}
+.mu.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.mu .tx{flex:1;min-width:0}.mu b{display:block;font:700 16px var(--f-b)}.mu small{display:block;font:500 13px var(--f-b);color:var(--dim)}
+.mu .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--dim);flex:none}
+.mu.on .rd{border-color:var(--gold);background:radial-gradient(var(--gold) 45%,transparent 50%)}
+.mu .pl{width:36px;height:36px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--mist);font-size:13px;flex:none}
+.mu .pl.on{background:var(--gold);color:#1A1200;border-color:var(--gold)}
+.mu.all{grid-column:1/-1}
+.tg{display:flex;flex-direction:column;gap:2px}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tgl:last-child{border-bottom:0}
+.tgl b{display:block;font:700 16px var(--f-b)}.tgl small{display:block;color:var(--dim);font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:15px;background:#33445F;transition:background .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--green)}.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* kezdés */
+.soonhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.soonhead button.on{background:var(--red);color:#fff}
+.sstate{color:var(--mist);font-size:14px}.sstate b{color:var(--ink)}
+.cdp{display:grid;grid-template-columns:90px 1.6fr 80px 80px 80px;gap:8px;margin-top:4px}
+.cprev{margin:10px 0;color:var(--mist);font-size:14px;min-height:20px}.cprev b{color:var(--ink)}
+.intro-c{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center}
+.pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px}
+.pv video{width:100%;height:100%;display:block;background:#000}
+.ib b{display:block;font:700 16px var(--f-b)}.ib small{display:block;color:var(--dim);font-size:13px;margin-bottom:10px}
+
+/* reklámok */
+.adbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.big{flex:1;min-width:240px;height:auto;padding:12px 16px;text-align:left;font:800 18px var(--f-b)}
+.big small{display:block;font:600 13px var(--f-b);opacity:.75;margin-top:2px}
+.adbar .ghost{height:auto;padding:10px 14px;text-align:left}
+.adbar .ghost small{display:block;font:500 12px var(--f-b);opacity:.75}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ad{position:relative;background:var(--plate2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ad.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.ad .num{display:none;position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1A1200;font:800 16px/30px var(--f-b);text-align:center;z-index:2}
+.ad.sel .num{display:block}
+.ad .pv{border-radius:0}
+.ad .in{padding:10px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.ad .in div{flex:1 0 100%;min-width:0}
+.ad .in .pick{margin-right:auto}
+.ad b{display:block;font:700 15px var(--f-b)}.ad small{display:block;color:var(--dim);font-size:13px}
+.ad .in button{height:36px;padding:0 12px;font-size:14px}
+.pick{display:flex;align-items:center;gap:6px;font:600 14px var(--f-b);color:var(--mist);cursor:pointer;white-space:nowrap}
+.pick input{width:18px;height:18px;accent-color:var(--gold)}
+.sch{display:flex;gap:8px;flex-wrap:wrap}.sch input{flex:1;min-width:220px;color-scheme:dark}
+.slist{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.slist li{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--plate2);border:1px solid var(--line);border-radius:6px}
+.slist li b{font:700 16px var(--f-b);min-width:120px;font-variant-numeric:tabular-nums}
+.slist li span{flex:1;color:var(--mist);font-size:14px}
+.slist li.past{opacity:.5}
+.slist li button{height:32px;padding:0 10px;font-size:13px}
+.slist .none{color:var(--dim);background:transparent;border:1px dashed var(--line)}
+
+/* visszajelzés */
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;z-index:50;max-width:min(680px,calc(100vw - 32px));padding:12px 18px;border-radius:8px;background:#13325F;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);font:600 15px var(--f-b);transition:opacity .2s,transform .2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(61,190,122,.6)}#toast.bad{border-color:rgba(198,54,60,.8);color:#FFB3B6}
+
+@media(max-width:1020px){.lay{grid-template-columns:1fr}.side{position:static}.hd .ttl{display:none}}
+@media(max-width:640px){.hd{padding:10px 14px;gap:10px;flex-wrap:wrap}.hd .who{display:none}.pills{order:3;width:100%;margin:0}
+  .lay{padding:14px 12px 80px}.pins{grid-template-columns:repeat(2,1fr)}.mus,.ads{grid-template-columns:1fr}.cdp{grid-template-columns:1fr 1fr}.cdp .wide{grid-column:span 2}
+  .intro-c{grid-template-columns:1fr}.tabs button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></div>
+  <h1>Adásvezérlő – belépés</h1>
+  <p>Ez az oldal csak a tulajdonosnak érhető el. Lépj be a valasztas-adat tárhoz készített GitHub-kulccsal. Ha a statisztika oldalon már beléptél ebben a böngészőben, ide is automatikusan beenged.</p>
+  <form id="lf" autocomplete="on">
+    <label class="f" for="tok">GitHub-kulcs</label>
+    <input type="password" id="tok" autocomplete="current-password" placeholder="github_pat_…" required>
+    <div class="row" style="margin-top:12px"><button type="submit" id="lb">Belépés</button></div>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+</div>
+
+<div id="main" hidden>
+  <header class="hd">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></div>
+    <span class="ttl">Adásvezérlő</span>
+    <div class="pills" aria-live="polite">
+      <span class="pill" id="pp"><i></i>Képernyő: <b id="ppv">körforgás</b></span>
+      <span class="pill" id="ps"><i></i>Mindjárt kezdünk: <b id="psv">ki</b></span>
+      <span class="pill" id="pm"><i></i>Zene: <b id="pmv">váltakozva</b></span>
+    </div>
+    <span class="who" id="who"></span><button class="ghost" id="lo" type="button">Kilépés</button>
+  </header>
+
+  <div class="lay">
+    <aside class="side">
+      <div class="scr"><iframe id="live" title="Az adás élőben" src="szerb-adas?nohang=1"></iframe></div>
+      <div class="cap"><span>Élő kép, hang nélkül – ugyanaz, amit az OBS mutat</span><a href="szerb-adas-ac8hfofn71.html" target="_blank" rel="noopener">Megnyitás</a></div>
+      <h3 class="qt">Gyors műveletek</h3>
+      <div class="quick">
+        <button type="button" class="ghost" data-skip="scene">Következő képernyő<small>a körforgásban továbblép</small></button>
+        <button type="button" class="ghost" id="pinoff2">Vissza a körforgásra<small>a kitűzött képernyő elengedése</small></button>
+        <button type="button" class="ghost" data-skip="one">Reklám átugrása<small>a következő reklám jön</small></button>
+        <button type="button" class="warn" data-skip="all">Reklámok leállítása<small>azonnal vissza a műsorhoz</small></button>
+        <button type="button" class="warn" id="alloff" style="grid-column:1/-1">Minden felirat levétele<small>főcím, rendkívüli csík és bejelentés egyszerre</small></button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="Vezérlők">
+        <button type="button" role="tab" data-tab="scr" aria-selected="true">Képernyők</button>
+        <button type="button" role="tab" data-tab="txt" aria-selected="false">Feliratok</button>
+        <button type="button" role="tab" data-tab="ads" aria-selected="false">Reklámok</button>
+        <button type="button" role="tab" data-tab="start" aria-selected="false">Kezdés</button>
+        <button type="button" role="tab" data-tab="snd" aria-selected="false">Hang és zene</button>
+        <button type="button" role="tab" data-tab="kezi" aria-selected="false">Kézi adatok</button>
+      </div>
+
+      <!-- Képernyők -->
+      <section class="pane" data-pane="scr" role="tabpanel">
+        <div class="card">
+          <h2>Képernyő kitűzése</h2>
+          <p class="sub">Az adás átvált a kiválasztott képernyőre, és ott marad, amíg vissza nem kapcsolsz a körforgásra. Az eredményes képernyők adat nélkül is megjeleníthetők, ilyenkor „Még nincs eredmény” jelzéssel.</p>
+          <p class="grp">Műsor</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button></div>
+          <p class="grp">Eredmények</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="ut">Út az 50%-hoz</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button></div>
+          <p class="grp">Becslés</p>
+          <div class="pins"><button type="button" class="ghost" data-pin="bec">Becslés</button></div>
+          <p class="grp">Körforgás</p>
+          <p class="sub" style="margin:-2px 0 8px">„Csak az eredmények”: a körforgásban csak az Eredmények sor képernyői mennek (amelyikhez már van adat); a műsor-képernyők és a becslés kimaradnak.</p>
+          <div class="pins"><button type="button" class="ghost" data-csak="0">Minden képernyő</button><button type="button" class="ghost" data-csak="1">Csak az eredmények</button></div>
+          <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
+        </div>
+        <div class="card">
+          <h2>Mi menjen a körforgásban?</h2>
+          <p class="sub">Kattints egy képernyőre, hogy kimaradjon a körforgásból (áthúzva jelenik meg); még egy kattintás, és visszakerül. Kitűzni a kimaradt képernyőt is lehet.</p>
+          <div class="pins" id="kis"></div>
+        </div>
+      </section>
+
+      <!-- Feliratok és bejelentés -->
+      <section class="pane" data-pane="txt" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Rendkívüli csík</h2>
+          <p class="sub">Piros sáv a „Szerbia választ” sor alatt.</p>
+          <div class="row"><input id="bkin" maxlength="60" placeholder="Pl. Megérkezett az első becslés" aria-label="A rendkívüli csík szövege"><select id="bkms" aria-label="Meddig látszódjon" style="flex:0 0 190px"><option value="30000">30 másodpercig</option><option value="60000" selected>1 percig</option><option value="120000">2 percig</option><option value="300000">5 percig</option><option value="0">Amíg le nem veszem</option></select></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="bkset">Megjelenítés</button><button type="button" class="ghost" id="bkdel">Levétel</button></div>
+        </div>
+        <div class="card">
+          <h2>Főcím</h2>
+          <p class="sub">A kék sáv szövege. Ha nem írsz be semmit, képernyőnként a saját szövege megy. A „Főcím levétele” az egész kék sávot elteszi; ugyanez a gomb ilyenkor „Főcím felvétele” lesz, azzal jön vissza.</p>
+          <div class="row"><input id="hlin" maxlength="70" placeholder="Pl. CESID-becslés: második forduló jön" aria-label="Főcím"></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="hlset">Kiírás</button><button type="button" class="ghost" id="hldel">Automatikus főcím</button><button type="button" class="ghost" id="hloff">Főcím levétele</button></div>
+        </div>
+        <div class="card">
+          <h2>Hírfolyam</h2>
+          <p class="sub">Az alsó futószalag hírei, soronként egy.</p>
+          <textarea id="tkin" rows="4" placeholder="Minden sor egy külön hír lesz" aria-label="Hírfolyam"></textarea>
+          <div class="row" style="margin-top:8px"><button type="button" id="tkset">Hírfolyam frissítése</button><button type="button" class="ghost" id="tkdel">Alapértelmezett hírek</button></div>
+        </div>
+        <div class="card">
+          <h2>Bejelentés</h2>
+          <p class="sub">Teljes képes grafika, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá.</p>
+          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"><option value="Zorana Mihajlović"><option value="Branimir Nestorović"></datalist>
+          <label class="f" for="anw">Győztes</label>
+          <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
+          <label class="f" for="ana" style="margin-top:14px">Második forduló</label>
+          <div class="row"><input id="ana" list="jl" placeholder="Első helyezett"><input id="anb" list="jl" placeholder="Második helyezett" aria-label="Második helyezett"></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="anrset">Második forduló bejelentése</button><button type="button" class="ghost" id="andel">Bejelentés levétele</button></div>
+        </div>
+      </section>
+
+      <!-- Reklámok -->
+      <section class="pane" data-pane="ads" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Reklámok indítása</h2>
+          <p class="sub">Jelöld ki a reklámokat abban a sorrendben, ahogy menjenek. A végén az adás magától visszatér a műsorhoz.</p>
+          <div class="adbar">
+            <button type="button" class="big" id="go">Kijelöltek indítása<small id="gos">Jelölj ki lent legalább egy reklámot.</small></button>
+            <button type="button" class="ghost" id="goall">Összes reklám<small>intró + alkalmazás + weboldal + spanyol, kb. 1,5 perc</small></button>
+            <button type="button" class="ghost" data-show="blokk">Alap reklámblokk<small>intró + alkalmazás + weboldal</small></button>
+          </div>
+          <div class="row" style="margin-bottom:10px"><button type="button" class="ghost" id="selall" style="height:34px;font-size:14px">Mind kijelölése</button></div>
+          <div class="ads">
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-intro.mp4#t=2.5" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Reklám-intró</b><small>5 mp</small></div><label class="pick"><input type="checkbox" data-pick="intro">Kijelöl</label><button type="button" class="ghost" data-show="intro">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-app.mp4#t=10" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>A Voksmérő a zsebedben</b><small>Alkalmazás, 12 mp</small></div><label class="pick"><input type="checkbox" data-pick="app">Kijelöl</label><button type="button" class="ghost" data-show="app">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-web.mp4#t=10" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>A világ választásai magyarul</b><small>Weboldal, 12 mp</small></div><label class="pick"><input type="checkbox" data-pick="web">Kijelöl</label><button type="button" class="ghost" data-show="web">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/reklam-spanyol.mp4?v=5#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Spanyolország választott</b><small>Eredmények, 1 perc</small></div><label class="pick"><input type="checkbox" data-pick="spanyol">Kijelöl</label><button type="button" class="ghost" data-show="spanyol">Indítás</button></div></div>
+          </div>
+          <h3 style="margin:22px 0 6px">Jelöltbemutatók</h3>
+          <p class="sub">Narrált bemutató videók a fő jelöltekről. Kijelölhetők a reklámok közé is, az „Összes reklám” gomb viszont nem indítja őket.</p>
+          <div class="adbar"><button type="button" class="ghost" data-show="jeloltek">Mindhárom jelölt egymás után<small>Saičić → Karić → Nestorović, kb. 3,5 perc</small></button></div>
+          <div class="ads">
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-saicic.mp4?v=4#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Radomir Saičić</b><small>Jelöltbemutató, 1:16</small></div><label class="pick"><input type="checkbox" data-pick="j_saicic">Kijelöl</label><button type="button" class="ghost" data-show="j_saicic">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-karic.mp4?v=4#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Bogoljub Karić</b><small>Jelöltbemutató, 1:16</small></div><label class="pick"><input type="checkbox" data-pick="j_karic">Kijelöl</label><button type="button" class="ghost" data-show="j_karic">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-nestorovic.mp4?v=4#t=4" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Branimir Nestorović</b><small>Jelöltbemutató, 1:08</small></div><label class="pick"><input type="checkbox" data-pick="j_nestorovic">Kijelöl</label><button type="button" class="ghost" data-show="j_nestorovic">Indítás</button></div></div>
+          </div>
+          <h3 style="margin:22px 0 6px">Háttérvideók</h3>
+          <p class="sub">Zenés, narráció nélküli töltelékvideók a szünetekre. Kijelölhetők a reklámok közé is.</p>
+          <div class="adbar"><button type="button" class="ghost" data-show="toltelek">Mind a négy egymás után<small>Miért most? → Így választ Szerbia → Visszatekintés → Magyarok Szerbiában, kb. 3,2 perc</small></button></div>
+          <div class="ads">
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-miert.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Miért most?</b><small>Az út a választásig, 0:45</small></div><label class="pick"><input type="checkbox" data-pick="t_miert">Kijelöl</label><button type="button" class="ghost" data-show="t_miert">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-igy.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Így választ Szerbia</b><small>A szabályok és az este menete, 0:56</small></div><label class="pick"><input type="checkbox" data-pick="t_igy">Kijelöl</label><button type="button" class="ghost" data-show="t_igy">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-vissza.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Visszatekintés</b><small>Elnökök és a 2022-es választás, 0:46</small></div><label class="pick"><input type="checkbox" data-pick="t_vissza">Kijelöl</label><button type="button" class="ghost" data-show="t_vissza">Indítás</button></div></div>
+            <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/tolt-magyar.mp4?v=1#t=8" controls muted preload="metadata"></video></div>
+              <div class="in"><div><b>Magyarok Szerbiában</b><small>Számok, Vajdaság, VMSZ, 0:43</small></div><label class="pick"><input type="checkbox" data-pick="t_magyar">Kijelöl</label><button type="button" class="ghost" data-show="t_magyar">Indítás</button></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Ütemezés</h2>
+          <p class="sub">A kijelölt reklámok egy pontos időpontban maguktól indulnak, akkor is, ha az adást közben újratöltötted.</p>
+          <div class="sch"><input type="datetime-local" id="sat" step="60" aria-label="Időpont"><button type="button" id="sbtn">Kijelöltek ütemezése</button></div>
+          <ul class="slist" id="slist"></ul>
+        </div>
+      </section>
+
+      <!-- Kezdés -->
+      <section class="pane" data-pane="start" role="tabpanel" hidden>
+        <div class="card">
+          <div class="soonhead"><div><h2>Mindjárt kezdünk</h2><p class="sstate" id="sstate">Most: kikapcsolva</p></div><button type="button" id="son">Bekapcsolás</button></div>
+          <p class="sub" style="margin-top:10px">Eltakarja az adást, amíg ki nem kapcsolod. Visszaszámláló csak akkor látszik rajta, ha beállítasz egyet.</p>
+          <div class="cdp" role="group" aria-label="A visszaszámláló időpontja">
+            <div><label class="f" for="cy">Év</label><select id="cy"></select></div>
+            <div class="wide"><label class="f" for="cm">Hónap</label><select id="cm"></select></div>
+            <div><label class="f" for="cdd">Nap</label><select id="cdd"></select></div>
+            <div><label class="f" for="ch">Óra</label><select id="ch"></select></div>
+            <div><label class="f" for="cmi">Perc</label><select id="cmi"></select></div>
+          </div>
+          <p class="cprev" id="cprev"></p>
+          <div class="row"><button type="button" id="cset">Visszaszámláló beállítása</button><button type="button" class="ghost" id="cdel">Visszaszámláló törlése</button></div>
+        </div>
+        <div class="card">
+          <h2>Műsor-intró</h2>
+          <div class="intro-c"><div class="pv"><video src="assets/adas/musor-intro.mp4#t=10" controls muted preload="metadata"></video></div>
+            <div class="ib"><b>Földgömb, Szerbia, cím</b><small>12 másodperc. Az első gomb a „Mindjárt kezdünk” képernyőt is kikapcsolja, így utána már az adás jön.</small>
+              <div class="row"><button type="button" id="ign">Intró, utána indul az adás</button><button type="button" class="ghost" data-show="musor">Csak az intró</button></div></div></div>
+        </div>
+              <div class="card">
+          <h2>B terv: adás-kulcs</h2>
+          <p class="sub">A gombok jelzése egy ingyenes szolgáltatáson (ntfy) megy, aminek napi kerete van; ha elfogy, az adás csak kb. egy perc késéssel veszi át a változást. Adás-kulccsal az adás 4 másodpercenként maga kérdez rá a GitHubra, és ez nem függ semmilyen napi kerettől. Egyszer kell beállítani.</p>
+          <ol class="kst" style="padding-left:20px;line-height:1.6">
+            <li>GitHubon: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Repository access: <b>Public repositories (read-only)</b>, jogosultság nem kell. Lejárat: legalább 2027. január.</li>
+            <li>OBS-ben a böngészőforrás címének a végére írd oda: <b>#kulcs=</b> és utána a kulcsot, például: <span style="font-family:monospace">https://voksmero.hu/szerb-adas#kulcs=github_pat_…</span></li>
+            <li>Az adás megjegyzi a kulcsot ezen a gépen, és eltünteti a címből. Ha törölni akarod: <span style="font-family:monospace">szerb-adas?kulcs=torles</span></li>
+          </ol>
+        </div>
+      </section>
+
+
+      <!-- Kézi adatok -->
+      <section class="pane" data-pane="kezi" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Honnan jönnek a számok?</h2>
+          <p class="sub" style="margin:0">Választás este az eredmények maguktól jönnek a Köztársasági Választási Bizottság oldaláról, 20 másodpercenként. Amit itt beírsz, azonnal megjelenik az adásban és a szerb oldalon is. A napközbeni részvételt és a becslést mindig innen kell megadni; az eredményt csak akkor, ha a hivatalos adat akadozik.</p>
+          <p class="kst" id="kforras">Betöltés…</p>
+        </div>
+        <div class="card">
+          <h2>Részvétel napközben</h2>
+          <p class="sub">A választási bizottság napközben többször közli a részvételt. Írd be, amikor megjelenik; az adás összeveti a 2022-es adattal.</p>
+          <div class="kh2"><select id="krh" aria-label="Időpont"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select><input id="krv" inputmode="decimal" placeholder="Részvétel, % (pl. 31,2)" aria-label="Részvétel százalékban"><button type="button" id="kradd">Hozzáadás</button></div>
+          <ul class="kl" id="krl"></ul>
+        </div>
+        <div class="card">
+          <h2>Becslés urnazárás után</h2>
+          <p class="sub">A CeSID vagy az Ipsos becslése, ha közlik. A hivatalos eredmény előtt jelenik meg.</p>
+          <div class="kh2" style="grid-template-columns:1fr 120px"><input id="kbf" placeholder="Ki közölte? (pl. CeSID)" aria-label="A becslés forrása"><input id="kbt" placeholder="Idő (21:00)" aria-label="A becslés ideje"></div>
+          <div class="kg" id="kbg"></div>
+          <div class="ksum" id="kbsum"><span></span><button type="button" class="ghost" data-norm="kb">Igazítás 100%-ra</button></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="kbset">Becslés kiírása</button><button type="button" class="ghost" id="kbdel">Becslés levétele</button></div>
+        </div>
+        <div class="card">
+          <h2>Eredmény kézzel</h2>
+          <p class="sub">Csak ha a hivatalos adat nem jön vagy elakad. Amíg van hivatalos adat, az élvez elsőbbséget, kivéve ha bepipálod lent.</p>
+          <div class="kg"><label for="krp">Feldolgozottság, %</label><input id="krp" inputmode="decimal" placeholder="pl. 45,2"></div>
+          <div class="kg kg3" id="keg"></div>
+          <div class="ksum" id="kesum"><span></span><button type="button" class="ghost" data-norm="ke">Igazítás 100%-ra</button></div>
+          <p class="sub" style="margin:6px 0 0">Elég a százalékot beírni: a szavazatszámot a program azonnal kiszámolja (dőlt betű) a névjegyzékből, a részvételből és a feldolgozottságból, az októberi választás arányai alapján. Ha tudod a pontos számot, írd át. Ha csak szavazatszámot írsz be, a százalékot számolja ki belőle.</p>
+          <label class="chk"><input type="checkbox" id="kelso"> A kézi eredmény menjen a hivatalos helyett</label>
+          <div class="row" style="margin-top:12px"><button type="button" id="keset">Eredmény kiírása</button><button type="button" class="ghost" id="kedel">Kézi eredmény törlése</button></div>
+          <div class="kst" style="margin-top:14px"><b>Kitöltés mindenhová (gyakorláshoz):</b> a fenti országos eredményből a program véletlenszerű, de az országossal összhangban lévő eredményt ír minden körzetbe és községbe, szavazatszámmal együtt. Kis feldolgozottságnál – mint a valóságban – először a kisebb, falusi helyekről van adat, a nagyvárosokból (Belgrád, Újvidék) később.</div>
+          <label class="chk"><input type="checkbox" id="keall"> Mindenhol legyen már eredmény, a feldolgozottságtól függetlenül</label>
+          <div class="row" style="margin-top:8px"><button type="button" id="kerand">Kitöltés mindenhová és kiírás</button><button type="button" class="ghost" id="kerdel">Körzetek és községek törlése</button></div>
+        </div>
+        <div class="card">
+          <h2>Körzetek eredménye kézzel</h2>
+          <p class="sub">A térképhez és a körzeti képernyőkhöz, körzetenként. Válaszd ki a körzetet, írd be a jelöltek százalékát, és mentsd; utána jöhet a következő. Ahol van hivatalos adat, az élvez elsőbbséget, kivéve ha fent bepipáltad, hogy a kézi eredmény menjen.</p>
+          <select id="kos" aria-label="Körzet" style="width:100%;margin-bottom:6px"></select>
+          <div class="kg"><label for="kof">Feldolgozottság, %</label><input id="kof" inputmode="decimal" placeholder="pl. 45,2"></div>
+          <div class="kg"><label for="kov">Részvétel, % (nem kötelező)</label><input id="kov" inputmode="decimal" placeholder="pl. 58,4"></div>
+          <div class="kg kg3" id="kog"></div>
+          <div class="ksum" id="kosum"><span></span><button type="button" class="ghost" data-norm="ko">Igazítás 100%-ra</button></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="koset">Körzet mentése</button><button type="button" class="ghost" id="kodel">Körzet törlése</button></div>
+          <ul class="kl" id="kol"></ul>
+        </div>
+        <div class="card">
+          <h2>Vajdasági községek kézzel</h2>
+          <p class="sub">A Vajdaság-képernyőhöz és a szerb oldal magyarlakta községeihez: a nyolc magyarlakta község, Újvidék és a Vajdaság összesen. Ugyanúgy működik, mint a körzeteknél: elég a százalék, a szavazatszámot a program kiszámolja.</p>
+          <select id="kvs" aria-label="Község" style="width:100%;margin-bottom:6px"></select>
+          <div class="kg"><label for="kvf">Feldolgozottság, %</label><input id="kvf" inputmode="decimal" placeholder="pl. 45,2"></div>
+          <div class="kg"><label for="kvr">Részvétel, % (nem kötelező)</label><input id="kvr" inputmode="decimal" placeholder="pl. 58,4"></div>
+          <div class="kg kg3" id="kvg"></div>
+          <div class="ksum" id="kvsum"><span></span><button type="button" class="ghost" data-norm="kv">Igazítás 100%-ra</button></div>
+          <div class="row" style="margin-top:12px"><button type="button" id="kvset">Község mentése</button><button type="button" class="ghost" id="kvdel">Község törlése</button></div>
+          <ul class="kl" id="kvl"></ul>
+        </div>
+      </section>
+      <!-- Hang és zene -->
+      <section class="pane" data-pane="snd" role="tabpanel" hidden>
+        <div class="card">
+          <h2>Háttérzene</h2>
+          <p class="sub">Válaszd ki, melyik zene szóljon az adásban. Váltáskor a zenék áttűnnek egymásba. A lejátszás gombbal itt meghallgathatod, az adásra nincs hatással.</p>
+          <div class="mus" id="mus"></div>
+        </div>
+        <div class="card">
+          <h2>Hangok</h2>
+          <div class="tg">
+            <div class="tgl"><div><b>Háttérzene</b><small>halk, folyamatos zene a képernyők alatt</small></div><label class="sw"><input type="checkbox" id="sbed" checked aria-label="Háttérzene"><span></span></label></div>
+            <div class="tgl"><div><b>Effektek</b><small>váltás, rendkívüli csík, bejelentés hangja</small></div><label class="sw"><input type="checkbox" id="sfx" checked aria-label="Effektek"><span></span></label></div>
+            <div class="tgl"><div><b>Kommentátor</b><small>a gépeden futó kommentátor bemondásai</small></div><label class="sw"><input type="checkbox" id="skom" checked aria-label="Kommentátor"><span></span></label></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+const $=id=>document.getElementById(id),OWN="medence32-beep",KEY="vm-gh";
+let TOK=null;
+async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
+  if(!r.ok)return false;const j=await r.json();return j&&j.login&&j.login.toLowerCase()===OWN?j.login:false;}catch(e){return null;}}
+function enter(login){$("gate").hidden=true;$("main").hidden=false;$("who").textContent=login;load();kload();setInterval(kload,30000);}
+/* ---- fülek ---- */
+function tab(k){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k?"true":"false"));
+  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==k);try{localStorage.setItem("vm-vez-tab",k);}catch(_){}}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+try{const t=localStorage.getItem("vm-vez-tab");if(t&&document.querySelector('[data-tab="'+t+'"]'))tab(t);}catch(_){}
+/* ---- visszajelzés ---- */
+let TT=0;function msg(t,c){const e=$("toast");clearTimeout(TT);if(!t){e.classList.remove("on");return;}e.textContent=t;e.className="on"+(c?" "+c:"");
+  if(c)TT=setTimeout(()=>e.classList.remove("on"),c==="bad"?7000:3500);}
+/* ---- állapot: az „adas” ág adas.json fájlja; az adás ezt figyeli ---- */
+const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas";
+const hdr=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+let SHA=null,CUR={t:0,ads:true,show:null};
+const dec=b=>JSON.parse(decodeURIComponent(escape(atob(b.replace(/\n/g,"")))));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function ui(){try{kiUI();}catch(_){}sched();soonUI();txUI();pinUI();musUI();hdUI();}
+async function load(){try{const r=await fetch(API,{headers:hdr(),cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;CUR=dec(j.content);ui();}
+  catch(e){msg("Nem sikerült betölteni az adás állapotát ("+e+"). Frissítsd az oldalt.","bad");}}
+/* azonnali jelzés az adásnak (ntfy). Ha nem megy át (pl. elfogyott a napi keret: 429), az adás magától is lekérdezi az állapotot. */
+/* az ntfy.sh-ra küldünk; ha elfogyott a napi kerete (429) vagy nem elérhető, a következő közösségi ntfy-szerverre – az adás mindet hallgatja.
+   Amelyik ma már elutasított, azt a nap hátralévő részében átugorjuk, így nincs késés. */
+const NTFY=["ntfy.sh","ntfy.adminforge.de","ntfy.envs.net","ntfy.tedomum.fr","ntfy.mzte.de"];
+async function jelez(m){const nap=new Date().toISOString().slice(0,10);let tilt={};try{tilt=JSON.parse(localStorage.getItem("vm-ntfy-tilt")||"{}");}catch(_){}
+  for(const h of NTFY){if(tilt[h]===nap)continue;
+    try{const r=await fetch("https://"+h+"/voksmero-adas-7V12KDauEMwSl9RC",{method:"POST",body:m,signal:AbortSignal.timeout(6000)});if(r.ok)return true;
+      if(r.status===429){tilt[h]=nap;try{localStorage.setItem("vm-ntfy-tilt",JSON.stringify(tilt));}catch(_){}}}catch(_){}}
+  return false;}
+async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t:Date.now()});msg("Küldés…");
+  for(let i=0;i<2;i++){const r=await fetch(API.replace("?ref=adas",""),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Adásvezérlő: "+ok,content:enc(nw),sha:SHA,branch:"adas"})});
+    if(r.ok){const j=await r.json();SHA=j.content.sha;CUR=nw;
+      if(await jelez(j.commit.sha))msg(ok,"ok");else msg(ok+" Egyik azonnali jelző sem fogadta, ezért az adás 15–60 másodpercen belül veszi át.","bad");ui();return true;}
+    if(r.status===409||r.status===422){await load();continue;}
+    msg(r.status===403||r.status===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+r.status+").","bad");return false;}
+  msg("Nem sikerült menteni, próbáld újra.","bad");return false;}
+async function put(patch,ok,btn){if(btn)btn.disabled=true;const r=await save(Object.assign({show:null,list:null},patch),ok);if(btn)btn.disabled=false;return r;}
+/* ---- fejléc-állapot ---- */
+const PINN={};document.querySelectorAll("[data-pin]").forEach(b=>PINN[b.dataset.pin]=b.textContent);
+const MUS=[{n:"Alap hírzene",d:"Nyugodt elektronikus alap"},{n:"Hírszoba",d:"Feszes, lüktető vonósok"},{n:"Esti stúdió",d:"Meleg, puha zongora"},{n:"Lendület",d:"Pörgősebb, egyenletes ütem"},{n:"Groove",d:"Laza ritmus, mozgó basszus"}];
+const MUSU=["assets/hang/hatter2.m4a?v=3","assets/hang/hatter-hirszoba.m4a?v=1","assets/hang/hatter-esti.m4a?v=1","assets/hang/hatter-lendulet.m4a?v=1","assets/hang/hatter-groove.m4a?v=1"];
+function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
+  $("ppv").textContent=p?(PINN[p]||p)+" (kitűzve)":CUR.csak?"csak eredmények":"körforgás";$("pp").classList.toggle("hot",!!p);
+  $("psv").textContent=so.on?"be":"ki";$("ps").classList.toggle("red",!!so.on);
+  $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
+/* ---- képernyő kitűzése ---- */
+function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));
+  const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
+document.querySelectorAll("[data-csak]").forEach(b=>b.addEventListener("click",e=>put({csak:b.dataset.csak==="1"},b.dataset.csak==="1"?"Körforgás: csak az eredmények.":"Körforgás: minden képernyő.",e.currentTarget)));
+document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
+["pinoff","pinoff2"].forEach(id=>$(id).addEventListener("click",e=>put({pin:null},"Megy a körforgás.",e.currentTarget)));
+/* ---- zene ---- */
+let PREV=null,PREVI=-1;
+function musUI(){const sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
+  $("mus").querySelectorAll(".mu").forEach(e=>{const i=e.dataset.m==="all"?null:+e.dataset.m;e.classList.toggle("on",i===m);e.setAttribute("aria-checked",i===m?"true":"false");});}
+$("mus").innerHTML='<div class="mu all" role="radio" tabindex="0" data-m="all"><span class="rd"></span><span class="tx"><b>Váltakozva</b><small>Mind az öt zene, 2–3 percenként áttűnéssel váltva</small></span></div>'+
+  MUS.map((x,i)=>'<div class="mu" role="radio" tabindex="0" data-m="'+i+'"><span class="rd"></span><span class="tx"><b>'+x.n+'</b><small>'+x.d+'</small></span><button type="button" class="pl" data-pl="'+i+'" aria-label="'+x.n+' meghallgatása">▶</button></div>').join("");
+function sndSave(patch,ok){const sn=Object.assign({bed:true,fx:true,kom:true,mus:null},CUR.snd||{},patch);return put({snd:sn},ok);}
+$("mus").querySelectorAll(".mu").forEach(e=>{const pick=()=>{const i=e.dataset.m==="all"?null:+e.dataset.m,sn=CUR.snd||{};
+    if((Number.isInteger(sn.mus)?sn.mus:null)===i&&sn.bed!==false)return;
+    sndSave({mus:i,bed:true},i==null?"A zenék váltakozva mennek.":"Most ez szól: "+MUS[i].n+".");};
+  e.addEventListener("click",ev=>{if(ev.target.closest(".pl"))return;pick();});
+  e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});});
+$("mus").querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.pl;
+  $("mus").querySelectorAll("[data-pl]").forEach(x=>{x.classList.remove("on");x.textContent="▶";});
+  if(PREV){PREV.pause();PREV=null;}if(PREVI===i){PREVI=-1;return;}
+  PREV=new Audio(MUSU[i]);PREV.volume=.7;PREV.play().catch(()=>{});PREVI=i;b.classList.add("on");b.textContent="■";
+  PREV.addEventListener("ended",()=>{b.classList.remove("on");b.textContent="▶";PREVI=-1;});}));
+[["sbed","bed","Háttérzene"],["sfx","fx","Effektek"],["skom","kom","Kommentátor"]].forEach(([id,k,n])=>$(id).addEventListener("change",async()=>{const v=$(id).checked;
+  if(!await sndSave({[k]:v},n+": "+(v?"bekapcsolva.":"kikapcsolva.")))$(id).checked=!v;}));
+/* ---- feliratok és bejelentés ---- */
+function txUI(){const sn=CUR.snd||{};$("sbed").checked=sn.bed!==false;$("sfx").checked=sn.fx!==false;$("skom").checked=sn.kom!==false;
+  if(document.activeElement!==$("hlin"))$("hlin").value=CUR.hl||"";$("hloff").classList.toggle("on",!!CUR.hloff);$("hloff").textContent=CUR.hloff?"Főcím felvétele":"Főcím levétele";if(document.activeElement!==$("tkin"))$("tkin").value=Array.isArray(CUR.tk)?CUR.tk.join("\n"):"";
+  const b=CUR.brk;if(document.activeElement!==$("bkin"))$("bkin").value=b&&b.x||"";}
+const need=(v,t)=>{if(!v){msg(t,"bad");return false;}return true;};
+$("hlset").addEventListener("click",e=>{const v=$("hlin").value.trim();if(need(v,"Írj be egy főcímet."))put({hl:v,hloff:false},"Főcím kiírva.",e.currentTarget);});
+$("hldel").addEventListener("click",e=>put({hl:null,hloff:false},"A főcím újra automatikus.",e.currentTarget));
+$("hloff").addEventListener("click",e=>{const off=!CUR.hloff;put({hloff:off},off?"A főcím levéve (a kék sáv eltűnt).":"A főcím újra kint.",e.currentTarget);});
+$("tkset").addEventListener("click",e=>{const L=$("tkin").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,20);if(need(L.length,"Írj be legalább egy hírt."))put({tk:L},"Hírfolyam frissítve ("+L.length+" hír).",e.currentTarget);});
+$("tkdel").addEventListener("click",e=>put({tk:null},"Az alapértelmezett hírek mennek.",e.currentTarget));
+$("bkset").addEventListener("click",e=>{const v=$("bkin").value.trim();if(need(v,"Írd be a rendkívüli csík szövegét."))put({brk:{x:v,t:Date.now(),ms:+$("bkms").value}},"Rendkívüli csík kint.",e.currentTarget);});
+$("bkdel").addEventListener("click",e=>put({brk:null},"Rendkívüli csík levéve.",e.currentTarget));
+$("anwset").addEventListener("click",e=>{const v=$("anw").value.trim();if(need(v,"Írd be a győztes nevét."))put({ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".",e.currentTarget);});
+$("anrset").addEventListener("click",e=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(need(a&&b,"Írd be mindkét jelölt nevét."))put({ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".",e.currentTarget);});
+$("andel").addEventListener("click",e=>put({ann:null},"Bejelentés levéve.",e.currentTarget));
+$("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
+/* ---- reklámok ---- */
+let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató",t_miert:"Miért most?",t_igy:"Így választ Szerbia",t_vissza:"Visszatekintés",t_magyar:"Magyarok Szerbiában"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_nestorovic:68,t_miert:45,t_igy:56,t_vissza:46,t_magyar:43};
+function upd(){document.querySelectorAll("[data-pick]").forEach(c=>{const ad=c.closest(".ad"),i=PICK.indexOf(c.dataset.pick);c.checked=i>=0;ad.classList.toggle("sel",i>=0);ad.querySelector(".num").textContent=i>=0?i+1:"";});
+  $("go").disabled=!PICK.length;if($("selall"))$("selall").textContent=PICK.length&&ALL.every(k=>PICK.includes(k))?"Kijelölés törlése":"Mind kijelölése";$("gos").textContent=PICK.length?PICK.map(k=>NAMES[k]).join(" → ")+", kb. "+PICK.reduce((a,k)=>a+LEN[k],0)+" mp":"Jelölj ki lent legalább egy reklámot.";}
+document.querySelectorAll("[data-pick]").forEach(c=>c.addEventListener("change",()=>{const k=c.dataset.pick;PICK=c.checked?PICK.concat(k):PICK.filter(x=>x!==k);upd();}));
+$("go").addEventListener("click",async()=>{if(!PICK.length)return;$("go").disabled=true;await save({show:null,list:PICK.slice()},PICK.map(k=>NAMES[k]).join(" → ")+": indítva.");$("go").disabled=false;});
+const ALL=[...document.querySelectorAll("[data-pick]")].map(c=>c.dataset.pick).filter(k=>!k.startsWith("j_")&&!k.startsWith("t_"));
+upd();
+$("goall").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;await save({show:null,list:ALL.slice()},"Összes reklám indítva: "+ALL.map(k=>NAMES[k]).join(" → ")+".");b.disabled=false;});
+$("selall").addEventListener("click",()=>{PICK=ALL.every(k=>PICK.includes(k))?[]:ALL.slice();upd();});
+const SKN={one:"Reklám átugorva.",all:"Reklámok leállítva.",scene:"Továbbléptél a következő képernyőre."};
+document.querySelectorAll("[data-skip]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await save({show:null,list:null,skip:b.dataset.skip},SKN[b.dataset.skip]);b.disabled=false;}));
+document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.show;b.disabled=true;
+  await save({show:k,list:null},(k==="musor"?"Műsor-intró":k==="jeloltek"?"Jelöltbemutatók":k==="toltelek"?"Háttérvideók":b.closest(".ad")?b.closest(".ad").querySelector("b").textContent:"Alap reklámblokk")+": indítva.");b.disabled=false;}));
+/* ---- ütemezés ---- */
+const fmtAt=ms=>new Date(ms).toLocaleString("hu-HU",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+function sched(){const L=(CUR.sched||[]).slice().sort((a,b)=>a.at-b.at),n=Date.now();
+  $("slist").innerHTML=L.length?L.map(it=>'<li class="'+(it.at<n?"past":"")+'"><b>'+fmtAt(it.at)+'</b><span>'+(it.list||[]).map(k=>NAMES[k]||k).join(" → ")+(it.at<n?" (lejárt)":"")+'</span><button type="button" class="ghost" data-del="'+it.id+'">Törlés</button></li>').join(""):'<li class="none">Nincs ütemezett reklám.</li>';
+  $("slist").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.del;save({show:null,list:null,sched:(CUR.sched||[]).filter(x=>x.id!==id)},"Ütemezés törölve.");}));}
+(function(){const d=new Date(Date.now()+15*60000);d.setSeconds(0,0);const p=n=>String(n).padStart(2,"0");$("sat").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());})();
+$("sbtn").addEventListener("click",async()=>{const v=$("sat").value,at=v?new Date(v).getTime():NaN;
+  if(!PICK.length){msg("Előbb jelöld ki fent, melyik reklámok menjenek.","bad");return;}
+  if(!(at>Date.now())){msg("Jövőbeli időpontot adj meg.","bad");return;}
+  const it={id:Math.random().toString(36).slice(2,10),at,list:PICK.slice()};
+  const keep=(CUR.sched||[]).filter(x=>x.at>Date.now()-86400000);
+  $("sbtn").disabled=true;await save({show:null,list:null,sched:keep.concat(it)},"Ütemezve: "+fmtAt(at)+".");$("sbtn").disabled=false;});
+/* ---- „Mindjárt kezdünk” + visszaszámláló ---- */
+const HO=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+const p2=n=>String(n).padStart(2,"0");
+function opts(el,list,val){el.innerHTML=list.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("");if(val!=null)el.value=String(val);}
+function days(){const y=+$("cy").value,m=+$("cm").value,n=new Date(y,m+1,0).getDate(),cur=Math.min(+$("cdd").value||1,n);
+  opts($("cdd"),Array.from({length:n},(_,i)=>[i+1,(i+1)+"."]),cur);}
+function pickAt(){return new Date(+$("cy").value,+$("cm").value,+$("cdd").value,+$("ch").value,+$("cmi").value,0,0).getTime();}
+const fmtFull=ms=>{const d=new Date(ms);return d.getFullYear()+". "+HO[d.getMonth()]+" "+d.getDate()+"., "+p2(d.getHours())+":"+p2(d.getMinutes());};
+function left(ms){const t=ms-Date.now();if(t<=0)return "már elmúlt";const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);
+  return "még "+(d?d+" nap ":"")+(d||h?h+" óra ":"")+m+" perc";}
+function prev(){$("cprev").innerHTML="Kiválasztva: <b>"+fmtFull(pickAt())+"</b> ("+left(pickAt())+")";}
+function setPick(ms){const d=new Date(ms);$("cy").value=d.getFullYear();$("cm").value=d.getMonth();days();$("cdd").value=d.getDate();$("ch").value=d.getHours();$("cmi").value=d.getMinutes();prev();}
+(function(){const y=new Date().getFullYear();
+  opts($("cy"),[y,y+1,y+2].map(v=>[v,v]));opts($("cm"),HO.map((t,i)=>[i,t]));
+  opts($("ch"),Array.from({length:24},(_,i)=>[i,p2(i)]));opts($("cmi"),Array.from({length:60},(_,i)=>[i,p2(i)]));
+  const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);setPick(d.getTime());
+  ["cy","cm"].forEach(id=>$(id).addEventListener("change",()=>{days();prev();}));["cdd","ch","cmi"].forEach(id=>$(id).addEventListener("change",prev));
+  setInterval(prev,30000);})();
+let SOONAT=null;
+function soonUI(){const o=CUR.soon||{},on=!!o.on;
+  $("son").textContent=on?"Kikapcsolás":"Bekapcsolás";$("son").classList.toggle("on",on);
+  $("sstate").innerHTML="Most: <b>"+(on?"bekapcsolva":"kikapcsolva")+"</b>"+(o.at?", visszaszámlálás eddig: <b>"+fmtFull(o.at)+"</b>"+(o.at<Date.now()?" (lejárt)":""):", visszaszámláló nélkül");
+  $("cdel").disabled=!o.at;if(o.at&&o.at!==SOONAT)setPick(o.at);SOONAT=o.at||null;}
+const soonSave=(patch,ok,btn)=>put({soon:Object.assign({on:false,at:null},CUR.soon||{},patch)},ok,btn);
+$("son").addEventListener("click",()=>{const on=!(CUR.soon&&CUR.soon.on);soonSave({on},on?"„Mindjárt kezdünk” bekapcsolva.":"„Mindjárt kezdünk” kikapcsolva.",$("son"));});
+$("cset").addEventListener("click",()=>{const at=pickAt();if(!(at>Date.now())){msg("Jövőbeli időpontot válassz.","bad");return;}
+  soonSave({at},"Visszaszámláló beállítva: "+fmtFull(at)+"."+(CUR.soon&&CUR.soon.on?"":" A képernyőt még be kell kapcsolnod, hogy látsszon."),$("cset"));});
+$("ign").addEventListener("click",async()=>{$("ign").disabled=true;
+  await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;});
+$("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
+/* ---- kézi adatok: rs-kezi.json az „elo” ágon; azonnal beleírjuk az rs-elo.json-ba is (ugyanaz az összefésülés, mint a feldolgozóban) ---- */
+const KJEL=[["Radomir Saičić","#B8452A"],["Ivica Dačić","#9E1B32"],["Bogoljub Karić","#2459A8"],["Zorana Mihajlović","#167766"],["Branimir Nestorović","#6E3A8C"]];
+const RAPI="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/";
+let KZ={},KSHA=null;
+const num=v=>{v=String(v||"").trim().replace(",",".");if(!v)return null;const x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?Math.round(x*100)/100:NaN;};
+const hu=x=>String(x).replace(".",",");
+async function getF(f){const r=await fetch(RAPI+f+"?ref=elo&t="+Date.now(),{headers:hdr(),cache:"no-store"});if(r.status===404)return {d:null,sha:null};if(!r.ok)throw r.status;const j=await r.json();return {d:dec(j.content),sha:j.sha};}
+async function putF(f,obj,sha,m){const r=await fetch(RAPI+f,{method:"PUT",headers:hdr(),body:JSON.stringify({message:m,branch:"elo",content:enc(obj),...(sha?{sha}:{})})});if(!r.ok)throw r.status;return r.json();}
+function kmerge(o,k){o=Object.assign({},o||{});const hiv=!!(o.jel&&o.jel.length&&!o.kezi);
+  if(k.rvh&&k.rvh.length)o.rvh=k.rvh;else delete o.rvh;
+  if(k.becs)o.becs=k.becs;else delete o.becs;
+  if(k.rv!=null&&(o.rv==null||k.elsobb||!hiv)){o.rv=k.rv;o.rvt=k.rvt||o.rvt;}else if(k.rv==null&&!hiv){delete o.rv;delete o.rvt;}
+  const e=k.eredmeny||{};
+  if(e.jel&&e.jel.length&&(!hiv||k.elsobb)){o.jel=e.jel;o.rp=e.rp!=null?e.rp:(o.rp||0);o.st=e.st||o.st||"szamlalas";o.kezi=true;}
+  else if(o.kezi&&!(e.jel&&e.jel.length)){delete o.jel;delete o.rp;delete o.kezi;delete o.st;}
+  if(!(o.jel&&o.jel.length))delete o.st;   /* eredmény nélkül nincs „vége” állapot */
+  /* körzetek kézzel: a korábban kézzel beírtakat levesszük, aztán rátesszük az aktuálisakat (ahol nincs hivatalos, vagy elsőbbség van) */
+  const OF=["okr","okrp","okrf","okrv"];OF.forEach(f=>{if(o[f])o[f]=Object.assign({},o[f]);});
+  (o.okrk||[]).forEach(n=>OF.forEach(f=>{if(o[f])delete o[f][n];}));const kk=[],ko=k.okr||{};
+  Object.keys(ko).forEach(n=>{const x=ko[n];if(!x||!x.p||!x.p.length)return;if(o.okrp&&o.okrp[n]&&!k.elsobb)return;
+    OF.forEach(f=>{o[f]=o[f]||{};});const p=x.p.slice().sort((a,b)=>b[1]-a[1]);o.okr[n]=p[0][0];o.okrp[n]=p;o.okrf[n]=x.f!=null?x.f:100;if(x.v!=null)o.okrv[n]=x.v;kk.push(n);});
+  if(kk.length)o.okrk=kk;else delete o.okrk;
+  OF.forEach(f=>{if(o[f]&&!Object.keys(o[f]).length)delete o[f];});
+  /* vajdasági községek és a Vajdaság összesen kézzel */
+  const PF=["opst","opstf"];PF.forEach(f=>{if(o[f])o[f]=Object.assign({},o[f]);});
+  (o.opstk||[]).forEach(n=>PF.forEach(f=>{if(o[f])delete o[f][n];}));if(o.vajk){delete o.vaj;delete o.vajk;}
+  const pk=[],kp=k.opst||{};Object.keys(kp).forEach(n=>{const x=kp[n];if(!x||!x.p||!x.p.length)return;const p=x.p.slice().sort((a,b)=>b[1]-a[1]);
+    if(n==="Vajdaság"){if(o.vaj&&o.vaj.length&&!k.elsobb)return;o.vaj=p;o.vajk=true;return;}
+    if(o.opst&&o.opst[n]&&!k.elsobb)return;PF.forEach(f=>{o[f]=o[f]||{};});o.opst[n]=p;o.opstf[n]=x.f!=null?x.f:100;pk.push(n);});
+  if(pk.length)o.opstk=pk;else delete o.opstk;PF.forEach(f=>{if(o[f]&&!Object.keys(o[f]).length)delete o[f];});
+  o.upd=Date.now();return o;}
+async function ksave(patch,ok,btn){if(btn)btn.disabled=true;msg("Küldés…");
+  try{for(let i=0;i<2;i++){try{const cur=await getF("rs-kezi.json");KZ=Object.assign({},cur.d||{},patch,{t:Date.now()});await putF("rs-kezi.json",KZ,cur.sha,"Kézi adat: "+ok);break;}catch(e){if(e===409&&i===0)continue;throw e;}}
+    let sha=null;for(let i=0;i<2;i++){try{const el=await getF("rs-elo.json");const j=await putF("rs-elo.json",kmerge(el.d,KZ),el.sha,"Kézi adat: "+ok);sha=j.commit.sha;break;}catch(e){if(e===409&&i===0)continue;throw e;}}
+    await jelez("rs "+sha);
+    msg(ok,"ok");kUI();}
+  catch(e){msg(e===403||e===404?"Ennek a kulcsnak nincs írási joga a tárhoz.":"Nem sikerült menteni ("+e+"). Próbáld újra.","bad");}
+  if(btn)btn.disabled=false;}
+function kUI(){const k=KZ||{};
+  const rh=(k.rvh||[]).slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
+  $("krl").innerHTML=rh.length?rh.map(x=>'<li>'+x[0]+': <b>'+hu(x[1])+'%</b><button type="button" class="ghost" data-rh="'+x[0]+'" aria-label="'+x[0]+' törlése">✕</button></li>').join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs beírt részvétel</li>';
+  $("krl").querySelectorAll("[data-rh]").forEach(b=>b.onclick=()=>{const L=(KZ.rvh||[]).filter(x=>x[0]!==b.dataset.rh),l=L.slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0])).pop();ksave({rvh:L,rv:l?l[1]:null,rvt:l?l[0]:null},"Részvétel törölve ("+b.dataset.rh+").",b);});
+  const bv={},ev={};((k.becs||{}).v||[]).forEach(x=>bv[x[0]]=x[1]);((k.eredmeny||{}).jel||[]).forEach(x=>ev[x[0]]=x[1]);
+  $("kbf").value=(k.becs||{}).f||"";$("kbt").value=(k.becs||{}).t||"";
+  const evv={};((k.eredmeny||{}).jel||[]).forEach(x=>evv[x[0]]=x[3]);
+  KJEL.forEach(([n],i)=>{$("kb"+i).value=bv[n]!=null?hu(bv[n]):"";$("ke"+i).value=ev[n]!=null?hu(ev[n]):"";$("kev"+i).value=evv[n]!=null?ezr(evv[n]):"";$("kev"+i).dataset.kezi="";});
+  $("krp").value=(k.eredmeny||{}).rp!=null?hu(k.eredmeny.rp):"";$("kelso").checked=!!k.elsobb;
+  const ko=k.okr||{},kn=OKN.filter(([n])=>ko[n]&&ko[n].p&&ko[n].p.length);
+  $("kol").innerHTML=kn.length?kn.map(([n,l])=>{const p=ko[n].p.slice().sort((a,b)=>b[1]-a[1])[0];return '<li>'+l+': <b>'+p[0].split(" ").pop()+' '+hu(p[1])+'%</b><button type="button" class="ghost" data-ok="'+n+'" aria-label="'+l+' törlése">✕</button></li>';}).join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs kézzel beírt körzet</li>';
+  $("kol").querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const O=Object.assign({},KZ.okr||{});delete O[b.dataset.ok];ksave({okr:O},"Körzet törölve: "+okLab(b.dataset.ok)+".",b);});
+  koFill();kAuto();
+  const kp=k.opst||{},kvn=VKN.filter(([n])=>kp[n]&&kp[n].p&&kp[n].p.length);
+  $("kvl").innerHTML=kvn.length?kvn.map(([n,l])=>{const p=kp[n].p.slice().sort((a,b)=>b[1]-a[1])[0];return '<li>'+l+': <b>'+p[0].split(" ").pop()+' '+hu(p[1])+'%</b><button type="button" class="ghost" data-kv="'+n+'" aria-label="'+l+' törlése">✕</button></li>';}).join(""):'<li style="padding:6px 12px;color:var(--dim)">Még nincs kézzel beírt község</li>';
+  $("kvl").querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>{const O=Object.assign({},KZ.opst||{});delete O[b.dataset.kv];ksave({opst:O},"Törölve: "+kvLab(b.dataset.kv)+".",b);});
+  kvFill();if(typeof kSumAll==="function")kSumAll();}
+/* a térkép körzetei: kulcs (ahogy a térkép és a feldolgozó nevezi) és magyar felirat */
+const OKN=[["Grad Beograd","Belgrád"],["Severnobački okrug","Észak-bácskai (Szabadka)"],["Severnobanatski okrug","Észak-bánsági (Nagykikinda)"],["Srednjebanatski okrug","Közép-bánsági (Nagybecskerek)"],["Južnobački okrug","Dél-bácskai (Újvidék)"],["Zapadnobački okrug","Nyugat-bácskai (Zombor)"],["Južnobanatski okrug","Dél-bánsági (Pancsova)"],["Sremski","Szerémségi (Mitrovica)"],
+  ...["Borski okrug","Braničevski okrug","Jablanički okrug","Kolubarski okrug","Kosovski okrug","Kosovskomitrovički okrug","Kosovsko-Pomoravski okrug","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pčinjski okrug","Pećki okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Prizrenski okrug","Rasinski okrug","Raški okrug","Šumadijski okrug","Toplički okrug","Zaječarski","Zlatiborski okrug"].map(n=>[n,n.replace(/ okrug$/,"")])];
+const okLab=n=>(OKN.find(x=>x[0]===n)||[n,n])[1];
+const VKN=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"],["Ada","Ada"],["Bačka Topola","Topolya"],["Mali Iđoš","Kishegyes"],["Čoka","Csóka"],["Bečej","Óbecse"],["Novi Sad","Újvidék"],["Vajdaság","Vajdaság összesen"]];
+const VOJO=["Severnobački okrug","Severnobanatski okrug","Srednjebanatski okrug","Južnobački okrug","Zapadnobački okrug","Južnobanatski okrug","Sremski"];
+const kvLab=n=>(VKN.find(x=>x[0]===n)||[n,n])[1];
+function kvFill(){const x=((KZ||{}).opst||{})[$("kvs").value]||{},pv={},vv={};(x.p||[]).forEach(y=>{pv[y[0]]=y[1];vv[y[0]]=y[3];});
+  KJEL.forEach(([n],i)=>{$("kv"+i).value=pv[n]!=null?hu(pv[n]):"";$("kvv"+i).value=vv[n]!=null?ezr(vv[n]):"";$("kvv"+i).dataset.kezi="";});$("kvf").value=x.f!=null?hu(x.f):"";$("kvr").value=x.v!=null?hu(x.v):"";if(typeof kvAuto==="function")kvAuto();}
+function koFill(){const x=((KZ||{}).okr||{})[$("kos").value]||{},pv={};(x.p||[]).forEach(y=>pv[y[0]]=y[1]);
+  const vv={};(x.p||[]).forEach(y=>vv[y[0]]=y[3]);
+  KJEL.forEach(([n],i)=>{$("ko"+i).value=pv[n]!=null?hu(pv[n]):"";$("kow"+i).value=vv[n]!=null?ezr(vv[n]):"";$("kow"+i).dataset.kezi="";});$("kof").value=x.f!=null?hu(x.f):"";$("kov").value=x.v!=null?hu(x.v):"";if(typeof koAuto==="function")koAuto();}
+$("kbg").innerHTML=KJEL.map(([n,c],i)=>'<label for="kb'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kb'+i+'" inputmode="decimal" placeholder="%">').join("");
+$("kos").innerHTML=OKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kos").onchange=()=>{koFill();kSumUI("ko");};
+$("kvs").innerHTML=VKN.map(([n,l])=>'<option value="'+n+'">'+l+'</option>').join("");$("kvs").onchange=()=>{kvFill();kSumUI("kv");};
+$("kvg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="kv'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="kv'+i+'" inputmode="decimal" placeholder="%"><input id="kvv'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a községben">').join("");
+$("kog").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ko'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ko'+i+'" inputmode="decimal" placeholder="%"><input id="kow'+i+'" inputmode="numeric" placeholder="szavazat" aria-label="'+n+' szavazatai a körzetben">').join("");
+$("keg").innerHTML='<span></span><span class="kgh">%</span><span class="kgh">Szavazat</span>'+KJEL.map(([n,c],i)=>'<label for="ke'+i+'"><i style="background:'+c+'"></i>'+n+'</label><input id="ke'+i+'" inputmode="decimal" placeholder="%"><input id="kev'+i+'" inputmode="numeric" placeholder="pl. 1 250 000" aria-label="'+n+' szavazatai">').join("");
+$("kradd").onclick=e=>{const h=$("krh").value,v=num($("krv").value);if(v==null||isNaN(v)){msg("Írd be a részvételt százalékban (0 és 100 között).","bad");return;}
+  const L=(KZ.rvh||[]).filter(x=>x[0]!==h).concat([[h,v]]),l=L.slice().sort((a,b)=>parseInt(a[0])-parseInt(b[0])).pop();$("krv").value="";
+  ksave({rvh:L,rv:l[1],rvt:l[0]},"Részvétel "+h+": "+hu(v)+"%.",e.currentTarget);};
+function kvals(p){const L=[];for(let i=0;i<KJEL.length;i++){const v=num($(p+i).value);if(v===null)continue;if(isNaN(v))return null;L.push([KJEL[i][0],v,KJEL[i][1],null]);}return L.sort((a,b)=>b[1]-a[1]);}
+/* a százalékok összege: kijelzés és arányos igazítás 100%-ra (mentéskor magától is) */
+const VPF={ke:"kev",ko:"kow",kv:"kvv"},AFN={ke:()=>kAuto(),ko:()=>koAuto(),kv:()=>kvAuto()};
+function kOssz(pp){let t=0,db=0;KJEL.forEach((_,i)=>{const v=num($(pp+i).value);if(v!=null&&!isNaN(v)){t+=v;db++;}});return [Math.round(t*100)/100,db];}
+function kSumUI(pp){const el=$(pp+"sum");if(!el)return;const [t,db]=kOssz(pp),d=Math.round((100-t)*100)/100;el.classList.toggle("ok",db>0&&Math.abs(d)<.005);el.classList.toggle("bad",db>0&&Math.abs(d)>=.005);
+  el.querySelector("span").innerHTML=!db?"Összesen: –":"Összesen: <b>"+hu(t)+"%</b>"+(Math.abs(d)<.005?" ✓":d>0?" · még <b>"+hu(d)+"%</b> hiányzik":" · <b>"+hu(-d)+"%</b>-kal több");}
+function kNorm(pp){const [t,db]=kOssz(pp);if(!db||!t||Math.abs(t-100)<.005)return false;const R=[];KJEL.forEach((_,i)=>{const v=num($(pp+i).value);if(v!=null&&!isNaN(v))R.push([i,Math.round(v/t*10000)/100]);});
+  const diff=Math.round((100-R.reduce((a,x)=>a+x[1],0))*100)/100;if(diff){const m=R.reduce((a,x)=>x[1]>a[1]?x:a);m[1]=Math.round((m[1]+diff)*100)/100;}
+  R.forEach(([i,v])=>{$(pp+i).value=hu(v);});if(VPF[pp])KJEL.forEach((_,i)=>{const vi=$(VPF[pp]+i);if(vi)vi.dataset.kezi="";});if(AFN[pp])AFN[pp]();kSumUI(pp);return true;}
+["kb","ke","ko","kv"].forEach(pp=>{KJEL.forEach((_,i)=>$(pp+i).addEventListener("input",()=>kSumUI(pp)));kSumUI(pp);});
+document.querySelectorAll("[data-norm]").forEach(b=>b.onclick=()=>{if(kNorm(b.dataset.norm))msg("Arányosan igazítva 100%-ra.","ok");});
+const kSumAll=()=>["kb","ke","ko","kv"].forEach(kSumUI);
+$("kbset").onclick=e=>{kNorm("kb");const L=kvals("kb");if(!L){msg("A becslésnél csak 0 és 100 közötti számok lehetnek.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  ksave({becs:{f:$("kbf").value.trim()||"Becslés",t:$("kbt").value.trim()||"",v:L.map(x=>[x[0],x[1]])}},"Becslés kiírva.",e.currentTarget);};
+$("kbdel").onclick=e=>ksave({becs:null},"Becslés levéve.",e.currentTarget);
+const ezr=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const szv=v=>{v=String(v||"").replace(/[\s.,\u00a0]/g,"");if(!v)return null;return /^\d+$/.test(v)?parseInt(v,10):NaN;};
+/* országos kézi eredmény: százalék és/vagy szavazatszám; ha csak szavazat van, a százalékot abból számoljuk */
+function kvalsE(pp,vp,col){pp=pp||"ke";vp=vp||"kev";const R=[];for(let i=0;i<KJEL.length;i++){const p=num($(pp+i).value),v=szv($(vp+i).value);if((p!=null&&isNaN(p))||(v!=null&&isNaN(v)))return null;if(p==null&&v==null)continue;R.push([KJEL[i][0],p,col===false?null:KJEL[i][1],v]);}
+  if(R.some(x=>x[1]==null)){if(R.some(x=>x[3]==null))return "vegyes";const sum=R.reduce((a,x)=>a+x[3],0);if(!sum)return "vegyes";R.forEach(x=>{if(x[1]==null)x[1]=Math.round(x[3]/sum*10000)/100;});}
+  return R.sort((a,b)=>b[1]-a[1]);}
+/* szavazatszám a százalékból: névjegyzék × részvétel × feldolgozottság × az érvényes szavazatok aránya (az októberi választás alapján) */
+let BIR=null;fetch("assets/rs/biraci.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{BIR=j;kAuto();koAuto();kvAuto();}).catch(()=>{});
+function ervenyes(e,rv,f){if(!e||!e[0])return null;const rv0=e[1]/e[0]*100,va=e[1]?e[2]/e[1]:.97;return e[0]*((rv!=null?rv:rv0)/100)*((f!=null?f:100)/100)*va;}
+function autoVotes(pp,vp,V){KJEL.forEach((_,i)=>{const vi=$(vp+i);if(vi.dataset.kezi==="1")return;const p=num($(pp+i).value);vi.value=V&&p!=null&&!isNaN(p)?ezr(p/100*V):"";vi.classList.toggle("auto",!!vi.value);});}
+const nn=x=>x==null||isNaN(x)?null:x;
+function kAuto(){if(!BIR)return;autoVotes("ke","kev",ervenyes(BIR.nat,nn(KZ&&KZ.rv),nn(num($("krp").value))));}
+function koAuto(){if(!BIR)return;const n=$("kos").value;autoVotes("ko","kow",ervenyes((BIR.okr||{})[n],nn(num($("kov").value)),nn(num($("kof").value))));}
+function kAutoBe(pp,vp,f){KJEL.forEach((_,i)=>{$(pp+i).addEventListener("input",f);const vi=$(vp+i);vi.addEventListener("input",()=>{vi.dataset.kezi=vi.value.trim()?"1":"";vi.classList.remove("auto");if(!vi.value.trim())f();});});}
+function kvAuto(){if(!BIR)return;const n=$("kvs").value;let e=(BIR.opst||{})[n];if(n==="Vajdaság"){e=[0,0,0];VOJO.forEach(o=>{const x=(BIR.okr||{})[o];if(x)for(let j=0;j<3;j++)e[j]+=x[j];});}
+  autoVotes("kv","kvv",ervenyes(e,nn(num($("kvr").value)),nn(num($("kvf").value))));}
+kAutoBe("kv","kvv",kvAuto);$("kvf").addEventListener("input",kvAuto);$("kvr").addEventListener("input",kvAuto);
+kAutoBe("ke","kev",kAuto);kAutoBe("ko","kow",koAuto);$("krp").addEventListener("input",kAuto);$("kof").addEventListener("input",koAuto);$("kov").addEventListener("input",koAuto);
+$("keset").onclick=e=>{kNorm("ke");const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}if(!L||(rp!=null&&isNaN(rp))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  ksave({eredmeny:{rp:rp==null?0:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked},"Kézi eredmény kiírva.",e.currentTarget);};
+$("koset").onclick=e=>{kNorm("ko");const n=$("kos").value,L=kvalsE("ko","kow",false),f=num($("kof").value),v=num($("kov").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
+  if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  const O=Object.assign({},KZ.okr||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({okr:O},"Körzet mentve: "+okLab(n)+".",e.currentTarget);};
+$("kvset").onclick=e=>{kNorm("kv");const n=$("kvs").value,L=kvalsE("kv","kvv",false),f=num($("kvf").value),v=num($("kvr").value);if(L==="vegyes"){msg("Ha valakinél csak szavazatszám van, mindenkinél írd be a szavazatszámot, vagy mindenkinél a százalékot.","bad");return;}
+  if(!L||(f!=null&&isNaN(f))||(v!=null&&isNaN(v))){msg("A százalék 0 és 100 közötti szám legyen, a szavazatszám egész szám.","bad");return;}if(!L.length){msg("Írj be legalább egy jelöltet.","bad");return;}
+  const O=Object.assign({},KZ.opst||{});O[n]=Object.assign({p:L.map(x=>[x[0],x[1],null,x[3]]),f:f==null?100:f},v!=null?{v}:{});ksave({opst:O},"Mentve: "+kvLab(n)+".",e.currentTarget);};
+$("kvdel").onclick=e=>{const n=$("kvs").value,O=Object.assign({},KZ.opst||{});if(!O[n]){msg("Itt nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({opst:O},"Törölve: "+kvLab(n)+".",e.currentTarget);};
+$("kodel").onclick=e=>{const n=$("kos").value,O=Object.assign({},KZ.okr||{});if(!O[n]){msg("Ebben a körzetben nincs kézzel beírt eredmény.","bad");return;}delete O[n];ksave({okr:O},"Körzet törölve: "+okLab(n)+".",e.currentTarget);};
+/* véletlen kitöltés: az országos százalék körül szóródó körzeti/községi eredmények; kis feldolgozottságnál a kis helyek jönnek előbb */
+const rnorm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const r2=x=>Math.round(x*100)/100;
+function kGen(L,rp,mind){const nat=BIR.nat,rvN=KZ.rv!=null?KZ.rv:nat[1]/nat[0]*100,rvK=rvN/(nat[1]/nat[0]*100),r=Math.min(1,Math.max(0,(rp==null?100:rp)/100));
+  const sumB=L.reduce((a,x)=>a+x[1],0);
+  function egy(e,med,lean){const g=Math.min(2.2,Math.max(.35,Math.pow(e[2]/med,.6)));let f=r>=1?100:100*Math.pow(r,g)*(.85+.3*Math.random());f=Math.min(100,f);
+    if(f<1||(f<8&&Math.random()>f/8)){if(!mind)return null;f=Math.max(f,1+Math.random()*3);}
+    const sw=lean+rnorm()*3;let P=L.map((x,i)=>{let p=x[1]*Math.exp(rnorm()*(i<2?.08:.3));if(i===0)p+=sw;if(i===1)p-=sw;return Math.max(.2,p);});
+    const k=sumB/P.reduce((a,b)=>a+b,0);P=P.map(p=>p*k);
+    const rv=Math.min(95,Math.max(25,e[1]/e[0]*100*rvK+rnorm()*2)),V=ervenyes(e,rv,f);
+    return {p:L.map((x,i)=>[x[0],r2(P[i]),null,Math.round(P[i]/100*V)]).sort((a,b)=>b[1]-a[1]),f:r2(f),v:r2(rv),rnd:1};}
+  const med=a=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]||1;};
+  const O={},okm=med(Object.values(BIR.okr).map(e=>e[2])),leanO={};
+  OKN.forEach(([n])=>{const e=BIR.okr[n];if(!e||!e[0])return;leanO[n]=rnorm()*6;const x=egy(e,okm,leanO[n]);if(x)O[n]=x;});
+  const P={},opm=med(Object.values(BIR.opst).map(e=>e[2]));
+  Object.keys(BIR.opst).forEach(n=>{const e=BIR.opst[n];if(!e||!e[0])return;const x=egy(e,opm,rnorm()*6);if(x)P[n]=x;});
+  /* Vajdaság összesen a vajdasági körzetekből, szavazattal súlyozva */
+  const vs={};let vf=0,vw=0;VOJO.forEach(n=>{const x=O[n];if(!x)return;x.p.forEach(y=>vs[y[0]]=(vs[y[0]]||0)+y[3]);vf+=x.f*BIR.okr[n][2];vw+=BIR.okr[n][2];});
+  const vt=Object.values(vs).reduce((a,b)=>a+b,0);if(vt)P["Vajdaság"]={p:Object.keys(vs).map(n=>[n,r2(vs[n]/vt*sumB),null,vs[n]]).sort((a,b)=>b[1]-a[1]),f:r2(vf/vw),rnd:1};
+  return {O,P};}
+$("kerand").onclick=e=>{if(!BIR){msg("Még töltődik a névjegyzék, próbáld újra pár másodperc múlva.","bad");return;}kNorm("ke");
+  const L=kvalsE(),rp=num($("krp").value);if(L==="vegyes"||!L||!L.length||(rp!=null&&isNaN(rp))){msg("Előbb írd be fent az országos eredményt (legalább a jelöltek százalékát).","bad");return;}
+  const G=kGen(L,rp,$("keall").checked),no=Object.keys(G.O).length,np=Object.keys(G.P).length;
+  ksave({eredmeny:{rp:rp==null?100:rp,jel:L,st:rp>=100?"vege":"szamlalas"},elsobb:$("kelso").checked,okr:G.O,opst:G.P},"Kiírva: országos eredmény, "+no+" körzet és "+np+" község (a többiből még nincs adat).",e.currentTarget);};
+$("kerdel").onclick=e=>ksave({okr:{},opst:{}},"A körzetek és községek kézi adatai törölve.",e.currentTarget);
+$("kedel").onclick=e=>ksave({eredmeny:null,elsobb:false},"Kézi eredmény törölve.",e.currentTarget);
+$("kelso").onchange=()=>{if(KZ.eredmeny)ksave({elsobb:$("kelso").checked},$("kelso").checked?"A kézi eredmény megy a hivatalos helyett.":"A hivatalos eredmény megy.");};
+let KL0=0;async function kload(){try{if(!KL0||document.activeElement&&!document.activeElement.closest('[data-pane="kezi"]')){const k=await getF("rs-kezi.json");KZ=k.d||{};kUI();KL0=1;}const el=await getF("rs-elo.json"),d=el.d;
+  $("kforras").innerHTML=!d||!d.jel||!d.jel.length?"Most: <b>még nincs eredmény</b> az adásban.":"Most az adásban: <b>"+(d.kezi?"kézi eredmény":"hivatalos eredmény")+"</b>, "+hu(d.rp||0)+"% feldolgozva"+(d.upd?", frissítve "+new Date(d.upd).toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit"}):"")+".";}
+  catch(e){$("kforras").textContent="Nem sikerült betölteni ("+e+").";}}
+/* ---- kihagyott képernyők ---- */
+const KIL=[...document.querySelectorAll("[data-pin]")].map(b=>[b.dataset.pin,b.textContent]);
+$("kis").innerHTML=KIL.map(([k,n])=>'<button type="button" class="ghost" data-ki="'+k+'">'+n+'</button>').join("");
+function kiUI(){const K=CUR.ki||[];document.querySelectorAll("[data-ki]").forEach(b=>{const off=K.includes(b.dataset.ki);b.classList.toggle("off",off);b.setAttribute("aria-pressed",off?"false":"true");b.title=off?"Kimarad a körforgásból":"Megy a körforgásban";});}
+document.querySelectorAll("[data-ki]").forEach(b=>b.addEventListener("click",e=>{const k=b.dataset.ki,K=CUR.ki||[],off=K.includes(k),nk=off?K.filter(x=>x!==k):K.concat(k);
+  put({ki:nk},(PINN[k]||k)+(off?": újra megy a körforgásban.":": kimarad a körforgásból."),e.currentTarget);}));
+/* ---- belépés ---- */
+$("lf").addEventListener("submit",async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;
+  $("lb").disabled=true;$("lerr").textContent="Ellenőrzés…";const ok=await check(t);$("lb").disabled=false;
+  if(ok){TOK=t;try{localStorage.setItem(KEY,t);}catch(_){}$("tok").value="";$("lerr").textContent="";enter(ok);}
+  else $("lerr").textContent=ok===null?"Nincs kapcsolat a GitHubbal. Próbáld újra.":"Ez a kulcs nem érvényes, vagy nem a tulajdonosé.";});
+$("lo").addEventListener("click",()=>{try{localStorage.removeItem(KEY);}catch(_){}location.reload();});
+(async()=>{let t=null;try{t=localStorage.getItem(KEY);}catch(_){}if(!t)return;
+  const ok=await check(t);if(ok){TOK=t;enter(ok);}else if(ok===false){try{localStorage.removeItem(KEY);}catch(_){}$("lerr").textContent="A mentett kulcs lejárt vagy érvénytelen. Add meg újra.";}})();
+/* előnézethez: ?demo=1 a belépés nélküli elrendezést mutatja (semmit nem ment) */
+if(new URLSearchParams(location.search).get("demo")==="1"){$("gate").hidden=true;$("main").hidden=false;$("who").textContent="előnézet";ui();}
+})();
+</script>
+</body>
+</html>

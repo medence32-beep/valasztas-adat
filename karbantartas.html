@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>voksmérő. – Karbantartás folyamatban</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#061632;color:#E8EEF9;font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 50% 115%,#0F2C63 0%,rgba(15,44,99,0) 70%),#061632}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;box-sizing:border-box;text-align:center}
+.br{display:flex;align-items:center;gap:10px;font:900 30px/1 Barlow,system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:46px}
+.br svg{width:34px;height:34px}.br i{color:#F5B83D;font-style:normal}
+h1{font:700 clamp(30px,6vw,46px)/1.1 Barlow,system-ui,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+p{color:#A9B8D6;margin:0 auto;max-width:30em}
+.bar{width:180px;height:4px;border-radius:4px;background:#14336E;margin:34px auto 0;overflow:hidden}
+.bar span{display:block;width:40%;height:100%;border-radius:4px;background:#F5B83D;animation:m 1.8s ease-in-out infinite}
+@keyframes m{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.bar span{animation:none;width:100%}}
+footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:13px}
+footer a{color:#4C6596;text-decoration:none}footer a:hover,footer a:focus-visible{color:#A9B8D6;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+  <div class="br"><svg viewBox="0 0 24 24" fill="none" stroke="#E8EEF9" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></div>
+  <h1>Karbantartás folyamatban</h1>
+  <p>Az oldal átmenetileg nem érhető el, mert dolgozunk rajta. Hamarosan visszatérünk.</p>
+  <div class="bar" aria-hidden="true"><span></span></div>
+</main>
+<footer><a id="be" href="zar-belepes.html">Belépés</a></footer>
+<script>(function(){var v=new URLSearchParams(location.search).get("vissza")||"./";
+if(!/^\/?[A-Za-z0-9._\-\/]*(\?[^#]*)?(#.*)?$/.test(v)||v.indexOf("//")===0)v="./";
+v=v.replace(/#.*$/,"");document.getElementById("be").href="zar-belepes.html?vissza="+encodeURIComponent(v);})();</script>
+</body>
+</html>

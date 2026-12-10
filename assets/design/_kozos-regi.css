@@ -1,0 +1,6 @@
+/* design-teszt váltó (csak a tesztoldalakon) */
+.dz-sw{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(15,20,32,.92);box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 12.5px/1 system-ui,sans-serif;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+.dz-sw b{color:#9AA6BC;padding:0 8px 0 10px;white-space:nowrap;font-weight:600}
+.dz-sw a{color:#E6EBF5;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.dz-sw a:hover{background:rgba(255,255,255,.1)}.dz-sw a.on{background:#fff;color:#0F1420}
+@media(max-width:640px){.dz-sw b{display:none}.dz-sw a{padding:8px 9px;font-size:12px}}
