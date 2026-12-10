@@ -736,7 +736,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #scr{position:absolute;inset:0;transform-origin:50% 50%;transform:perspective(2600px) translate3d(0,0,0) rotateY(0deg) scale(1);transition:transform 1.5s cubic-bezier(.65,0,.25,1),box-shadow 1.5s,border-radius 1.5s}
 #set{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease .25s,visibility 0s 1.4s,transform 1.5s cubic-bezier(.65,0,.25,1);transform:scale(1.9);transform-origin:37% 42%;pointer-events:none}
 #stage.st #set{opacity:1;visibility:visible;transform:none;transition:opacity .9s,visibility 0s,transform 1.5s cubic-bezier(.65,0,.25,1)}
-#stage.st #scr{transform:perspective(2600px) translate3d(-196px,-84px,0) rotateY(10deg) scale(.61);box-shadow:0 0 0 10px #0B1733,0 0 0 13px rgba(120,170,255,.35),0 40px 90px rgba(0,0,0,.6),0 0 80px rgba(60,120,255,.3)}
+#stage.st #scr{transform:perspective(2600px) translate3d(-330px,-108px,0) rotateY(10deg) scale(.53);box-shadow:0 0 0 10px #0B1733,0 0 0 13px rgba(120,170,255,.35),0 40px 90px rgba(0,0,0,.6),0 0 80px rgba(60,120,255,.3)}
 #stage.st0 #scr,#stage.st0 #set,#stage.st0 #scr::before,#stage.st0 #scr .scene,#stage.st0 #side{transition:none!important}
 /* a falon nincs hírsáv és fejléc: a képernyők kitöltik a falat */
 #scr .scene,#scr #side{transition:top 1.5s cubic-bezier(.65,0,.25,1),bottom 1.5s cubic-bezier(.65,0,.25,1)}
@@ -755,19 +755,19 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #set .fl{position:absolute;left:-10%;right:-10%;top:700px;bottom:-40px;background:linear-gradient(180deg,#0B1D45,#040A1C 70%);perspective:700px;overflow:hidden}
 #set .fl::before{content:"";position:absolute;left:-50%;right:-50%;top:0;height:900px;transform-origin:50% 0;transform:rotateX(72deg);background:repeating-linear-gradient(90deg,rgba(130,170,255,.16) 0 2px,transparent 2px 120px),repeating-linear-gradient(0deg,rgba(130,170,255,.12) 0 2px,transparent 2px 120px)}
 #set .fl::after{content:"";position:absolute;left:8%;width:58%;top:-10px;height:260px;background:radial-gradient(50% 60% at 50% 0%,rgba(80,140,255,.4),transparent 70%)}
-#set .pl{position:absolute;left:1342px;top:112px;width:80px;height:610px;background:linear-gradient(180deg,#0E2558,#07122E);border:2px solid rgba(140,180,255,.3);box-shadow:0 0 60px rgba(60,120,255,.35);overflow:hidden}
+#set .pl{display:none;position:absolute;left:1342px;top:112px;width:80px;height:610px;background:linear-gradient(180deg,#0E2558,#07122E);border:2px solid rgba(140,180,255,.3);box-shadow:0 0 60px rgba(60,120,255,.35);overflow:hidden}
 #set .pl b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:800 48px/1 var(--f-c);letter-spacing:6px;text-transform:uppercase;color:#fff;opacity:.92}
 #set .pl b i{font-style:normal;color:var(--gold)}
 #set .pl s{position:absolute;left:0;right:0;top:0;height:46px;text-decoration:none;will-change:transform;animation:plb 8s linear infinite}
 #set .pl s:nth-of-type(1){background:rgba(198,54,60,.55);animation-delay:0s}#set .pl s:nth-of-type(2){background:rgba(40,80,200,.55);animation-delay:-2s}#set .pl s:nth-of-type(3){background:rgba(255,255,255,.35);animation-delay:-4s}
 @keyframes plb{0%{transform:translateY(-50px)}100%{transform:translateY(620px)}}
-#set .bw{position:absolute;left:1536px;top:150px;width:330px;height:290px;background:linear-gradient(160deg,rgba(30,70,170,.55),rgba(8,20,52,.85));border:2px solid rgba(140,180,255,.28);box-shadow:0 0 50px rgba(60,120,255,.25);display:flex;flex-direction:column;justify-content:center;padding:0 30px;transform:perspective(1200px) rotateY(-16deg)}
+#set .bw{position:absolute;left:1160px;top:150px;width:300px;height:250px;background:linear-gradient(160deg,rgba(30,70,170,.55),rgba(8,20,52,.85));border:2px solid rgba(140,180,255,.28);box-shadow:0 0 50px rgba(60,120,255,.25);display:flex;flex-direction:column;justify-content:center;padding:0 30px;transform:perspective(1200px) rotateY(-16deg)}
 #set .bw small{font:800 24px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
 #set .bw b{margin-top:12px;font:800 60px/.9 var(--f-c);text-transform:uppercase;color:#fff}
 #set .bw em{margin-top:16px;height:8px;background:linear-gradient(90deg,#C6363C 0 33%,#2850C8 33% 66%,#fff 66%);font-style:normal}
-#set .dk{position:absolute;left:1300px;top:600px;width:600px;height:290px}
+#set .dk{position:absolute;left:1520px;top:618px;width:400px;height:270px}
 #set .dk svg{width:100%;height:100%;overflow:visible}
-#set .dk .lg{position:absolute;left:0;right:0;top:128px;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font:800 58px/1 var(--f-b);letter-spacing:-.02em;text-shadow:0 0 24px rgba(120,170,255,.8)}
+#set .dk .lg{position:absolute;left:0;right:0;top:112px;font-size:46px!important;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;font:800 58px/1 var(--f-b);letter-spacing:-.02em;text-shadow:0 0 24px rgba(120,170,255,.8)}
 #set .dk .lg i{font-style:normal;color:var(--gold)}
 #set .dk .lg svg{width:54px;height:54px}
 /* stúdió: műsorvezető és elemző a pult mögött (kitalált, rajzolt szereplők), eredmény-tévé */
@@ -785,8 +785,8 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #set .pp.sp .lbl{opacity:1;color:#fff;border-color:var(--red)}
 #set .pp svg{transition:filter .4s}#set .pp.sp svg{filter:drop-shadow(0 0 18px rgba(120,170,255,.45))}
 /* eredmény-tévé: az első eredményekkel átsuhan a hátsó kijelző helyére */
-#set .etv{position:absolute;left:1470px;top:150px;width:400px;height:262px;transform:perspective(1200px) rotateY(-14deg) translateX(700px) skewX(-18deg);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.12),opacity .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-#set.tv .etv{transform:perspective(1200px) rotateY(-14deg);opacity:1}
+#set .etv{position:absolute;left:1128px;top:150px;width:310px;height:240px;transform:perspective(1200px) rotateY(-10deg) translateX(900px) skewX(-18deg);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.12),opacity .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+#set.tv .etv{transform:perspective(1200px) rotateY(-10deg);opacity:1}
 #set .etv .sc{position:absolute;inset:0;background:linear-gradient(160deg,#0F2A66,#081633);border:8px solid #0A1430;outline:2px solid rgba(140,180,255,.45);display:flex;flex-direction:column;overflow:hidden}
 #set .etv .sc::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.12),transparent 35%);pointer-events:none}
 #set .etv .st{position:absolute;left:50%;bottom:-70px;width:16px;height:70px;margin-left:-8px;background:linear-gradient(90deg,#1B2C55,#0B1733)}
@@ -797,16 +797,29 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #set .etv .rr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:8px 16px}
 #set .etv .r{display:grid;grid-template-columns:8px 1fr auto;column-gap:12px;align-items:center}
 #set .etv .r i{grid-row:1/3;align-self:stretch;background:var(--c)}
-#set .etv .r b{font:800 27px/1 var(--f-c);text-transform:uppercase;color:#fff}
-#set .etv .r em{font:800 30px/1 var(--f-c);font-style:normal;color:#fff;font-variant-numeric:tabular-nums}
+#set .etv .r b{font:800 24px/1 var(--f-c);text-transform:uppercase;color:#fff}
+#set .etv .r em{font:800 27px/1 var(--f-c);font-style:normal;color:#fff;font-variant-numeric:tabular-nums}
 #set .etv .r s{grid-column:2/4;height:6px;background:rgba(255,255,255,.12);text-decoration:none;margin-top:6px;position:relative}
 #set .etv .r s::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c);transition:width 1s}
 #set .etv .wn{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#081633),#081633)}
 #set .etv .wn small{font:800 22px/1 var(--f-c);letter-spacing:1px;text-transform:uppercase;color:#fff;opacity:.85}
-#set .etv .wn b{margin-top:10px;font:800 60px/.92 var(--f-c);text-transform:uppercase;color:#fff}
+#set .etv .wn b{margin-top:10px;font:800 50px/.92 var(--f-c);text-transform:uppercase;color:#fff}
 #set .etv .wn em{margin-top:10px;font:800 34px/1 var(--f-c);font-style:normal;color:#fff}
 #set .etv.fl .sc{animation:etvfl .7s ease-out}
 @keyframes etvfl{0%{filter:brightness(1.8)}100%{filter:none}}
+/* valódi arcú (gép által generált, nem létező) szereplők: fotó-kivágás, külön állkapocs-réteg a beszédhez, szemhéj a pislogáshoz */
+#set .rp{position:absolute;transform-origin:50% 100%}
+#set .rp .bo{position:absolute;left:0;right:0;bottom:0}#set .rp-a3{z-index:2}
+#set .rp .bo svg{width:100%;height:100%;display:block;overflow:visible}
+#set .rp .hd{position:absolute;transform-origin:50% 96%;transform:rotate(var(--hr,0deg));transition:transform .55s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+#set .rp .hd img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#set .rp .hd .j{transform:translateY(calc(var(--m,0) * var(--jm)))}
+#set .rp .hd .mo{position:absolute;border-radius:50%;background:radial-gradient(60% 70% at 50% 40%,#2A0E0E,#4A1C1A);transform-origin:50% 0;transform:scaleY(var(--m,0))}
+#set .rp .hd .lid{position:absolute;border-radius:50% 50% 45% 45%;transform-origin:50% 0;transform:scaleY(0);box-shadow:inset 0 -2px 0 rgba(60,30,20,.55);transition:transform .07s}
+#set .rp.bl .lid{transform:scaleY(1)}
+#set .rp.sp .hd{filter:drop-shadow(0 10px 14px rgba(0,0,0,.35)) drop-shadow(0 0 16px rgba(130,180,255,.35))}
+#set .rp .bo{transform-origin:50% 0;animation:lelek 4.6s ease-in-out infinite}#set .rp .hd{z-index:0}#set .rp .bo{z-index:1}
+@keyframes lelek{50%{transform:scaleY(1.012)}}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -1260,7 +1273,7 @@ function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTi
 function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
 function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
   KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
-function komAdd(sha,path,t,x,sz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===2?2:1};
+function komAdd(sha,path,t,x,sz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
 function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz);});}
@@ -2053,43 +2066,49 @@ window._studio=on=>{NOST=on===false;msStApply(false);};
    annak a szája a hang erősségére mozog, a feje kicsit jár; a másik felé fordul és néha bólint. Mindketten pislognak.
    Az eredmény-tévé az első részeredményekkel suhan be a hátsó kijelző helyére; a győztest/második fordulót csak a számolás végén
    (vagy a vezérlő bejelentésére, de csak ha már jönnek az eredmények) írja ki. */
-const MS_PP={1:null,2:null};let MS_SZ=0,MS_LV=0;
-function ppSvg(k){
-  const skin=k===1?"#E9B99A":"#D9A57E",hair=k===1?"#3A2418":"#2B2B30",suit=k===1?"#1B3A7A":"#4A5262",shirt=k===1?"#F3F5FA":"#EEF1F6";
-  /* haj: hátsó tömeg a fej mögött, elöl csak a frufru / hajvonal */
-  const hairB=k===1?'<path d="M66 110c-4-58 26-92 60-92s66 32 60 92c-2 30 2 56 10 74-26 8-52 2-60-6H118c-10 8-38 12-62 4 10-18 12-44 10-72z" fill="'+hair+'"/>':'';
-  const hairF=k===1?'<path d="M76 92c2-40 24-62 52-62 30 0 50 22 50 60-14-18-30-26-52-26-6 14-22 24-50 28z" fill="'+hair+'"/>'
-    :'<path d="M78 88c-2-42 20-64 48-64 30 0 50 20 48 62-6-14-14-22-26-26-12 6-30 8-50 6-8 4-14 12-20 22z" fill="'+hair+'"/><path d="M76 96v-8l6 2v16zM176 96v-8l-6 2v16z" fill="'+hair+'"/>';
-  const extra=k===2?'<g fill="none" stroke="#1C2333" stroke-width="3.2"><rect x="92" y="96" width="30" height="20" rx="6"/><rect x="130" y="96" width="30" height="20" rx="6"/><path d="M122 104h8"/></g>':'';
-  const tie=k===2?'<path d="M125 214l-9 12 9 56 9-56z" fill="#B0262C"/>':'<path d="M112 214l14 20 14-20" fill="none" stroke="#C9D2E3" stroke-width="3"/>';
-  return '<svg viewBox="0 0 250 330"><g class="bd">'+
-    '<path d="M18 330c2-70 30-108 70-120l38 10 38-10c40 12 68 50 70 120z" fill="'+suit+'"/>'+
-    '<path d="M98 208l28 26 28-26 10 8-38 60-38-60z" fill="'+shirt+'"/>'+tie+
-    '<path d="M88 210l38 56-24 60-30-90z" fill="rgba(0,0,0,.18)"/><path d="M164 210l-38 56 24 60 30-90z" fill="rgba(0,0,0,.12)"/>'+
-    '<rect x="111" y="168" width="30" height="48" rx="12" fill="'+skin+'"/>'+
-    '<g class="hd">'+hairB+'<ellipse cx="126" cy="112" rx="50" ry="62" fill="'+skin+'"/>'+
-      '<ellipse cx="76" cy="118" rx="9" ry="14" fill="'+skin+'"/><ellipse cx="176" cy="118" rx="9" ry="14" fill="'+skin+'"/>'+hairF+
-      '<path d="M94 92q13-8 26 0M132 92q13-8 26 0" stroke="'+hair+'" stroke-width="5" fill="none" stroke-linecap="round"/>'+
-      '<g class="ey"><ellipse cx="107" cy="107" rx="6" ry="7" fill="#1C2333"/><ellipse cx="145" cy="107" rx="6" ry="7" fill="#1C2333"/></g>'+extra+
-      '<path d="M126 112q-6 18 2 22" stroke="rgba(120,60,40,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-      '<ellipse class="mo" cx="126" cy="146" rx="15" ry="10" fill="#7A2E2A"/>'+
-      '<ellipse cx="98" cy="132" rx="9" ry="5" fill="rgba(230,110,100,.22)"/><ellipse cx="154" cy="132" rx="9" ry="5" fill="rgba(230,110,100,.22)"/>'+
-    '</g></g></svg>';}
-(function msPPBuild(){const set=$("set");if(!set||set.querySelector(".pp"))return;
-  const dk=set.querySelector(".dk");
+const MS_PP={1:null,2:null,3:null};let MS_SZ=0,MS_LV=0;
+const RPM={"a1":{"w":380,"h":527,"m":[147.9,393.1,53.9],"e":[[82.2,247.2,23.7,11.2,"#d39b7e"],[213.7,247.2,23.7,11.2,"#bc866a"]],"neck":[189.7,526.6]},"a2":{"w":380,"h":565,"m":[153.1,429.9,53.4],"e":[[89.9,265.5,23.9,11.2,"#f0c5b4"],[230.4,260.6,23.9,11.2,"#e9c2b9"]],"neck":[189.6,564.7]},"a3":{"w":380,"h":502,"m":[209.3,391.3,63.8],"e":[[138.2,223.2,22.6,10.0,"#af7d71"],[275.7,223.9,22.6,10.0,"#cd988d"]],"neck":[189.7,501.6]}};
+/* öltöny a fej alá: v = a nyak alja (a kép alján), sz = vállszélesség, ho = törzs magassága */
+function rpSuit(o){const W=o.sz,H=o.ho,c=o.c,ing=o.ing,k=o.k;
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+
+    '<linearGradient id="sv'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="#06080D"/></linearGradient>'+
+    '<linearGradient id="sh'+k+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(0,0,0,.45)"/><stop offset=".3" stop-color="rgba(0,0,0,0)"/><stop offset=".7" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></linearGradient></defs>'+
+    '<path d="M'+W*.37+' 0C'+W*.24+' '+H*.025+' '+W*.1+' '+H*.06+' '+W*.05+' '+H*.15+'L0 '+H+'H'+W+'L'+W*.95+' '+H*.15+'C'+W*.9+' '+H*.06+' '+W*.76+' '+H*.025+' '+W*.63+' 0z" fill="url(#sv'+k+')"/>'+
+    '<path d="M'+W*.37+' 0C'+W*.24+' '+H*.025+' '+W*.1+' '+H*.06+' '+W*.05+' '+H*.15+'L0 '+H+'H'+W+'L'+W*.95+' '+H*.15+'C'+W*.9+' '+H*.06+' '+W*.76+' '+H*.025+' '+W*.63+' 0z" fill="url(#sh'+k+')"/>'+
+    '<path d="M'+W*.415+' -8L'+W*.5+' '+H*.32+' '+W*.585+' -8z" fill="'+ing+'"/>'+
+    '<path d="M'+W*.415+' -8L'+W*.47+' '+H*.075+' '+W*.5+' '+H*.03+' '+W*.45+' -12z" fill="'+ing+'" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><path d="M'+W*.585+' -8L'+W*.53+' '+H*.075+' '+W*.5+' '+H*.03+' '+W*.55+' -12z" fill="'+ing+'" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>'+
+    '<path d="M'+W*.43+' -6Q'+W*.5+' '+H*.05+' '+W*.57+' -6" fill="rgba(0,0,0,.18)"/>'+
+    (o.tie?'<path d="M'+W*.482+' '+H*.025+'H'+W*.518+'L'+W*.532+' '+H*.33+' '+W*.5+' '+H*.38+' '+W*.468+' '+H*.33+'z" fill="'+o.tie+'"/>':'<path d="M'+W*.47+' 0L'+W*.5+' '+H*.05+' '+W*.53+' 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>')+
+    '<path d="M'+W*.37+' 0L'+W*.5+' '+H*.40+' '+W*.45+' '+H*.46+' '+W*.29+' '+H*.07+'z" fill="rgba(255,255,255,.07)"/><path d="M'+W*.63+' 0L'+W*.5+' '+H*.40+' '+W*.55+' '+H*.46+' '+W*.71+' '+H*.07+'z" fill="rgba(255,255,255,.05)"/>'+
+    '<path d="M'+W*.17+' '+H*.17+'C'+W*.15+' '+H*.45+' '+W*.16+' '+H*.75+' '+W*.17+' '+H+'M'+W*.83+' '+H*.17+'C'+W*.85+' '+H*.45+' '+W*.84+' '+H*.75+' '+W*.83+' '+H+'" stroke="rgba(0,0,0,.45)" stroke-width="3" fill="none"/></svg>';}
+function rpBuild(k,x,yNeck,fw,suit){const M=RPM[k],sc=fw/M.w,hw=fw,hh=M.h*sc,fx=M.m[0]*sc,set=$("set");
+  const d=document.createElement("div");d.className="rp rp-"+k;const SW=suit.sz,HO=suit.ho;
+  const ov=hh*.07;d.style.cssText="left:"+(x-SW/2)+"px;top:"+(yNeck-hh+ov)+"px;width:"+SW+"px;height:"+(hh-ov+HO)+"px";
+  let lids="";M.e.forEach(e=>{lids+='<i class="lid" style="left:'+((e[0]-e[2])*sc)+'px;top:'+((e[1]-e[3]*1.15)*sc)+'px;width:'+(e[2]*2*sc)+'px;height:'+(e[3]*2.3*sc)+'px;background:'+e[4]+'"></i>';});
+  const mw=M.m[2]*1.7*sc,mh=Math.max(10,hh*.07);
+  d.innerHTML='<div class="hd" style="left:'+(SW/2-fx)+'px;top:0;width:'+hw+'px;height:'+hh+'px;--jm:'+(hh*.045).toFixed(1)+'px">'+
+      '<img src="assets/studio/'+k+'-fej.webp" alt="">'+
+      '<i class="mo" style="left:'+(fx-mw/2)+'px;top:'+(M.m[1]*sc-2)+'px;width:'+mw+'px;height:'+mh+'px"></i>'+
+      '<img class="j" src="assets/studio/'+k+'-all.webp" alt="">'+lids+'</div>'+
+    '<div class="bo" style="height:'+HO+'px">'+rpSuit(Object.assign({k},suit))+'</div>';
+  set.insertBefore(d,suit.elol?null:set.querySelector(".dk"));return d;}
+(function msPPBuild(){const set=$("set");if(!set||set.querySelector(".rp"))return;const dk=set.querySelector(".dk");
   const tv=document.createElement("div");tv.className="etv";tv.innerHTML='<div class="st"></div><div class="sc" id="etvs"></div>';set.insertBefore(tv,dk);
-  [1,2].forEach(k=>{const d=document.createElement("div");d.className="pp p"+k;d.innerHTML=ppSvg(k);set.insertBefore(d,dk);MS_PP[k]=d;});})();
-function msSzolo(sz){MS_SZ=sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===2?"Elemző":"Műsorvezető";}
+  /* 1 = műsorvezető, 2 = elemző a pult mögött; 3 = az eredmény-tévé előtt álló riporter (a pult elé kerül) */
+  MS_PP[1]=rpBuild("a1",1650,628,126,{sz:262,ho:110,c:"#2B2F38",ing:"#C9D8EC"});
+  MS_PP[2]=rpBuild("a2",1828,626,128,{sz:266,ho:110,c:"#1A1B20",ing:"#F2F4F8",tie:"#7A1E24"});
+  MS_PP[3]=rpBuild("a3",1452,520,138,{sz:286,ho:470,c:"#1C1E24",ing:"#F2F4F8",tie:"#24407A",elol:true});})();
+function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
 /* pislogás, bólintás, odafordulás; beszédnél a száj a hangerőre */
-(function ppBlink(){[1,2].forEach(k=>{const d=MS_PP[k];if(!d)return;setTimeout(function b(){d.classList.add("bl");setTimeout(()=>d.classList.remove("bl"),140);setTimeout(b,2600+Math.random()*4200);},800+Math.random()*3000);});})();
-setInterval(()=>{[1,2].forEach(k=>{const d=MS_PP[k];if(!d)return;const sp=KOMP&&MS_SZ===k,ls=KOMP&&MS_SZ&&MS_SZ!==k;
+(function ppBlink(){[1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;setTimeout(function b(){d.classList.add("bl");setTimeout(()=>d.classList.remove("bl"),140);setTimeout(b,2600+Math.random()*4200);},800+Math.random()*3000);});})();
+setInterval(()=>{[1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const sp=KOMP&&MS_SZ===k,ls=KOMP&&MS_SZ&&MS_SZ!==k;
   d.classList.toggle("sp",!!sp);
-  if(ls)d.style.setProperty("--hr",(k===1?5:-5)+(Math.random()<.25?(Math.random()*3):0)+"deg");
-  else if(!sp)d.style.setProperty("--hr",(Math.random()*4-2).toFixed(1)+"deg");
-  d.style.setProperty("--by",(Math.random()*3).toFixed(1)+"px");});},1600);
+  /* aki hallgat, a beszélő felé fordul; a riporter néha a tévére pillant */
+  if(ls)d.style.setProperty("--hr",(k===1?3.5:k===2?-3.5:2)+(Math.random()<.25?(Math.random()*2):0)+"deg");
+  else if(!sp)d.style.setProperty("--hr",(k===3&&Math.random()<.3?-4:(Math.random()*3-1.5)).toFixed(1)+"deg");});},1700);
 (function ppMouth(){if(KOMP&&MS_SZ&&MS_AN&&MS_AD){MS_AN.getByteFrequencyData(MS_AD);let v=0;for(let i=1;i<12;i++)v+=MS_AD[i];v/=11*255;MS_LV=MS_LV*.55+v*.45;}else if(KOMP&&MS_SZ&&window._fakeLv){MS_LV=MS_LV*.5+(Math.random()*.4)*.5;}else MS_LV*=.7;
-  [1,2].forEach(k=>{const d=MS_PP[k];if(!d)return;const on=KOMP&&MS_SZ===k;const m=on?Math.min(1.25,.12+MS_LV*2.4):.12;d.style.setProperty("--m",m.toFixed(2));
-    if(on)d.style.setProperty("--hr",((MS_LV-.2)*9*(k===1?1:-1)).toFixed(1)+"deg");});
+  [1,2,3].forEach(k=>{const d=MS_PP[k];if(!d)return;const on=KOMP&&MS_SZ===k;const m=on?Math.min(1,MS_LV*2.6):0;d.style.setProperty("--m",m.toFixed(2));
+    if(on)d.style.setProperty("--hr",((MS_LV-.2)*4*(k===2?-1:1)).toFixed(1)+"deg");});
   requestAnimationFrame(ppMouth);})();
 /* eredmény-tévé */
 let MS_ETK="";
@@ -2100,7 +2119,7 @@ function etvRender(){const set=$("set"),S=$("etvs");if(!set||!S)return;const o=R
   if(win){const j=L.find(x=>x[0]===win)||L[0];h+='<div class="wn" style="--c:'+(j[2]||"#1546A0")+'"><small>Győztes · Szerbia új elnöke</small><b>'+nv(win)+'</b><em>'+fmt(j[1],2)+'%</em></div>';}
   else if(r2){const a=ANNA&&ANNA.k==="r2"?[ANNA.a,ANNA.b]:[L[0][0],L[1][0]];h+='<div class="wn" style="--c:#2A3F70"><small>Második forduló</small><b>'+nv(a[0]||"")+' – '+nv(a[1]||"")+'</b><em>15 napon belül újra szavaznak</em></div>';}
   else{const mx=Math.max(50,L[0]?L[0][1]:50);h+='<div class="rr">'+L.slice(0,3).map(j=>'<div class="r" style="--c:'+(j[2]||"#7E8FAF")+';--w:'+(j[1]/mx*100).toFixed(1)+'%"><i></i><b>'+nv(j[0])+'</b><em>'+fmt(j[1],2)+'%</em><s></s></div>').join("")+'</div>';}
-  if(h!==MS_ETK){MS_ETK=h;S.innerHTML=h;const T=S.parentNode;T.classList.remove("fl");void T.offsetWidth;T.classList.add("fl");}}
+  if(h!==MS_ETK){MS_ETK=h;S.innerHTML=h;const T=S.parentNode;T.classList.remove("fl");void T.offsetWidth;T.classList.add("fl");const r=MS_PP[3];if(r&&!(KOMP&&MS_SZ===3)){r.style.setProperty("--hr","-6deg");}}}
 {const ar6=applyRes;applyRes=function(o){ar6(o);try{etvRender();}catch(e){console.warn(e);}};}
 {const aa0=applyAnn;applyAnn=function(a){aa0(a);try{etvRender();}catch(_){}};}
 try{etvRender();}catch(_){}
