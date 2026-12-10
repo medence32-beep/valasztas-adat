@@ -462,3 +462,22 @@ html.mob .apqr,.apqr[hidden]{display:none}
 }
 .xcountries{padding-top:8px}
 .xfoot .wrap .app-link{margin-top:4px}
+
+/* v9 – a régi oldal betűtípusai: Big Shoulders Display (címek), Barlow (szöveg), Barlow Condensed (címkék), JetBrains Mono (dátumok) */
+:root{--fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--fb:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fc:"Barlow Condensed","Arial Narrow",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--f-mono:var(--fm);--f-cond:var(--fc)}
+body{letter-spacing:0}
+.xtick-l b,.xlead h1,.xsh h2,.xt h3,.xg b,.xcount-h h2,#clist .cgroup h3,.xapp h2,.appsec h2,.xpage-h h1,.xnext h3,.xa h3,.fdz h2{text-transform:uppercase;letter-spacing:.01em!important;font-weight:900!important}
+.xlead h1{font-size:clamp(44px,6vw,86px);line-height:1}
+.xt h3,.xcount-h h2,.xpage-h h1,.xnext h3{line-height:1!important}
+.xsh h2,.xa h3,.fdz h2{font-size:34px!important}
+.xcount-h h2,.xpage-h h1{font-size:clamp(48px,6.4vw,96px)}
+.xt h3{font-size:clamp(28px,2.7vw,38px)}
+.xg b{font-size:27px;line-height:.98}
+.xup em,.xnums b,.xcd b,.xboard .pr b,.xres b,.xupl em{letter-spacing:0!important;font-weight:900}
+.xcd.big b{font-size:56px}
+.xlogo span{font:900 20px/1 "Barlow",system-ui,sans-serif!important;letter-spacing:-.02em!important;text-transform:lowercase}
+.xnl time,.xupl time{font-family:var(--fm);font-weight:500}
+.xtag,.xg small,.xlist small,.xkk span,.xst{font-family:var(--fc);font-weight:700;letter-spacing:.06em}
+.xnav a{font-family:var(--fb);font-weight:600;font-size:15px}
+.xbtn{font-family:var(--fb)}
