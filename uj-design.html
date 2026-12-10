@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/design/uj.css?v=1">
+<link rel="stylesheet" href="assets/design/uj.css?v=2">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -232,7 +232,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <header class="xh">
   <div class="xw xh-in">
     <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5z M9 11V4h6v7 M3 11h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>voksmérő<i>.</i></span></a>
-    <nav class="xnav" aria-label="Fő navigáció">
+    <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
       <a href="#orszagok">Országok</a>
       <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
       <a href="naptar">Naptár</a>
@@ -245,6 +245,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <input id="q" type="search" placeholder="Ország vagy oldal…" aria-expanded="false" aria-controls="sug">
       <div class="xsug" id="sug" role="listbox" hidden></div>
     </form>
+    <button class="xmenu" type="button" aria-label="Menü" aria-expanded="false" onclick="var h=this.closest('.xh');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
     <button class="ibtn" id="theme" type="button" aria-label="Téma" hidden></button>
   </div>
 </header>
@@ -277,12 +278,13 @@ html.mob .apqr,.apqr[hidden]{display:none}
           <defs><radialGradient id="gfill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1F3D80"/><stop offset="1" stop-color="#081633"/></radialGradient></defs>
           <circle class="halo" cx="250" cy="250" r="214"/><circle class="sph" cx="250" cy="250" r="208"/><g id="glines"></g>
           <g class="mk us" data-href="eredmenyek"><circle class="p" r="6"/><circle class="d" r="5"/><text x="11" y="4"><tspan x="11">USA</tspan><tspan class="s" x="11" dy="15">élő eredmények</tspan></text></g>
-          <g class="mk hu" data-href="magyarorszag"><circle class="p" r="7"/><circle class="d" r="6"/><text x="11" y="4"><tspan x="11">Magyarország</tspan><tspan class="s" x="11" dy="15">térkép</tspan></text></g>
+
         </svg>
         <div class="gtip" id="gtip"></div>
+        <div class="gz" role="group" aria-label="Nagyítás"><button type="button" aria-label="Nagyítás" data-z="1.4">+</button><button type="button" aria-label="Kicsinyítés" data-z="0.714">−</button><button type="button" aria-label="Alaphelyzet" data-z="0" class="gz0">⟲</button></div>
         <script>document.querySelectorAll("#globe .mk").forEach(function(m){m.addEventListener("click",function(){location.href=m.getAttribute("data-href")})})</script>
       </div>
-      <p class="xglobe-cap"><b>197 ország</b> választásai egy helyen. Forgasd meg a földgömböt, és kattints egy országra.</p>
+      <p class="xglobe-cap"><b>197 ország</b> választásai egy helyen. Forgasd meg és nagyítsd a földgömböt, majd kattints egy országra.</p>
     </aside>
   </div>
 </section>
@@ -332,7 +334,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <a class="xg g2" href="napi-szo"><span class="bgi" aria-hidden="true"></span><small id="szno">Napi szó</small><b>Találd ki a nap szavát</b><span>Öt betű, hat próbálkozás.</span></a>
       <a class="xg g3" href="telepulesparbaj"><span class="bgi" aria-hidden="true"></span><small>Párbaj</small><b>Településpárbaj</b><span>Hol kapott többet a Tisza vagy a Fidesz?</span><em id="tpbest"></em></a>
       <a class="xg g4" href="usa-terkep"><span class="bgi" aria-hidden="true"></span><small>Rajzolj</small><b>A saját USA-térképed</b><span>Ki ér el elsőként 270 elektort?</span></a>
-      <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték</small><b>Spanyol választás</b><span>Mennyire tippeltél pontosan?</span><em id="jtnap"></em></a>
+      <a class="xg g5" href="spanyol-tippjatek"><span class="bgi" aria-hidden="true"></span><small>Tippjáték</small><b>Spanyol választás</b><span>Lezajlott a választás: nézd meg, mennyire tippeltél jól.</span></a>
       <a class="xg g6" href="magyar-valasztasok-tortenete"><span class="bgi" aria-hidden="true"></span><small>1990–2026</small><b>A magyar választások története</b><span>Tíz választás egy idővonalon.</span></a>
     </div>
   </div>
@@ -366,6 +368,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
     <div class="chips" id="chips" role="group" aria-label="Földrész szerinti szűrés"></div>
     <p class="cnt" id="cnt"></p>
     <div id="clist"></div>
+    <div class="xmore"><button class="xbtn ghost" type="button" onclick="document.getElementById('orszagok').classList.add('all')">Mind a 197 ország megjelenítése</button></div>
   </div>
 </section>
 
@@ -445,10 +448,19 @@ V.themeBtn($("theme"));V.reveal();
     const LITE=document.documentElement.classList.contains("lite");
     function tick(now){gRaf=0;if(LITE&&!drag)return;if(now-gLast<(LITE?60:33)){gGo();return;}gLast=now;if(!drag&&now>idle){const k=(now-t0)/1000;const tg=[18+Math.sin(k/7)*34,-38+Math.sin(k/11)*5];rot=[rot[0]+(tg[0]-rot[0])*.04,rot[1]+(tg[1]-rot[1])*.04,0];draw();}gGo();}
     draw();gGo();
-    box.classList.add("real");box.setAttribute("aria-label","Földgömb – kattints egy országra");
+    box.classList.add("real");
+    const sph=svg.querySelector(".sph"),hal=svg.querySelector(".halo"),S0=208;
+    const Z=s=>{s=Math.max(170,Math.min(1600,s));proj.scale(s);if(sph)sph.setAttribute("r",s);if(hal)hal.setAttribute("r",s+6);box.classList.toggle("zoomed",s>232);draw();};
+    box.querySelectorAll(".gz button").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.z;idle=performance.now()+5000;if(!k){Z(S0);rot=[18,-38,0];draw();}else Z(proj.scale()*k);}));
+    svg.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey&&!box.classList.contains("zoomed"))return;e.preventDefault();idle=performance.now()+5000;Z(proj.scale()*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0025)));},{passive:false});
+    svg.addEventListener("dblclick",e=>{e.preventDefault();idle=performance.now()+5000;Z(proj.scale()*1.6);});
+    const PT=new Map();let pd=0,ps=0;
+    svg.addEventListener("pointerdown",e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [a,b]=[...PT.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1]);ps=proj.scale();}});
+    svg.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2&&pd){drag=null;const [a,b]=[...PT.values()];Z(ps*Math.hypot(a[0]-b[0],a[1]-b[1])/pd);idle=performance.now()+5000;}});
+    const PE=e=>{PT.delete(e.pointerId);if(PT.size<2)pd=0;};svg.addEventListener("pointerup",PE);svg.addEventListener("pointercancel",PE);box.setAttribute("aria-label","Földgömb – kattints egy országra");
     /* húzás */
     svg.addEventListener("pointerdown",e=>{if(e.target.closest(".mk"))return;drag={x:e.clientX,y:e.clientY,r:rot.slice(),mv:false};box.classList.add("drag");try{svg.setPointerCapture(e.pointerId);}catch(_){}});
-    svg.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.mv=true;const k=0.35*500/svg.getBoundingClientRect().width;rot=[drag.r[0]+dx*k,Math.max(-80,Math.min(80,drag.r[1]-dy*k)),0];draw();tipOff();return;}
+    svg.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.mv=true;const k=0.35*500/svg.getBoundingClientRect().width*208/proj.scale();rot=[drag.r[0]+dx*k,Math.max(-80,Math.min(80,drag.r[1]-dy*k)),0];draw();tipOff();return;}
       const p=e.target.closest(".land");if(!p||!p.__f.c){tipOff();return;}const c=p.__f.c,t=$("gtip"),r=box.getBoundingClientRect();
       t.innerHTML=esc(c.name)+'<small>'+(c.ready?'Megnyitás →':'Fejlesztés alatt')+'</small>';t.style.left=(e.clientX-r.left)+"px";t.style.top=(e.clientY-r.top)+"px";t.classList.add("on");idle=performance.now()+2500;});
     const end=e=>{if(!drag)return;const mv=drag.mv;drag=null;box.classList.remove("drag");idle=performance.now()+4000;
