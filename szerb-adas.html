@@ -1984,7 +1984,7 @@ window._tudta=()=>{MS_TDNX=0;};
 
 /* ===== VIRTUÁLIS STÚDIÓ (2026-12-10h) =====
    A képernyők és az oldalsáv a #scr rétegbe kerülnek; stúdióképben ez a díszlet LED-falára áll, a pult és a fények mögötte/mellette.
-   Blokkváltáskor (Az állás → Térkép → Vajdaság …) 6 mp stúdiókép, utána a kamera ráközelít a falra, és teljes képen megy tovább.
+   Képernyőváltáskor (blokkváltásnál 25, egyébként 45 mp-enként legfeljebb egyszer) és betöltéskor 6 mp stúdiókép, utána a kamera ráközelít a falra, és teljes képen megy tovább.
    Hírsáv, logó, állapotcímke és a bejátszók (Rendkívüli, becslés, nyitány) a stúdión kívül, mindig elöl maradnak. */
 let NOST=false,MS_STT=0,MS_STL=0;
 (function msStudioBuild(){const S=$("stage");if(!S||$("cam"))return;const cam=document.createElement("div");cam.id="cam";
@@ -2006,10 +2006,12 @@ function msStudioShot(ms){if(NOST||PIN||BREAK||fix!=null||Q.get("nost"))return;c
   MS_STT=setTimeout(()=>msStudio(false),ms||6000);}
 {let lb=null;const sh2=show;show=function(i){const pb=lb;sh2(i);try{const id=cur&&cur.dataset.s,b=MS_BLK[id]||"";lb=b;
     if(Q.get("studio")){msStudio(true,true);return;}
-    if(pb!==null&&b!==pb&&!FOC&&Date.now()-MS_STL>40000)msStudioShot(6000);else if(document.getElementById("stage").classList.contains("st")&&FOC){clearTimeout(MS_STT);msStudio(false,true);}}catch(e){console.warn(e);}};}
+    if(pb!==null&&!FOC&&Date.now()-MS_STL>(b!==pb?25000:45000))msStudioShot(6000);else if(document.getElementById("stage").classList.contains("st")&&FOC){clearTimeout(MS_STT);msStudio(false,true);}}catch(e){console.warn(e);}};}
 /* reklám, kitűzés: rögtön teljes kép */
 setInterval(()=>{const S=$("stage");if(S&&S.classList.contains("st")&&!Q.get("studio")&&(BREAK||PIN||NOST)){clearTimeout(MS_STT);msStudio(false,true);}},500);
 window._studio=ms=>{MS_STL=0;msStudioShot(ms||6000);};
+/* betöltéskor is stúdióképpel indulunk */
+setTimeout(()=>{if(!FOC&&!$("soon").classList.contains("on"))msStudioShot(6000);},2500);
 })();
 </script>
 </body>
