@@ -699,6 +699,11 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 @keyframes tlin{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 #stage.sd .tlx .e span{font-size:29px}
 .low .nx em{font:700 20px/1 var(--f-c);font-style:normal;color:#9FB2D3;padding-left:10px;border-left:1px solid rgba(255,255,255,.2)}
+/* térkép-ráközelítés friss körzeti eredménynél: a vonalvastagság és a feliratok a nagyítással együtt arányosan maradnak */
+.mapw path[data-n]{stroke-width:calc(1.6px * var(--zs,1))}.mapw path.vg{stroke-width:calc(9px * var(--zs,1))}.mapw path.hi{stroke-width:calc(6px * var(--zs,1))}
+.mapw .sh{transition:opacity .4s}.mapw .cities{transition:opacity .4s}.mapw svg.zm .cities{opacity:0}
+.mapw .call .k.fr{align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:8px 14px 8px 12px;font-size:22px}
+.mapw .call .k.fr::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -1818,6 +1823,34 @@ function renderGorbe(fresh){const G=$("gorbe");if(!G)return;const H=msHist();rsp
   G.innerHTML='<svg viewBox="0 0 '+W+' '+Ht+'" preserveAspectRatio="none">'+g+'</svg>';
   if(fresh)G.querySelectorAll(".ln").forEach(l=>{const L=l.getTotalLength();l.style.strokeDasharray=L;l.style.strokeDashoffset=L;void l.getBoundingClientRect();l.classList.add("d");requestAnimationFrame(()=>{l.style.strokeDashoffset=0;});});}
 {const ar3=applyRes;applyRes=function(o){const p=RES;try{msLocal(p,o);}catch(_){}ar3(o);try{if(cur&&cur.dataset.s==="gorbe")renderGorbe(false);if(cur&&cur.dataset.s==="tl")renderTl(false);}catch(_){}};}
+
+/* ===== TÉRKÉP-RÁKÖZELÍTÉS (2026-12-10f): friss körzeti eredménynél a térkép odanagyít, a doboz „Friss körzeti eredmény”.
+   Melyik körzet a hír: az újonnan megjelent körzet, vagy ahol vezetőváltás volt, vagy ahol a feldolgozottság legalább 10 ponttal nőtt.
+   Egy ráközelítés kb. 7 mp, kettő között legalább 9 mp; utána a térkép visszaáll a teljes nézetre, és megy tovább a körbejárás. */
+let MS_FQ=[],MS_ZH=0,MS_ZG=0,MS_ZN=null;
+function msOkrFriss(p,o){if(!p||!o||!o.okr||!p.okr||!Object.keys(p.okr).length||!MAPD)return null;const f=n=>(o.okrf&&o.okrf[n]!=null?+o.okrf[n]:0)-(p.okrf&&p.okrf[n]!=null?+p.okrf[n]:0);
+  let best=null,bs=0;Object.keys(o.okr).forEach(n=>{if(!MAPD.d[n])return;let sc=0;if(!p.okr[n])sc=1000;else if(p.okr[n]!==o.okr[n])sc=500;else if(f(n)>=10)sc=f(n);if(sc>bs){bs=sc;best=n;}});return best;}
+function msVB(svg,to,ms){const from=(svg.getAttribute("viewBox")||"").split(/\s+/).map(Number),W0=MAPD.vb[2];cancelAnimationFrame(svg._za);
+  const set=v=>{svg.setAttribute("viewBox",v.map(x=>x.toFixed(1)).join(" "));svg.style.setProperty("--zs",(v[2]/W0).toFixed(3));};
+  if(document.hidden||from.length!==4){set(to);return;}const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/(ms||1000)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;set(from.map((v,i)=>v+(to[i]-v)*e));if(k<1)svg._za=requestAnimationFrame(f);})(t0);}
+function msZoom(n){const M=$("map"),svg=M&&M.querySelector("svg");if(!svg||!MAPD)return;const V=MAPD.vb.slice();
+  if(!n){if(MS_ZN){MS_ZN=null;svg.classList.remove("zm");msVB(svg,V,1100);}return;}
+  const p=svg.querySelector('path[data-n="'+CSS.escape(n)+'"]');if(!p)return;const b=p.getBBox(),ar=V[2]/V[3];
+  let w=Math.max(b.width*1.9,V[2]/3.2),h=Math.max(b.height*1.9,V[3]/3.2);if(w/h>ar)h=w/ar;else w=h*ar;w=Math.min(w,V[2]);h=Math.min(h,V[3]);
+  let x=b.x+b.width/2-w/2,y=b.y+b.height/2-h/2;x=Math.max(V[0],Math.min(V[0]+V[2]-w,x));y=Math.max(V[1],Math.min(V[1]+V[3]-h,y));
+  MS_ZN=n;svg.classList.add("zm");msVB(svg,[x,y,w,h],1100);}
+{const mc0=mapCall;mapCall=function(redraw){const t=Date.now();MS_FQ=MS_FQ.filter(q=>t-q[1]<90000);
+  if(MS_FQ.length&&t>=MS_ZG&&!redraw){const n=MS_FQ.shift()[0];if(okrRes(n)){LASTN=n;mc0(true);msZoom(n);MS_ZH=t+7000;MS_ZG=t+9000;
+      const k=$("mcall").querySelector(".k");if(k){k.classList.add("fr");k.textContent="Friss körzeti eredmény";}fx("update",.6);return;}}
+  if(!redraw&&t<MS_ZH)return;
+  mc0(redraw);if(MS_ZN)msZoom(null);
+  if(redraw&&MS_FQ.length)setTimeout(()=>{if(cur&&cur.dataset.s==="map")mapCall();},1400);};}
+{const rm0=renderMap;renderMap=function(fresh){if(fresh)MS_ZN=null;rm0(fresh);};}
+{const ar4=applyRes;applyRes=function(o){const p=RES;let n=null;try{n=msOkrFriss(p,o);}catch(_){}ar4(o);
+  if(n){MS_FQ=MS_FQ.filter(q=>q[0]!==n);MS_FQ.push([n,Date.now()]);if(MS_FQ.length>2)MS_FQ.shift();
+    if(cur&&cur.dataset.s==="map"&&cur.classList.contains("on"))setTimeout(()=>{try{mapCall();}catch(_){}},cur===ACT[0]?0:400);}};}
+window._zoom=n=>{MS_FQ.push([n,Date.now()]);MS_ZG=0;mapCall();};
 })();
 </script>
 </body>
