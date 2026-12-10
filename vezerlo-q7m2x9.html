@@ -223,7 +223,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="grp">Műsor</p>
           <div class="pins"><button type="button" class="ghost" data-pin="intro">Nyitókép</button><button type="button" class="ghost" data-pin="cd">Visszaszámláló</button><button type="button" class="ghost" data-pin="tet">Idősor</button><button type="button" class="ghost" data-pin="jel">Jelöltek</button><button type="button" class="ghost" data-pin="r22">2022-es eredmény</button><button type="button" class="ghost" data-pin="num">Számokban</button><button type="button" class="ghost" data-pin="fig">Erre figyelünk</button><button type="button" class="ghost" data-pin="men">Menetrend</button></div>
           <p class="grp">Eredmények</p>
-          <div class="pins"><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="ut">Út az 50%-hoz</button><button type="button" class="ghost" data-pin="elem">Elemzés</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button></div>
+          <div class="pins"><button type="button" class="ghost" data-pin="res">Eredmény</button><button type="button" class="ghost" data-pin="duel">Párharc</button><button type="button" class="ghost" data-pin="ut">Út az 50%-hoz</button><button type="button" class="ghost" data-pin="elem">Elemzés</button><button type="button" class="ghost" data-pin="gorbe">Élő görbe</button><button type="button" class="ghost" data-pin="tl">Az este eddig</button><button type="button" class="ghost" data-pin="map">Térkép</button><button type="button" class="ghost" data-pin="vaj">Vajdaság</button><button type="button" class="ghost" data-pin="var">Városok</button><button type="button" class="ghost" data-pin="turn">Részvétel</button></div>
           <p class="grp">Becslés</p>
           <div class="pins"><button type="button" class="ghost" data-pin="bec">Becslés</button></div>
           <p class="grp">Körforgás</p>
@@ -232,6 +232,9 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="grp" style="margin-top:14px">Új adat érkezésekor</p>
           <p class="sub" style="margin:-2px 0 8px">Ha új eredmény jön (becslés, részeredmény, részvétel, vajdasági vagy belgrádi adat), az adás rögtön arra a képernyőre vált, ahol az látszik, és ott marad legalább 12 másodpercig.</p>
           <div class="pins"><button type="button" class="ghost" data-noug="0">Odaugrik</button><button type="button" class="ghost" data-noug="1">Marad a körforgás</button></div>
+          <p class="grp" style="margin-top:14px">Kommentátor-felirat</p>
+          <p class="sub" style="margin:-2px 0 8px">Amit a kommentátor mond, az a „Kommentár” fülben feliratként is megjelenik.</p>
+          <div class="pins"><button type="button" class="ghost" data-nofel="0">Felirat be</button><button type="button" class="ghost" data-nofel="1">Felirat ki</button></div>
           <div class="row" style="margin-top:14px"><button type="button" id="pinoff">Vissza a körforgásra</button></div>
         </div>
         <div class="card">
@@ -488,8 +491,9 @@ function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.is
   $("pmv").textContent=sn.bed===false?"kikapcsolva":m==null?"váltakozva":MUS[m].n;$("pm").classList.toggle("hot",sn.bed!==false);}
 /* ---- képernyő kitűzése ---- */
 function pinUI(){const p=CUR.pin||null;document.querySelectorAll("[data-pin]").forEach(b=>b.classList.toggle("on",b.dataset.pin===p));
-  const ng=CUR.noug?"1":"0";document.querySelectorAll("[data-noug]").forEach(b=>b.classList.toggle("on",b.dataset.noug===ng));const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
+  const nf=CUR.nofel?"1":"0";document.querySelectorAll("[data-nofel]").forEach(b=>b.classList.toggle("on",b.dataset.nofel===nf));const ng=CUR.noug?"1":"0";document.querySelectorAll("[data-noug]").forEach(b=>b.classList.toggle("on",b.dataset.noug===ng));const cs=CUR.csak?"1":"0";document.querySelectorAll("[data-csak]").forEach(b=>b.classList.toggle("on",b.dataset.csak===cs));}
 document.querySelectorAll("[data-csak]").forEach(b=>b.addEventListener("click",e=>put({csak:b.dataset.csak==="1"},b.dataset.csak==="1"?"Körforgás: csak az eredmények.":"Körforgás: minden képernyő.",e.currentTarget)));
+document.querySelectorAll("[data-nofel]").forEach(b=>b.addEventListener("click",e=>put({nofel:b.dataset.nofel==="1"},b.dataset.nofel==="1"?"Kommentátor-felirat: kikapcsolva.":"Kommentátor-felirat: bekapcsolva.",e.currentTarget)));
 document.querySelectorAll("[data-noug]").forEach(b=>b.addEventListener("click",e=>put({noug:b.dataset.noug==="1"},b.dataset.noug==="1"?"Új adatnál: marad a körforgás.":"Új adatnál: odaugrik az adás.",e.currentTarget)));
 document.querySelectorAll("[data-pin]").forEach(b=>b.addEventListener("click",()=>put({pin:b.dataset.pin},"Kitűzve: "+b.textContent+".")));
 ["pinoff","pinoff2"].forEach(id=>$(id).addEventListener("click",e=>put({pin:null},"Megy a körforgás.",e.currentTarget)));
