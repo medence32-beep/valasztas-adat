@@ -662,6 +662,12 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #stage.sd .nums .c{padding:30px 22px 26px}#stage.sd .nums b{font-size:100px;letter-spacing:-2px}#stage.sd .nums b u{font-size:50px}#stage.sd .nums span{font-size:28px}#stage.sd .nums small{font-size:18px}
 #stage.sd .ut .hero .big{font-size:140px}
 #stage.sd .cd{grid-template-columns:minmax(0,1fr) 300px;gap:40px}#stage.sd .cd h1{font-size:82px}#stage.sd .cells{margin-top:26px}#stage.sd .facts{margin-top:20px}#stage.sd .facts div{font-size:18px;padding:14px 16px}#stage.sd .facts b{font-size:30px}
+.turn .h{gap:8px}.turn .h i{width:46%}
+/* a 2022-es érték a szürke oszlop tetején belül áll, így nem ütközik a 2026-os felirattal; alacsony oszlopnál fölötte */
+.turn .h i.b em{bottom:auto;top:0;transform:translate(-50%,10px);color:#E6ECF7;font-size:22px}
+.turn .h i.b.lo em{top:auto;bottom:100%;transform:translate(-50%,-8px);color:var(--mist)}
+#stage.sd .turn{grid-template-columns:minmax(0,1fr) 280px}#stage.sd .turn .ch{gap:14px;padding:60px 18px 70px}
+#stage.sd .turn .h i em{font-size:25px}#stage.sd .turn .h i.b em{font-size:21px}#stage.sd .turn .h span{font-size:28px}#stage.sd .turn .lg3 div{padding:18px 18px}#stage.sd .turn .lg3 small{font-size:20px}#stage.sd .turn .lg3 b{font-size:62px}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -1371,7 +1377,7 @@ function renderTurn(fresh){if(!RES||!RES.rvh)return;const URES=!!RES._rvh0;const
     let hova=elozo?elozo.nextSibling:C.firstChild;while(hova&&hova.dataset&&hova.dataset.gone)hova=hova.nextSibling;/* az eltűnő oszlop a helyén marad */
     if(hova!==d)C.insertBefore(d,hova);elozo=d;});
   H.forEach(([h,v],i)=>{const d=van[h]||[...ujak].find(x=>x.dataset.h===h);if(!d)return;const o=R22H[h],a=d.querySelector(".a"),b=d.querySelector(".b"),u=ujak.has(d);
-    setTimeout(()=>{a.style.height=ht(v);const ae=a.querySelector("em");if(URES){ae.dataset.v="";ae.textContent="";}else countTo(ae,v,2,"%",900);if(b&&o!=null){b.style.height=ht(o);countTo(b.querySelector("em"),o,2,"%",900);}},u?(fresh?250+i*160:60):0);});
+    setTimeout(()=>{a.style.height=ht(v);const ae=a.querySelector("em");if(URES){ae.dataset.v="";ae.textContent="";}else countTo(ae,v,2,"%",900);if(b&&o!=null){b.style.height=ht(o);b.classList.toggle("lo",o/mx<.1);countTo(b.querySelector("em"),o,2,"%",900);}},u?(fresh?250+i*160:60):0);});
   const last=H[H.length-1],o=R22H[last[0]],G=$("tlg"),key=last[0];
   if(fresh||G.dataset.k!==key){G.dataset.k=key;G.innerHTML='<div class="r in"><small>Részvétel '+last[0]+'-ig</small><b></b></div>'+(o!=null?'<div class="in" style="animation-delay:.1s"><small>2022-ben ugyanekkor</small><b></b></div>':'')+
     '<p class="in" style="animation-delay:.2s"><i style="background:#fff"></i>2026</p><p class="in" style="animation-delay:.25s"><i style="background:rgba(255,255,255,.28)"></i>2022 (RIK)</p>';}
