@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# A keresőtalálatok bélyegképe a megosztókép (assets/og) legyen, ne a jelöltfotók
+User-agent: Googlebot-Image
+Allow: /assets/og/
+Disallow: /assets/es/
+Disallow: /assets/rs/
+Disallow: /assets/cv/
+Disallow: /assets/hatter/
+
 Sitemap: https://voksmero.hu/sitemap.xml
