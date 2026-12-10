@@ -1641,7 +1641,7 @@ function renderElem(fresh){const box=$("elem");if(!box)return;try{rspSet();}catc
 const MS_BLK={intro:"Nyitás",cd:"Visszaszámlálás",tet:"Háttér",jel:"A jelöltek",r22:"Háttér",num:"Háttér",fig:"Háttér",men:"Menetrend",res:"Az állás",duel:"Az állás",ut:"Az állás",elem:"Elemzés",map:"Térkép",turn:"Részvétel",vaj:"Vajdaság",var:"Városok",bec:"Becslés"};
 let MS_LB=null;
 function msBlock(id){const b=MS_BLK[id]||"";const tg=document.querySelector(".low .top .tg");if(tg){let i=tg.querySelector("i");if(!i){i=document.createElement("i");tg.appendChild(i);}i.textContent=b&&id!=="intro"?"· "+b:"";}
-  if(b&&MS_LB!==null&&b!==MS_LB&&id!=="intro"&&!BREAK&&!$("soon").classList.contains("on")){const k=$("blk");clearTimeout(k._t);clearTimeout(k._d);k._d=setTimeout(()=>{k.querySelector(".bt2").innerHTML='<small>Most</small>'+b;k.classList.remove("on");void k.offsetWidth;k.classList.add("on");k._t=setTimeout(()=>k.classList.remove("on"),2000);},650);}
+  /* a képernyő közepén átfutó blokk-bejátszó kivéve (2026-12-10): csak a hírsáv címkéje mutatja a blokkot */
   MS_LB=b;}
 {const sh1=show;show=function(i){sh1(i);try{const id=cur&&cur.dataset.s;msBlock(id);if(id==="elem")renderElem(true);}catch(e){console.warn(e);}};}
 {const ar1=applyRes;applyRes=function(o){ar1(o);try{if(cur&&cur.dataset.s==="elem")renderElem(false);}catch(_){}};}
