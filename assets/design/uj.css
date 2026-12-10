@@ -491,3 +491,16 @@ body{letter-spacing:0}
 .globe .land.rd:hover,.globe .land.us:hover,.globe .land.hu:hover{fill:#5AD3AE!important}
 .globe{overflow:hidden;isolation:isolate}
 .globe svg{overflow:hidden!important}
+
+/* kompakt fejléc: a régi oldal méretei (vékony sáv, 18 px-es felirat, kisebb menü és kereső) */
+.xh-in{min-height:46px!important;gap:20px!important}
+.xlogo{gap:7px!important}.xlogo svg{width:18px!important;height:18px!important}
+.xlogo span{font:900 18px/1 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.02em!important;text-transform:lowercase}
+.xnav a{padding:6px 10px!important;font:600 13.5px/1 var(--fb)!important}
+.xsearch{width:min(250px,100%)!important;padding:0 12px!important}
+.xsearch svg{width:15px!important;height:15px!important}
+.xsearch input{font:500 13.5px var(--fb)!important;padding:7px 0!important}
+.xmenu{width:36px!important;height:36px!important;border-radius:10px!important}
+html{scroll-padding-top:62px}
+:root{--xhh:47px}
+@media(max-width:640px){.xh-in{min-height:50px!important}:root{--xhh:51px}}
