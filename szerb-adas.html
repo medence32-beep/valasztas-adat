@@ -950,7 +950,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </section>
 
   <section class="scene" data-s="jel">
-    <div class="ph"><span class="tg">Kik indulnak?</span><span class="t" id="jelt">Négyet kihirdettek, Nestorovićról még döntenek</span><span class="x">Jelöltállítás: <b>dec. 6.</b></span></div>
+    <div class="ph"><span class="tg">Kik indulnak?</span><span class="t" id="jelt">Négy jelölt indul</span><span class="x">Jelöltállítás: <b>dec. 6.</b></span></div>
     <div class="line-up" id="lineup"></div>
     <div class="jf"><div class="in"><small>A választás napja</small><b>December 27.</b></div><div class="in" style="animation-delay:.06s"><small>Jelöltállítás határideje</small><b>December 6.</b></div><div class="in" style="animation-delay:.12s"><small>A győzelemhez kell</small><b>50% + 1 szavazat</b></div><div class="in" style="animation-delay:.18s"><small>Ha senki sem éri el</small><b>2. forduló 15 napon belül</b></div></div>
     <div class="foot">A végleges listát a Köztársasági Választási Bizottság hirdeti ki.</div>
@@ -1275,7 +1275,7 @@ function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false;
 const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=5",j_saicic:"assets/adas/jelolt-saicic.mp4?v=4",j_karic:"assets/adas/jelolt-karic.mp4?v=4",j_nestorovic:"assets/adas/jelolt-nestorovic.mp4?v=4",t_miert:"assets/adas/tolt-miert.mp4?v=1",t_igy:"assets/adas/tolt-igy.mp4?v=1",t_vissza:"assets/adas/tolt-vissza.mp4?v=1",t_magyar:"assets/adas/tolt-magyar.mp4?v=1"};
-const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"],j_saicic:["j_saicic"],j_karic:["j_karic"],j_nestorovic:["j_nestorovic"],jeloltek:["j_saicic","j_karic","j_nestorovic"],t_miert:["t_miert"],t_igy:["t_igy"],t_vissza:["t_vissza"],t_magyar:["t_magyar"],toltelek:["t_miert","t_igy","t_vissza","t_magyar"]};
+const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"],j_saicic:["j_saicic"],j_karic:["j_karic"],j_nestorovic:["j_nestorovic"],jeloltek:["j_saicic","j_karic"],t_miert:["t_miert"],t_igy:["t_igy"],t_vissza:["t_vissza"],t_magyar:["t_magyar"],toltelek:["t_miert","t_igy","t_vissza","t_magyar"]};
 /* A reklámblokk a falióra szerint halad: a blokk kezdete (t0) és a videók hossza alapján mindig kiszámoljuk,
    melyik reklámnak hányadik másodpercénél kell tartani. Így akkor is „megy”, ha a lap épp nem látszik
    (a böngésző ilyenkor megállítja a videót), és visszatéréskor azonnal a helyes pontra ugrik. */
@@ -1624,18 +1624,18 @@ setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||
   const L=(it.list||[]).filter(k=>AD[k]);if(!L.length||BREAK)continue;DONE[it.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}adBreak(L);break;}},1000);
 window.reklam=k=>adBreak(SEQ[k]);
 /* próba: ?demo=1 (eredmények, térkép, részvétel kitalált számokkal), ?demo=2 (csak részvétel) */
-if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić","Branimir Nestorović"];["Borski okrug","Braničevski okrug","Grad Beograd","Jablanički okrug","Južnobanatski okrug","Južnobački okrug","Kolubarski okrug","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Pčinjski okrug","Rasinski okrug","Raški okrug","Severnobanatski okrug","Severnobački okrug","Srednjebanatski okrug","Sremski","Toplički okrug","Zaječarski","Zapadnobački okrug","Zlatiborski okrug","Šumadijski okrug"].forEach((n,i)=>ok[n]=N[i%5===0?1:i%7===0?2:0]);
+if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić","Zorana Mihajlović"];["Borski okrug","Braničevski okrug","Grad Beograd","Jablanički okrug","Južnobanatski okrug","Južnobački okrug","Kolubarski okrug","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Pčinjski okrug","Rasinski okrug","Raški okrug","Severnobanatski okrug","Severnobački okrug","Srednjebanatski okrug","Sremski","Toplički okrug","Zaječarski","Zapadnobački okrug","Zlatiborski okrug","Šumadijski okrug"].forEach((n,i)=>ok[n]=N[i%5===0?1:i%7===0?2:0]);
   applyRes({rp:34.27,rv:47.10,rvt:"18:00",rvh:[["10:00",10.12],["12:00",21.30],["16:00",40.05],["18:00",47.10]],okr:ok,
-    opst:{"Subotica":[["Radomir Saičić",44.2],["Bogoljub Karić",27.1],["Branimir Nestorović",8.3]],"Kanjiža":[["Radomir Saičić",51.4],["Bogoljub Karić",22.9]],"Senta":[["Radomir Saičić",49.8],["Bogoljub Karić",24.6]],"Bačka Topola":[["Bogoljub Karić",38.4],["Radomir Saičić",36.9]],"Novi Sad":[["Radomir Saičić",55.3],["Bogoljub Karić",18.2],["Zorana Mihajlović",8.1]]},
+    opst:{"Subotica":[["Radomir Saičić",44.2],["Bogoljub Karić",27.1],["Zorana Mihajlović",8.3]],"Kanjiža":[["Radomir Saičić",51.4],["Bogoljub Karić",22.9]],"Senta":[["Radomir Saičić",49.8],["Bogoljub Karić",24.6]],"Bačka Topola":[["Bogoljub Karić",38.4],["Radomir Saičić",36.9]],"Novi Sad":[["Radomir Saičić",55.3],["Bogoljub Karić",18.2],["Zorana Mihajlović",8.1]]},
     vaj:[["Radomir Saičić",46.9],["Bogoljub Karić",23.8]],
-    jel:[["Radomir Saičić",52.10,"#B8452A",1302700],["Ivica Dačić",18.40,"#9E1B32",460100],["Bogoljub Karić",13.20,"#2459A8",330060],["Zorana Mihajlović",9.10,"#167766",227540],["Branimir Nestorović",7.20,"#6E3A8C",180030]]});}
+    jel:[["Radomir Saičić",52.10,"#B8452A",1302700],["Ivica Dačić",18.40,"#9E1B32",460100],["Bogoljub Karić",13.20,"#2459A8",330060],["Zorana Mihajlović",9.10,"#167766",227540]]});}
 if(Q.get("demo")==="2")applyRes({rv:31.40,rvt:"14:00"});
 /* ---- próbaüzem: ?sim=1 – gyorsított választási est kitalált számokkal (x=gyorsítás) ---- */
 if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
-  const FIN=[["Radomir Saičić",52.4,"#B8452A",-6],["Ivica Dačić",17.9,"#9E1B32",5],["Bogoljub Karić",13.6,"#2459A8",4],["Zorana Mihajlović",9.2,"#167766",-1],["Branimir Nestorović",6.9,"#6E3A8C",1.5]];
+  const FIN=[["Radomir Saičić",52.4,"#B8452A",-6],["Ivica Dačić",17.9,"#9E1B32",5],["Bogoljub Karić",13.6,"#2459A8",4],["Zorana Mihajlović",10.8,"#167766",-1]];
   const HRS=[["10:00",9.8],["12:00",21.1],["16:00",40.3],["18:00",49.6],["20:00",57.9]];
   const OK=["Grad Beograd","Južnobački okrug","Severnobački okrug","Sremski","Mačvanski okrug","Kolubarski okrug","Šumadijski okrug","Nišavski okrug","Zlatiborski okrug","Moravički okrug","Raški okrug","Rasinski okrug","Podunavski okrug","Braničevski okrug","Pomoravski okrug","Južnobanatski okrug","Srednjebanatski okrug","Severnobanatski okrug","Zapadnobački okrug","Borski okrug","Zaječarski","Pirotski okrug","Jablanički okrug","Pčinjski okrug","Toplički okrug"];
-  const LEAD=n=>{const i=OK.indexOf(n);return i%6===2?"Bogoljub Karić":i%11===7?"Branimir Nestorović":"Radomir Saičić";};
+  const LEAD=n=>{const i=OK.indexOf(n);return i%6===2?"Bogoljub Karić":i%11===7?"Ivica Dačić":"Radomir Saičić";};
   window._simT0=T0;
   setInterval(()=>{const t=(Date.now()-T0)/1000*X;const o={};
     const nh=Math.min(HRS.length,Math.floor(t/8)+1);o.rvh=HRS.slice(0,nh);o.rv=o.rvh[nh-1][1];o.rvt=o.rvh[nh-1][0];
@@ -1758,7 +1758,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
   const ar0=applyRes;applyRes=function(o){const p=RES;ar0(o);try{frCheck(p,o);sdRender();}catch(e){console.warn(e);}};
   const sh0=show;show=function(i){sh0(i);sdVis();};
   sdRender();sdVis();setInterval(()=>{try{sdRender();sdVis();}catch(_){}},1000);setInterval(zTick,200);
-  if(Q.get("rev"))setTimeout(()=>{const b=(RES&&RES.becs)||{f:"CeSID",t:"21:00",v:[["Radomir Saičić",48.6],["Ivica Dačić",19.4],["Bogoljub Karić",15.1],["Zorana Mihajlović",9.3],["Branimir Nestorović",7.6]]};revShow(b);},+Q.get("rev")*1000||1500);
+  if(Q.get("rev"))setTimeout(()=>{const b=(RES&&RES.becs)||{f:"CeSID",t:"21:00",v:[["Radomir Saičić",48.6],["Ivica Dačić",19.4],["Bogoljub Karić",15.1],["Zorana Mihajlović",9.3]]};revShow(b);},+Q.get("rev")*1000||1500);
   if(Q.get("friss"))setTimeout(()=>frShow(Q.get("friss")),1500);
 })();
 /* ===== MŰSOR (2026-12-10b): blokkok, óránkénti nyitány, szünet-bejátszó, kommentár-jelző, elemzés ===== */
