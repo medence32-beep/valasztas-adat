@@ -2061,6 +2061,18 @@ function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
   void box.offsetWidth;box.classList.add("on");eloMute(true);}
 setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
+/* ---- reklám előtt a kommentátor bejelenti a szünetet és ajánlja a voksmero.hu-t ----
+   A kommentátor-program induláskor felolvastat néhány kész mondatot, és a hang/promo.json-ba teszi; a reklám indításakor
+   egyet lejátszunk (legfeljebb 2 percenként), és csak utána jön a reklám. */
+{const ab0=adBreak;let PROMO=null,PROMOT=0;
+  const promoLoad=()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/promo.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null)
+    .then(j=>{if(j&&Array.isArray(j.l))PROMO=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{});
+  promoLoad();setInterval(promoLoad,300000);
+  adBreak=function(list,t0){const a=AC;if(t0||BREAK||!PROMO||!PROMO.length||!SND.kom||ELO||Date.now()-PROMOT<120000||!a||a.state!=="running")return ab0(list,t0);
+    PROMOT=Date.now();const it=PROMO[Math.floor(Math.random()*PROMO.length)];let kesz=false;const tovabb=()=>{if(kesz)return;kesz=true;try{capStop();}catch(_){}KOMDUCK=false;bedSync();ab0(list,t0);};
+    setTimeout(tovabb,20000);
+    loadBuf("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+it.sha+"/"+it.path).then(buf=>{if(kesz)return;const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
+      KOMDUCK=true;bedSync();s_.start(a.currentTime+.1);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(1);}catch(_){}s_.onended=()=>setTimeout(tovabb,300);}).catch(tovabb);};}
 /* ---- a gépen futó kommentátornak: mi látszik épp (http://localhost:8777; ha nem fut, csendben kihagyja) ----
    Így tud a kommentátor arról is beszélni, ami a képernyőn van, és hallgat élő kapcsolás meg reklám alatt. */
 (function(){if(Q.get("nokep"))return;let hiba=0,next=0,last="",lastT=0;
