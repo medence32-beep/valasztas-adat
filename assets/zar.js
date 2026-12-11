@@ -1,7 +1,7 @@
 /* voksmérő – karbantartás-zár.
    BE=true: a látogatók minden oldalról a karbantartás-lapra kerülnek, a tulajdonos (GitHub-kulccsal belépve) mindent lát.
    Kikapcsolás: BE=false. A régi oldalak archívuma (data-mindig) ettől függetlenül mindig zárva marad. */
-(function(){var BE=true;
+(function(){var BE=false;
 var s=document.currentScript,mindig=!!(s&&s.hasAttribute("data-mindig"));
 if(!BE&&!mindig)return;
 var KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",SK="vm-zar-ell",t=null,ok=null,kesz=null;
