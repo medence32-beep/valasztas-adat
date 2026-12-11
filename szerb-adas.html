@@ -788,7 +788,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #v3d .beam{position:absolute;top:-60px;width:700px;height:1150px;background:linear-gradient(180deg,rgba(210,230,255,.20),rgba(210,230,255,0) 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen}
 #v3d .haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,110,220,.10),transparent 40%,transparent 70%,rgba(0,0,0,.35))}
 #v3d .vig{position:absolute;inset:0;background:radial-gradient(90% 85% at 50% 42%,transparent 55%,rgba(0,0,0,.6) 100%)}
-#v3d .scr{transition:none}
+#v3d .scr{transition:none;overflow:hidden;contain:paint}
 #v3d #world{transition:transform 7s cubic-bezier(.45,0,.25,1)}
 #stage:not(.st) #v3d{perspective:none;background:transparent}
 #stage:not(.st) #v3d #world{transform:none!important;transition:none}
