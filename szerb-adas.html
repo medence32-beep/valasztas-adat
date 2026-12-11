@@ -750,7 +750,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #win .wft{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 80px 0 930px;background:rgba(2,8,21,.72);font:700 26px/1 var(--f-c);text-transform:uppercase;letter-spacing:1.5px;color:#9FB3DC}
 #win .wft::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#C6363C 0 33.3%,#0C4076 33.3% 66.6%,#F1F1F1 66.6%)}
 #win .wft b{color:#fff;font:800 34px/1 var(--f-b);text-transform:none;letter-spacing:0}
-#win .wft b i{font-style:normal;color:var(--red)}
+#win .wft b i{font-style:normal;color:var(--gold)}
 #win .wsw{position:absolute;top:0;bottom:0;width:260px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-18deg)}
 #win.on .wsw{animation:winsw 1.6s cubic-bezier(.5,0,.3,1) 2.4s both}
 @keyframes winsw{to{left:2100px}}
@@ -2093,7 +2093,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const cam=document.createElement("div");cam.id="v5cam";v.appendChild(cam);
   const scr=document.createElement("div");scr.id="scr";scr.className="o scr";cam.appendChild(scr);
   const cv=document.createElement("canvas");cv.id="v5gl";cv.width=1920;cv.height=1080;cam.appendChild(cv);
-  Object.keys(CAMS).forEach(k=>{const im=new Image();im.className="bgi";im.alt="";im.decoding="async";im.crossOrigin="anonymous";im.src="assets/studio5/"+CAMS[k].img+".webp?v=1";im.dataset.k=k;cam.appendChild(im);});
+  Object.keys(CAMS).forEach(k=>{const im=new Image();im.className="bgi";im.alt="";im.decoding="async";im.crossOrigin="anonymous";im.src="assets/studio5/"+CAMS[k].img+".webp?v=2";im.dataset.k=k;cam.appendChild(im);});
   const side=$("side"),first=S.querySelector(".scene");S.insertBefore(v,side||first);
   if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
 })();
