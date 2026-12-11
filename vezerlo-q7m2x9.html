@@ -270,12 +270,24 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         <div class="card">
           <h2>Bejelentés</h2>
           <p class="sub">Teljes képes grafika, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá.</p>
-          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"><option value="Zorana Mihajlović"><option value="Branimir Nestorović"></datalist>
+          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"><option value="Zorana Mihajlović"></datalist>
           <label class="f" for="anw">Győztes</label>
           <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
           <label class="f" for="ana" style="margin-top:14px">Második forduló</label>
           <div class="row"><input id="ana" list="jl" placeholder="Első helyezett"><input id="anb" list="jl" placeholder="Második helyezett" aria-label="Második helyezett"></div>
           <div class="row" style="margin-top:8px"><button type="button" id="anrset">Második forduló bejelentése</button><button type="button" class="ghost" id="andel">Bejelentés levétele</button></div>
+        </div>
+        <div class="card">
+          <h2>Élő kapcsolás</h2>
+          <p class="sub">Sajtótájékoztató, beszéd, eredményváró stáb: másold be a YouTube-élő linkjét, és az adás átkapcsol rá. Amíg tart, a háttérzene és a kommentátor elhallgat. A hírsáv és a logó közben is látszik.</p>
+          <label class="f" for="elu">YouTube-link</label>
+          <div class="row"><input id="elu" placeholder="https://www.youtube.com/watch?v=… vagy …/live/…" inputmode="url"></div>
+          <label class="f" for="elc" style="margin-top:10px">Felirat</label>
+          <div class="row"><input id="elc" placeholder="pl. Radomir Saičić sajtótájékoztatója" maxlength="70"></div>
+          <label class="f" for="elf" style="margin-top:10px">Helyszín, forrás</label>
+          <div class="row"><input id="elf" placeholder="pl. Belgrád · Forrás: a Diáklista YouTube-csatornája" maxlength="90"><select id="elm" aria-label="Hol jelenjen meg" style="flex:0 0 200px"><option value="full">Teljes kép</option><option value="fal">A stúdió falán</option></select></div>
+          <div class="row" style="margin-top:8px"><button type="button" id="elset">Kapcsolás</button><button type="button" class="ghost" id="eldel">Vissza a stúdióba</button></div>
+          <p class="sub" id="elinfo" style="margin-top:10px"></p>
         </div>
       </section>
 
@@ -533,6 +545,14 @@ $("bkdel").addEventListener("click",e=>put({brk:null},"Rendkívüli csík levév
 $("anwset").addEventListener("click",e=>{const v=$("anw").value.trim();if(need(v,"Írd be a győztes nevét."))put({ann:{k:"win",a:v,t:Date.now()}},"Győztes bejelentve: "+v+".",e.currentTarget);});
 $("anrset").addEventListener("click",e=>{const a=$("ana").value.trim(),b=$("anb").value.trim();if(need(a&&b,"Írd be mindkét jelölt nevét."))put({ann:{k:"r2",a,b,t:Date.now()}},"Második forduló bejelentve: "+a+" és "+b+".",e.currentTarget);});
 $("andel").addEventListener("click",e=>put({ann:null},"Bejelentés levéve.",e.currentTarget));
+/* ---- élő kapcsolás ---- */
+const ytId=u=>{u=(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:[?&]v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/);return m?m[1]:null;};
+$("elu").addEventListener("input",()=>{const id=ytId($("elu").value);$("elinfo").innerHTML=id?'<img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt="" style="width:240px;border-radius:6px;display:block">':"";});
+$("elset").addEventListener("click",e=>{const raw=$("elu").value.trim(),id=ytId(raw),c=$("elc").value.trim(),f=$("elf").value.trim();
+  const src=id?{y:id}:(/^https:\/\/\S+$/.test(raw)?{u:raw}:null);
+  if(need(src,"Másold be a YouTube-élő linkjét."))put({elo:Object.assign(src,{c,f,m:$("elm").value,t:Date.now()})},"Élő kapcsolás: "+(c||"élő adás")+".",e.currentTarget);});
+$("eldel").addEventListener("click",e=>put({elo:null},"Vissza a stúdióba.",e.currentTarget));
+
 $("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
 /* ---- reklámok ---- */
 let PICK=[];const NAMES={intro:"Reklám-intró",app:"Alkalmazás",web:"Weboldal",spanyol:"Spanyol eredmények",j_saicic:"Saičić-bemutató",j_karic:"Karić-bemutató",j_nestorovic:"Nestorović-bemutató",t_miert:"Miért most?",t_igy:"Így választ Szerbia",t_vissza:"Visszatekintés",t_magyar:"Magyarok Szerbiában"},LEN={intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_nestorovic:68,t_miert:45,t_igy:56,t_vissza:46,t_magyar:43};

@@ -710,6 +710,22 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .mapw g.mun text{font:800 calc(42px * var(--zs,1)) var(--f-c);text-transform:uppercase;letter-spacing:.02em;fill:#fff;stroke:rgba(3,12,32,.75);stroke-width:calc(7px * var(--zs,1));paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 .mapw g.mun circle{fill:#fff;stroke:#071C44;stroke-width:calc(3px * var(--zs,1))}
 /* RENDKÍVÜLI: teljes képernyős bejátszó nagy fordulatnál */
+/* ===== ÉLŐ KAPCSOLÁS (2026-12-11): sajtótájékoztató, beszéd – YouTube-élő a vezérlőből ===== */
+#elo{position:absolute;inset:0;z-index:4;background:#000;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#elo.on{opacity:1;visibility:visible;transition:opacity .45s}
+#elo.fal{background:transparent}
+#elo .ev{position:absolute;inset:0}
+#elo.fal .ev{display:none}
+#elo .ev iframe,#scr iframe.elofr{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#scr iframe.elofr{z-index:40}
+#elo .elt{position:absolute;left:80px;bottom:250px;display:flex;flex-direction:column;align-items:flex-start;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5));clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .3s}
+#elo.on .elt{clip-path:inset(0 0 0 0)}
+#elo .elt .r1{display:flex;align-items:stretch;height:74px}
+#elo .elt .r1 b{display:flex;align-items:center;gap:14px;padding:0 26px;background:var(--red);color:#fff;font:800 42px/1 var(--f-c);text-transform:uppercase;letter-spacing:1.5px}
+#elo .elt .r1 b::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;animation:pulse 1.2s ease-out infinite}
+#elo .elt .r1 span{display:flex;align-items:center;padding:0 30px;background:#fff;color:var(--ink);font:800 44px/1 var(--f-c);text-transform:uppercase;max-width:1400px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#elo .elt .r2{display:flex;align-items:center;height:48px;padding:0 26px;background:rgba(6,19,47,.92);color:#DCE6FF;font:700 28px/1 var(--f-c);text-transform:uppercase;letter-spacing:1px}
+#elo .elt .r2:empty{display:none}
 /* ===== GYŐZTES-HIRDETŐ (2026-12-11) ===== */
 #win{position:absolute;inset:0;z-index:9;overflow:hidden;color:#fff;background:#030A1C;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;--wc:#B8452A;--wa:rgba(184,69,42,.55);--wl:#C86A55;--wd:#81301D}
 #win.on{opacity:1;visibility:visible;transition:opacity .35s}
@@ -1069,6 +1085,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </div>
   <div id="rev" aria-live="polite"></div>
   <div id="blk" aria-hidden="true"><div class="bb"></div><div class="bt2"></div></div>
+  <div id="elo" aria-live="polite"><div class="ev"></div><div class="elt"><div class="r1"><b>Élő</b><span class="ec"></span></div><div class="r2 ef"></div></div></div>
   <div id="win" aria-live="assertive"><div class="wbg"></div><div class="wry"></div><div class="wsl"></div><div class="wph"></div>
     <div class="wtx"><div class="wk"><b>Győztes</b><span class="wks">Elnökválasztás 2026 · Első forduló</span></div><div class="wfn"><i></i></div><div class="wln"><i></i></div><div class="wsub">Szerbia új köztársasági elnöke</div>
       <div class="wpc"><b></b><small></small></div><div class="wbar"><i></i><s></s></div><div class="wru"></div></div>
@@ -1574,6 +1591,7 @@ function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),8
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
+  const ek=c.elo?JSON.stringify(c.elo):"";if(ek!==(window._eloK||"")){window._eloK=ek;try{applyElo(c.elo);}catch(e){console.warn(e);}}
   NOUG=!!c.noug;NOFEL=!!c.nofel;NOST=!!c.nost;if(NOFEL)try{capStop();}catch(_){}const cs=!!c.csak;if(cs!==CSAK){CSAK=cs;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
   const ki=Array.isArray(c.ki)?c.ki.filter(x=>typeof x==="string"):[];if(ki.join()!==KI.join()){KI=ki;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
   const pn=c.pin||null;if(pn!==(window._pinK||null)){window._pinK=pn;if(fix==null)setTimeout(()=>window._jump(pn),window._pinK0?0:1500);}window._pinK0=1;}
@@ -2001,6 +2019,24 @@ function rkCheck(p,o){if(!p||!o)return;const L=o.jel&&o.jel.length?o.jel.slice()
   if(rp>=25&&L[0][0]===P[0][0]){if(L[0][1]>50&&P[0][1]<=50)rkAdd("50u:"+L[0][0],"<em>"+nv(L[0][0])+"</em> 50% fölött",fmt(rp,1)+"%-os feldolgozottságnál "+fmt(L[0][1],2)+"%-on áll. Ha így marad, az első fordulóban nyer.");
     if(L[0][1]<50&&P[0][1]>=50)rkAdd("50d:"+L[0][0],"<em>"+nv(L[0][0])+"</em> 50% alá csúszott",fmt(rp,1)+"%-os feldolgozottságnál "+fmt(L[0][1],2)+"%-on áll. Ha így marad, második forduló jön.");}}
 {const ar5=applyRes;applyRes=function(o){const p=RES;ar5(o);try{rkCheck(p,o);}catch(e){console.warn(e);}};}
+/* ===== ÉLŐ KAPCSOLÁS (2026-12-11) =====
+   A vezérlőből: YouTube-élő (vagy más beágyazható https-link), felirattal és forrással. „Teljes kép”: az adás átkapcsol rá,
+   a hírsáv marad; „A stúdió falán”: a stúdió LED-falán megy, a kamera közelin áll. Amíg tart, a háttérzene, a hanghatások
+   és a kommentátor elhallgat. */
+let ELO=null;
+function eloSrc(e){if(!e)return null;if(e.y&&/^[\w-]{11}$/.test(e.y))return "https://www.youtube-nocookie.com/embed/"+e.y+"?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3";
+  if(e.u&&/^https:\/\//.test(e.u))return e.u;return null;}
+function eloMute(on){try{if(MASTER&&AC)MASTER.gain.setTargetAtTime(on?0:1,AC.currentTime,.25);}catch(_){}}
+function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
+  document.querySelectorAll("iframe.elofr").forEach(x=>x.remove());box.classList.remove("on","fal");S.classList.remove("elofal");ELO=null;eloMute(false);
+  if(!src)return;ELO=e;
+  const fr=document.createElement("iframe");fr.className="elofr";fr.src=src;fr.allow="autoplay; encrypted-media; picture-in-picture";fr.title=e.c||"Élő kapcsolás";fr.referrerPolicy="strict-origin-when-cross-origin";
+  box.querySelector(".ec").textContent=e.c||"Élő kapcsolás";box.querySelector(".ef").textContent=e.f||"";
+  if(e.m==="fal"&&$("scr")&&S.classList.contains("st")){$("scr").appendChild(fr);box.classList.add("fal");S.classList.add("elofal");}
+  else box.querySelector(".ev").appendChild(fr);
+  void box.offsetWidth;box.classList.add("on");eloMute(true);}
+setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
+window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
 /* ===== GYŐZTES-HIRDETŐ (2026-12-11) =====
    Teljes képes kihirdetés: első fordulós győzelemnél a győztes nagy portréja, neve, eredménye és az 50%-os sáv;
    ha nincs 50% fölött senki, a második forduló két szereplője. Kb. 16 mp, más nagy panel alatt kivár, el nem vész.
@@ -2193,6 +2229,7 @@ function msFrame(now){requestAnimationFrame(msFrame);const S=$("stage");if(!GL5|
 requestAnimationFrame(msFrame);
 msCam("a");
 setInterval(()=>{const S=$("stage");if(!S||!S.classList.contains("st")||Date.now()<MS_FORCE)return;const now=Date.now();
+  if(S.classList.contains("elofal")){if(MS_CAM!=="z")msCam("z");MS_CT=now;return;}
   if(FOC&&FOC!==MS_ZF){MS_ZF=FOC;if(MS_CAM!=="z")msCam("z");MS_CN=9000;return;}
   if(now-MS_CT>MS_CN){const L=["a","b","a","c","z"].filter(x=>x!==MS_CAM);msCam(L[Math.floor(Math.random()*L.length)]);MS_CN=16000+Math.random()*8000;}},500);
 window._cam=(k,still)=>{MS_FORCE=Date.now()+600000;msCam(k==="d"?"z":k,still);};
