@@ -2211,7 +2211,7 @@ const GL5=(()=>{const cv=$("v5gl");if(!cv)return null;let gl=null;
 
 window._gl5=GL5;
 /* ---- kamera-vezérlés ---- */
-let MS_CAM="",MS_CT=Date.now(),MS_CN=20000,MS_ZF=null,MS_FORCE=0,MS_SH=null,MS_TR=null,MS_CUR=null;
+let MS_CAM="",MS_CT=Date.now(),MS_CN=20000,MS_ZF=null,MS_FORCE=0,MS_SH=null,MS_TR=null,MS_CUR=null,MS_ELOF=0;
 const lerpCam=(a,b,t)=>({p:V3.lerp(a.p,b.p,t),l:V3.lerp(a.l,b.l,t),f:a.f+(b.f-a.f)*t});
 function msShot(k,dur){const sp=shotPath(k);MS_SH={k,a:sp.a,b:sp.b,t0:performance.now(),d:dur||22000};}
 function msCam(k,still){if(!CAMS[k])return;const prev=MS_CAM;MS_CAM=k;MS_CT=Date.now();
@@ -2229,10 +2229,49 @@ function msFrame(now){requestAnimationFrame(msFrame);const S=$("stage");if(!GL5|
 requestAnimationFrame(msFrame);
 msCam("a");
 setInterval(()=>{const S=$("stage");if(!S||!S.classList.contains("st")||Date.now()<MS_FORCE)return;const now=Date.now();
-  if(S.classList.contains("elofal")){if(MS_CAM!=="z")msCam("z");MS_CT=now;return;}
-  if(FOC&&FOC!==MS_ZF){MS_ZF=FOC;if(MS_CAM!=="z")msCam("z");MS_CN=9000;return;}
+  if(S.classList.contains("elofal")){if(!MS_ELOF||now-MS_ELOF>55000){MS_ELOF=now;window._focusWall();}MS_CT=now;return;}MS_ELOF=0;
+  if(FOC&&FOC!==MS_ZF){MS_ZF=FOC;setTimeout(msSmart,1700);MS_CN=11000;MS_CT=now;return;}
   if(now-MS_CT>MS_CN){const L=["a","b","a","c","z"].filter(x=>x!==MS_CAM);msCam(L[Math.floor(Math.random()*L.length)]);MS_CN=16000+Math.random()*8000;}},500);
 window._cam=(k,still)=>{MS_FORCE=Date.now()+600000;msCam(k==="d"?"z":k,still);};
+/* ---- okos ráközelítés (2026-12-11) ----
+   Friss eredménynél a kamera oda megy a falon, ahol a számok épp megváltoztak (a grafika változásait figyeljük),
+   és úgy közelít, hogy az a rész kitöltse a képet, de semmi ne lógjon ki belőle. A grafika közelről is éles marad
+   (az a valódi oldal, nem kép). Élő kapcsolásnál a falon a kamera az egész falat mutatja, jól láthatóan. */
+const WALL={x0:-3.8,x1:3.8,y0:1.42,y1:5.695,z:-5.86,W:1920,H:1080};
+let MS_MUT=[];
+(function(){const scr=$("scr");if(!scr||!window.MutationObserver)return;
+  new MutationObserver(rs=>{const t=performance.now();for(const r of rs){let el=r.target.nodeType===3?r.target.parentElement:r.target;if(!el||!el.closest)continue;
+    const sc=el.closest(".scene");if(!sc||!sc.classList.contains("on"))continue;if(el===sc)continue;MS_MUT.push([el,t]);}
+    if(MS_MUT.length>400)MS_MUT=MS_MUT.slice(-300);}).observe(scr,{subtree:true,childList:true,characterData:true});})();
+function scrBox(el){const scr=$("scr");let x=0,y=0,e=el;while(e&&e!==scr){x+=e.offsetLeft||0;y+=e.offsetTop||0;e=e.offsetParent;}if(e!==scr)return null;return {x,y,w:el.offsetWidth,h:el.offsetHeight};}
+function smartBox(t0,t1){const B=[];const seen=new Set();for(const [el,t] of MS_MUT){if(t<t0||t>t1||seen.has(el)||!el.isConnected)continue;seen.add(el);const b=scrBox(el);if(!b||b.w<8||b.h<8||b.w*b.h>1920*1080*.5)continue;B.push(b);}
+  if(!B.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(b=>{x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h);});
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};}
+/* egy falrész (képpontban) → kamera, ami azt kitölti */
+function poseFor(b,fill,side,safe){/* a falrész a kép „biztonságos” részébe kerüljön: fölötte a fejléc, alatta a hírsáv takar */
+  const ar=16/9,SF=safe===false?{x0:0,x1:1920,y0:0,y1:1080}:{x0:70,x1:1850,y0:115,y1:850};
+  const sw=(SF.x1-SF.x0)/1920,sh=(SF.y1-SF.y0)/1080;
+  let w=Math.max(b.w/(sw*fill),b.h/(sh*fill)*ar);w=Math.max(640,Math.min(WALL.W*1.08,w));const h=w/ar,k=w/1920;
+  /* a falrész közepe a biztonságos terület közepére essen */
+  let cx=b.x+b.w/2-((SF.x0+SF.x1)/2-960)*k,cy=b.y+b.h/2-((SF.y0+SF.y1)/2-540)*k;
+  cx=Math.min(WALL.W-w/2+60,Math.max(w/2-60,cx));cy=Math.min(WALL.H-h/2+120,Math.max(h/2-60,cy));
+  const X=WALL.x0+(WALL.x1-WALL.x0)*cx/WALL.W,Y=WALL.y1-(WALL.y1-WALL.y0)*cy/WALL.H,Wm=(WALL.x1-WALL.x0)*w/WALL.W;
+  const f=SRC.z.f*.95,th=Math.tan(f*Math.PI/360),tw=th*ar,dist=Wm/2/tw,ang=(side||0)*.13;
+  return {p:[X+dist*Math.sin(ang),Y+.04*dist,WALL.z+dist*Math.cos(ang)],l:[X,Y,WALL.z],f};}
+function msFocus(pose,hold,push){if(!GL5){msCam("z");return;}const from=MS_CUR,fromK=MS_SH?MS_SH.k:null;MS_CAM="z";MS_CT=Date.now();
+  const b={p:V3.lerp(pose.p,pose.l,push==null?.04:push),l:pose.l,f:pose.f};MS_SH={k:"z",a:pose,b,t0:performance.now(),d:hold||10000};
+  MS_TR=from&&fromK?{k1:fromK,from,t0:performance.now(),d:2600}:null;}
+/* képernyőnként a „hír”: amire érdemes ráközelíteni */
+const SMART={res:sc=>[...sc.querySelectorAll("#rtab .tr2")].slice(0,2),bec:sc=>[...sc.querySelectorAll("#btab .tr2")].slice(0,2),
+  turn:sc=>{const h=[...sc.querySelectorAll("#tch .h")];return h.slice(-2).concat([...sc.querySelectorAll("#tlg .r")]);},
+  map:sc=>[sc.querySelector("#map")],duel:sc=>[sc.querySelector("#duel")],vaj:sc=>[...sc.querySelectorAll("#vg8 .mk")].slice(0,2),var:sc=>[...sc.querySelectorAll("#vr2 .mk")].slice(0,2)};
+function unionBox(els){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;els.forEach(e=>{if(!e)return;const b=scrBox(e);if(!b||b.w<10||b.h<10)return;n++;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h);});return n?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;}
+function msSmart(){const S=$("stage");if(!S||!S.classList.contains("st")||S.classList.contains("elofal"))return;const now=performance.now();
+  const sc=document.querySelector("#scr .scene.on"),fn=sc&&SMART[sc.dataset.s];let b=fn?unionBox(fn(sc)):null;
+  if(!b){const m=smartBox(now-2600,now);if(m&&m.w*m.h<1920*1080*.3)b=m;}
+  if(!b){msCam("z");return;}const side=b.x+b.w/2<WALL.W*.45?-1:b.x+b.w/2>WALL.W*.55?1:0;msFocus(poseFor(b,.92,side),9000);window._smartB=b;}
+window._smart=msSmart;window._focusWall=()=>msFocus(poseFor({x:0,y:0,w:1920,h:1080},.97,0),60000,.02);
+
 window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||4000);};
 
 })();
