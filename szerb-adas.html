@@ -2037,6 +2037,16 @@ function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
   void box.offsetWidth;box.classList.add("on");eloMute(true);}
 setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
+/* ---- a gépen futó kommentátornak: mi látszik épp (http://localhost:8777; ha nem fut, csendben kihagyja) ----
+   Így tud a kommentátor arról is beszélni, ami a képernyőn van, és hallgat élő kapcsolás meg reklám alatt. */
+(function(){if(Q.get("nokep"))return;let hiba=0,next=0,last="",lastT=0;
+  function kuld(){const now=Date.now();if(now<next)return;const S=$("stage"),sc=document.querySelector("#scr .scene.on")||document.querySelector(".scene.on");
+    const st={s:sc?sc.dataset.s:null,cim:sc?(((sc.querySelector(".ph .t")||{}).textContent)||"").trim():"",foc:FOC&&FOC.id||null,
+      elo:ELO?{c:ELO.c||"",f:ELO.f||""}:null,win:$("win").classList.contains("on"),brk:!!BREAK,soon:$("soon").classList.contains("on"),studio:!!(S&&S.classList.contains("st")),cam:MS_CAM||""};
+    const k=JSON.stringify(st);if(k===last&&now-lastT<10000)return;
+    let sig;try{sig=AbortSignal.timeout(2500);}catch(_){}
+    fetch("http://localhost:8777/kep",{method:"POST",body:k,mode:"cors",cache:"no-store",signal:sig}).then(()=>{hiba=0;last=k;lastT=now;}).catch(()=>{hiba++;next=now+Math.min(60000,4000*hiba);});}
+  setInterval(kuld,2000);})();
 /* ===== GYŐZTES-HIRDETŐ (2026-12-11) =====
    Teljes képes kihirdetés: első fordulós győzelemnél a győztes nagy portréja, neve, eredménye és az 50%-os sáv;
    ha nincs 50% fölött senki, a második forduló két szereplője. Kb. 16 mp, más nagy panel alatt kivár, el nem vész.
