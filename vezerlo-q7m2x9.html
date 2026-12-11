@@ -496,8 +496,8 @@ async function save(patch,ok){const nw=Object.assign({},CUR,{skip:null},patch,{t
 async function put(patch,ok,btn){if(btn)btn.disabled=true;const r=await save(Object.assign({show:null,list:null},patch),ok);if(btn)btn.disabled=false;return r;}
 /* ---- fejléc-állapot ---- */
 const PINN={};document.querySelectorAll("[data-pin]").forEach(b=>PINN[b.dataset.pin]=b.textContent);
-const MUS=[{n:"Alap hírzene",d:"Nyugodt elektronikus alap"},{n:"Hírszoba",d:"Feszes, lüktető vonósok"},{n:"Esti stúdió",d:"Meleg, puha zongora"},{n:"Lendület",d:"Pörgősebb, egyenletes ütem"},{n:"Groove",d:"Laza ritmus, mozgó basszus"}];
-const MUSU=["assets/hang/hatter2.m4a?v=3","assets/hang/hatter-hirszoba.m4a?v=1","assets/hang/hatter-esti.m4a?v=1","assets/hang/hatter-lendulet.m4a?v=1","assets/hang/hatter-groove.m4a?v=1"];
+const MUS=[{n:"Lüktetés",d:"Egyenletes, feszes alap"},{n:"Nyugodt hírzene",d:"Lágy, egyenletes"},{n:"Esti stúdió",d:"Meleg, puha"},{n:"Tágas",d:"Lassú, nyugodt hangzás"},{n:"Halk aláfestés",d:"Visszafogott, csendes"}];
+const MUSU=["assets/hang/zene-1.m4a?v=1","assets/hang/zene-2.m4a?v=1","assets/hang/zene-3.m4a?v=1","assets/hang/zene-4.m4a?v=1","assets/hang/zene-5.m4a?v=1"];
 function hdUI(){const p=CUR.pin||null,so=CUR.soon||{},sn=CUR.snd||{},m=Number.isInteger(sn.mus)?sn.mus:null;
   $("ppv").textContent=p?(PINN[p]||p)+" (kitűzve)":CUR.csak?"csak eredmények":"körforgás";$("pp").classList.toggle("hot",!!p);
   $("psv").textContent=so.on?"be":"ki";$("ps").classList.toggle("red",!!so.on);

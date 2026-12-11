@@ -1249,7 +1249,7 @@ const slotIdx=()=>((Math.floor(Date.now()/DUR)+OFF)%ACT.length+ACT.length)%ACT.l
 /* ---- hang: háttérzene (hézagmentes hurok), effektek; a reklámok saját hangja a videóból jön ----
    OBS-ben magától szól; sima böngészőben az első kattintás vagy billentyű engedi el a hangot. */
 const SND={bed:true,fx:true,kom:true,mus:null};let AC=null,MASTER=null,BEDG=null,BEDB=null,BEDS=null;const FXB={};
-const FXU={wipe:"assets/hang/fx-wipe.m4a?v=3",breaking:"assets/hang/fx-breaking.m4a?v=3",announce:"assets/hang/fx-announce.m4a?v=3",update:"assets/hang/fx-update.m4a?v=3"};
+const FXU={wipe:"assets/hang/fx-wipe.m4a?v=4",breaking:"assets/hang/fx-breaking.m4a?v=4",announce:"assets/hang/fx-announce.m4a?v=4",update:"assets/hang/fx-update.m4a?v=4"}; /* lágy suhanás és tompa hangok (Pixabay) */
 const loadBuf=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)));
 function ac(){if(Q.get("nohang"))return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.connect(AC.destination);
     BEDG=AC.createGain();BEDG.gain.value=0;BEDG.connect(MASTER);
@@ -1259,8 +1259,10 @@ function ac(){if(Q.get("nohang"))return null;if(!AC){try{AC=new (window.AudioCon
 function fx(k,vol){if(!SND.fx||BREAK)return;const a=ac();if(!a||!FXB[k]||a.state!=="running")return;const s_=a.createBufferSource(),g=a.createGain();
   s_.buffer=FXB[k];g.gain.value=vol==null?1:vol;s_.connect(g);g.connect(MASTER);s_.start();}
 /* háttérzene-műsor: több zene felváltva, a falióra szerint (minden néző ugyanazt hallja, újratöltés után is onnan folytatja) */
-const BEDL=[{u:"assets/hang/hatter2.m4a?v=3",d:57.6,n:3},{u:"assets/hang/hatter-hirszoba.m4a?v=1",d:68.571,n:2},{u:"assets/hang/hatter-esti.m4a?v=1",d:73.846,n:2},
-  {u:"assets/hang/hatter-lendulet.m4a?v=1",d:65.085,n:2},{u:"assets/hang/hatter-groove.m4a?v=1",d:83.478,n:2}];
+/* zenék: Pixabay (Pixabay-licenc, élő adásban is használható): Cinematic Pulse – 99Instrumentals, Corporate Ambient – Kulakovka,
+   Ambient Corporate – JonasBlakewood, Ambient Landscape – Sub_Clair, Documentary Calm – leberch */
+const BEDL=[{u:"assets/hang/zene-1.m4a?v=1",d:186.92,n:1},{u:"assets/hang/zene-2.m4a?v=1",d:151.022,n:1},{u:"assets/hang/zene-3.m4a?v=1",d:149.931,n:1},
+  {u:"assets/hang/zene-4.m4a?v=1",d:260.946,n:1},{u:"assets/hang/zene-5.m4a?v=1",d:151.719,n:1}];
 const BEDC=BEDL.reduce((a,b)=>a+b.d*b.n,0),BEDBUF={},BEDLD={};let BEDCUR=null;
 function bedPos(){const m=SND.mus;if(m!=null&&BEDL[m])return{i:m,o:(Date.now()/1000)%BEDL[m].d,rem:1e9};   // a vezérlőből kiválasztott zene
   let p=(Date.now()/1000)%BEDC;for(let i=0;i<BEDL.length;i++){const L=BEDL[i].d*BEDL[i].n;if(p<L)return{i,o:p,rem:L-p};p-=L;}return{i:0,o:0,rem:BEDL[0].d};}
