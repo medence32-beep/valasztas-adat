@@ -1922,14 +1922,20 @@ function capSpeech(buf){try{const sr=buf.sampleRate,d=buf.getChannelData(0),F=Ma
     const cum=new Float32Array(n+1);for(let i=0;i<n;i++)cum[i+1]=cum[i]+on[i];
     const pauses=[];for(let i=0;i<n;){if(on[i]){i++;continue;}let j=i;while(j<n&&!on[j])j++;if(j-i>=8&&j<n)pauses.push(j*.02);i=j;}   /* a 160 ms-nál hosszabb szünetek vége */
     let first=0;while(first<n&&!on[first])first++;return {cum,n,pauses,start:first*.02,tot:cum[n]};}catch(_){return null;}}
-function capStart(x,dur,buf){capStop();if(NOFEL||!x)return;const P=capChunks(x);if(!P.length)return;const tot=P.reduce((a,b)=>a+b.length,0)||1,D=Math.max(1,+dur||P.length*3)*1000;
-  const S=buf?capSpeech(buf):null;let acc=0;
-  P.forEach((p,i)=>{let at;
-    if(S&&S.tot>10){const want=acc/tot*S.tot;let k=0;while(k<S.n&&S.cum[k+1]<=want)k++;let t=k*.02;
-      if(i===0)t=S.start;else{let best=null;S.pauses.forEach(q=>{if(Math.abs(q-t)<1.2&&(best==null||Math.abs(q-t)<Math.abs(best-t)))best=q;});if(best!=null)t=best;}
-      at=350+Math.max(0,t-.15)*1000;}
-    else at=350+acc/tot*D;
-    CAPT.push(setTimeout(()=>capSet(p),at));acc+=p.length;});}
+/* a felirat szavanként halad a beszéddel (ahogy élő feliratozásnál): csak azt írja ki, ami már elhangzott;
+   egy sor kb. 60 karakter, utána új sor indul */
+function capWord(t){const K=$("kom"),C=$("kc");if(!K||!C)return;C.classList.remove("f");C.textContent=t;K.classList.add("tx");}
+function capStart(x,dur,buf){capStop();if(NOFEL||!x)return;const W=String(x).replace(/\s+/g," ").trim().split(" ").filter(Boolean);if(!W.length)return;
+  const tot=W.reduce((a,w)=>a+w.length+1,0),D=Math.max(1,+dur||W.length*.4);
+  const S=buf?capSpeech(buf):null,useS=S&&S.tot>10;
+  /* a beszédidő-térkép: a szöveg hányad részénél hány mp-nél tart a hang */
+  const tAt=f=>{if(!useS)return f*D;const want=f*S.tot;let k=0;while(k<S.n&&S.cum[k+1]<=want)k++;return Math.max(k*.02,f===0?S.start:0);};
+  let acc=0,line=[],len=0;
+  W.forEach((w,i)=>{const prevEnd=line.length&&/[.!?…:;]$/.test(line[line.length-1]);
+    if(line.length&&(len+w.length+1>62||(prevEnd&&len>28))){line=[];len=0;}
+    line.push(w);len+=w.length+1;const txt=line.join(" "),nl=line.length===1;
+    const at=350+Math.max(0,tAt(acc/tot)-.08)*1000;acc+=w.length+1;
+    CAPT.push(setTimeout(()=>capWord(txt),at));});}
 window._felirat=(x,d)=>capStart(x,d||8);
 
 /* ===== ÉLŐ GÖRBE + AZ ESTE EDDIG (2026-12-10e) =====
