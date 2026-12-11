@@ -731,70 +731,21 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #tdk .tq{display:flex;flex-direction:column;justify-content:center;padding:0 28px 0 20px}
 #tdk .tq b{font:800 40px/1 var(--f-c);text-transform:uppercase}
 #tdk .tq small{margin-top:10px;font:700 26px/1 var(--f-c);color:var(--ink2);letter-spacing:.3px}
-/* ===== STÚDIÓ v4 (2026-12-11): saját, kódból épített 3D virtuális stúdió (CSS 3D) =====
-   A #scr (az adás teljes grafikája) a stúdió középső LED-falán áll a térben; két oldalt ívben két LED-panel, előtte ívelt pult,
-   tükröződő padló, fénygyűrű, üvegfal mögött városfények. A kamera valódi 3D-ben mozog (szemből, jobbról, balról, ráközelítés). */
-#v3d{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;perspective:1700px;perspective-origin:50% 30%;background:#02050D}
-#world{position:absolute;left:960px;top:540px;width:0;height:0;transform-style:preserve-3d}
-#world .o{position:absolute;transform-style:preserve-3d}
-
-#v3d .glass{width:1900px;height:543px;left:-950px;top:-271px;transform:translate3d(0,-614px,-1700px) scale(4);
-  background:repeating-linear-gradient(90deg,rgba(12,22,48,.92) 0 6.5px,rgba(6,14,34,.35) 6.5px 105px),linear-gradient(180deg,rgba(2,6,14,.95) 0 22%,rgba(2,6,14,.2) 50%,rgba(2,6,14,.3) 77%,rgba(2,6,14,.95) 88%),
-   radial-gradient(circle,rgba(255,210,150,.45) 0 1px,transparent 2px) 0 0/19px 12px,
-   radial-gradient(circle,rgba(180,210,255,.4) 0 .8px,transparent 1.6px) 6px 3px/14px 10px,
-   linear-gradient(180deg,#02050D 0%,#061531 55%,#0B2148 70%,#02050D 100%)}
-#v3d .glass::after{content:"";position:absolute;left:0;right:0;top:337px;height:1.5px;background:linear-gradient(90deg,transparent,#C6363C 15%,#C6363C 85%,transparent);box-shadow:0 0 8px 2px rgba(198,54,60,.5)}
-#v3d .fl{width:2000px;height:1062px;left:-1000px;top:-531px;transform:translate3d(0,470px,475px) rotateX(90deg) scale(4);
-  background:
-   radial-gradient(14% 7% at 50% 52%,rgba(95,208,255,.42),transparent 70%),
-   radial-gradient(18% 9% at 50% 36%,rgba(120,190,255,.5),transparent 70%),
-   radial-gradient(30% 22% at 50% 10%,rgba(50,110,255,.45),transparent 70%),
-   radial-gradient(circle at 50% 41.6%,transparent 0 260px,rgba(95,208,255,.9) 260.5px 262px,rgba(95,208,255,.25) 263px,transparent 277px),
-   radial-gradient(circle at 50% 41.6%,transparent 0 350px,rgba(255,255,255,.14) 350.3px 351px,transparent 352.5px),
-   repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 .6px,transparent .6px 75px),
-   repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 .6px,transparent .6px 75px),
-   radial-gradient(55% 60% at 50% 25%,#0E2250,#040A18 75%)}
-#v3d .pl{width:120px;height:1500px;left:-60px;top:-1030px;background:linear-gradient(90deg,#060E22,#15264E 50%,#060E22)}
-#v3d .pl::after{content:"";position:absolute;left:52px;width:16px;top:60px;bottom:60px;background:linear-gradient(#fff,#BFE4FF);box-shadow:0 0 22px 6px rgba(150,210,255,.65),0 0 80px 24px rgba(80,160,255,.28)}
-#v3d .halo{width:500px;height:500px;left:-250px;top:-250px;border-radius:50%;transform:translate3d(0,-930px,-650px) rotateX(90deg) scale(4);border:5.5px solid #EAF4FF;box-shadow:0 0 10px 2px rgba(160,210,255,.8),inset 0 0 10px 2px rgba(160,210,255,.6)}
-#v3d .scr{width:1920px;height:1080px;left:-960px;top:-540px;transform:translate3d(0,-285px,-1000px) scale(.95);background:#0A1E4C;box-shadow:0 0 0 10px #02040A,0 0 0 26px #1A2440,0 0 0 28px rgba(190,210,245,.55),0 0 0 34px #070D1C}
-#v3d .sp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 32%,transparent 70%,rgba(255,255,255,.05))}
-#v3d .sp{width:700px;height:1056px;top:-528px;background:#0A1E4C;overflow:hidden;box-shadow:0 0 0 12px #03060E,0 0 0 14px rgba(150,190,250,.25)}
-#v3d .sp.l{left:-700px;transform-origin:100% 50%;transform:translate3d(-975px,-285px,-1000px) rotateY(58deg)}
-#v3d .sp.r{left:0;transform-origin:0 50%;transform:translate3d(975px,-285px,-1000px) rotateY(-58deg)}
-#v3d .sp .bg{position:absolute;inset:0;background:radial-gradient(90% 90% at 30% 15%,#2C64DA,#0F3283 45%,#061636 92%)}
-#v3d .sp .bg i{position:absolute;top:-30%;bottom:-30%;left:0;width:200px;background:linear-gradient(90deg,transparent,rgba(170,210,255,.2),transparent);will-change:transform;animation:sw 8s linear infinite}
-#v3d .sp .bg i:nth-child(2){animation-delay:-4s;width:100px}
-@keyframes sw{0%{transform:translateX(-300px) skewX(-20deg)}100%{transform:translateX(1000px) skewX(-20deg)}}
-#v3d .sp .tx{position:absolute;left:60px;top:260px;color:#fff;font:900 112px/.86 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
-#v3d .sp .tx small{display:block;font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:4px;color:#BFD6FF;margin-bottom:26px}
-#v3d .sp .f3{position:absolute;left:70px;right:70px;bottom:150px;height:18px;background:linear-gradient(90deg,#C6363C 0 33.3%,#1F4FB8 33.3% 66.6%,#fff 66.6%)}
-#v3d .sp .lg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;font:800 112px/1 Inter,Arial,sans-serif;letter-spacing:-4px}
-#v3d .sp .lg i{font-style:normal;color:#F5B83D}
-#v3d .sp .lg small{font:700 34px/1 'Barlow Condensed',sans-serif;letter-spacing:7px;color:#BFD6FF;text-transform:uppercase}
-#v3d .sp .lg em{font:800 96px/1 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:2px}
-#v3d .strip{width:3600px;height:22px;left:-1800px;top:-11px;transform:translate3d(0,262px,-1010px);background:linear-gradient(90deg,transparent,#7FDBFF 12%,#fff 50%,#7FDBFF 88%,transparent);box-shadow:0 0 40px 12px rgba(95,208,255,.55)}
-#v3d .refl{width:2600px;height:900px;left:-1300px;top:-450px;transform:translate3d(0,469px,-700px) rotateX(90deg);background:radial-gradient(50% 50% at 50% 50%,rgba(70,140,255,.38),rgba(40,90,220,.12) 55%,transparent 75%)}
-#v3d .dk{transform:translate3d(0,470px,-380px)}
-#v3d .dk .f{height:240px;top:-240px;backface-visibility:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 30%),repeating-linear-gradient(180deg,transparent 0 58px,rgba(140,180,255,.07) 58px 60px),linear-gradient(180deg,#10295F 0%,#0A1A40 40%,#060F28 100%)}
-#v3d .dk .f::before{content:"";position:absolute;left:0;right:0;top:30px;height:6px;background:#7FDBFF;box-shadow:0 0 14px 4px rgba(95,208,255,.85)}
-#v3d .dk .f::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#081430,#02050C)}
-#v3d .dk .t{height:240px;top:-120px;backface-visibility:hidden;background:linear-gradient(180deg,#C7D3E8,#EEF3FB 45%,#FFFFFF 85%,#DDE6F4)}
-#v3d .dk .gl{width:1700px;height:500px;left:-850px;top:-250px;transform:translate3d(0,-1px,120px) rotateX(90deg);background:radial-gradient(50% 50% at 50% 50%,rgba(95,208,255,.45),transparent 70%)}
-#v3d .dk .lg{left:-300px;width:600px;top:-175px;height:110px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 78px/1 Inter,Arial,sans-serif;letter-spacing:-2px;text-shadow:0 0 34px rgba(120,190,255,.95);transform:translateZ(4px)}
-#v3d .dk .lg i{font-style:normal;color:#F5B83D}
-#v3d .fx{position:absolute;inset:0;pointer-events:none}
-#v3d .beam{position:absolute;top:-60px;width:700px;height:1150px;background:linear-gradient(180deg,rgba(210,230,255,.20),rgba(210,230,255,0) 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:.7}
-#v3d .haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,110,220,.10),transparent 40%,transparent 70%,rgba(0,0,0,.35))}
-#v3d .vig{position:absolute;inset:0;background:radial-gradient(90% 85% at 50% 42%,transparent 55%,rgba(0,0,0,.6) 100%)}
-#v3d .scr{transition:none;overflow:hidden;contain:paint}
-#v3d #world{transition:transform 7s cubic-bezier(.45,0,.25,1);will-change:transform}
-#stage:not(.st) #v3d{perspective:none;background:transparent}
-#stage:not(.st) #v3d #world{transform:none!important;transition:none}
-#stage:not(.st) #v3d .o:not(.scr),#stage:not(.st) #v3d .fx{display:none}
-#stage:not(.st) #v3d .scr{transform:none!important;box-shadow:none;background:transparent}
+/* ===== STÚDIÓ v5 (2026-12-11): fizikai fényszámítással renderelt stúdió (saját path tracer, tools/studio5), a grafika a LED-falon =====
+   Négy kameraállás előre renderelve; a képernyő helyén átlátszó a kép, alatta az élő grafika (#scr) perspektívával a falra illesztve. */
+#v5{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#03060E}
+#v5cam{position:absolute;left:0;top:0;width:1920px;height:1080px;will-change:transform;transform-origin:960px 480px}
+#v5 .scr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;contain:paint;background:#0A1E4C}
+#v5 .scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;background:linear-gradient(118deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),radial-gradient(120% 110% at 50% 45%,transparent 62%,rgba(0,0,0,.28))}
+#v5 .bgi{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;visibility:hidden}
+#v5 .bgi.on{visibility:visible}
+#stage:not(.st) #v5{background:transparent}
+#stage:not(.st) #v5cam{transform:none!important;transition:none!important}
+#stage:not(.st) #v5 .bgi{display:none}
+#stage:not(.st) #v5 .scr{transform:none!important;background:transparent}
+#stage:not(.st) #v5 .scr::after{display:none}
 #stage.st .studio,#stage.st .led,#stage.st .glow2,#stage.st .sweep{visibility:hidden}
-#stage.st #scr .scene,#stage.st #scr #side{top:70px;bottom:70px}
+#stage.st #scr .scene,#stage.st #scr #side{top:46px;bottom:46px}#stage.st #scr .scene{left:56px}
 /* FRISS bevágás a hírsáv fölött */
 #fr{position:absolute;left:0;right:0;bottom:50px;height:86px;z-index:2;display:flex;align-items:stretch;background:#fff;color:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #fr.on{clip-path:inset(0 0 0 0)}
@@ -2010,43 +1961,37 @@ let MS_TDNX=Date.now()+(+Q.get("td")||40)*1000;
 setInterval(()=>{if(Date.now()<MS_TDNX)return;MS_TDNX=Date.now()+(tdShow()?95000:15000);},1000);
 window._tudta=()=>{MS_TDNX=0;};
 
-/* ===== STÚDIÓ v4 (2026-12-11) =====
-   Kódból épített 3D virtuális stúdió; az adás grafikája (#scr) a középső LED-falon. Kamera: lassú 3D-s mozgás három állás között,
-   friss eredménynél ráközelítés a falra. „Teljes kép” (vezérlő vagy ?nost=1): stúdió nélkül, a grafika teljes képen. */
+/* ===== STÚDIÓ v5 (2026-12-11) =====
+   Fizikai fényszámítással renderelt stúdió (a renderelő program: voksmero-forras/tools/studio5). Négy kameraállás képe
+   (assets/studio5/A–D.webp), a LED-fal helyén átlátszó; alatta az adás grafikája (#scr) a falra illesztve.
+   Kamera: hirtelen vágás az állások között, közben lassú ráközelítés/kocsizás; friss eredménynél közeli a falra.
+   „Teljes kép” (vezérlő vagy ?nost=1): stúdió nélkül, a grafika teljes képen. */
 let NOST=false,MS_SZ=0;
-const CAMS={a:"translate3d(0,70px,-600px)",b:"translate3d(220px,80px,-260px) rotateY(-10deg)",c:"translate3d(-220px,80px,-260px) rotateY(10deg)",d:"translate3d(0,40px,-430px)",z:"translate3d(0,95px,-170px)"};
-(function msStudioBuild(){const S=$("stage");if(!S||$("v3d"))return;
-  const v=document.createElement("div");v.id="v3d";v.setAttribute("aria-hidden","true");
-  const logo='<span>voksmérő<i>.</i></span>';
-  v.innerHTML='<div id="world"><div class="o glass"></div><div class="o fl"></div><div class="o halo"></div>'+
-    '<div class="o sp l"><div class="bg"></div><div class="tx"><small>Élő · Választási est</small>Szerbia<br>választ</div><div class="f3"></div></div>'+
-    '<div class="o strip"></div>'+
-    '<div class="o sp r"><div class="bg"></div><div class="lg">'+logo+'<em id="v3ck">--:--</em><small>Elnökválasztás 2026</small></div></div>'+
-    '<div class="o dk" id="v3dk"></div></div>'+
-    '<div class="fx"><i class="beam" style="left:120px;transform:rotate(-10deg)"></i><i class="beam" style="left:1100px;transform:rotate(10deg)"></i><div class="haze"></div><div class="vig"></div></div>';
-  const scr=document.createElement("div");scr.id="scr";scr.className="o scr";
+const CAMS={"a": {"img": "A", "m": "matrix3d(0.560003281,2.28983499e-17,0,-0,0.00276978054,0.561530651,0,2.88515854e-06,0,0,1,0,422.396851,123.380318,0,1)", "o": "960px 425px", "mv": "scale(1.045) translate(0px,6px)"}, "b": {"img": "B", "m": "matrix3d(0.791760773,0.133192127,0,0.000196687186,-0.0217868393,0.717576768,0,-2.2694699e-05,0,0,1,0,259.319061,67.0584641,0,1)", "o": "773px 494px", "mv": "scale(1.03) translate(-26px,0px)"}, "c": {"img": "C", "m": "matrix3d(0.305892825,-0.108982411,0,-0.000134476749,-0.0305758093,0.49774714,0,-3.18497832e-05,0,0,1,0,630.323059,282.009674,0,1)", "o": "1141px 523px", "mv": "scale(1.03) translate(26px,0px)"}, "z": {"img": "D", "m": "matrix3d(0.765973274,1.48029737e-17,0,-0,-0.037805406,0.740798468,0,-3.93806453e-05,0,0,1,0,224.665665,98.1633453,0,1)", "o": "960px 518px", "mv": "scale(1.035) translate(0px,4px)"}};
+(function msStudioBuild(){const S=$("stage");if(!S||$("v5"))return;
+  const v=document.createElement("div");v.id="v5";v.setAttribute("aria-hidden","true");
+  const cam=document.createElement("div");cam.id="v5cam";v.appendChild(cam);
+  const scr=document.createElement("div");scr.id="scr";scr.className="o scr";cam.appendChild(scr);
+  Object.keys(CAMS).forEach(k=>{const im=new Image();im.className="bgi";im.alt="";im.decoding="async";im.src="assets/studio5/"+CAMS[k].img+".webp?v=1";im.dataset.k=k;cam.appendChild(im);});
   const side=$("side"),first=S.querySelector(".scene");S.insertBefore(v,side||first);
-  const W=v.querySelector("#world");W.insertBefore(scr,W.querySelector(".sp.r"));
   if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
-  /* ívelt pult szegmensekből */
-  const dk=$("v3dk"),R=1150,N=22,A=64;let h='';
-  for(let i=0;i<N;i++){const a=(-A/2+(i+.5)*A/N)*Math.PI/180,wd=2*R*Math.sin(A/N/2*Math.PI/180)+2.5,x=R*Math.sin(a),z=R*Math.cos(a)-R,ry=(a*180/Math.PI).toFixed(2),sh=Math.abs(a)/(A/2*Math.PI/180);
-    h+='<div class="o f" style="width:'+wd+'px;left:'+(-wd/2)+'px;transform:translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+ry+'deg)"><i style="position:absolute;inset:0;background:rgba('+(sh<.45?'255,255,255,'+((.45-sh)*.25).toFixed(3):'0,0,0,'+((sh-.45)*.7).toFixed(3))+')"></i></div>';
-    h+='<div class="o t" style="width:'+wd+'px;left:'+(-wd/2)+'px;transform:translate3d('+x.toFixed(1)+'px,-240px,'+z.toFixed(1)+'px) rotateY('+ry+'deg) translateZ(-120px) rotateX(90deg)"></div>';}
-  dk.innerHTML=h+'<div class="o lg">'+logo+'</div>';
-  W.style.transform=CAMS.a;})();
+})();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
 function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",!(NOST||Q.get("nost")));}
 window._studio=on=>{NOST=on===false;msStApply();};
 msStApply();setInterval(msStApply,500);
-setInterval(()=>{const c=$("v3ck");if(c)try{c.textContent=new Date().toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Belgrade"});}catch(_){}},1000);
-/* kamera: 16–24 mp-enként lassan átmegy egy másik állásba; friss eredménynél ráközelít a falra kb. 9 mp-re */
-let MS_CAM="a",MS_CT=Date.now(),MS_CN=20000,MS_ZF=null,MS_FORCE=0;
-function msCam(k){const W=$("world");if(!W||k===MS_CAM)return;MS_CAM=k;W.style.transform=CAMS[k];MS_CT=Date.now();}
+/* kamera: 16–24 mp-enként vágás egy másik állásra; friss eredménynél közeli a falra kb. 9 mp-re */
+let MS_CAM="",MS_CT=Date.now(),MS_CN=20000,MS_ZF=null,MS_FORCE=0;
+function msCam(k,still){const c=CAMS[k],cam=$("v5cam"),scr=$("scr");if(!c||!cam||!scr)return;MS_CAM=k;MS_CT=Date.now();
+  cam.style.transition="none";cam.style.transformOrigin=c.o;cam.style.transform="none";scr.style.transform=c.m;
+  document.querySelectorAll("#v5 .bgi").forEach(i=>i.classList.toggle("on",i.dataset.k===k));
+  void cam.offsetWidth;if(still)return;
+  requestAnimationFrame(()=>{cam.style.transition="transform 24s cubic-bezier(.3,0,.7,1)";cam.style.transform=c.mv;});}
+msCam("a");
 setInterval(()=>{const S=$("stage");if(!S||!S.classList.contains("st")||Date.now()<MS_FORCE)return;const now=Date.now();
-  if(FOC&&FOC!==MS_ZF){MS_ZF=FOC;msCam("z");MS_CN=9000;return;}
-  if(now-MS_CT>MS_CN){const L=["a","b","a","c","d"].filter(x=>x!==MS_CAM);msCam(L[Math.floor(Math.random()*L.length)]);MS_CN=16000+Math.random()*8000;}},500);
-window._cam=k=>{MS_FORCE=Date.now()+600000;const W=$("world");W.style.transition="none";W.style.transform=CAMS[k];MS_CAM=k;void W.offsetWidth;W.style.transition="";};
+  if(FOC&&FOC!==MS_ZF){MS_ZF=FOC;if(MS_CAM!=="z")msCam("z");MS_CN=9000;return;}
+  if(now-MS_CT>MS_CN){const L=["a","b","a","c","z"].filter(x=>x!==MS_CAM);msCam(L[Math.floor(Math.random()*L.length)]);MS_CN=16000+Math.random()*8000;}},500);
+window._cam=(k,still)=>{MS_FORCE=Date.now()+600000;msCam(k==="d"?"z":k,still);};
 window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||4000);};
 
 })();
