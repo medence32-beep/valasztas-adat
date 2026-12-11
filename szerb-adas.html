@@ -1039,7 +1039,7 @@ const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now());
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
 const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82};
+const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.63}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
   {n:"Radomir Saičić",d:"saicic-d.png?v=2",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
