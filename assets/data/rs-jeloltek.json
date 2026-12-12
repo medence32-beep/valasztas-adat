@@ -1,34 +1,34 @@
 {
- "frissitve": "2026-12-11T00:50:00Z",
+ "frissitve": "2026-12-12T04:31:53Z",
  "forras": "https://www.rik.parlament.gov.rs/sekcija/6/informacije-o-odrzanim-sednicama.php",
  "jeloltek": [
   {
    "n": "Radomir Saičić",
    "ok": 1,
    "ki": 0,
-   "sor": null,
+   "sor": 3,
    "dat": "2026-12-02"
   },
   {
    "n": "Ivica Dačić",
    "ok": 1,
    "ki": 0,
-   "sor": null,
+   "sor": 2,
    "dat": "2026-12-06"
   },
   {
    "n": "Bogoljub Karić",
    "ok": 1,
    "ki": 0,
-   "sor": null,
+   "sor": 1,
    "dat": "2026-12-07"
   },
   {
    "n": "Zorana Mihajlović",
-   "ok": 1,
-   "ki": 0,
+   "ok": 0,
+   "ki": 1,
    "sor": null,
-   "dat": "2026-12-08"
+   "dat": "2026-10-25"
   },
   {
    "n": "Branimir Nestorović",
@@ -38,5 +38,5 @@
    "dat": "2026-12-10"
   }
  ],
- "kik_indulnak": "A Köztársasági Választási Bizottság 4 jelöltet hirdetett ki: Radomir Saičić, Ivica Dačić, Bogoljub Karić és Zorana Mihajlović. A szavazólapon a sorrendet sorsolással döntik el."
+ "kik_indulnak": "A Köztársasági Választási Bizottság 3 jelöltet hirdetett ki: Radomir Saičić, Ivica Dačić és Bogoljub Karić. A szavazólapon ebben a sorrendben szerepelnek: 1. Bogoljub Karić, 2. Ivica Dačić, 3. Radomir Saičić."
 }
