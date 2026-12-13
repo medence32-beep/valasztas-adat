@@ -289,6 +289,11 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <div class="row" style="margin-top:8px"><button type="button" id="elset">Kapcsolás</button><button type="button" class="ghost" id="eldel">Vissza a stúdióba</button></div>
           <p class="sub" id="elinfo" style="margin-top:10px"></p>
         </div>
+        <div class="card">
+          <h2>Stúdiófény</h2>
+          <p class="sub">A főcím (Műsor-intro a reklámoknál) után a fények maguktól felkapcsolnak. Az adás végén az Outro lekapcsolja a fényeket, kikapcsolja a falat, és elsötétül a kép; a zene és a kommentátor elhallgat.</p>
+          <div class="row"><button type="button" id="fbe">Fények fel</button><button type="button" class="ghost" id="fki">Outro: lekapcsolás</button></div>
+        </div>
       </section>
 
       <!-- Reklámok -->
@@ -552,6 +557,8 @@ $("elset").addEventListener("click",e=>{const raw=$("elu").value.trim(),id=ytId(
   const src=id?{y:id}:(/^https:\/\/\S+$/.test(raw)?{u:raw}:null);
   if(need(src,"Másold be a YouTube-élő linkjét."))put({elo:Object.assign(src,{c,f,m:$("elm").value,t:Date.now()})},"Élő kapcsolás: "+(c||"élő adás")+".",e.currentTarget);});
 $("eldel").addEventListener("click",e=>put({elo:null},"Vissza a stúdióba.",e.currentTarget));
+$("fbe").addEventListener("click",e=>put({feny:{m:"be",t:Date.now()}},"Stúdiófény: felkapcsolva.",e.currentTarget));
+$("fki").addEventListener("click",e=>{if(confirm("Outro: lekapcsolod a stúdiót? Az adás elsötétül."))put({feny:{m:"ki",t:Date.now()}},"Outro: a stúdió lekapcsol.",e.currentTarget);});
 
 $("alloff").addEventListener("click",e=>put({hl:null,brk:null,ann:null},"Minden felirat és bejelentés levéve.",e.currentTarget));
 /* ---- reklámok ---- */
