@@ -1316,6 +1316,25 @@ function bedSync(){const a=ac();if(!a)return;bedTick();
 var FENYKI=false;
 const KOMQ=[],KOMS=new Set();let KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0,KOMSRC=null,KOMG=null,KOMSTOP=false,ELSO_T=0;
 /* a kommentár azonnali leállítása (reklám, első eredmények): halk lekeverés, a sor törlése */
+/* a felolvasó néha megakad egy mondat közben: a hosszú belső csendeket lejátszás előtt természetes hosszúra rövidítjük */
+const KOMT=new WeakMap();
+function komTomor(buf){if(!buf||Q.get("notomor"))return buf;if(KOMT.has(buf))return KOMT.get(buf);
+  try{const sr=buf.sampleRate,ch=buf.numberOfChannels,d0=buf.getChannelData(0),W=Math.round(sr*.02),n=Math.floor(d0.length/W);if(n<20)return buf;
+    const r=new Float32Array(n);let mx=0;for(let i=0;i<n;i++){let q=0;for(let j=i*W,e=j+W;j<e;j++)q+=d0[j]*d0[j];r[i]=Math.sqrt(q/W);if(r[i]>mx)mx=r[i];}
+    const thr=Math.max(mx*.05,.003),KEEP=15,EDGE=5;   /* belső csend legfeljebb 0,3 mp, elején/végén legfeljebb 0,1 mp */
+    const keep=[];let i=0,first=true;
+    while(i<n){if(r[i]>=thr){let j=i;while(j<n&&r[j]>=thr)j++;keep.push([i,j]);i=j;first=false;continue;}
+      let j=i;while(j<n&&r[j]<thr)j++;const len=j-i,lim=(first||j>=n)?EDGE:KEEP;
+      if(len<=lim)keep.push([i,j]);else if(first)keep.push([j-lim,j]);else if(j>=n)keep.push([i,i+lim]);else keep.push([i,i+(lim>>1)],[j-(lim-(lim>>1)),j]);
+      i=j;first=false;}
+    let tot=0;keep.forEach(([a,b])=>tot+=(b-a)*W);const tail=d0.length-n*W;
+    if(d0.length-tot-tail<sr*.15){KOMT.set(buf,buf);return buf;}
+    const out=new AudioBuffer({length:tot,numberOfChannels:ch,sampleRate:sr}),F=Math.round(sr*.004);
+    for(let c=0;c<ch;c++){const src=buf.getChannelData(c),dst=out.getChannelData(c);let o=0,prevEnd=-1;
+      keep.forEach(([a,b])=>{const s0=a*W,s1=b*W,cut=prevEnd>=0&&s0!==prevEnd;for(let k=s0;k<s1;k++,o++){let v=src[k];if(cut&&k-s0<F)v*=(k-s0)/F;dst[o]=v;}
+        if(cut&&o-(s1-s0)-F>=0){for(let k=1;k<=F;k++)dst[o-(s1-s0)-k]*=k/F;}prevEnd=s1;});}
+    KOMT.set(buf,out);return out;}catch(e){console.warn("komTomor",e);return buf;}}
+window._tomor=komTomor;
 function komStop(clear){if(clear)KOMQ.length=0;const s_=KOMSRC,g=KOMG;KOMSRC=null;KOMG=null;if(s_){s_.onended=null;try{const a=AC;g.gain.setTargetAtTime(0,a.currentTime,.05);s_.stop(a.currentTime+.3);}catch(_){try{s_.stop();}catch(__){}}}
   KOMP=false;KOMDUCK=false;clearTimeout(KOMHOLD);KOMHOLD=0;try{capStop();}catch(_){}}
 /* „hangjon”: a kommentátor már gyártja a következő mondatot – két mondat között ne jöjjön vissza a zene */
@@ -1332,7 +1351,7 @@ function komAdd(sha,path,t,x,sz,e){const k=sha+path+"|"+t;if(KOMS.has(k))return;
 function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
-  try{const buf=await(it.p||loadBuf(it.url));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
+  try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
     if(KOMQ[0]&&!KOMQ[0].p)KOMQ[0].p=loadBuf(KOMQ[0].url),KOMQ[0].p.catch(()=>{});
     KOMSRC=s_;KOMG=g;clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{if(KOMSRC===s_){KOMSRC=null;KOMG=null;}KOMP=false;try{capStop();}catch(_){}komAfter(it.t);setTimeout(komNext,KOMQ.length?120:600);};s_.start(a.currentTime+.12);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(it.sz);}catch(_){}}
   catch(_){KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
