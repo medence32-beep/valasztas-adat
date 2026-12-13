@@ -270,7 +270,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
         <div class="card">
           <h2>Bejelentés</h2>
           <p class="sub">Teljes képes grafika, amíg le nem veszed. A százalékok az élő eredményekből kerülnek rá.</p>
-          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"><option value="Zorana Mihajlović"></datalist>
+          <datalist id="jl"><option value="Radomir Saičić"><option value="Ivica Dačić"><option value="Bogoljub Karić"></datalist>
           <label class="f" for="anw">Győztes</label>
           <div class="row"><input id="anw" list="jl" placeholder="A győztes neve"><button type="button" id="anwset">Győztes bejelentése</button></div>
           <label class="f" for="ana" style="margin-top:14px">Második forduló</label>
@@ -319,7 +319,7 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           </div>
           <h3 style="margin:22px 0 6px">Jelöltbemutatók</h3>
           <p class="sub">Narrált bemutató videók a fő jelöltekről. Kijelölhetők a reklámok közé is, az „Összes reklám” gomb viszont nem indítja őket.</p>
-          <div class="adbar"><button type="button" class="ghost" data-show="jeloltek">Mindhárom jelölt egymás után<small>Saičić → Karić → Nestorović, kb. 3,5 perc</small></button></div>
+          <div class="adbar"><button type="button" class="ghost" data-show="jeloltek">Jelöltbemutatók egymás után<small>Saičić → Karić, kb. 2,5 perc</small></button></div>
           <div class="ads">
             <div class="ad"><span class="num"></span><div class="pv"><video src="assets/adas/jelolt-saicic.mp4?v=4#t=4" controls muted preload="metadata"></video></div>
               <div class="in"><div><b>Radomir Saičić</b><small>Jelöltbemutató, 1:16</small></div><label class="pick"><input type="checkbox" data-pick="j_saicic">Kijelöl</label><button type="button" class="ghost" data-show="j_saicic">Indítás</button></div></div>
@@ -618,7 +618,7 @@ $("ign").addEventListener("click",async()=>{$("ign").disabled=true;
   await save({show:"musor",list:null,soon:Object.assign({on:false,at:null},CUR.soon||{},{on:false})},"Műsor-intró indítva, utána az adás jön.");$("ign").disabled=false;});
 $("cdel").addEventListener("click",()=>soonSave({at:null},"Visszaszámláló törölve.",$("cdel")));
 /* ---- kézi adatok: rs-kezi.json az „elo” ágon; azonnal beleírjuk az rs-elo.json-ba is (ugyanaz az összefésülés, mint a feldolgozóban) ---- */
-const KJEL=[["Radomir Saičić","#B8452A"],["Ivica Dačić","#9E1B32"],["Bogoljub Karić","#2459A8"],["Zorana Mihajlović","#167766"],["Branimir Nestorović","#6E3A8C"]];
+const KJEL=[["Radomir Saičić","#B8452A"],["Ivica Dačić","#9E1B32"],["Bogoljub Karić","#2459A8"]];
 const RAPI="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/";
 let KZ={},KSHA=null;
 const num=v=>{v=String(v||"").trim().replace(",",".");if(!v)return null;const x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?Math.round(x*100)/100:NaN;};
