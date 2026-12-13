@@ -734,6 +734,23 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 /* pár másodperc után a felirat összecsukódik, csak az ÉLŐ jelzés marad (időnként újra kinyílik) */
 #elo .elt.kis .r1 span{max-width:0;padding:0}#elo .elt.kis .r2{opacity:0}
 /* ===== GYŐZTES-HIRDETŐ (2026-12-11) ===== */
+/* ===== TIPPÜNK (2026-12-13): az urnazárási visszaszámlálás után a szerkesztőség előzetes tippje ===== */
+#tip{position:absolute;inset:0;z-index:9;overflow:hidden;color:#fff;background:#030A1C;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;--tc:#B8452A;--ta:rgba(184,69,42,.5)}
+#tip.on{opacity:1;visibility:visible;transition:opacity .5s}
+#tip .tbg{position:absolute;inset:0;background:radial-gradient(65% 85% at 24% 62%,var(--ta),transparent 70%),radial-gradient(55% 55% at 88% 18%,rgba(40,90,200,.3),transparent 70%),linear-gradient(180deg,#06132F,#020815)}
+#tip .tph{position:absolute;left:40px;bottom:0;width:900px;height:900px;background:no-repeat 50% 100%/contain;opacity:0;transform:translateY(60px);transition:opacity .8s .3s,transform 1.1s cubic-bezier(.2,.8,.2,1) .3s}
+#tip.on .tph{opacity:1;transform:none}
+#tip .ttx{position:absolute;left:920px;right:110px;top:150px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+#tip.nok .ttx{left:180px;right:180px;align-items:center;text-align:center}
+#tip .tk{align-self:flex-start;display:flex;align-items:center;gap:14px;height:62px;padding:0 26px;background:var(--gold);color:#06132F;font:800 34px/1 var(--f-c);text-transform:uppercase;letter-spacing:3px;clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .5s}
+#tip.nok .tk{align-self:center}
+#tip.on .tk{clip-path:inset(0 0 0 0)}
+#tip .tx{margin-top:36px;font:900 112px/.95 var(--f-c);text-transform:uppercase;letter-spacing:-1px;opacity:0;transform:translateY(24px);transition:opacity .7s .9s,transform .7s cubic-bezier(.2,.8,.2,1) .9s}
+#tip .ta{margin-top:26px;font:600 40px/1.2 var(--f-b);color:#DCE6FF;opacity:0;transition:opacity .6s 1.5s}
+#tip .ta:empty{display:none}
+#tip .tn{position:absolute;left:920px;right:110px;bottom:120px;font:600 26px/1.3 var(--f-b);color:rgba(220,230,255,.62);opacity:0;transition:opacity .6s 2s}
+#tip.nok .tn{left:180px;right:180px;text-align:center}
+#tip.on .tx,#tip.on .ta,#tip.on .tn{opacity:1;transform:none}
 #win{position:absolute;inset:0;z-index:9;overflow:hidden;color:#fff;background:#030A1C;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;--wc:#B8452A;--wa:rgba(184,69,42,.55);--wl:#C86A55;--wd:#81301D}
 #win.on{opacity:1;visibility:visible;transition:opacity .35s}
 #win .wbg{position:absolute;inset:0;background:radial-gradient(70% 90% at 22% 60%,var(--wa),transparent 70%),radial-gradient(60% 60% at 85% 20%,rgba(40,90,200,.35),transparent 70%),linear-gradient(180deg,#06132F,#020815)}
@@ -1099,6 +1116,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </div>
   <div id="rev" aria-live="polite"></div>
   <div id="blk" aria-hidden="true"><div class="bb"></div><div class="bt2"></div></div>
+  <div id="tip" aria-live="polite"><div class="tbg"></div><div class="tph"></div><div class="ttx"><div class="tk">A voksmérő tippje</div><div class="tx"></div><div class="ta"></div></div><div class="tn">Szerkesztőségi előrejelzés, nem eredmény. Az első becslés 21 óra körül várható.</div></div>
   <div id="lfx" aria-hidden="true"></div>
   <div id="elo" aria-live="polite"><div class="ev"></div><div class="elt"><div class="r1"><b>Élő</b><span class="ec"></span></div><div class="r2 ef"></div></div></div>
   <div id="win" aria-live="assertive"><div class="wbg"></div><div class="wry"></div><div class="wsl"></div><div class="wph"></div>
@@ -1615,6 +1633,7 @@ function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),8
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
+  TIPP=c.tipp&&c.tipp.x?c.tipp:null;if(TIPP&&TIPP.most&&TIPP.most!==window._tipM){const kor=Date.now()-TIPP.most;window._tipM=TIPP.most;if(kor<60000)tipShow();}
   if(c.feny&&c.feny.t&&c.feny.t!==window._fenyT){window._fenyT=c.feny.t;const kor=Date.now()-c.feny.t;try{if(c.feny.m==="ki"){if(kor<6*3600e3)fenyKi(kor<60000);}else fenyBe(kor<60000);}catch(e){console.warn(e);}}
   const ek=c.elo?JSON.stringify(c.elo):"";if(ek!==(window._eloK||"")){window._eloK=ek;try{applyElo(c.elo);}catch(e){console.warn(e);}}
   NOUG=!!c.noug;NOFEL=!!c.nofel;NOST=!!c.nost;if(NOFEL)try{capStop();}catch(_){}const cs=!!c.csak;if(cs!==CSAK){CSAK=cs;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
@@ -2052,7 +2071,7 @@ msOpLoad();window._zoom=n=>{MS_FQ.push([n,Date.now()]);MS_ZG=0;mapCall();};
 
 /* ===== RENDKÍVÜLI + TUDTA? + QR (2026-12-10g) ===== */
 const MS_RKV=new Set();let MS_RKQ=[],MS_RKL=0,MS_RKT=0;
-function msOvl(){return BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("ann").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||$("win").classList.contains("on");}
+function msOvl(){return $("tip").classList.contains("on")||BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("ann").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||$("win").classList.contains("on");}
 function rkShow(cim,szov){const R=$("rk");R.querySelector("h2").innerHTML=cim;R.querySelector("p").textContent=szov||"";R.classList.remove("on");void R.offsetWidth;R.classList.add("on");fx("breaking",1);MS_RKL=Date.now();
   clearTimeout(MS_RKT);MS_RKT=setTimeout(()=>{R.classList.remove("on");},8500);}
 function rkPump(){if(!MS_RKQ.length)return;MS_RKQ=MS_RKQ.filter(q=>q[2]===Infinity||Date.now()-q[2]<90000);if(!MS_RKQ.length)return;if(msOvl()||Date.now()-MS_RKL<20000){setTimeout(rkPump,3000);return;}const q=MS_RKQ.shift();rkShow(q[0],q[1]);if(MS_RKQ.length)setTimeout(rkPump,12000);}
@@ -2101,6 +2120,22 @@ window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"
     setTimeout(tovabb,20000);
     loadBuf("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+it.sha+"/"+it.path).then(buf=>{if(kesz)return;const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
       KOMDUCK=true;bedSync();s_.start(a.currentTime+.1);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(1);}catch(_){}s_.onended=()=>setTimeout(tovabb,300);}).catch(tovabb);};}
+/* ===== TIPPÜNK (2026-12-13) =====
+   A vezérlőben megadott tipp (c.tipp: x szöveg, a alcím, j jelölt) az urnazárási visszaszámlálás végén, a „Bezártak az urnák” után
+   kb. 14 mp-ig látszik. Ha nincs megadva tipp, nem jelenik meg semmi. A vezérlőből kézzel is behívható. */
+var TIPP=null;
+function tipShow(){const T=$("tip");if(!TIPP||!T)return;const j=TIPP.j?JEL.find(x=>x.n===TIPP.j):null;
+  T.classList.remove("on");void T.offsetWidth;
+  const hx=(j&&j.c)||"#2459A8",rgb=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16));T.style.setProperty("--ta","rgba("+rgb.join(",")+",.5)");
+  let kep=null;try{kep=j?jelKep(j):null;}catch(_){}
+  T.classList.toggle("nok",!kep);T.querySelector(".tph").style.backgroundImage=kep?'url("'+kep+'")':"none";
+  T.querySelector(".tx").textContent=TIPP.x;T.querySelector(".ta").textContent=TIPP.a||"";
+  try{komStop(false);}catch(_){}
+  T.classList.add("on");try{fx("announce",.5);}catch(_){}
+  clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),14000);}
+{let zv=false;setInterval(()=>{const Z=$("zarc");if(!Z)return;const on=Z.classList.contains("on");
+   if(zv&&!on&&now()>=ZAR&&TIPP&&!BREAK)setTimeout(tipShow,600);zv=on;},250);}
+window._tipp=(x,a,j)=>{TIPP={x:x||"Saičić nyer az első fordulóban",a:a||"",j:j===undefined?"Radomir Saičić":j};tipShow();};
 /* ===== STÚDIÓFÉNY (2026-12-13) =====
    Intro: a főcím alatt a stúdió sötét, csak a LED-fal világít; utána három lépésben felkapcsolnak a fények.
    Outro (vezérlő): a fények lépésenként lekapcsolnak, a fal kikapcsol, végül az egész kép elsötétül. */
@@ -2146,7 +2181,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
    Így tud a kommentátor arról is beszélni, ami a képernyőn van, és hallgat élő kapcsolás meg reklám alatt. */
 (function(){if(Q.get("nokep"))return;let hiba=0,next=0,last="",lastT=0;
   function kuld(){const now=Date.now();if(now<next)return;const S=$("stage"),sc=document.querySelector("#scr .scene.on")||document.querySelector(".scene.on");
-    const st={s:sc?sc.dataset.s:null,cim:sc?(((sc.querySelector(".ph .t")||{}).textContent)||"").trim():"",foc:FOC&&FOC.id||null,
+    const tipOn=$("tip").classList.contains("on");const st={s:sc?sc.dataset.s:null,cim:tipOn&&TIPP?"A voksmérő szerkesztőségének tippje (nem eredmény): "+TIPP.x+(TIPP.a?", "+TIPP.a:""):sc?(((sc.querySelector(".ph .t")||{}).textContent)||"").trim():"",foc:FOC&&FOC.id||null,
       elo:ELO?{c:ELO.c||"",f:ELO.f||""}:null,win:$("win").classList.contains("on"),brk:!!BREAK,bl:BREAK&&BRK?BRK.list.join(","):"",fk:FENYKI,soon:$("soon").classList.contains("on"),studio:!!(S&&S.classList.contains("st")),cam:MS_CAM||""};
     const k=JSON.stringify(st);if(k===last&&now-lastT<10000)return;
     let sig;try{sig=AbortSignal.timeout(2500);}catch(_){}
@@ -2160,7 +2195,7 @@ const WIN_V=new Set();let WIN_Q=null,WIN_T=0;
 const winJel=n=>JEL.find(j=>j.n===n)||{n,c:"#2459A8"};
 const jelKep=j=>j&&(j.d||j.k)?"assets/rs/"+(j.d||j.k):"";
 function winAdd(k,L,rp,vege){if(WIN_V.has(k)||Q.get("nowin"))return;if(k==="elo"&&WIN_V.has("vege"))return;WIN_V.add(k);WIN_Q={L:L.map(r=>r.slice()),rp,vege};winPump();}
-function winPump(){if(!WIN_Q)return;const W=$("win");if(BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||W.classList.contains("on")){setTimeout(winPump,2500);return;}
+function winPump(){if(!WIN_Q)return;const W=$("win");if($("tip").classList.contains("on")||BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||W.classList.contains("on")){setTimeout(winPump,2500);return;}
   const q=WIN_Q;WIN_Q=null;winShow(q.L,q.rp,q.vege);}
 function winCount(el,to,ms){const t0=performance.now();(function f(now){const t=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-t,3);el.innerHTML=fmt(to*e,2)+"<u>%</u>";if(t<1)requestAnimationFrame(f);})(t0);}
 function winShow(L,rp,vege){const W=$("win"),a=L[0],b=L[1],ja=winJel(a[0]),nm=a[0].split(" ");

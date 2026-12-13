@@ -290,6 +290,14 @@ h3.qt{font:700 13px var(--f-c);letter-spacing:.6px;color:var(--dim);margin-top:4
           <p class="sub" id="elinfo" style="margin-top:10px"></p>
         </div>
         <div class="card">
+          <h2>Tippünk</h2>
+          <p class="sub">Az urnazárási visszaszámlálás után („Bezártak az urnák”) kb. 14 másodpercig ez jelenik meg „A voksmérő tippje” felirattal, alatta: szerkesztőségi előrejelzés, nem eredmény. Ha üres, nem jelenik meg semmi.</p>
+          <label class="f" for="tpx">Tipp</label><input id="tpx" type="text" maxlength="60" placeholder="pl. Saičić nyer az első fordulóban">
+          <label class="f" for="tpa">Alcím (nem kötelező)</label><input id="tpa" type="text" maxlength="90" placeholder="pl. szerintünk 52–55 százalékkal">
+          <label class="f" for="tpj">Kép</label><select id="tpj"><option value="">Kép nélkül</option><option>Radomir Saičić</option><option>Ivica Dačić</option><option>Bogoljub Karić</option></select>
+          <div class="row" style="margin-top:12px"><button type="button" id="tpset">Tipp mentése</button><button type="button" class="ghost" id="tpmost">Mutasd most</button><button type="button" class="ghost" id="tpdel">Tipp törlése</button></div>
+        </div>
+        <div class="card">
           <h2>Stúdiófény</h2>
           <p class="sub">A főcím (Műsor-intro a reklámoknál) után a fények maguktól felkapcsolnak. Az adás végén az Outro lekapcsolja a fényeket, kikapcsolja a falat, és elsötétül a kép; a zene és a kommentátor elhallgat.</p>
           <div class="row"><button type="button" id="fbe">Fények fel</button><button type="button" class="ghost" id="fki">Outro: lekapcsolás</button></div>
@@ -557,6 +565,11 @@ $("elset").addEventListener("click",e=>{const raw=$("elu").value.trim(),id=ytId(
   const src=id?{y:id}:(/^https:\/\/\S+$/.test(raw)?{u:raw}:null);
   if(need(src,"Másold be a YouTube-élő linkjét."))put({elo:Object.assign(src,{c,f,m:$("elm").value,t:Date.now()})},"Élő kapcsolás: "+(c||"élő adás")+".",e.currentTarget);});
 $("eldel").addEventListener("click",e=>put({elo:null},"Vissza a stúdióba.",e.currentTarget));
+const tipObj=most=>{const x=$("tpx").value.trim();if(!x){msg("Írd be a tippet.","bad");return null;}const o={x,a:$("tpa").value.trim(),j:$("tpj").value};if(most)o.most=Date.now();return o;};
+$("tpset").addEventListener("click",e=>{const o=tipObj(false);if(o)put({tipp:o},"Tipp elmentve: az urnazárás után jelenik meg.",e.currentTarget);});
+$("tpmost").addEventListener("click",e=>{const o=tipObj(true);if(o)put({tipp:o},"Tipp: most megjelenik az adásban.",e.currentTarget);});
+$("tpdel").addEventListener("click",e=>{$("tpx").value="";$("tpa").value="";put({tipp:null},"Tipp törölve.",e.currentTarget);});
+setTimeout(function tpFill(){if(typeof CUR==="undefined"||!CUR||!CUR.t){setTimeout(tpFill,800);return;}const t=CUR.tipp;if(t&&!$("tpx").value){$("tpx").value=t.x||"";$("tpa").value=t.a||"";$("tpj").value=t.j||"";}},800);
 $("fbe").addEventListener("click",e=>put({feny:{m:"be",t:Date.now()}},"Stúdiófény: felkapcsolva.",e.currentTarget));
 $("fki").addEventListener("click",e=>{if(confirm("Outro: lekapcsolod a stúdiót? Az adás elsötétül."))put({feny:{m:"ki",t:Date.now()}},"Outro: a stúdió lekapcsol.",e.currentTarget);});
 
