@@ -1336,7 +1336,7 @@ async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),
   let h=0;for(let i=0;i<tx.length;i++)h=(h*31+tx.charCodeAt(i))|0;if(BASEH===null)BASEH=h;else if(h!==BASEH)UPD=h;}catch(_){}}
 function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString()+location.hash);}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
-let BREAK=false,INTROLUX=false;
+let BREAK=false,INTROLUX=false,INTROBRK=false;
 const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=5",j_saicic:"assets/adas/jelolt-saicic.mp4?v=4",j_karic:"assets/adas/jelolt-karic.mp4?v=4",j_nestorovic:"assets/adas/jelolt-nestorovic.mp4?v=4",t_miert:"assets/adas/tolt-miert.mp4?v=1",t_igy:"assets/adas/tolt-igy.mp4?v=1",t_vissza:"assets/adas/tolt-vissza.mp4?v=1",t_magyar:"assets/adas/tolt-magyar.mp4?v=1"};
 const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"],j_saicic:["j_saicic"],j_karic:["j_karic"],j_nestorovic:["j_nestorovic"],jeloltek:["j_saicic","j_karic"],t_miert:["t_miert"],t_igy:["t_igy"],t_vissza:["t_vissza"],t_magyar:["t_magyar"],toltelek:["t_miert","t_igy","t_vissza","t_magyar"]};
 /* A reklámblokk a falióra szerint halad: a blokk kezdete (t0) és a videók hossza alapján mindig kiszámoljuk,
@@ -1346,11 +1346,11 @@ const LEN={musor:12,intro:5,app:12,web:12,spanyol:60,j_saicic:76,j_karic:76,j_ne
 let BRK=null;
 function keepBrk(){if(Q.get("sim"))return;try{BRK?localStorage.setItem("vm-adas-brk",JSON.stringify(BRK)):localStorage.removeItem("vm-adas-brk");}catch(_){}}
 function adBreak(list,t0){list=(list||[]).filter(k=>AD[k]);if(BREAK||!list.length)return;BREAK=true;komStop(true);KOMSTOP=false;bedSync();
-  if(list[0]==="musor"&&!t0){try{fenyAlap(.05);INTROLUX=true;}catch(_){}}
+  if(list[0]==="musor"){INTROBRK=true;if(!t0)try{fenyAlap(.05);INTROLUX=true;}catch(_){}}
   const L=$("adl"),resume=!!t0;BRK={list,t0:t0||Date.now()};keepBrk();
   if(resume){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
   adSync();}
-function adEnd(){if(!BREAK)return;if(INTROLUX){INTROLUX=false;setTimeout(()=>{try{fenyBe(true);}catch(_){}},250);}const v=$("adv");BRK=null;keepBrk();window._adCur=null;show(slotIdx());$("adl").classList.remove("on");BREAK=false;bedSync();
+function adEnd(){if(!BREAK)return;if(INTROLUX){INTROLUX=false;setTimeout(()=>{try{fenyBe(true);}catch(_){}},500);}const v=$("adv");BRK=null;keepBrk();window._adCur=null;show(slotIdx());$("adl").classList.remove("on");BREAK=false;bedSync();
   v.pause();v.removeAttribute("src");v.load();if(UPD)setTimeout(()=>go(slotIdx(),true),1500);}
 function adPos(){let el=(Date.now()-BRK.t0)/1000;for(let j=0;j<BRK.list.length;j++){const d=LEN[BRK.list[j]]||10;if(el<d)return {j,off:el,d};el-=d;}return null;}
 function adSync(){if(!BREAK||!BRK)return;const v=$("adv"),p=adPos();if(!p){adEnd();return;}
@@ -1883,7 +1883,8 @@ setInterval(()=>{try{msNyit(false);}catch(_){}},500);
 if(Q.get("nyito"))setTimeout(()=>msNyit(true),+Q.get("nyito")*1000||1500);
 /* szünet: a reklám előtt „Hamarosan folytatjuk”, utána „Folytatjuk” */
 let MS_BR=BREAK;
-setInterval(()=>{if(BREAK===MS_BR)return;const S=$("szun");MS_BR=BREAK;S.querySelector(".sk").textContent=BREAK?"Rövid szünet":"Választási est";S.querySelector(".st").textContent=BREAK?"Hamarosan folytatjuk":"Folytatjuk";
+setInterval(()=>{if(BREAK===MS_BR)return;if(INTROBRK){MS_BR=BREAK;if(!BREAK)INTROBRK=false;return;}   /* a műsor-főcím előtt és után nincs „szünet”-kártya */
+  const S=$("szun");MS_BR=BREAK;S.querySelector(".sk").textContent=BREAK?"Rövid szünet":"Választási est";S.querySelector(".st").textContent=BREAK?"Hamarosan folytatjuk":"Folytatjuk";
   const sl=S.querySelector(".sl");sl.style.animation="none";void sl.offsetWidth;sl.style.animation="";S.classList.add("on");clearTimeout(S._t);S._t=setTimeout(()=>S.classList.remove("on"),BREAK?2300:1700);},150);
 /* kommentár-jelző: hanghullám, amíg a kommentátor beszél */
 let MS_AN=null,MS_AD=null;
@@ -2097,7 +2098,7 @@ window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"
   const promoLoad=()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/promo.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null)
     .then(j=>{if(j&&Array.isArray(j.l))PROMO=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{});
   promoLoad();setInterval(promoLoad,300000);
-  adBreak=function(list,t0){const a=AC;if(BREAK)return;komStop(true);if(t0||!PROMO||!PROMO.length||!SND.kom||ELO||Date.now()-PROMOT<120000||!a||a.state!=="running")return ab0(list,t0);
+  adBreak=function(list,t0){const a=AC;if(BREAK)return;komStop(true);if(t0||(list&&list[0]==="musor")||!PROMO||!PROMO.length||!SND.kom||ELO||Date.now()-PROMOT<120000||!a||a.state!=="running")return ab0(list,t0);
     KOMSTOP=true;PROMOT=Date.now();const it=PROMO[Math.floor(Math.random()*PROMO.length)];let kesz=false;const tovabb=()=>{if(kesz)return;kesz=true;try{capStop();}catch(_){}KOMDUCK=false;ab0(list,t0);KOMSTOP=false;bedSync();};
     setTimeout(tovabb,20000);
     loadBuf("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+it.sha+"/"+it.path).then(buf=>{if(kesz)return;const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
@@ -2118,6 +2119,11 @@ function fenyKi(anim){const S=$("stage");FENYKI=true;try{komStop(true);}catch(_)
   const t=fenySor([[0,.7,"update"],[700,.38,"update"],[700,.1,"update"],[500,.05]]);
   LUXT.push(setTimeout(()=>{S.classList.add("tvki");try{fx("wipe",.4);}catch(_){}},t+700));
   LUXT.push(setTimeout(()=>{$("lfx").classList.add("on");bedSync();},t+1900));}
+/* próbapult: ?fenyproba=1 – az intro és az outro kipróbálása gombokkal (csak a tulajdonos látja az oldalt) */
+if(Q.get("fenyproba")){const P=document.createElement("div");P.style.cssText="position:fixed;right:12px;top:12px;z-index:99999;display:flex;flex-direction:column;gap:6px;font:600 14px system-ui;background:rgba(0,0,0,.75);padding:10px;border-radius:8px";
+  [["Intro főcímmel",()=>adBreak(["musor"])],["Csak a fények felkapcsolása",()=>window._feny("intro")],["Outro: lekapcsolás",()=>window._feny("ki")],["Vissza: minden fény fel",()=>fenyBe(false)],["Próbapult elrejtése",()=>P.remove()]]
+    .forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.style.cssText="padding:8px 12px;border:0;border-radius:6px;cursor:pointer;text-align:left";b.onclick=()=>{try{ac();}catch(_){}f();};P.appendChild(b);});
+  document.body.appendChild(P);}
 window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()=>fenyBe(true),1500)):fenyBe(true);
 /* ===== ELSŐ EREDMÉNYEK (2026-12-13) =====
    Az első hivatalos részeredménynél a kommentár azonnal megáll (akkor is, ha épp az elemző beszél), és a műsorvezető
