@@ -2178,12 +2178,19 @@ function tipShow(){const T=$("tip");if(!TIPP||!T)return;const j=TIPP.j?JEL.find(
   const hx=(j&&j.c)||"#2459A8",rgb=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16));T.style.setProperty("--ta","rgba("+rgb.join(",")+",.5)");
   let kep=null;try{kep=j?jelKep(j):null;}catch(_){}
   T.classList.toggle("nok",!kep);T.querySelector(".tph").style.backgroundImage=kep?'url("'+kep+'")':"none";
-  T.querySelector(".tx").textContent=TIPP.x;T.querySelector(".ta").textContent=TIPP.a||"";
+  T.querySelector(".tx").textContent=TIPP.x;T.querySelector(".ta").textContent=TIPP.a||"";try{const S=stg();T.querySelector(".tn").textContent="Szerkesztőségi előrejelzés, nem eredmény."+(S.van?" A részeredmények már érkeznek.":S.bec?" Az első becslés már megérkezett.":now()>=new Date("2026-12-27T21:00:00+01:00")?" Az első becslés hamarosan érkezik.":" Az első becslés 21 óra körül várható.");}catch(_){}
   try{komStop(false);}catch(_){}
   T.classList.add("on");try{fx("announce",.5);}catch(_){}
   clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),14000);}
 {let zv=false;setInterval(()=>{const Z=$("zarc");if(!Z)return;const on=Z.classList.contains("on");
    if(zv&&!on&&now()>=ZAR&&TIPP&&!BREAK)setTimeout(tipShow,600);zv=on;},250);}
+/* PRÓBAADÁS: véletlen tipp (ugyanaz marad újratöltés után is); valós 00:55-kor és 01:28-kor magától megjelenik, ha a vezérlőből nincs megadva másik */
+(function(){let T=null;try{T=JSON.parse(localStorage.getItem("vm-proba-tipp-c")||"null");}catch(_){}
+  if(!T){const nv=n=>n.split(" ").pop(),L=JEL.map(j=>j.n).sort(()=>Math.random()-.5),A=L[0],B=L[1],p=(a,b)=>(a+Math.random()*(b-a)).toFixed(1).replace(".",",");
+    T=Math.random()<.45?{x:nv(A)+" nyer az első fordulóban",a:"szerintünk kb. "+p(50.5,56)+"%-kal",j:A}:{x:"Második forduló jön: "+nv(A)+" és "+nv(B),a:nv(A)+" az élen, kb. "+p(36,48)+"%-kal",j:A};
+    try{localStorage.setItem("vm-proba-tipp-c",JSON.stringify(T));}catch(_){}}
+  const at=[["2026-12-14T00:55:00+01:00",0],["2026-12-14T01:28:00+01:00",0]].map(x=>[new Date(x[0]).getTime(),0]);
+  setInterval(()=>{const n=Date.now();for(const x of at){if(!x[1]&&n>=x[0]&&n-x[0]<4*6e4&&!BREAK){x[1]=1;if(!TIPP)TIPP=T;tipShow();}}},1000);})();
 window._tipp=(x,a,j)=>{TIPP={x:x||"Saičić nyer az első fordulóban",a:a||"",j:j===undefined?"Radomir Saičić":j};tipShow();};
 /* ===== STÚDIÓFÉNY (2026-12-13) =====
    Intro: a főcím alatt a stúdió sötét, csak a LED-fal világít; utána három lépésben felkapcsolnak a fények.

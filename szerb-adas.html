@@ -2169,7 +2169,7 @@ function tipShow(){const T=$("tip");if(!TIPP||!T)return;const j=TIPP.j?JEL.find(
   const hx=(j&&j.c)||"#2459A8",rgb=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16));T.style.setProperty("--ta","rgba("+rgb.join(",")+",.5)");
   let kep=null;try{kep=j?jelKep(j):null;}catch(_){}
   T.classList.toggle("nok",!kep);T.querySelector(".tph").style.backgroundImage=kep?'url("'+kep+'")':"none";
-  T.querySelector(".tx").textContent=TIPP.x;T.querySelector(".ta").textContent=TIPP.a||"";
+  T.querySelector(".tx").textContent=TIPP.x;T.querySelector(".ta").textContent=TIPP.a||"";try{const S=stg();T.querySelector(".tn").textContent="Szerkesztőségi előrejelzés, nem eredmény."+(S.van?" A részeredmények már érkeznek.":S.bec?" Az első becslés már megérkezett.":now()>=new Date("2026-12-27T21:00:00+01:00")?" Az első becslés hamarosan érkezik.":" Az első becslés 21 óra körül várható.");}catch(_){}
   try{komStop(false);}catch(_){}
   T.classList.add("on");try{fx("announce",.5);}catch(_){}
   clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),14000);}
