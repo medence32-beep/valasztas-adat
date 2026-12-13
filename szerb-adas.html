@@ -1877,7 +1877,7 @@ function msNyit(force){const Z=$("nyit");if(!Z)return;const n=new Date(now()),m=
     Z.classList.remove("go");Z.classList.add("on");msSzig();setTimeout(()=>Z.classList.add("go"),300);
     [...Z.querySelectorAll("li")].forEach((li,i)=>setTimeout(()=>li.classList.add("on"),2600+i*1700));
     clearTimeout(Z._t);Z._t=setTimeout(()=>{Z.classList.remove("on","go");},force?16000:Math.max(8000,(20-s)*1000));}}
-setInterval(()=>{try{msNyit(false);}catch(_){}},500);
+/* 2026-12-13: az óránkénti automatikus nyitókártya kikapcsolva (a felhasználó kérésére); kézzel: ?nyito=1 */
 if(Q.get("nyito"))setTimeout(()=>msNyit(true),+Q.get("nyito")*1000||1500);
 /* szünet: a reklám előtt „Hamarosan folytatjuk”, utána „Folytatjuk” */
 let MS_BR=BREAK;
