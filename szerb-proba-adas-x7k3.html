@@ -1195,17 +1195,17 @@ function count(sc){sc.querySelectorAll("[data-n]").forEach(el=>{const N=+el.data
   (function f(t){const k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);el.innerHTML=fmt(N*e,d)+(u?"<u>"+u+"</u>":"");if(k<1)requestAnimationFrame(f);})(t0);});}
 let ZARVA=false,CTK=null;
 /* a választás napján: mi jön legközelebb, és mennyi idő múlva (amíg nincs eredmény) */
-const NXT=[["07:00","szavazás kezdete"],["10:00","részvételi adat"],["14:00","részvételi adat"],["18:00","részvételi adat"],["20:00","urnazárás"],["21:00","első becslés"]];
+const NXT=[["07:00","szavazás kezdete"],["10:00","részvételi adat"],["14:00","részvételi adat"],["18:00","részvételi adat"],["20:00","urnazárás"],["20:00","részvételi adat"],["21:00","első becslés"]];
 function nxTick(n){const el=$("nx");if(!el)return;let o={};try{o=RES||{};}catch(_){}const van=!!(o.jel&&o.jel.length),bec=!!(o.becs&&o.becs.v&&o.becs.v.length);
   /* a választás napján: mi jön legközelebb, mennyi idő múlva, és mi volt 2022-ben ugyanekkor; ha egy adat késik: „Hamarosan” */
   let t=null,ido="",k22="";
-  if(isDay()&&!van){const L=NXT.map(x=>[x,new Date("2026-12-27T"+x[0]+":00+01:00")]);
-    const kes=L.find(x=>x[1]<=n&&n-x[1]<36e5&&((x[0][1]==="részvételi adat"&&(o.rvt||"")<x[0][0])||(x[0][1]==="első becslés"&&!bec)));
+  if(isDay()&&!van){const L=NXT.filter(x=>!(x[1]==="részvételi adat"&&(o.rvt||"")>=x[0])&&!(x[1]==="első becslés"&&bec)).map(x=>[x,new Date("2026-12-27T"+x[0]+":00+01:00")]);
+    const kes=L.find(x=>x[1]<=n&&((x[0][1]==="részvételi adat"&&n-x[1]<3*36e5&&(o.rvt||"")<x[0][0])||(x[0][1]==="első becslés"&&n-x[1]<3*36e5&&!bec)));
     const e=kes||L.find(x=>x[1]>n);
     if(e){t=(kes?"Hamarosan ":"Következik ")+e[0][0]+": "+e[0][1];
       if(!kes){const p=Math.ceil((e[1]-n)/6e4),h=Math.floor(p/60),m=p%60;ido=p<=1?"1 percen belül":(h?h+" óra ":"")+(m?m+" perc":"");}
       if(e[0][1]==="részvételi adat"&&R22H[e[0][0]]!=null)k22="2022-ben "+fmt(R22H[e[0][0]],2)+"%";}
-    else if(bec)t="Következik: az első hivatalos részeredmények";}
+    else if(bec)t=(n>=new Date("2026-12-27T22:00:00+01:00")?"Hamarosan":"Következik")+": az első hivatalos részeredmények";}
   if(!t){el.classList.remove("on");el.dataset.k="";return;}
   const key=t+"|"+k22;if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=t+' <b></b>'+(k22?'<em>'+k22+'</em>':'');}
   const b=el.querySelector("b");b.textContent=ido;b.hidden=!ido;el.classList.add("on");}
@@ -1215,7 +1215,7 @@ function phase(n){const el=$("phs");if(!el)return;let o={};try{o=RES||{};}catch(
   if(van&&o.st==="vege"){k="fin";l="Végeredmény";v=o.rp!=null?fmt(o.rp,2)+"% feldolgozva":"";pp=100;}
   else if(van){k="cnt";l="Előzetes eredmény";if(o.rp!=null){v=fmt(o.rp,2)+"% feldolgozva";pp=Math.max(0,Math.min(100,+o.rp||0));}}
   else if(bec){k="bec";l="Becslés";v=(o.becs.f?o.becs.f+" · ":"")+"nem végeredmény";}
-  else if(day&&n>=ZAR){k="zar";l="Bezártak az urnák";v="becslés 21 óra körül";}
+  else if(day&&n>=ZAR){k="zar";l="Bezártak az urnák";v=n>=new Date("2026-12-27T21:00:00+01:00")?"becslés hamarosan":"becslés 21 óra körül";}
   else if(day&&n>=NYIT){k="vot";l="Szavazás folyik";const t=Math.max(0,ZAR-n);v="urnazárásig "+Math.floor(t/36e5)+":"+p2(Math.floor(t%36e5/6e4))+":"+p2(Math.floor(t%6e4/1e3));}
   else{k="pre";l="Választási est";v=day?"a szavazás 7 órakor kezdődik":"2026. december 27.";}
   if(el.dataset.k!==k){el.dataset.k=k;el.className="phs "+k;$("phl").textContent=l;}
@@ -1224,12 +1224,18 @@ function tick(){const n=now();nxTick(n);try{phase(n);}catch(_){}$("clk").textCon
   let cel=ZAR,k="Az urnák zárásáig";if(n<NYIT){cel=NYIT;k="A szavazás kezdetéig";}
   const t=cel-n;
   if(t<=0){$("cdk").textContent="Bezártak az urnák";$("cdh").textContent="Jönnek az eredmények";$("dg").innerHTML="";
-    if(!ZARVA){ZARVA=true;setTimeout(()=>{tkRefresh();setHl();},0);$("facts").innerHTML='<div><b>21 óra körül</b>első becslések (CeSID, Ipsos)</div><div><b>22 órától</b>folyamatos részeredmények (RIK)</div><div><b>50% + 1 szavazat</b>kell az első fordulós győzelemhez</div>';}
+    if(!ZARVA){ZARVA=true;setTimeout(()=>{tkRefresh();setHl();},0);}
+    try{factsSet();}catch(_){}
     return;}
   $("cdk").textContent=k;$("cdh").textContent=isDay()?"Szerbia ma elnököt választ":"Szerbia december 27-én elnököt választ";
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
   const c=(v,l,k)=>'<div class="cell'+(k||"")+'"><b>'+v+'</b><small>'+l+'</small></div>';
   $("dg").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+(d?"":c(p2(s),"másodperc"," s"));}
+function factsSet(){const S=stg(),o=S.o,n=S.n,nv=x=>x.split(" ").pop();let a;
+  if(S.van){const L=sorted();a=[[fmt(+o.rp||0,1)+"%",S.vege?"feldolgozva: végeredmény":"feldolgozva (RIK)"],[nv(L[0][0])+" "+fmt(L[0][1],1)+"%",S.vege?"nyert":"vezet"],[L[0][1]>50?"50% fölött":"50% alatt",L[0][1]>50?(S.vege?"első fordulós győzelem":"ha így marad, nincs második forduló"):(S.vege?"második forduló jön":"ha így marad, második forduló jön")]];}
+  else if(S.bec){const B=becTop(o);a=[[nv(B[0][0])+" "+fmt(B[0][1],1)+"%",(o.becs.f||"becslés")+" szerint vezet"],[n>=new Date("2026-12-27T22:00:00+01:00")?"Hamarosan":"22 óra körül","első hivatalos részeredmények (RIK)"],["50% + 1 szavazat","kell az első fordulós győzelemhez"]];}
+  else a=[[n>=new Date("2026-12-27T21:00:00+01:00")?"Hamarosan":"21 óra körül","első becslések (CeSID, Ipsos)"],["22 órától","folyamatos részeredmények (RIK)"],["50% + 1 szavazat","kell az első fordulós győzelemhez"]];
+  const h=a.map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join(""),F=$("facts");if(F&&F.dataset.k!==h){F.dataset.k=h;F.innerHTML=h;}}
 setInterval(tick,1000);tick();
 let tx=0,tw=0,TKK="",PEND=null;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;TKK=a.join("|");}
 /* élő hírek a hírszalagon: az aktuális állás; az új szöveg csak egy teljes kör végén cserélődik, így nem ugrik a szalag */
@@ -1242,7 +1248,12 @@ function liveTk(){const o=RES||{},a=[];
   return a;}
 function tkRefresh(){const a=liveTk().concat(CTK||tkBase()),k=a.join("|");if(k===TKK)return;if(!tw)tset(a);else{PEND=a;TKK=k;}}
 /* urnazárás után a nyitvatartásról szóló hír helyett a számlálásról szólót mutatjuk */
-function tkBase(){const z=now()>=ZAR,d=isDay();return TK.map(x=>z&&/7 és 20 óra között/.test(x)?"Bezártak az urnák, folyik a szavazatszámlálás":d?x.replace("december 27-én","ma"):x);}
+function tkBase(){const S=stg(),z=S.zar,d=isDay();return TK.map(x=>{
+    if(z&&/7 és 20 óra között/.test(x))return S.vege?"Minden szavazókört feldolgoztak":"Bezártak az urnák, folyik a szavazatszámlálás";
+    if(/becsléseket/.test(x)){if(S.van)return S.vege?"A RIK közölte a végeredményt":"A RIK folyamatosan közli a részeredményeket";if(S.bec){const B=becTop(S.o);return (S.o.becs.f||"Becslés")+": "+B[0][0]+" "+fmt(B[0][1],1)+"%"+(B[1]?", "+B[1][0]+" "+fmt(B[1][1],1)+"%":"");}
+      if(S.n>=new Date("2026-12-27T21:00:00+01:00"))return "Az első becslés hamarosan érkezik";}
+    if(z&&/új elnököt választ/.test(x))return d?"Szerbia ma új elnököt választott":"Szerbia vasárnap új elnököt választott";
+    return d?x.replace("december 27-én","ma"):x;});}
 tset(tkBase());let TKL=performance.now();(function run(t){t=t||performance.now();const dt=Math.min(5,(t-TKL)/1000);TKL=t;tx-=dt*102;
   if(tw&&-tx>=tw){tx=-((-tx)%tw);if(PEND){const a=PEND;PEND=null;tset(a);}}
   $("tk").style.transform="translate("+tx.toFixed(1)+"px,-50%)";requestAnimationFrame(run);})();
@@ -1267,9 +1278,19 @@ const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
 function refreshAct(){ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);}
+/* 2026-12-14: a fix címsorok az állapothoz igazodnak (urnazárás után, becslés, részeredmények, végeredmény) */
+function stg(){let o={};try{o=RES||{};}catch(_){}const n=now();return {o,n,zar:n>=ZAR,van:!!(o.jel&&o.jel.length),bec:!!(o.becs&&o.becs.v&&o.becs.v.length),vege:o.st==="vege"};}
+function becTop(o){return o.becs.v.slice().sort((a,b)=>b[1]-a[1]);}
+function hlSmart(id){const S=stg(),n=S.n,o=S.o;if(!S.zar)return null;const L=S.van?sorted():null,B=S.bec?becTop(o):null,nv=x=>x.split(" ").pop();
+  if(id==="cd")return S.vege?"Megvan a végeredmény":S.van?"Folyik a számlálás, "+nv(L[0][0])+" vezet":S.bec?"Bezártak az urnák, megjött az első becslés":"Bezártak az urnák, jönnek az eredmények";
+  if(id==="men")return S.vege?"Feldolgozták az összes szavazatot":S.van?"Folyamatosan érkeznek a részeredmények":S.bec?"Megjött az első becslés, a hivatalos részeredmények következnek":n>=new Date("2026-12-27T21:00:00+01:00")?"Bezártak az urnák, az első becslés hamarosan érkezik":"Bezártak az urnák, az első becslés 21 óra körül várható";
+  if(id==="num")return o.rv!=null&&(o.rvt||"")>="20:00"?"Mintegy 6,5 millió választópolgár közül "+fmt(o.rv,1)+"% szavazott":"Mintegy 6,5 millió választópolgár dönthetett";
+  if(id==="jel")return (SZAM[JEL.length]||JEL.length)+" jelölt közül választhattak";
+  if(id==="fig"&&S.van)return L[0][1]>50?"Ha így marad, "+nv(L[0][0])+" az első fordulóban nyer":"Ha így marad, második forduló jön";
+  if(id==="cd"&&!isDay())return "Szerbia december 27-én elnököt választott";return null;}
 function setHl(){if(!cur)return;const id=cur.dataset.s,h=$("hlt");
-  const n=now(),zarva=n>=ZAR,est21=n>=new Date("2026-12-27T21:00:00+01:00");
-  const t=HLX||(id==="cd"&&zarva?"Bezártak az urnák, jönnek az eredmények":id==="cd"&&!isDay()?"Szerbia december 27-én elnököt választ":id==="men"&&est21?"Folyamatosan érkeznek a részeredmények":(HL[id]||autoHl(id)));
+  const n=now(),zarva=n>=ZAR;
+  const t=HLX||hlSmart(id)||(id==="cd"&&!isDay()&&!zarva?"Szerbia december 27-én elnököt választ":(HL[id]||autoHl(id)));
   if(t&&h.textContent!==t){h.classList.add("f");setTimeout(()=>{h.textContent=t;h.classList.remove("f");},350);}}
 function show(i){const el=ACT[(i%ACT.length+ACT.length)%ACT.length];ALL.forEach(e=>e.classList.toggle("on",e===el));const id=el.dataset.s;cur=el;
   document.querySelector(".bug").style.opacity=id==="intro"?"0":"";
@@ -1755,7 +1776,7 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
     applyRes(o);},1000);}
 
 /* ---- PRÓBAADÁS: kitalált, előre kisorsolt eredmények a GitHub „proba” ágáról (r1/index.json: [valós idő ms, fájl]) ---- */
-(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r1/";let IX=null,CURF="";
+(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r2/";let IX=null,CURF="";
   function tick(){if(!IX)return;const n=Date.now();let f=null;for(const e of IX)if(e[0]<=n)f=e[1];else break;if(!f||f===CURF)return;
     fetch(PB+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{if(o&&f!==CURF){CURF=f;applyRes(o);}}).catch(()=>{});}
   function idx(){fetch(PB+"index.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.s){IX=j.s;tick();}else setTimeout(idx,15000);}).catch(()=>setTimeout(idx,15000));}
@@ -1808,7 +1829,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     const box=[];
     if(d.k==="jel"){const rp=Math.max(0,Math.min(100,+o.rp||0));box.push(["Feldolgozottság","",fmt(rp,2)+"%","g",rp]);}
     else if(day&&n<ZAR){const t=Math.max(0,ZAR-n);box.push(["Urnazárásig","20:00",Math.floor(t/36e5)+":"+p2(Math.floor(t%36e5/6e4))+":"+p2(Math.floor(t%6e4/1e3)),"g",null]);}
-    else if(day&&n>=ZAR&&d.k!=="jel"){box.push(["Bezártak az urnák","20:00",d.k==="bec"?"Jön az eredmény":"Becslés 21 óra körül","g",null]);}
+    else if(day&&n>=ZAR&&d.k!=="jel"){box.push(["Bezártak az urnák","20:00",d.k==="bec"?"Jön az eredmény":n>=new Date("2026-12-27T21:00:00+01:00")?"Becslés hamarosan":"Becslés 21 óra körül","g",null]);}
     else{const dd=Math.ceil((new Date("2026-12-27T00:00:00+01:00")-n)/864e5);box.push(["A választásig","dec. 27.",dd>0?dd+" nap":"Ma","g",null]);}
     if(o.rv!=null)box.push(["Részvétel",(o.rvt||"")+(R22H[o.rvt]!=null?" · 2022: "+fmt(R22H[o.rvt],2)+"%":""),fmt(o.rv,2)+"%","",Math.min(100,+o.rv||0)]);
     else box.push(["Részvétel 2022-ben","első forduló","58,62%","",58.62]);
@@ -1839,7 +1860,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     if(t)frShow(t);}
   /* ---- becslés-leleplezés ---- */
   let revT=[];
-  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-revp1214-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
+  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-revp1214b-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
     revT.forEach(clearTimeout);revT=[];const R=$("rev"),B=b.v.slice().sort((x,y)=>y[1]-x[1]),mx=Math.max(60,B[0][1]+8);
     R.innerHTML='<div class="rh"><span class="tg">Becslés</span><span>'+(b.f||"Urnazárás utáni becslés")+(b.t?" · "+b.t:"")+'</span><em>Nem végeredmény</em></div><div class="rl">'+
       B.map((r,i)=>'<div class="rr" data-i="'+i+'" style="--c:'+(jelInfo(r[0]).c||"#55657F")+'"><span class="rp">'+pic(r[0])+'</span><b>'+r[0]+'</b><span class="rb"><s></s><i style="left:'+(50/mx*100)+'%"></i></span><em>0%</em></div>').join("")+
@@ -1914,7 +1935,7 @@ function msSzig(){const a=ac();if(!a)return;if(FXB.announce){fx("announce",1);re
 function msHirek(){const o=RES||{},J=sorted(),out=[];
   if(J.length){out.push(J[0][0]+" vezet, "+fmt(J[0][1],1)+"%-kal");if(J[1])out.push("Második: "+J[1][0]+", "+fmt(J[1][1],1)+"%");out.push("Feldolgozottság: "+fmt(+o.rp||0,1)+"%"+(o.rv!=null?" · részvétel "+fmt(o.rv,1)+"%":""));}
   else if(o.becs&&o.becs.v&&o.becs.v.length){const B=o.becs.v.slice().sort((a,b)=>b[1]-a[1]);out.push("Becslés: "+B[0][0]+" "+fmt(B[0][1],1)+"%");if(B[1])out.push(B[1][0]+" "+fmt(B[1][1],1)+"%");out.push("A részeredmények hamarosan érkeznek");}
-  else{const n=now();out.push(isDay()&&n<ZAR?"Szavazás 7 és 20 óra között":"Szerbia december 27-én új elnököt választ");out.push(o.rv!=null?"Részvétel "+(o.rvt||"")+": "+fmt(o.rv,1)+"%":(SZAM[JEL.length]||JEL.length)+" jelölt az elnöki székért");out.push("Az első becslés 21 óra körül várható");}
+  else{const n=now();out.push(isDay()&&n<ZAR?"Szavazás 7 és 20 óra között":"Szerbia december 27-én új elnököt választ");out.push(o.rv!=null?"Részvétel "+(o.rvt||"")+": "+fmt(o.rv,1)+"%":(SZAM[JEL.length]||JEL.length)+" jelölt az elnöki székért");out.push(n>=new Date("2026-12-27T21:00:00+01:00")?"Az első becslés hamarosan érkezik":"Az első becslés 21 óra körül várható");}
   return out.slice(0,3);}
 let MS_NY=0;
 function msNyit(force){const Z=$("nyit");if(!Z)return;const n=new Date(now()),m=n.getMinutes(),s=n.getSeconds();
@@ -2189,7 +2210,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
 /* ===== ELSŐ EREDMÉNYEK (2026-12-13) =====
    Az első hivatalos részeredménynél a kommentár azonnal megáll (akkor is, ha épp az elemző beszél), és a műsorvezető
    előre felolvasott mondata szól: megérkeztek az első eredmények. Csak egyszer, csak az első eredményeknél. */
-{let ELSOL=null;const KEY="vm-elso-proba-1214"+(Q.get("sim")?"sim":"");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
+{let ELSOL=null;const KEY="vm-elso-proba-1214b"+(Q.get("sim")?"sim":"");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
   const elsoLoad=()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/elso.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null)
     .then(j=>{if(j&&Array.isArray(j.l))ELSOL=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{});
   elsoLoad();setInterval(elsoLoad,300000);
