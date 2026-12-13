@@ -1776,7 +1776,7 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
     applyRes(o);},1000);}
 
 /* ---- PRÓBAADÁS: kitalált, előre kisorsolt eredmények a GitHub „proba” ágáról (r1/index.json: [valós idő ms, fájl]) ---- */
-(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r2/";let IX=null,CURF="";
+(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r3/";let IX=null,CURF="";
   function tick(){if(!IX)return;const n=Date.now();let f=null;for(const e of IX)if(e[0]<=n)f=e[1];else break;if(!f||f===CURF)return;
     fetch(PB+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{if(o&&f!==CURF){CURF=f;applyRes(o);}}).catch(()=>{});}
   function idx(){fetch(PB+"index.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.s){IX=j.s;tick();}else setTimeout(idx,15000);}).catch(()=>setTimeout(idx,15000));}
