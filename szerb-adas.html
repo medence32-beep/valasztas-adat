@@ -982,7 +982,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </section>
 
   <section class="scene" data-s="jel">
-    <div class="ph"><span class="tg">Kik indulnak?</span><span class="t" id="jelt">Négy jelölt indul</span><span class="x">Jelöltállítás: <b>dec. 6.</b></span></div>
+    <div class="ph"><span class="tg">Kik indulnak?</span><span class="t" id="jelt">Három jelölt indul</span><span class="x">Jelöltállítás: <b>dec. 6.</b></span></div>
     <div class="line-up" id="lineup"></div>
     <div class="jf"><div class="in"><small>A választás napja</small><b>December 27.</b></div><div class="in" style="animation-delay:.06s"><small>Jelöltállítás határideje</small><b>December 6.</b></div><div class="in" style="animation-delay:.12s"><small>A győzelemhez kell</small><b>50% + 1 szavazat</b></div><div class="in" style="animation-delay:.18s"><small>Ha senki sem éri el</small><b>2. forduló 15 napon belül</b></div></div>
     <div class="foot">A végleges listát a Köztársasági Választási Bizottság hirdeti ki.</div>
@@ -1147,6 +1147,7 @@ const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvéte
 const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos 21 óra körül közli","Eredmények, térkép és részvétel: voksmero.hu"];
 const HL={intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:HIV?(SZAM[JEL.length]||JEL.length)+" jelölt indul az elnöki posztért":(SZAM[JEL.filter(j=>j.ok).length]||"Nulla")+" hivatalos jelölt, "+JEL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" és ")+" még döntenek",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók",elem:"Ha így marad: becslés a végeredményre a körzetek alapján",gorbe:"Így változott az állás a számolás során",tl:"Az este eddig: a választási nap fő pillanatai"};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+try{const t=document.getElementById("jelt");if(t)t.textContent=(SZAM[JEL.length]||JEL.length)+" jelölt indul";}catch(_){}
 /* a jelöltek száma és állapota mindenhol a JEL listából jön: a jelöltállítás után elég a listát átírni (ok:1 = hivatalos) */
 (function(){const nj=$("njel");nj.querySelector("b").dataset.n=JEL.length;nj.querySelector("span").textContent=HIV?"hivatalos jelölt":"bejelentett jelölt";
   const nok=JEL.filter(j=>j.ok).length;nj.querySelector("small").textContent=HIV?"a választási bizottság listája szerint":(nok?(SZAM[nok]||nok).toLowerCase()+" már hivatalos":"még egyiket sem hirdették ki");
@@ -1844,7 +1845,7 @@ function msSzig(){const a=ac();if(!a)return;if(FXB.announce){fx("announce",1);re
 function msHirek(){const o=RES||{},J=sorted(),out=[];
   if(J.length){out.push(J[0][0]+" vezet, "+fmt(J[0][1],1)+"%-kal");if(J[1])out.push("Második: "+J[1][0]+", "+fmt(J[1][1],1)+"%");out.push("Feldolgozottság: "+fmt(+o.rp||0,1)+"%"+(o.rv!=null?" · részvétel "+fmt(o.rv,1)+"%":""));}
   else if(o.becs&&o.becs.v&&o.becs.v.length){const B=o.becs.v.slice().sort((a,b)=>b[1]-a[1]);out.push("Becslés: "+B[0][0]+" "+fmt(B[0][1],1)+"%");if(B[1])out.push(B[1][0]+" "+fmt(B[1][1],1)+"%");out.push("A részeredmények hamarosan érkeznek");}
-  else{const n=now();out.push(isDay()&&n<ZAR?"Szavazás 7 és 20 óra között":"Szerbia december 27-én új elnököt választ");out.push(o.rv!=null?"Részvétel "+(o.rvt||"")+": "+fmt(o.rv,1)+"%":"Öt jelölt az elnöki székért");out.push("Az első becslés 21 óra körül várható");}
+  else{const n=now();out.push(isDay()&&n<ZAR?"Szavazás 7 és 20 óra között":"Szerbia december 27-én új elnököt választ");out.push(o.rv!=null?"Részvétel "+(o.rvt||"")+": "+fmt(o.rv,1)+"%":(SZAM[JEL.length]||JEL.length)+" jelölt az elnöki székért");out.push("Az első becslés 21 óra körül várható");}
   return out.slice(0,3);}
 let MS_NY=0;
 function msNyit(force){const Z=$("nyit");if(!Z)return;const n=new Date(now()),m=n.getMinutes(),s=n.getSeconds();
