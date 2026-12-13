@@ -459,7 +459,7 @@ img.fej{background:transparent!important;object-fit:cover}
     <div class="card tc"><span class="tl">10:00</span><b class="tv wait" id="t10">Még nincs adat</b><small>2022: 9,59% <span class="dl" id="d10"></span></small></div>
     <div class="card tc"><span class="tl">14:00</span><b class="tv wait" id="t14">Még nincs adat</b><small>2022: 29,80% <span class="dl" id="d14"></span></small></div>
     <div class="card tc"><span class="tl">18:00</span><b class="tv wait" id="t18">Még nincs adat</b><small>2022: 50,82% <span class="dl" id="d18"></span></small></div>
-    <div class="card tc"><span class="tl">Végleges</span><b class="tv wait" id="tv">Még nincs adat</b><small>2022: 58,63% <span class="dl" id="dv"></span></small></div>
+    <div class="card tc"><span class="tl">Végleges</span><b class="tv wait" id="tv">Még nincs adat</b><small>2022: 58,62% <span class="dl" id="dv"></span></small></div>
     <div class="card tch"><svg id="tchart" viewBox="0 0 320 130" role="img" aria-label="Részvétel a nap folyamán"></svg><div class="tlg"><span><i style="--c:var(--ink3)"></i>2022</span><span><i style="--c:var(--acc)"></i>2026</span></div></div>
   </div>
   </div>
@@ -510,7 +510,7 @@ img.fej{background:transparent!important;object-fit:cover}
     <div><b>5 év</b><span>az elnök megbízatása – ugyanaz a személy legfeljebb kétszer választható</span></div>
     <div><b>50% + 1</b><span>a szavazáson részt vevők több mint fele kell az első fordulós győzelemhez</span></div>
     <div><b>15 nap</b><span>ha senki sem éri el, ennyi időn belül második forduló jön a két legjobb között</span></div>
-    <div><b>~6,5 millió</b><span>választópolgár szavazhat; 2022-ben 58,63% ment el</span></div>
+    <div><b>~6,5 millió</b><span>választópolgár szavazhat; 2022-ben 58,62% ment el</span></div>
   </div>
   <div class="lk2"><a class="btn alt" href="naptar">Választási naptár</a><a class="btn alt" href="fogalomtar">Választási fogalomtár</a><a class="btn alt" href="spanyol-valasztas">Spanyol választás 2026</a></div>
 </div></section>
@@ -539,7 +539,7 @@ img.fej{background:transparent!important;object-fit:cover}
 <p><b>Mikor lesz a szerb elnökválasztás?</b> 2026. december 27-én, vasárnap; a szavazóhelyiségek 7 és 20 óra között tartanak nyitva.</p>
 <p><b>Mikor lesznek eredmények?</b> Urnazárás után, 21 óra körül jönnek az első becslések (CeSID, Ipsos), a választási bizottság részeredményei pedig az éjszaka folyamán. A Voksmérőn körzetenként és a magyarlakta községekben is követheted őket.</p>
 <p><b>Kell-e második forduló?</b> Csak akkor, ha az első fordulóban senki sem kapja meg a szavazatok több mint felét. 2022-ben nem kellett, legutóbb 2012-ben volt.</p>
-<p><b>Hogyan szavaztak 2022-ben?</b> Aleksandar Vučić 58,59%-kal nyert az első fordulóban, Zdravko Ponoš 18,39%-ot kapott. A részvétel 58,63% volt. A térkép „2022” nézetében körzetenként és községenként is megnézheted.</p>
+<p><b>Hogyan szavaztak 2022-ben?</b> Aleksandar Vučić 58,59%-kal nyert az első fordulóban, Zdravko Ponoš 18,39%-ot kapott. A részvétel 58,62% volt. A térkép „2022” nézetében körzetenként és községenként is megnézheted.</p>
 <p><b>Miért tartanak most elnökválasztást?</b> Aleksandar Vučić szeptember 27-én lemondott, mert az október 25-i parlamenti választáson miniszterelnök-jelöltként indult. Az elnöki hivatal megüresedése miatt előrehozott elnökválasztást kell tartani.</p>
 <p><b>Szavazhatnak a vajdasági magyarok?</b> Igen: minden szerbiai állampolgár szavazhat, aki szerepel a választói névjegyzékben – a magyar állampolgárság ezt nem érinti. A magyarlakta községek (Szabadka, Magyarkanizsa, Zenta, Ada, Topolya, Kishegyes, Csóka, Óbecse) eredményét a Voksmérő külön is mutatja.</p>
 </div></div></section>
@@ -567,7 +567,7 @@ const f1=x=>(Math.round(x*100)/100).toFixed(2).replace(".",","),f2=f1;
 const fi=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
 const NYIT=new Date("2026-12-27T07:00:00+01:00"),KD=new Date("2026-12-27T20:00:00+01:00"),NAPV=new Date("2026-12-28T08:00:00+01:00");
-const P22={"10":9.59,"14":29.8,"18":50.82,"vege":58.63},R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82};
+const P22={"10":9.59,"14":29.8,"18":50.82,"vege":58.62},R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82};
 /* jelöltek – ugyanaz a lista, mint az adásban; a jelöltállítás (dec. 6.) után frissül */
 const JL=[
   {n:"Radomir Saičić",k:"saicic.png?v=7",s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
@@ -619,7 +619,7 @@ function turnout(){const P=E.part||{};const set=(k,id,d)=>{const v=P[k],e=$(id);
   set("10","t10","d10");set("14","t14","d14");set("18","t18","d18");set("vege","tv","dv");
   const W=320,H=130,L=34,R=22,T=10,Bm=24,X=h=>L+(h-7)/13*(W-L-R),Y=v=>T+(1-v/80)*(H-T-Bm);
   const raw=(E.raw.rvh||[]).map(([h,v])=>[parseInt(h,10),v]).filter(a=>a[0]>=7&&a[0]<=20);if(P.vege!=null&&!raw.some(a=>a[0]===20))raw.push([20,P.vege]);
-  const pts22=[[7,0]].concat(Object.entries(R22H).map(([h,v])=>[parseInt(h,10),v])).concat([[20,58.63]]),pts26=raw.length?[[7,0]].concat(raw.sort((a,b)=>a[0]-b[0])):null;
+  const pts22=[[7,0]].concat(Object.entries(R22H).map(([h,v])=>[parseInt(h,10),v])).concat([[20,58.62]]),pts26=raw.length?[[7,0]].concat(raw.sort((a,b)=>a[0]-b[0])):null;
   const line=(p,c,w,dash)=>'<polyline points="'+p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"'+(dash?' stroke-dasharray="4 4"':'')+'/>'+p.slice(1).map(q=>'<circle cx="'+X(q[0]).toFixed(1)+'" cy="'+Y(q[1]).toFixed(1)+'" r="3.5" fill="'+c+'"/>').join("");
   let g='';[0,20,40,60,80].forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>';});
   [[7,"7:00"],[10,"10:00"],[14,"14:00"],[18,"18:00"],[20,"20:00"]].forEach(a=>{g+='<text x="'+X(a[0])+'" y="'+(H-6)+'" text-anchor="'+(a[0]===7?"start":"middle")+'">'+a[1]+'</text>';});
@@ -685,7 +685,7 @@ function summ(nat,rp,st){if(!(st==="vege"||rp>=99.5)||!nat.length)return;let el=
   const w=nat[0],sc=nat[1],th=nat[2];let h='<p class="o1">Az első fordulóban <b>'+esc(w[0])+'</b> lett az első: <b>'+f1(w[2])+'%</b>'+(w[1]?' ('+fi(w[1])+' szavazat)':'')+'.</p>';
   if(sc)h+='<p>Második '+esc(sc[0])+' ('+f1(sc[2])+'%)'+(th?', harmadik '+esc(th[0])+' ('+f1(th[2])+'%)':'')+'.</p>';
   h+=w[2]>50?'<p><b>'+esc(w[0])+' megszerezte a szavazatok több mint felét</b>, így ő Szerbia új elnöke – második fordulóra nincs szükség.</p>':'<p>Egyik jelölt sem érte el az 50%-ot, ezért <b>második forduló</b> jön '+esc(w[0])+' és '+esc(sc?sc[0]:"")+' között.</p>';
-  if(E.raw.rv!=null)h+='<p>A részvétel '+f1(E.raw.rv)+'% volt (2022-ben 58,63%).</p>';
+  if(E.raw.rv!=null)h+='<p>A részvétel '+f1(E.raw.rv)+'% volt (2022-ben 58,62%).</p>';
   el.innerHTML='<div class="wrap"><div class="osz2"><div class="ok"><span class="kicker">Összefoglaló</span><small>Előzetes, nem hivatalos eredmény · '+f1(rp)+'% feldolgozva</small></div>'+h+'</div></div>';}
 
 /* ---------- párbaj: az első két helyezett (eredmény előtt: Saičić és Karić) ---------- */
@@ -994,7 +994,7 @@ window.rsHirek=function(E){
   if(!E)return;window._rsE=E;
   const ev=[],part=E.part||{};
   ["10","14","18"].forEach(h=>{if(part[h]!=null){const d=part[h]-P22[h];ev.push({id:"p"+h,t:h+":00",o:+h,h:"Részvétel "+h+":00-kor: "+nf(part[h])+"%",s:"2022-ben ugyanekkor "+nf(P22[h])+"% volt ("+(d>=0?"+":"−")+nf(Math.abs(d))+" pont)."});}});
-  if(part.vege!=null)ev.push({id:"pv",t:"20:00",o:20.1,h:"Végleges részvétel: "+nf(part.vege)+"%",s:"2022-ben 58,63% volt."});
+  if(part.vege!=null)ev.push({id:"pv",t:"20:00",o:20.1,h:"Végleges részvétel: "+nf(part.vege)+"%",s:"2022-ben 58,62% volt."});
   const X=E.becs;if(X&&X.v&&X.v.length){const m=X.v.slice().sort((a,b)=>b[1]-a[1]).slice(0,4);ev.push({id:"x"+(X.f||""),t:X.t||"21:00",o:20.5,h:"Becslés – "+(X.f||""),s:m.map(r=>r[0].split(" ").slice(-1)[0]+" "+nf(r[1])+"%").join(", ")+" (mintavételes becslés)."});}
   let log=demo?[]:ls(LK,[]);const rp=+E.rp||0,nat=E.nat||[];
   /* betöltött, de eredmény nélküli adat: a korábbi (pl. próbából maradt) eredmény-bejegyzések nem érvényesek */

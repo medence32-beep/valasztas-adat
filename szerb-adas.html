@@ -1020,7 +1020,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
   </section>
 
   <section class="scene" data-s="r22">
-    <div class="ph"><span class="tg">Így szavaztak 2022-ben</span><span class="t">Elnökválasztás, első forduló</span><span class="x">Részvétel: <b>58,63%</b></span></div>
+    <div class="ph"><span class="tg">Így szavaztak 2022-ben</span><span class="t">Elnökválasztás, első forduló</span><span class="x">Részvétel: <b>58,62%</b></span></div>
     <div class="pb tbl" id="b22"></div>
     <div class="foot">Forrás: Köztársasági Választási Bizottság, végleges eredmény (2022. május 9.)</div>
   </section>
@@ -1030,7 +1030,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div class="nums">
       <div class="c in"><b data-n="6.5" data-d="1">0</b><span>millió választópolgár</span><small>nagyjából ennyien szavazhatnak</small></div>
       <div class="c in" style="animation-delay:.06s"><b data-n="8255">0</b><span>szavazóhelyiség</span><small>ennyi volt 2022-ben</small></div>
-      <div class="c in" style="animation-delay:.12s"><b data-n="58.63" data-d="2" data-u="%">0</b><span>részvétel 2022-ben</span><small>a legutóbbi elnökválasztáson</small></div>
+      <div class="c in" style="animation-delay:.12s"><b data-n="58.62" data-d="2" data-u="%">0</b><span>részvétel 2022-ben</span><small>a legutóbbi elnökválasztáson</small></div>
       <div class="c in" style="animation-delay:.18s" id="njel"><b data-n="8">0</b><span>bejelentett jelölt</span><small>négyet már kihirdettek</small></div>
     </div>
   </section>
@@ -1039,7 +1039,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div class="ph"><span class="tg">Erre figyelünk ma este</span><span class="t">A választási est kérdései</span></div>
     <div class="qa">
       <div class="c in"><h3>Lesz második forduló?</h3><p>Ha senki nem éri el az 50%-ot, legkésőbb január elején újra szavaznak.</p></div>
-      <div class="c in" style="animation-delay:.06s"><h3>Hányan mennek el?</h3><p>2022-ben 58,63% szavazott. Most a felfokozott hangulat sokat számíthat.</p></div>
+      <div class="c in" style="animation-delay:.06s"><h3>Hányan mennek el?</h3><p>2022-ben 58,62% szavazott. Most a felfokozott hangulat sokat számíthat.</p></div>
       <div class="c in" style="animation-delay:.12s"><h3>Belgrád és Újvidék</h3><p>A nagyvárosokban volt a legerősebb a tiltakozó mozgalom, és itt él a választók jelentős része.</p></div>
       <div class="c in" style="animation-delay:.18s"><h3>Vajdaság és a magyarok</h3><p>Megnézzük, merre billen Vajdaság, és hogyan szavaznak a magyarlakta községek.</p></div>
     </div>
@@ -1157,7 +1157,7 @@ const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now());
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
 const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.63}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
+const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
   {n:"Radomir Saičić",d:"saicic-d.png?v=2",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
@@ -1783,7 +1783,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     else if(day&&n>=ZAR&&d.k!=="jel"){box.push(["Bezártak az urnák","20:00",d.k==="bec"?"Jön az eredmény":"Becslés 21 óra körül","g",null]);}
     else{const dd=Math.ceil((new Date("2026-12-27T00:00:00+01:00")-n)/864e5);box.push(["A választásig","dec. 27.",dd>0?dd+" nap":"Ma","g",null]);}
     if(o.rv!=null)box.push(["Részvétel",(o.rvt||"")+(R22H[o.rvt]!=null?" · 2022: "+fmt(R22H[o.rvt],2)+"%":""),fmt(o.rv,2)+"%","",Math.min(100,+o.rv||0)]);
-    else box.push(["Részvétel 2022-ben","első forduló","58,63%","",58.63]);
+    else box.push(["Részvétel 2022-ben","első forduló","58,62%","",58.62]);
     const key=box.map(b=>b[0]).join("|");
     if(SM.dataset.k!==key){SM.dataset.k=key;SM.innerHTML=box.map(b=>'<div class="mt"><small>'+b[0]+'<i></i></small><b></b>'+(b[4]!=null?'<div class="pb2"><s'+(b[3]?"":' class="r"')+'></s></div>':"")+'</div>').join("");}
     SM.querySelectorAll(".mt").forEach((m,i)=>{const b=box[i];m.querySelector("i").textContent=b[1];const v=m.querySelector("b");v.className=b[3];
@@ -2236,7 +2236,7 @@ function msTudta(){const o=RES||{},out=[],nv=n=>n.split(" ").slice(-1)[0],L=sort
     out.push(["v22","2022-ben Aleksandar Vučić 58,59%-kal már az első fordulóban nyert; a második Zdravko Ponoš lett 18,39%-kal."]);}
   else{
     out.push(["v22","2022-ben Aleksandar Vučić 58,59%-kal már az első fordulóban megnyerte az elnökválasztást."]);
-    out.push(["r22","2022-ben a részvétel 58,63% volt az elnökválasztáson."]);
+    out.push(["r22","2022-ben a részvétel 58,62% volt az elnökválasztáson."]);
     if(MS_BIR&&MS_BIR.nat)out.push(["bir","Az októberi parlamenti választáson "+fmt(MS_BIR.nat[0]/1e6,2)+" millió választópolgár szerepelt a névjegyzékben, közülük "+fmt(MS_BIR.nat[1]/1e6,2)+" millióan szavaztak."]);
     out.push(["50","Az első fordulóban az nyer, aki a leadott szavazatok több mint felét megszerzi; különben az első két helyezett között második forduló jön."]);
     if(o.rv!=null&&o.rvt&&R22H[o.rvt]!=null){const k=o.rv-R22H[o.rvt];out.push(["rv",o.rvt+"-ig "+fmt(o.rv,2)+"% szavazott, "+(Math.abs(k)<.3?"szinte pontosan annyi, mint 2022-ben.":fmt(Math.abs(k),2)+" ponttal "+(k>0?"több":"kevesebb")+", mint 2022-ben ugyanekkor.")]);}}
