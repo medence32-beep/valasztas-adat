@@ -2298,7 +2298,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const cam=document.createElement("div");cam.id="v5cam";v.appendChild(cam);
   const scr=document.createElement("div");scr.id="scr";scr.className="o scr";cam.appendChild(scr);
   const cv=document.createElement("canvas");cv.id="v5gl";cv.width=1920;cv.height=1080;cam.appendChild(cv);
-  Object.keys(CAMS).forEach(k=>{const im=new Image();im.className="bgi";im.alt="";im.decoding="async";im.crossOrigin="anonymous";im.src="assets/studio5/"+CAMS[k].img+".webp?v=3";im.dataset.k=k;cam.appendChild(im);});
+  Object.keys(CAMS).forEach(k=>{const im=new Image();im.className="bgi";im.alt="";im.decoding="async";im.crossOrigin="anonymous";im.src="assets/studio5/"+CAMS[k].img+".webp?v=4";im.dataset.k=k;cam.appendChild(im);});
   const side=$("side"),first=S.querySelector(".scene");S.insertBefore(v,side||first);
   if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
 })();
