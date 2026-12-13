@@ -1153,8 +1153,8 @@ function fit(){const SW=1920,SH=1080,W=document.documentElement.clientWidth||inn
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener("resize",fit);fit();
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
 const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
-/* PRÓBAADÁS: a valós 2026-12-14 00:00 itt a választás napjának 20:00-ja (urnazárás); a valós 01:00-kor jönnek az első részeredmények */
-const PROBA_OFF=new Date("2026-12-27T20:00:00+01:00").getTime()-new Date("2026-12-14T00:00:00+01:00").getTime();
+/* PRÓBAADÁS: a valós 2026-12-14 01:00 itt a választás napjának 20:00-ja (urnazárás) */
+const PROBA_OFF=new Date("2026-12-27T20:00:00+01:00").getTime()-new Date("2026-12-14T01:00:00+01:00").getTime();
 const now=()=>new Date(tfix?tfix+(Date.now()-t0real):Date.now()+PROBA_OFF);
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
@@ -1675,7 +1675,7 @@ function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),8
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
-  TIPP=c.tipp&&c.tipp.x?c.tipp:null;if(TIPP&&TIPP.most&&TIPP.most!==window._tipM){const kor=Date.now()-TIPP.most;window._tipM=TIPP.most;if(kor<60000)tipShow();}
+  TIPP=c.tipp&&c.tipp.x?c.tipp:(window._probaTipp||null);if(TIPP&&TIPP.most&&TIPP.most!==window._tipM){const kor=Date.now()-TIPP.most;window._tipM=TIPP.most;if(kor<60000)tipShow();}
   if(c.feny&&c.feny.t&&c.feny.t!==window._fenyT){window._fenyT=c.feny.t;const kor=Date.now()-c.feny.t;try{if(c.feny.m==="ki"){if(kor<6*3600e3)fenyKi(kor<60000);}else fenyBe(kor<60000);}catch(e){console.warn(e);}}
   const ek=c.elo?JSON.stringify(c.elo):"";if(ek!==(window._eloK||"")){window._eloK=ek;try{applyElo(c.elo);}catch(e){console.warn(e);}}
   NOUG=!!c.noug;NOFEL=!!c.nofel;NOST=!!c.nost;if(NOFEL)try{capStop();}catch(_){}const cs=!!c.csak;if(cs!==CSAK){CSAK=cs;refreshAct();if(!BREAK&&!PIN&&cur&&!ACT.includes(cur))go(slotIdx(),true);}
@@ -1776,7 +1776,7 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
     applyRes(o);},1000);}
 
 /* ---- PRÓBAADÁS: kitalált, előre kisorsolt eredmények a GitHub „proba” ágáról (r1/index.json: [valós idő ms, fájl]) ---- */
-(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r3/";let IX=null,CURF="";
+(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r4/";let IX=null,CURF="";
   function tick(){if(!IX)return;const n=Date.now();let f=null;for(const e of IX)if(e[0]<=n)f=e[1];else break;if(!f||f===CURF)return;
     fetch(PB+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{if(o&&f!==CURF){CURF=f;applyRes(o);}}).catch(()=>{});}
   function idx(){fetch(PB+"index.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.s){IX=j.s;tick();}else setTimeout(idx,15000);}).catch(()=>setTimeout(idx,15000));}
@@ -2184,12 +2184,12 @@ function tipShow(){const T=$("tip");if(!TIPP||!T)return;const j=TIPP.j?JEL.find(
   clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),14000);}
 {let zv=false;setInterval(()=>{const Z=$("zarc");if(!Z)return;const on=Z.classList.contains("on");
    if(zv&&!on&&now()>=ZAR&&TIPP&&!BREAK)setTimeout(tipShow,600);zv=on;},250);}
-/* PRÓBAADÁS: véletlen tipp (ugyanaz marad újratöltés után is); valós 00:55-kor és 01:28-kor magától megjelenik, ha a vezérlőből nincs megadva másik */
+/* PRÓBAADÁS: véletlen tipp (ugyanaz marad újratöltés után is); az urnazárási visszaszámlálás után (valós 01:00) és 01:58-kor magától megjelenik, ha a vezérlőből nincs megadva másik */
 (function(){let T=null;try{T=JSON.parse(localStorage.getItem("vm-proba-tipp-c")||"null");}catch(_){}
   if(!T){const nv=n=>n.split(" ").pop(),L=JEL.map(j=>j.n).sort(()=>Math.random()-.5),A=L[0],B=L[1],p=(a,b)=>(a+Math.random()*(b-a)).toFixed(1).replace(".",",");
     T=Math.random()<.45?{x:nv(A)+" nyer az első fordulóban",a:"szerintünk kb. "+p(50.5,56)+"%-kal",j:A}:{x:"Második forduló jön: "+nv(A)+" és "+nv(B),a:nv(A)+" az élen, kb. "+p(36,48)+"%-kal",j:A};
     try{localStorage.setItem("vm-proba-tipp-c",JSON.stringify(T));}catch(_){}}
-  const at=[["2026-12-14T00:55:00+01:00",0],["2026-12-14T01:28:00+01:00",0]].map(x=>[new Date(x[0]).getTime(),0]);
+  window._probaTipp=T;if(!TIPP)TIPP=T;const at=[["2026-12-14T01:58:00+01:00",0]].map(x=>[new Date(x[0]).getTime(),0]);
   setInterval(()=>{const n=Date.now();for(const x of at){if(!x[1]&&n>=x[0]&&n-x[0]<4*6e4&&!BREAK){x[1]=1;if(!TIPP)TIPP=T;tipShow();}}},1000);})();
 window._tipp=(x,a,j)=>{TIPP={x:x||"Saičić nyer az első fordulóban",a:a||"",j:j===undefined?"Radomir Saičić":j};tipShow();};
 /* ===== STÚDIÓFÉNY (2026-12-13) =====
