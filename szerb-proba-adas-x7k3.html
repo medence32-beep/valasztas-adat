@@ -1410,7 +1410,7 @@ function adBreak(list,t0){list=(list||[]).filter(k=>AD[k]);if(BREAK||!list.lengt
   const L=$("adl"),resume=!!t0;BRK={list,t0:t0||Date.now()};keepBrk();
   if(resume){L.style.transition="none";L.classList.add("on");void L.offsetWidth;L.style.transition="";}else L.classList.add("on");
   adSync();}
-function adEnd(){if(!BREAK)return;if(INTROLUX){INTROLUX=false;setTimeout(()=>{try{fenyBe(true);}catch(_){}},500);}const v=$("adv");BRK=null;keepBrk();window._adCur=null;show(slotIdx());$("adl").classList.remove("on");BREAK=false;bedSync();
+function adEnd(){if(!BREAK)return;if(INTROLUX){INTROLUX=false;setTimeout(()=>{try{fenyBe(true);}catch(_){}},500);}/* 2026-12-14: a főcím után nyitó köszöntés, reklám után visszaköszöntés (a kommentátor előre legyártja) */{const kn=INTROBRK?"koszon":"vissza";setTimeout(()=>{try{window._keszGo&&window._keszGo(kn);}catch(_){}},INTROBRK?2200:900);}const v=$("adv");BRK=null;keepBrk();window._adCur=null;show(slotIdx());$("adl").classList.remove("on");BREAK=false;bedSync();
   v.pause();v.removeAttribute("src");v.load();if(UPD)setTimeout(()=>go(slotIdx(),true),1500);}
 function adPos(){let el=(Date.now()-BRK.t0)/1000;for(let j=0;j<BRK.list.length;j++){const d=LEN[BRK.list[j]]||10;if(el<d)return {j,off:el,d};el-=d;}return null;}
 function adSync(){if(!BREAK||!BRK)return;const v=$("adv"),p=adPos();if(!p){adEnd();return;}
@@ -2243,7 +2243,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
 /* ===== URNAZÁRÁS HANGJA (2026-12-14) =====
    A kommentátor induláskor előre legyártja: hang/zar5.json (5 perccel előtte), zar1.json (1 perccel előtte), zaras.json (amikor bezártak).
    Az adás pontosan időzítve játssza le őket; a 10 mp-es visszaszámlálás alatt a kommentár hallgat. Próba: window._kesz("zaras") */
-{const KN=["zar5","zar1","zaras"],KL={};
+{const KN=["zar5","zar1","zaras","koszon","vissza"],KL={};
   const kload=()=>KN.forEach(n=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/"+n+".json?t="+Math.floor(Date.now()/12e4),{cache:"no-store"}).then(r=>r.ok?r.json():null)
     .then(j=>{if(j&&Array.isArray(j.l))KL[n]=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{}));
   kload();setInterval(kload,120000);
@@ -2260,7 +2260,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
     if(dt<=10500&&dt>0&&!ZHOLD){ZHOLD=true;try{komStop(true);}catch(_){}KOMSTOP=true;}
     if(dt<=0&&dt>-8000&&!done.z0){done.z0=1;ZHOLD=false;if(!keszGo("zaras"))KOMSTOP=false;}
     if(ZHOLD&&dt<=-9000){ZHOLD=false;KOMSTOP=false;}},250);
-  window._kesz=n=>keszGo(n||"zaras");}
+  window._kesz=n=>keszGo(n||"zaras");window._keszGo=keszGo;}
 /* ---- a gépen futó kommentátornak: mi látszik épp (http://localhost:8777; ha nem fut, csendben kihagyja) ----
    Így tud a kommentátor arról is beszélni, ami a képernyőn van, és hallgat élő kapcsolás meg reklám alatt. */
 (function(){if(Q.get("nokep"))return;let hiba=0,next=0,last="",lastT=0;
