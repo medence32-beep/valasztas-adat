@@ -1337,7 +1337,7 @@ function bedSync(){const a=ac();if(!a)return;bedTick();
 /* ---- kommentátor: a gépeden futó kommentátor-program hangfájlt tölt fel, és „hang <commit> <útvonal>” üzenetet küld ----
    Csak friss (90 mp-nél újabb) üzenetet játszunk le; reklám alatt várakozik; közben a háttérzene lehalkul. */
 var FENYKI=false;
-const KOMQ=[],KOMS=new Set();let KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0,KOMSRC=null,KOMG=null,KOMSTOP=false,ELSO_T=0;
+const KOMQ=[],KOMS=new Set();let KOMCUT=0,KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0,KOMSRC=null,KOMG=null,KOMSTOP=false,ELSO_T=0;
 /* a kommentár azonnali leállítása (reklám, első eredmények): halk lekeverés, a sor törlése */
 /* a felolvasó néha megakad egy mondat közben: a hosszú belső csendeket lejátszás előtt természetes hosszúra rövidítjük */
 const KOMT=new WeakMap();
@@ -1366,12 +1366,14 @@ function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTi
 function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
 function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
   KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
-function komAdd(sha,path,t,x,sz,e){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;
-  if(BREAK||KOMSTOP||FENYKI)return;                           /* reklám alatt készült mondat: már nem aktuális */
+function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;
+  if(BREAK||KOMSTOP||FENYKI)return;
+  /* 2026-12-14: közbevágás (friss adat): ami épp szól, elhalkul, a sor kiürül, és azonnal ez jön; a friss adat előtt készült töltelék már nem megy ki */
+  if(kz===1){komStop(true);KOMCUT=0;}else if(KOMCUT&&t*1000<KOMCUT)return;                           /* reklám alatt készült mondat: már nem aktuális */
   if(ELSO_T&&e===0&&t*1000<ELSO_T+90000)return;              /* az első eredmények előtt készült, eredmény nélküli mondat */const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
-function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined);});}
+function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
   try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
@@ -2233,6 +2235,11 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
       if(!rp||!(o.jel&&o.jel.length)){if(volt){volt=false;try{localStorage.removeItem(KEY);}catch(_){}}return;}   /* új adatsor (teszt után az igazi este): újra élesedik */
       if(!volt&&prp<=0&&rp<20){volt=true;try{localStorage.setItem(KEY,"1");}catch(_){}elsoGo(o);}}catch(e){console.warn(e);}};
   window._elso=()=>elsoGo(RES&&RES.jel&&RES.jel.length?RES:{rp:1.2,jel:[["Radomir Saičić",48.2],["Bogoljub Karić",30.1]]});}
+/* ===== FRISS ADAT (2026-12-14): nagy változásnál (új részvételi adat, becslés, vezetőváltás, végeredmény) a töltelék-kommentár azonnal elhallgat;
+   a kommentátor a hírt közbevágással mondja be (k=1). Az első eredményeknél az „elso” blokk intézi. */
+{const sig=o=>{if(!o)return "";const L=o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null;return [o.rvt||"",o.becs&&o.becs.v&&o.becs.v.length?(o.becs.f||"")+(o.becs.t||""):"",o.st||"",L?L[0][0]:""].join("|");};
+  const ar9=applyRes;applyRes=function(o){const p=RES;ar9(o);try{if(!p||BREAK||KOMSTOP)return;const a=sig(p),b=sig(o);
+      const L0=p.jel&&p.jel.length,L1=o&&o.jel&&o.jel.length;if(a!==b&&!(!L0&&L1)&&(KOMP||KOMQ.length)){komStop(true);KOMCUT=Date.now();setTimeout(()=>{if(KOMCUT&&Date.now()-KOMCUT>=9e4)KOMCUT=0;},9e4);}}catch(e){console.warn(e);}};}
 /* ===== URNAZÁRÁS HANGJA (2026-12-14) =====
    A kommentátor induláskor előre legyártja: hang/zar5.json (5 perccel előtte), zar1.json (1 perccel előtte), zaras.json (amikor bezártak).
    Az adás pontosan időzítve játssza le őket; a 10 mp-es visszaszámlálás alatt a kommentár hallgat. Próba: window._kesz("zaras") */
