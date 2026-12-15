@@ -18,7 +18,7 @@
   document.head.appendChild(s);
   var hely = document.querySelectorAll(".vm-hird");
   for (var i = 0; i < hely.length; i++) {
-    hely[i].innerHTML = '<small>Hirdetés</small><ins class="adsbygoogle" data-ad-client="' + PUB + '" data-ad-slot="' + SLOT + '"></ins>';
+    hely[i].innerHTML = '<small>' + (document.documentElement.lang === "en" ? "Advertisement" : "Hirdetés") + '</small><ins class="adsbygoogle" data-ad-client="' + PUB + '" data-ad-slot="' + SLOT + '"></ins>';
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
   /* Sütibeállítások link a lábléc „Oldalak” listájába (a Google beleegyezés-kezelőjét nyitja meg) */
