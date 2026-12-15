@@ -1,10 +1,10 @@
 /* voksmérő – hirdetések (Google AdSense), 2026-12-15.
-   Élesítés: a PUB-ba a kiadói azonosító (ca-pub-…), a SLOT-ba a hirdetési egység azonosítója kerül. Amíg üres, semmi nem jelenik meg.
+   PUB: a kiadói azonosító (megvan). SLOT: a hirdetési egység azonosítója – amíg üres, csak az AdSense-kód töltődik be, hirdetéssáv nem jelenik meg.
    Oldalanként egyetlen keskeny sáv a tartalom alatt (mobilon 100, gépen 90 px magas); ha nincs hirdetés, a sáv eltűnik.
    Az adásoldalakon (szerb-adas, próbák, vezérlő), a régi emlékoldalakon és az uj- tesztoldalakon nincs hirdetéskód. */
 (function(){
-  var PUB = "", SLOT = "";
-  if (!PUB || !SLOT) return;
+  var PUB = "ca-pub-6313370151775502", SLOT = "";   /* SLOT: a hirdetési egység azonosítója (data-ad-slot); amíg üres, csak az AdSense-kód töltődik be (az ellenőrzéshez), hirdetés nem jelenik meg */
+  if (!PUB) return;
   if (/ValasztasokApp/.test(navigator.userAgent)) return;   /* az Android-alkalmazásban nincs hirdetés (a kezdőlap ezt ígéri, és WebView-ban az AdSense nem is engedélyezett külön regisztráció nélkül) */
   var st = document.createElement("style");
   st.textContent = ".vm-hird{max-width:970px;margin:28px auto 6px;padding:0 16px;text-align:center}"
@@ -16,6 +16,7 @@
   s.async = true; s.crossOrigin = "anonymous";
   s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + PUB;
   document.head.appendChild(s);
+  if (!SLOT) return;
   var hely = document.querySelectorAll(".vm-hird");
   for (var i = 0; i < hely.length; i++) {
     hely[i].innerHTML = '<small>' + (document.documentElement.lang === "en" ? "Advertisement" : "Hirdetés") + '</small><ins class="adsbygoogle" data-ad-client="' + PUB + '" data-ad-slot="' + SLOT + '"></ins>';
