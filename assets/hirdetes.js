@@ -1,0 +1,34 @@
+/* voksmérő – hirdetések (Google AdSense), 2026-12-15.
+   Élesítés: a PUB-ba a kiadói azonosító (ca-pub-…), a SLOT-ba a hirdetési egység azonosítója kerül. Amíg üres, semmi nem jelenik meg.
+   Oldalanként egyetlen keskeny sáv a tartalom alatt (mobilon 100, gépen 90 px magas); ha nincs hirdetés, a sáv eltűnik.
+   Az adásoldalakon (szerb-adas, próbák, vezérlő), a régi emlékoldalakon és az uj- tesztoldalakon nincs hirdetéskód. */
+(function(){
+  var PUB = "", SLOT = "";
+  if (!PUB || !SLOT) return;
+  if (/ValasztasokApp/.test(navigator.userAgent)) return;   /* az Android-alkalmazásban nincs hirdetés (a kezdőlap ezt ígéri, és WebView-ban az AdSense nem is engedélyezett külön regisztráció nélkül) */
+  var st = document.createElement("style");
+  st.textContent = ".vm-hird{max-width:970px;margin:28px auto 6px;padding:0 16px;text-align:center}"
+    + ".vm-hird small{display:block;font:600 11px/1.4 Barlow,system-ui,sans-serif;color:rgba(255,255,255,.42);margin:0 0 4px}"
+    + ".vm-hird ins{display:block;width:100%;height:100px}@media(min-width:760px){.vm-hird ins{height:90px}}"
+    + ".vm-hird:has(ins[data-ad-status=unfilled]){display:none}";
+  document.head.appendChild(st);
+  var s = document.createElement("script");
+  s.async = true; s.crossOrigin = "anonymous";
+  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + PUB;
+  document.head.appendChild(s);
+  var hely = document.querySelectorAll(".vm-hird");
+  for (var i = 0; i < hely.length; i++) {
+    hely[i].innerHTML = '<small>Hirdetés</small><ins class="adsbygoogle" data-ad-client="' + PUB + '" data-ad-slot="' + SLOT + '"></ins>';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  }
+  /* Sütibeállítások link a lábléc „Oldalak” listájába (a Google beleegyezés-kezelőjét nyitja meg) */
+  var ul = document.querySelector(".xfoot a[href='adatvedelem']");
+  ul = ul && ul.closest("ul");
+  if (ul) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#"; a.textContent = "Sütibeállítások";
+    a.onclick = function (e) { e.preventDefault(); window.googlefc = window.googlefc || {}; googlefc.callbackQueue = googlefc.callbackQueue || [];
+      googlefc.callbackQueue.push(function () { if (googlefc.showRevocationMessage) googlefc.showRevocationMessage(); }); };
+    li.appendChild(a); ul.appendChild(li);
+  }
+})();
