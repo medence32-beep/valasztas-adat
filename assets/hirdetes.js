@@ -3,7 +3,7 @@
    Oldalanként egyetlen keskeny sáv a tartalom alatt (mobilon 100, gépen 90 px magas); ha nincs hirdetés, a sáv eltűnik.
    Az adásoldalakon (szerb-adas, próbák, vezérlő), a régi emlékoldalakon és az uj- tesztoldalakon nincs hirdetéskód. */
 (function(){
-  var PUB = "ca-pub-6313370151775502", SLOT = "";   /* SLOT: a hirdetési egység azonosítója (data-ad-slot); amíg üres, csak az AdSense-kód töltődik be (az ellenőrzéshez), hirdetés nem jelenik meg */
+  var PUB = "ca-pub-6313370151775502", SLOT = "";   /* a „voksmero-sav” egység: 3152410279 – a Google jóváhagyása után ide kerül. SLOT: a hirdetési egység azonosítója (data-ad-slot); amíg üres, csak az AdSense-kód töltődik be (az ellenőrzéshez), hirdetés nem jelenik meg */
   if (!PUB) return;
   if (/ValasztasokApp/.test(navigator.userAgent)) return;   /* az Android-alkalmazásban nincs hirdetés (a kezdőlap ezt ígéri, és WebView-ban az AdSense nem is engedélyezett külön regisztráció nélkül) */
   var st = document.createElement("style");
