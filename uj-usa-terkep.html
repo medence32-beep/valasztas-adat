@@ -137,7 +137,7 @@ window.J={$:id=>document.getElementById(id),esc:s=>String(s==null?"":s).replace(
  copy:async(s,ok)=>{try{await navigator.clipboard.writeText(s);J.toast(ok||"Vágólapra másolva");}catch(e){prompt("Másold ki:",s);}},
  share:async(title,text,url)=>{if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}J.copy(text+(url?"\n"+url:""),"Szöveg a vágólapon – illeszd be bárhová");}};
 </script>
-<script src="assets/orszagok.js?v=14"></script>
+<script src="assets/orszagok.js?v=15"></script>
 <script src="assets/terkep-anim.js?v=4"></script>
 <script>
 (function(){"use strict";const {$,esc}=J;

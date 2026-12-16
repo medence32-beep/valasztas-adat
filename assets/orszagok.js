@@ -19,7 +19,7 @@ var READY={
   DE:{href:"nemetorszag",title:"Németország",sub:"Bundestag-választás 2025: eredmények és mandátumok"},
   AT:{href:"ausztria",title:"Ausztria",sub:"Nemzeti tanácsi választás 2024: eredmények és mandátumok"},
   SK:{href:"szlovakia",title:"Szlovákia",sub:"Parlamenti választás 2023 – a Szövetség eredményével"},
-  CV:{href:"zold-foki-szigetek",title:"Zöld-foki-szigetek",sub:"A PAICV visszatérése: parlamenti választás 2026, és Neves újraválasztása november 15-én"},ES:{href:"spanyolorszag",title:"Spanyolország",sub:"Előrehozott választás november 29-én – kutatások, esélyek, visszaszámlálás"},
+  CV:{href:"zold-foki-szigetek",title:"Zöld-foki-szigetek",sub:"A PAICV visszatérése: parlamenti választás 2026, és Neves újraválasztása november 15-én"},ES:{href:"spanyolorszag",title:"Spanyolország",sub:"Előrehozott választás 2026: a PP nyert – eredmények, mandátumok, kormányalakítás"},
   RO:{href:"romania",title:"Románia",sub:"Parlamenti választás 2024 – az RMDSZ eredményével"},
   RS:{href:"szerbia",title:"Szerbia",sub:"Elnökválasztás december 27-én – a 2026-os parlamenti választás a VMSZ eredményével"}
 };

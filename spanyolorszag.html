@@ -23,12 +23,12 @@
 <meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#070C18" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Voksmérő", "item": "https://voksmero.hu/"}, {"@type": "ListItem", "position": 2, "name": "Országok", "item": "https://voksmero.hu/#orszagok"}, {"@type": "ListItem", "position": 3, "name": "Spanyolország választás", "item": "https://voksmero.hu/spanyolorszag"}]}</script>
-<title>Spanyol választás 2026: friss kutatások, esélyek, eredmények | Voksmérő</title>
-<meta name="description" content="November 29-én előrehozott választás Spanyolországban: Sánchez vagy Feijóo? Friss közvélemény-kutatások, visszaszámlálás, a 2023-as eredmények és minden, amit tudni kell – magyarul.">
+<title>Spanyol választás 2026: eredmények, mandátumok, kormányalakítás | Voksmérő</title>
+<meta name="description" content="A Néppárt nyert, a PP és a Vox együtt többségben: a november 29-i spanyol előrehozott választás eredményei, mandátumok, kormányalakítás és friss közvélemény-kutatások – magyarul.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voksmérő">
-<meta property="og:title" content="Spanyol választás 2026: friss kutatások, esélyek, eredmények">
-<meta property="og:description" content="November 29-én előrehozott választás Spanyolországban: Sánchez vagy Feijóo? Friss közvélemény-kutatások, visszaszámlálás, a 2023-as eredmények és minden, amit tudni kell – magyarul.">
+<meta property="og:title" content="Spanyol választás 2026: eredmények, mandátumok, kormányalakítás">
+<meta property="og:description" content="A Néppárt nyert, a PP és a Vox együtt többségben: a november 29-i spanyol előrehozott választás eredményei, mandátumok, kormányalakítás és friss közvélemény-kutatások – magyarul.">
 <meta property="og:url" content="https://voksmero.hu/spanyolorszag">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:image" content="https://voksmero.hu/assets/og/spanyol.png">
@@ -209,7 +209,7 @@
   </div>
 </footer>
 <script>window.FIXK="es";</script>
-<script src="assets/orszagok.js?v=14"></script>
+<script src="assets/orszagok.js?v=15"></script>
 <script>
 (function(){
 const V=window.VALASZTAS,$=id=>document.getElementById(id);V.themeBtn($("theme"));
@@ -217,7 +217,7 @@ const k0=1;
 function seo(desc,canon,noidx){const h=document.head,q=s=>h.querySelector(s);if(desc){let m=q('meta[name="description"]');m.content=desc;const o=q('meta[property="og:description"]');if(o)o.content=desc;}if(canon){let l=q('link[rel="canonical"]');if(!l){l=document.createElement("link");l.rel="canonical";h.appendChild(l);}l.href=canon;}if(noidx){const r=document.createElement("meta");r.name="robots";r.content="noindex";h.appendChild(r);}}
 function results(c){const esc=x=>String(x).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));const f=x=>String(x).replace(".",",");
   const MH=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
-  fetch("assets/data/orszag/"+c.code.toLowerCase()+".json?v="+(c.code==="US"?Math.floor(Date.now()/3e5):3)).then(r=>r.json()).then(d=>{const dt=new Date(d.d+"T12:00:00"),maj=Math.floor(d.n/2)+1;
+  fetch("assets/data/orszag/"+c.code.toLowerCase()+".json?v="+(c.code==="US"?Math.floor(Date.now()/3e5):6)).then(r=>r.json()).then(d=>{const dt=new Date(d.d+"T12:00:00"),maj=Math.floor(d.n/2)+1;
     const P=d.p.slice().sort((a,b)=>b[3]-a[3]||b[2]-a[2]),mx=Math.max(...P.map(p=>p[2]));
     /* kétpárti patkó (mint az USA 2026 oldalon): balra demokraták, jobbra republikánusok, szaggatott vonal a többségnél */
     const usvg=b=>{const rows=b.rows,R0=b.R0,R1=b.R1,N=b.n,radii=[];for(let i=0;i<rows;i++)radii.push(R0+(R1-R0)*i/(rows-1));const sum=radii.reduce((a,c)=>a+c,0);
