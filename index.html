@@ -437,7 +437,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
       <p>Független, nem hivatalos választási adatoldal. Az eredményeket az AP, az NBC News és a hivatalos választási irodák adatai alapján közöljük; a győztest mindig a hivatalos forrás hirdeti ki.</p>
       <p class="xsoc"><a href="https://www.facebook.com/voksmero" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@voksmero.hu" target="_blank" rel="noopener">TikTok</a></p></div>
     <div><h4>Oldalak</h4><ul><li><a href="./">Kezdőlap</a></li><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="adatvedelem">Adatvédelem</a></li><li><a href="fogalomtar">Választási fogalomtár</a></li><li><a href="magyarorszag">Választási térkép</a></li><li><a href="szimulator">Magyar szimulátor</a></li><li><a href="spanyol-szimulator">Spanyol szimulátor</a></li><li><a href="naptar">Választási naptár</a></li></ul></div>
-    <div><h4>Országok</h4><ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul></div>
+    <div><h4>Országok</h4><ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="zold-foki-szigetek">Zöld-foki-szigetek</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul></div>
     <div><h4>Források</h4><ul><li><a href="https://www.ap.org/elections/" rel="noopener">AP Elections</a></li><li><a href="https://www.valasztas.hu/" rel="noopener">valasztas.hu (NVI)</a></li><li><a href="https://flagpedia.net/" rel="noopener">Zászlók: flagpedia.net</a></li></ul></div>
   </div>
 </footer>
@@ -445,7 +445,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <script>(function(){var d=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Budapest"}),n=Math.floor((Date.parse(d+"T00:00:00Z")-Date.UTC(2026,10,16))/864e5)+1;var e=document.getElementById("rjno");if(e)e.textContent="Napi rejtvény · #"+n;e=document.getElementById("szno");if(e)e.textContent="Napi szó · #"+n;
 var t=Math.max(0,Math.round((Date.parse("2026-11-29T00:00:00Z")-Date.parse(d+"T00:00:00Z"))/864e5)),k=document.getElementById("jtnap");if(k)k.textContent=t?"Még "+t+" napig tippelhetsz":"Ma zárul a tippelés";try{var tb=Math.max(+JSON.parse(localStorage.getItem("vm-tp-best-k")||"0")||0,+JSON.parse(localStorage.getItem("vm-tp-best-n")||"0")||0),te=document.getElementById("tpbest");if(te)te.textContent=tb?"A rekordod: "+tb+" egymás után":"Napi 10 · végtelen sorozat";}catch(e){}
 var c=document.getElementById("rjcd");function tk(){var b=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Budapest"})),s=86400-(b.getHours()*3600+b.getMinutes()*60+b.getSeconds());c.textContent="Új rejtvény "+Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+" múlva";}if(c){tk();setInterval(tk,30000);}})();</script>
-<script src="assets/orszagok.js?v=13"></script>
+<script src="assets/orszagok.js?v=14"></script>
 <script>
 (function(){
 "use strict";
@@ -605,7 +605,7 @@ render();
   const rel=t=>{const s=(Date.now()-t)/1000;if(s<3600)return Math.max(1,Math.round(s/60))+" perce";if(s<86400)return Math.round(s/3600)+" órája";return new Date(t).toLocaleDateString("hu-HU",{month:"short",day:"numeric"}).replace(/\s/g,"");};
   const pf=x=>String(Math.round(x*10)/10).replace(".",",")+"%",href=k=>k==="es"?"spanyol-valasztas":k==="us"?"eredmenyek":k==="cv"?"zold-foki-szigetek-valasztas":(V&&V.READY&&V.READY[k.toUpperCase()]?V.READY[k.toUpperCase()].href:"orszag?k="+k);
   const nm=k=>V?V.name(k.toUpperCase()):k.toUpperCase(),NOW=Date.now(),H=[];
-  const KUT=["es","de","ro","sk","at"].map(k=>fetch("assets/data/kutatas/"+k+".json").then(r=>r.json()).then(d=>{
+  const KUT=["hu","es","de","ro","sk","at"].map(k=>fetch("assets/data/kutatas/"+k+".json").then(r=>r.json()).then(d=>{
       (d.polls||[]).filter(p=>p.v&&NOW-Date.parse(p.d+"T12:00:00Z")<30*864e5).slice(0,2).forEach(p=>{
         const top=Object.entries(p.v).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,3);if(!top.length)return;
         H.push({k,t:Date.parse(p.d+"T12:00:00Z"),tag:"Kutatás",title:nm(k)+": "+top[0][0]+" vezet "+(/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(p.f)?"az ":"a ")+p.f+" felmérésében",sub:top.map(x=>x[0]+" "+pf(x[1])).join(" · ")});});}).catch(()=>{}));
