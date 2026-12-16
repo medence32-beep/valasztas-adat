@@ -628,8 +628,8 @@ function avgNow(){const seen={},rows=[];POLLS.slice().sort((a,b)=>dt(b[2])-dt(a[
   for(let m=4;m<=11;m++){const t=dt("2026-"+String(m).padStart(2,"0")+"-01");if(t<x0)continue;g+='<text x="'+X(t)+'" y="'+(H-10)+'" text-anchor="middle">'+MH[m-1]+'</text>';}
   g+='</g><g class="elx"><line x1="'+X(dt(ELECTION[2]))+'" x2="'+X(dt(ELECTION[2]))+'" y1="'+T+'" y2="'+(H-Bm)+'"/><text x="'+(X(dt(ELECTION[2]))+6)+'" y="'+(T+10)+'">Választás</text></g>';
   PARTIES.forEach(p=>{
-    /* trend: háromszög-kernel, ±24 nap */
-    let d="";for(let t=dt("2026-04-12");t<=last;t+=2*DAY){let sw=0,sv=0;pts.forEach(q=>{const w=Math.max(0,1-Math.abs(dt(q[2])-t)/(24*DAY))*(q===ELECTION?2:1);if(w>0){sw+=w;sv+=w*q[p.k];}});if(sw>0)d+=(d?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}
+    /* trend: helyi súlyozott átlag, alkalmazkodó szélességgel (a legközelebbi ~5 mérés számít), így követi a nagyobb elmozdulásokat */
+    const qs=pts.filter(q=>q[p.k]!=null);let d="";for(let t=dt("2026-04-12");t<=last;t+=DAY){const ds=qs.map(q=>Math.abs(dt(q[2])-t)).sort((a,b)=>a-b),h=Math.max(4*DAY,ds[Math.min(4,ds.length-1)]*1.5);let sw=0,sv=0;qs.forEach(q=>{const u=Math.abs(dt(q[2])-t)/h;if(u<1){const w=Math.pow(1-u*u*u,3)*(q===ELECTION?2:1);sw+=w;sv+=w*q[p.k];}});if(sw>0)d+=(d?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}
     g+='<path class="tr" d="'+d+'" style="stroke:'+p.c+'"/>';
     POLLS.forEach((q,i)=>{g+='<circle class="dot" cx="'+X(dt(q[2])).toFixed(1)+'" cy="'+Y(q[p.k]).toFixed(1)+'" r="'+(nar?2.8:4.2)+'" style="fill:'+p.c+'"/>';});
     const ex=X(dt(ELECTION[2])),ey=Y(ELECTION[p.k]);g+='<rect x="'+(ex-5)+'" y="'+(ey-5)+'" width="10" height="10" transform="rotate(45 '+ex+' '+ey+')" style="fill:'+p.c+';stroke:var(--card);stroke-width:1.5"/>';});

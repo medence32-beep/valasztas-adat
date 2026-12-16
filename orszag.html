@@ -264,7 +264,7 @@ function polls(c,d){const esc=x=>String(x).replace(/[&<>"]/g,ch=>({"&":"&amp;","
   }).catch(()=>{});}
 /* „Hogyan alakult?” – a kutatások idővonala: pontok mérésenként, simított trendvonal, a következő választás napja szaggatott vonallal. Egérrel, ujjal (húzás/koppintás) és a ‹ › gombokkal is lapozható. */
 function trend(K,avg,d,E,ds,f1,esc){const ch=$("kchart");if(!ch)return;const DAY=864e5,dt=s=>new Date(s+"T12:00:00").getTime();
-  const PS=avg.filter(x=>x.a>=2.5).slice(0,6),pts=K.polls.slice().sort((a,b)=>dt(a.d)-dt(b.d));if(pts.length<2||!PS.length){ch.parentNode.style.display="none";return;}
+  const PS=avg.filter(x=>x.a>=2.5).slice(0,6),pts=(()=>{const kp={},o=[];K.polls.slice().sort((a,b)=>dt(b.d)-dt(a.d)).forEach(p=>{const t=dt(p.d);if(kp[p.f]!=null&&kp[p.f]-t<6*DAY)return;kp[p.f]=t;o.push(p);});return o.reverse();})();/* ugyanannak az intézetnek 6 napon belüli méréseiből (napi „tracking”) csak a legfrissebb kerül a grafikonra */if(pts.length<2||!PS.length){ch.parentNode.style.display="none";return;}
   const first=dt(pts[0].d),lastT=dt(pts[pts.length-1].d),KD=d.kovd?new Date(d.kovd).getTime():null,up=KD&&KD>Date.now();
   const x0=first-1.2*DAY,x1=up?KD+3*DAY:lastT+5*DAY,mxv=Math.max(...pts.map(p=>Math.max(...PS.map(x=>p.v[x.n]||0)))),ymax=Math.ceil((mxv+4)/10)*10;
   $("klg").innerHTML=PS.map(p=>'<span style="--c:'+p.c+'"><i></i>'+esc(p.n)+'</span>').join("");
@@ -276,7 +276,7 @@ function trend(K,avg,d,E,ds,f1,esc){const ch=$("kchart");if(!ch)return;const DAY
     g+='</g><g class="ax">';const span=(x1-x0)/DAY,step=(nar?14:7)*(span>90?2:1);let t0=x0+((8-new Date(x0).getDay())%7)*DAY;for(let t=t0;t<x1;t+=step*DAY){const x=X(t);if(x<L+18||x>W-R-18)continue;g+='<text x="'+x.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle">'+ds(new Date(t).toISOString().slice(0,10))+'</text>';}
     g+='</g>';
     if(up){const ex=X(KD);g+='<g class="elx"><line x1="'+ex+'" x2="'+ex+'" y1="'+T+'" y2="'+(H-Bm)+'"/><text x="'+(ex-6)+'" y="'+(T+10)+'" text-anchor="end">Választás</text></g>';}
-    PS.forEach(p=>{let dd="";for(let t=first;t<=lastT;t+=DAY){let sw=0,sv=0;pts.forEach(q=>{const v=q.v[p.n];if(v==null)return;const w=Math.max(0,1-Math.abs(dt(q.d)-t)/(9*DAY));if(w>0){sw+=w;sv+=w*v;}});if(sw>0)dd+=(dd?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}
+    PS.forEach(p=>{let dd="";for(let t=first;t<=lastT;t+=DAY){const qs=pts.filter(q=>q.v[p.n]!=null);if(!qs.length)continue;const ds=qs.map(q=>Math.abs(dt(q.d)-t)).sort((a,b)=>a-b),h=Math.max(3*DAY,ds[Math.min(4,ds.length-1)]*1.5);let sw=0,sv=0;qs.forEach(q=>{const u=Math.abs(dt(q.d)-t)/h;if(u<1){const w=Math.pow(1-u*u*u,3);sw+=w;sv+=w*q.v[p.n];}});if(sw>0)dd+=(dd?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}
       g+='<path class="tr" d="'+dd+'" style="stroke:'+p.c+'"/>';
       pts.forEach(q=>{const v=q.v[p.n];if(v==null)return;g+='<circle class="dot" cx="'+X(dt(q.d)).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(nar?2.6:3.8)+'" style="fill:'+p.c+'"/>';});});
     g+='<g class="hl"><line id="khll" y1="'+T+'" y2="'+(H-Bm)+'"/></g></svg>';ch.insertAdjacentHTML("afterbegin",g);}
