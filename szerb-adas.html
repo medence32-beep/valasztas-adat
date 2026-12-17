@@ -30,6 +30,12 @@ location.replace("zar-belepes.html?vissza="+encodeURIComponent(location.pathname
 html,body{width:100%;height:100%;background:#000;overflow:hidden}
 /* a lapon kívül semmi nem lóghat ki, különben a telefon „kitágítja” az oldalt, és a kép elcsúszik */
 #vp{position:fixed;inset:0;overflow:hidden;background:#000}
+/* helyszínfotók a vajdasági és a nagyvárosi jelenet mögött (finoman, sötétítve; Szabadka és Zenta váltakozik) */
+.scene[data-s="vaj"]::before,.scene[data-s="vaj"]::after,.scene[data-s="var"]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background-size:cover;background-position:center}
+.scene[data-s="vaj"]::before{background-image:linear-gradient(180deg,rgba(4,13,36,.55),rgba(4,13,36,.80) 55%,rgba(4,13,36,.94)),url("assets/rs/hely/szabadka.jpg")}
+.scene[data-s="vaj"]::after{background-image:linear-gradient(180deg,rgba(4,13,36,.55),rgba(4,13,36,.80) 55%,rgba(4,13,36,.94)),url("assets/rs/hely/zenta.jpg");animation:helyv 36s ease-in-out infinite}
+.scene[data-s="var"]::before{background-image:linear-gradient(180deg,rgba(4,13,36,.55),rgba(4,13,36,.80) 55%,rgba(4,13,36,.94)),url("assets/rs/hely/belgrad-parlament.jpg");filter:blur(2px)}
+@keyframes helyv{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;color:var(--white);font-family:var(--f-b);overflow:hidden;
   background:radial-gradient(120% 110% at 50% -10%,#1B4A9C 0%,#0D2C66 38%,#061632 80%)}
 /* stúdiós háttér: halvány szerb nemzeti színű fénycsíkok */
@@ -1160,9 +1166,9 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",d:"saicic-d.png?v=2",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Ivica Dačić",k:"dacic.png?v=2",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
-  {n:"Bogoljub Karić",d:"karic-d.png?v=3",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
+  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d2.png?v=1","saicic-d3.png?v=1"],w:"saicic-w.png?v=1",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",d:"dacic-d.png?v=1",v:["dacic-d2.png?v=1"],w:"dacic-d.png?v=1",k:"dacic.png?v=2",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
+  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=1","karic-d3.png?v=1"],w:"karic-w.png?v=1",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
 /* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
    kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
 const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
@@ -1479,7 +1485,8 @@ function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/va
 /* ---- élő eredmény-képernyők rajzolása ---- */
 const ezer=x=>fmt(Math.round(x),0);
 const jelInfo=n=>JEL.find(j=>j.n===n)||{};
-const pic=(n,wide)=>{const j=jelInfo(n),f=wide&&j.d?j.d:j.k;return f?'<img src="assets/rs/'+f+'" alt="">':ini(n);};
+const KEPV=j=>{const L=[j.d].concat(j.v||[]).filter(Boolean);return L.length?L[Math.floor(Date.now()/9e4)%L.length]:"";};
+const pic=(n,wide)=>{const j=jelInfo(n),f=wide&&j.d?KEPV(j):j.k;return f?'<img src="assets/rs/'+f+'" alt="">':ini(n);};
 const sorted=()=>(RES&&RES.jel||[]).slice().sort((a,b)=>b[1]-a[1]);
 function rspSet(){document.querySelectorAll(".rsp").forEach(e=>e.textContent=RES&&RES.rp!=null?fmt(RES.rp,2)+"%":"–");}
 function autoHl(id){if(id==="bec"){const b=RES&&RES.becs;if(!b||!b.v||!b.v.length)return "Az urnazárás utáni becslés";const B=b.v.slice().sort((x,y)=>y[1]-x[1]);
@@ -2261,7 +2268,8 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
    Előzetes kihirdetés után a hivatalos végeredménynél még egyszer megjelenik. */
 const WIN_V=new Set();let WIN_Q=null,WIN_T=0;
 const winJel=n=>JEL.find(j=>j.n===n)||{n,c:"#2459A8"};
-const jelKep=j=>j&&(j.d||j.k)?"assets/rs/"+(j.d||j.k):"";
+const jelKep=j=>j&&(j.d||j.k)?"assets/rs/"+(j.d?KEPV(j):j.k):"";
+const jelKepW=j=>j&&j.w?"assets/rs/"+j.w:jelKep(j);
 function winAdd(k,L,rp,vege){if(WIN_V.has(k)||Q.get("nowin"))return;if(k==="elo"&&WIN_V.has("vege"))return;WIN_V.add(k);WIN_Q={L:L.map(r=>r.slice()),rp,vege};winPump();}
 function winPump(){if(!WIN_Q)return;const W=$("win");if($("tip").classList.contains("on")||BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||W.classList.contains("on")){setTimeout(winPump,2500);return;}
   const q=WIN_Q;WIN_Q=null;winShow(q.L,q.rp,q.vege);}
@@ -2272,7 +2280,7 @@ function winShow(L,rp,vege){const W=$("win"),a=L[0],b=L[1],ja=winJel(a[0]),nm=a[
   const hx=ja.c||a[2]||"#2459A8",rgb=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)),mix=(t,f)=>"rgb("+rgb.map(v=>Math.round(v+(t-v)*f)).join(",")+")";
   W.style.setProperty("--wc",hx);W.style.setProperty("--wa","rgba("+rgb.join(",")+",.55)");W.style.setProperty("--wl",mix(255,.2));W.style.setProperty("--wd",mix(0,.3));
   if(a[1]>50){
-    W.querySelector(".wph").style.backgroundImage=jelKep(ja)?'url("'+jelKep(ja)+'")':"none";
+    W.querySelector(".wph").style.backgroundImage=jelKepW(ja)?'url("'+jelKepW(ja)+'")':"none";
     W.querySelector(".wks").textContent="Elnökválasztás 2026 · "+(vege?"Végeredmény":"Első forduló");
     W.querySelector(".wfn i").textContent=nm.slice(0,-1).join(" ");W.querySelector(".wln i").textContent=nm[nm.length-1];
     const pc=W.querySelector(".wpc b");pc.innerHTML=fmt(0,2)+"<u>%</u>";
