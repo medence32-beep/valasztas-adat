@@ -1155,6 +1155,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 <script>
 (function(){"use strict";
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
+const MS_LH=[],MS_LE=[]; /* korán kell: a demó már induláskor hívja az msLocal-t */
 function fit(){const SW=1920,SH=1080,W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight,s=Math.min(W/SW,H/SH);$("stage").style.transform="translate("+((W-SW*s)/2)+"px,"+((H-SH*s)/2)+"px) scale("+s+")";}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener("resize",fit);fit();
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
@@ -1166,9 +1167,9 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d2.png?v=1","saicic-d3.png?v=1"],w:"saicic-w.png?v=1",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Ivica Dačić",d:"dacic-d.png?v=1",v:["dacic-d2.png?v=1"],w:"dacic-d.png?v=1",k:"dacic.png?v=2",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
-  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=1","karic-d3.png?v=1"],w:"karic-w.png?v=1",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
+  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d2.png?v=2","saicic-d3.png?v=2"],w:"saicic-w.png?v=2",wk:"saicic-wk.png?v=2",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",d:"dacic-d.png?v=2",v:["dacic-d2.png?v=2"],w:"dacic-d.png?v=2",wk:"dacic-wk.png?v=2",k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
+  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=2","karic-d3.png?v=2"],w:"karic-w.png?v=2",wk:"karic-wk.png?v=2",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
 /* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
    kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
 const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
@@ -2032,7 +2033,6 @@ window._felirat=(x,d)=>capStart(x,d||8);
 
 /* ===== ÉLŐ GÖRBE + AZ ESTE EDDIG (2026-12-10e) =====
    Forrás: az rs-elo.json „hist” és „ev” mezője (az adatfeldolgozó vezeti); ha hiányzik (próbaüzem), itt helyben gyűjtjük. */
-const MS_LH=[],MS_LE=[];
 function msHhmm(){return now().toLocaleTimeString("hu-HU",{hour:"2-digit",minute:"2-digit",timeZone:TZ});}
 function msLocal(p,o){if(!o||(o.hist&&o.ev))return;const L=o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null,P=p&&p.jel&&p.jel.length?p.jel.slice().sort((a,b)=>b[1]-a[1]):null;
   const rp=+o.rp||0,orp=p?+p.rp||0:0,nv=n=>n.split(" ").slice(-1)[0],has=k=>MS_LE.some(e=>e[1]===k);
