@@ -1167,9 +1167,9 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d2.png?v=2","saicic-d3.png?v=3"],w:"saicic-w.png?v=2",wk:"saicic-wk.png?v=2",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Ivica Dačić",d:"dacic-d.png?v=2",v:["dacic-d2.png?v=2"],w:"dacic-d.png?v=2",wk:"dacic-wk.png?v=2",k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
-  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=2","karic-d3.png?v=2"],w:"karic-w.png?v=2",wk:"karic-wk.png?v=2",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
+  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d3.png?v=3"],k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",d:"dacic-d.png?v=2",v:["dacic-d2.png?v=2"],k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
+  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=2"],k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
 /* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
    kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
 const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
@@ -1402,7 +1402,7 @@ async function chk(){try{const r=await fetch(location.pathname+"?u="+Date.now(),
 function reloadNow(){try{sessionStorage.setItem("vm-upd","1");}catch(_){}const q=new URLSearchParams(location.search);q.set("_u",String(UPD>>>0));location.replace(location.pathname+"?"+q.toString()+location.hash);}
 /* ---- adásvezérlő: az „adas” ágon lévő adas.json-t figyeljük (GitHub API, ETag-gel; a változatlan válasz nem számít a keretbe) ---- */
 let BREAK=false,INTROLUX=false,INTROBRK=false;
-const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=5",j_saicic:"assets/adas/jelolt-saicic.mp4?v=7",j_karic:"assets/adas/jelolt-karic.mp4?v=7",j_dacic:"assets/adas/jelolt-dacic.mp4?v=3",j_nestorovic:"assets/adas/jelolt-nestorovic.mp4?v=4",t_miert:"assets/adas/tolt-miert.mp4?v=1",t_igy:"assets/adas/tolt-igy.mp4?v=1",t_vissza:"assets/adas/tolt-vissza.mp4?v=1",t_magyar:"assets/adas/tolt-magyar.mp4?v=1"};
+const AD={musor:"assets/adas/musor-intro.mp4?v=3",intro:"assets/adas/reklam-intro.mp4?v=3",app:"assets/adas/reklam-app.mp4?v=3",web:"assets/adas/reklam-web.mp4?v=3",spanyol:"assets/adas/reklam-spanyol.mp4?v=5",j_saicic:"assets/adas/jelolt-saicic.mp4?v=8",j_karic:"assets/adas/jelolt-karic.mp4?v=8",j_dacic:"assets/adas/jelolt-dacic.mp4?v=4",j_nestorovic:"assets/adas/jelolt-nestorovic.mp4?v=4",t_miert:"assets/adas/tolt-miert.mp4?v=1",t_igy:"assets/adas/tolt-igy.mp4?v=1",t_vissza:"assets/adas/tolt-vissza.mp4?v=1",t_magyar:"assets/adas/tolt-magyar.mp4?v=1"};
 const SEQ={musor:["musor"],intro:["intro"],app:["app"],web:["web"],spanyol:["spanyol"],blokk:["intro","app","web"],j_saicic:["j_saicic"],j_karic:["j_karic"],j_dacic:["j_dacic"],j_nestorovic:["j_nestorovic"],jeloltek:["j_karic","j_dacic","j_saicic"],t_miert:["t_miert"],t_igy:["t_igy"],t_vissza:["t_vissza"],t_magyar:["t_magyar"],toltelek:["t_miert","t_igy","t_vissza","t_magyar"]};
 /* A reklámblokk a falióra szerint halad: a blokk kezdete (t0) és a videók hossza alapján mindig kiszámoljuk,
    melyik reklámnak hányadik másodpercénél kell tartani. Így akkor is „megy”, ha a lap épp nem látszik
