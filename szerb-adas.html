@@ -401,6 +401,12 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #soon .ma span{display:block;margin-top:6px;font:600 21px/1.3 var(--f-b);color:#C9D3E5}
 @media (prefers-reduced-motion:reduce){#soon .sh .bd i{animation:none}}
 
+/* okos eltűnés: felső sáv és alsó rész */
+#stage .phs,#stage .bug{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#stage.fejki .phs,#stage.fejki .bug{opacity:0!important;transform:translateY(-36px)}
+#stage .low{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#stage.alki .low{transform:translateY(calc(100% + 60px));opacity:0}
+@media (prefers-reduced-motion:reduce){#stage.fejki .phs,#stage.fejki .bug,#stage.alki .low{transform:none}}
 /* jelenetváltás: piros, fehér és kék ferde lap söpör át, a kéken a logó */
 #wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
 #wipe i{position:absolute;inset:0;clip-path:polygon(110% 0,130% 0,120% 100%,100% 100%)}
@@ -656,7 +662,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #side .sh{display:flex;align-items:stretch;height:60px;background:#fff;color:var(--ink);flex:none}
 #side .sh .tg{height:60px;font-size:34px}
 #side .sh .sx{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;font:700 21px/1.05 var(--f-c);letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);text-align:right}
-#side .sl{position:relative;flex:none;height:400px;margin:14px 0 0}
+#side .sl{position:relative;flex:none;height:240px;margin:14px 0 0}
 #side .sr{position:absolute;left:14px;right:14px;height:72px;display:grid;grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:1fr 8px;column-gap:14px;align-items:center;
   padding:6px 14px 8px 6px;background:rgba(255,255,255,.06);transition:top .9s cubic-bezier(.6,0,.2,1),background .5s;box-shadow:inset 6px 0 0 var(--c)}
 #side .sr.w{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),rgba(255,255,255,.06))}
@@ -1319,7 +1325,7 @@ const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
   if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
-  if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length);if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
+  if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length&&RES.jel.some(j=>+j[1]>0));if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
 function refreshAct(){ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);}
 /* 2026-12-14: a fix címsorok az állapothoz igazodnak (urnazárás után, becslés, részeredmények, végeredmény) */
@@ -2441,16 +2447,29 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
 })();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
-/* OKOS VÁLTÁS (2026-12-20): a sűrű, apró betűs képernyők (térkép, Vajdaság, nagyvárosok, részvétel, görbe, az este eddig,
+/* OKOS VÁLTÁS (2026-12-20, alapból KIKAPCSOLVA – csak ?auto=1 mellett): a sűrű, apró betűs képernyők (térkép, Vajdaság, nagyvárosok, részvétel, görbe, az este eddig,
    2022, ha így marad, út az 50%-hoz) teljes képen mennek, a többi a stúdióban. A váltás a jelenetváltás söprésének takarásában
    történik; ha a mód változik, a söprés ilyenkor a teljes képet fedi, nem csak a falat. Élő kapcsolás a falon: marad a stúdió.
    A vezérlő „Teljes kép” gombja továbbra is mindent teljes képre tesz; ?noauto=1: nincs automatikus váltás. */
 const MS_FULL=new Set(["map","vaj","var","turn","gorbe","tl","r22","elem","ut"]);let MS_WT=0;
-function msWantSt(el){const S=$("stage");if(NOST||Q.get("nost"))return false;if(Q.get("noauto")||!el)return true;if(S&&S.classList.contains("elofal"))return true;return !MS_FULL.has(el.dataset.s);}
+function msWantSt(el){const S=$("stage");if(NOST||Q.get("nost"))return false;if(!Q.get("auto")||!el)return true;if(S&&S.classList.contains("elofal"))return true;return !MS_FULL.has(el.dataset.s);}
 function msPrep(el){const S=$("stage"),w=$("wipe");if(!S||!w||!el)return;if(msWantSt(el)===S.classList.contains("st"))return;
   S.appendChild(w);clearTimeout(MS_WT);MS_WT=setTimeout(()=>{const sc=$("scr");if(sc&&w.parentNode!==sc)sc.appendChild(w);},1700);}
 function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",msWantSt(cur));}
 {const sh0=show;show=function(i){sh0(i);try{msStApply();}catch(_){}};}
+/* OKOS ELTŰNÉS (2026-12-20): a felső sáv (állapotcsík és logó) animációval eltűnik, amíg a kamera ráközelít a falra,
+   amíg friss adat jön (FRISS bevágás), vagy amíg a térkép egy körzetre/községre nagyít. Élő kapcsolásnál (teljes kép)
+   a felső sáv és az alsó rész is eltűnik, hogy ne lógjon bele a képbe: az első 9 másodpercben még látszanak
+   (a néző lássa, hova kapcsoltunk), és friss adatnál vagy rendkívüli hírnél az alsó rész egy időre visszajön. */
+{let eloK=null,eloT0=0;
+  setInterval(()=>{const S=$("stage");if(!S)return;const on=id=>{const e=$(id);return !!(e&&e.classList.contains("on"));};
+    const fr=on("fr"),brk=on("brk"),st=S.classList.contains("st"),fal=S.classList.contains("elofal");
+    const eloFull=!!ELO&&on("elo")&&!fal;if(eloFull&&eloK!==ELO){eloK=ELO;eloT0=Date.now();}if(!eloFull)eloK=null;
+    const friss=eloFull&&Date.now()-eloT0<9000;
+    const zoom=(st&&MS_CAM==="z")||(!!MS_ZN&&cur&&cur.dataset.s==="map");
+    const fejki=eloFull?!friss:(zoom||fr);
+    const alki=eloFull&&!friss&&!fr&&!brk;
+    S.classList.toggle("fejki",fejki);S.classList.toggle("alki",alki);},300);}
 window._studio=on=>{NOST=on===false;msStApply();};
 msStApply();setInterval(msStApply,500);
 
