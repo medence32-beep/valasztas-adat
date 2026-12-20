@@ -283,8 +283,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden}
 .mapw .nt i{display:inline-block;width:26px;height:5px;background:var(--gold);vertical-align:middle;margin-right:8px}
 .mapw .nt u{display:inline-block;width:18px;height:18px;background:#22355C;border:1px solid rgba(255,255,255,.6);vertical-align:-3px;margin-right:8px;text-decoration:none}
 .turn{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:8px;padding:8px;background:var(--panel)}
-.turn .ch{position:relative;display:flex;align-items:stretch;justify-content:space-around;gap:20px;padding:60px 40px 70px;background:var(--row)}
-.turn .h{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative}
+.turn .ch{position:relative;display:flex;align-items:stretch;justify-content:flex-start;gap:20px;padding:60px 40px 70px;background:var(--row)}
+.turn .h{flex:0 1 calc((100% - 100px) / 6);display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative}
 .turn .h i{display:block;width:44%;max-width:170px;position:relative;transform-origin:bottom}
 .on .turn .h i{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:scaleY(0)}}
@@ -695,7 +695,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 /* a 2022-es érték a szürke oszlop tetején belül áll, így nem ütközik a 2026-os felirattal; alacsony oszlopnál fölötte */
 .turn .h i.b em{bottom:auto;top:0;transform:translate(-50%,10px);color:#E6ECF7;font-size:22px}
 .turn .h i.b.lo em{top:auto;bottom:100%;transform:translate(-50%,-8px);color:var(--mist)}
-#stage.sd .turn{grid-template-columns:minmax(0,1fr) 280px}#stage.sd .turn .ch{gap:14px;padding:60px 18px 70px}
+#stage.sd .turn{grid-template-columns:minmax(0,1fr) 280px}#stage.sd .turn .ch{gap:14px;padding:60px 18px 70px}#stage.sd .turn .h{flex-basis:calc((100% - 70px) / 6)}
 #stage.sd .turn .h i em{font-size:25px}#stage.sd .turn .h i.b em{font-size:21px}#stage.sd .turn .h span{font-size:28px}#stage.sd .turn .lg3 div{padding:18px 18px}#stage.sd .turn .lg3 small{font-size:20px}#stage.sd .turn .lg3 b{font-size:62px}
 /* kommentátor-felirat: a „Kommentár” fül kiszélesedik, benne az éppen elhangzó mondat */
 #kom{height:auto;min-height:60px;padding:10px 24px 10px 16px;max-width:1240px}
@@ -1514,7 +1514,7 @@ function countTo(el,v,d,suf,ms){if(!el)return;const from=el.dataset.v!=null?+el.
 function flash(el){if(!el)return;el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");}
 let SHOWN=0;
 function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.jel=JEL.map(j=>[j.n,0,j.c,0]);if(b.rp==null)b.rp=0;
-  b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=Object.keys(R22H).map(h=>[h,0]);b._rvh0=1;}return b;}
+  b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=[[Object.keys(R22H)[0],0]];b._rvh0=1;}/* adat előtt csak az első óra (10:00) oszlopa látszik, a többi az adatokkal együtt érkezik */return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
 function rerender0(id,fresh){if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
