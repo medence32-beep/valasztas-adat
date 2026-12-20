@@ -358,9 +358,12 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #brk b{font:800 30px/1 var(--f-c);letter-spacing:.5px;background:#fff;color:var(--red);padding:8px 14px;text-transform:uppercase}
 #brk span{font:800 46px/1 var(--f-c);text-transform:uppercase}
 
-/* „Mindjárt kezdünk” (2026-12-20, új várakozókép): nagy cím, trikolór sávok, visszaszámláló, a jelöltek a szavazólap sorrendjében */
-#soon{position:absolute;inset:0;z-index:9;overflow:hidden;background:#071026;color:#EEF2F9;
+/* „Mindjárt kezdünk” (2026-12-20, új várakozókép): nagy cím, trikolór sávok, visszaszámláló, jelöltek, az este menetrendje */
+#soon{position:absolute;inset:0;z-index:9;overflow:hidden;color:#EEF2F9;
+  background:radial-gradient(70% 60% at 88% -6%,rgba(46,104,214,.38),transparent 62%),radial-gradient(50% 45% at -4% 104%,rgba(198,54,60,.16),transparent 60%),#071026;
   opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#soon::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:linear-gradient(rgba(160,190,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.05) 1px,transparent 1px);background-size:60px 60px}
 #soon.on{opacity:1;visibility:visible;transition:opacity .6s}
 #soon .sh{position:absolute;left:96px;top:72px;display:flex;align-items:center;gap:24px}
 #soon .sh .lg{font:800 40px/1 var(--f-b);letter-spacing:-.02em}#soon .sh .lg i{font-style:normal;color:var(--gold)}
@@ -371,25 +374,30 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #soon .tri i{position:absolute;left:0;height:54px}
 #soon .tri .t1{top:548px;width:1180px;background:var(--rs-r)}#soon .tri .t2{top:602px;width:1060px;background:var(--rs-b)}#soon .tri .t3{top:656px;width:940px;background:#F1F3F7}
 #soon .dt{position:absolute;left:96px;top:744px;font:700 34px/1.2 var(--f-b)}
-#soon .ln{position:absolute;left:96px;top:800px;font:600 26px/1.2 var(--f-b);color:#A9B5CB}
-#soon .rt{position:absolute;right:96px;top:170px;width:600px;display:flex;flex-direction:column;gap:16px}
-#soon .rt .k2{font:800 30px/1 var(--f-c);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-#soon .rt .sq{font:900 96px/.95 "Big Shoulders Display",var(--f-c);text-transform:uppercase}
-#soon .rt p{font:600 24px/1.45 var(--f-b);color:#C9D3E5}
+#soon .ln{position:absolute;left:96px;top:798px;font:600 26px/1.2 var(--f-b);color:#A9B5CB}#soon .ln b{color:#EEF2F9;font-weight:700}
+#soon .rt{position:absolute;right:96px;top:170px;width:620px;display:flex;flex-direction:column;gap:16px}
+#soon .k2{font:800 30px/1 var(--f-c);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#soon .rt .sq{font:900 104px/.92 "Big Shoulders Display",var(--f-c);text-transform:uppercase}
+#soon.cd .rt .k1,#soon.cd .rt .sq{display:none}
 #sc{display:none;flex-direction:column;gap:16px}#sc.on{display:flex}
-#soon.cd .rt .sq{display:none}
-#sc .dg{display:flex;gap:14px}
-#sc .u{flex:1;background:#0E1C40;border:1px solid #22325A;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
-#sc .u b{font:900 120px/.9 "Big Shoulders Display",var(--f-c);font-variant-numeric:tabular-nums}
+#sc .dg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+#sc .u{background:rgba(14,28,64,.9);border:1px solid #22325A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+#sc .u b{font:900 112px/.9 "Big Shoulders Display",var(--f-c);font-variant-numeric:tabular-nums}
 #sc .u small{margin-top:6px;font:700 22px/1 var(--f-c);letter-spacing:.08em;text-transform:uppercase;color:#A9B5CB}
 #sc .u.s b{color:var(--gold)}
-#soon .jl{position:absolute;right:96px;bottom:90px;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
-#soon .jl .k2{font:800 26px/1 var(--f-c);letter-spacing:.08em;text-transform:uppercase;color:#A9B5CB}
-#soon .jl .r{display:flex;gap:24px}
-#soon .jl .j{width:220px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-#soon .jl img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid var(--c);background:var(--c)}
-#soon .jl b{font:800 32px/1 var(--f-c);text-transform:uppercase}
-#soon .jl span{font:600 19px/1.3 var(--f-b);color:#A9B5CB}
+#soon .jl{position:absolute;right:96px;top:452px;width:620px;display:flex;flex-direction:column;gap:16px}
+#soon .jl .k2{color:#A9B5CB;font-size:26px}
+#soon .jl .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#soon .jl .j{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative}
+#soon .jl img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid var(--c);background:var(--c)}
+#soon .jl .n{position:absolute;top:0;left:calc(50% + 46px);width:40px;height:40px;border-radius:50%;background:#071026;border:3px solid var(--c);display:grid;place-items:center;font:900 24px/1 "Big Shoulders Display",var(--f-c)}
+#soon .jl b{font:800 30px/1 var(--f-c);text-transform:uppercase}
+#soon .jl span{font:600 18px/1.3 var(--f-b);color:#A9B5CB}
+#soon .ma{position:absolute;left:96px;right:96px;bottom:64px;display:grid;grid-template-columns:160px repeat(4,minmax(0,1fr));align-items:stretch;border-top:2px solid #22325A}
+#soon .ma>div{padding:18px 22px 0;border-left:1px solid #22325A}
+#soon .ma>div:first-child{border-left:0;padding-left:0;font:800 30px/1 var(--f-c);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#soon .ma b{display:block;font:900 52px/1 "Big Shoulders Display",var(--f-c)}
+#soon .ma span{display:block;margin-top:6px;font:600 21px/1.3 var(--f-b);color:#C9D3E5}
 @media (prefers-reduced-motion:reduce){#soon .sh .bd i{animation:none}}
 
 /* jelenetváltás: piros, fehér és kék ferde lap söpör át, a kéken a logó */
@@ -1150,19 +1158,25 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
     <div class="sh"><div class="lg">voksmérő<i>.</i></div><div class="bd"><i></i>Hamarosan kezdünk</div></div>
     <h1>Szerbia<br>választ</h1>
     <div class="dt">Elnökválasztás, első forduló · 2026. december 27., vasárnap</div>
-    <div class="ln">Élő eredmények: voksmero.hu · YouTube: @voksmero_elo</div>
+    <div class="ln">Élő eredmények: <b>voksmero.hu</b> · YouTube: <b>@voksmero_elo</b></div>
     <div class="rt">
-      <div class="k2">Választási est a voksmérőn</div>
-      <div class="sq">Mindjárt<br>kezdünk</div>
+      <div class="k2 k1">Választási est a voksmérőn</div>
+      <div class="sq">Mindjárt kezdünk</div>
       <div id="sc"><div class="k2">Az adás kezdetéig</div><div class="dg" id="scd"></div></div>
-      <p>20 órakor zárnak a szavazóhelyiségek, az első becslések 21 óra körül jönnek.</p>
     </div>
     <div class="jl"><div class="k2">A jelöltek, a szavazólap sorrendjében</div>
       <div class="r">
-        <div class="j" style="--c:#3A72C4"><img src="assets/rs/karic.png?v=10" alt=""><b>Bogoljub Karić</b><span>üzletember, Snaga Srbije</span></div>
-        <div class="j" style="--c:#C23A52"><img src="assets/rs/dacic.png?v=3" alt=""><b>Ivica Dačić</b><span>SPS-elnök</span></div>
-        <div class="j" style="--c:#C8532F"><img src="assets/rs/saicic.png?v=7" alt=""><b>Radomir Saičić</b><span>akadémikus, Diáklista</span></div>
+        <div class="j" style="--c:#3A72C4"><img src="assets/rs/karic.png?v=10" alt=""><i class="n">1</i><b>Bogoljub Karić</b><span>üzletember</span></div>
+        <div class="j" style="--c:#C23A52"><img src="assets/rs/dacic.png?v=3" alt=""><i class="n">2</i><b>Ivica Dačić</b><span>SPS-elnök</span></div>
+        <div class="j" style="--c:#C8532F"><img src="assets/rs/saicic.png?v=7" alt=""><i class="n">3</i><b>Radomir Saičić</b><span>akadémikus, Diáklista</span></div>
       </div></div>
+    <div class="ma">
+      <div>Ma este</div>
+      <div><b>20:00</b><span>Bezárnak a szavazóhelyiségek</span></div>
+      <div><b>21:00</b><span>Első becslések (CeSID, Ipsos)</span></div>
+      <div><b>22:00-tól</b><span>Folyamatosan érkeznek az eredmények</span></div>
+      <div><b>Egész este</b><span>Körzetek, Vajdaság, részvétel élőben</span></div>
+    </div>
   </div>
   <script>try{if(!/[?&]sim=/.test(location.search)&&localStorage.getItem("vm-adas-soon")){const e=document.getElementById("soon");e.style.transition="none";e.classList.add("on");}}catch(_){}</script>
   <div id="adl"><video id="adv" playsinline preload="auto"></video></div>
