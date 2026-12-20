@@ -1223,9 +1223,9 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",d:"saicic-d.png?v=2",v:["saicic-d3.png?v=3"],k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Ivica Dačić",d:"dacic-d.png?v=2",v:["dacic-d2.png?v=2"],k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
-  {n:"Bogoljub Karić",d:"karic-d.png?v=3",v:["karic-d2.png?v=2"],k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
+  {n:"Radomir Saičić",d:"saicic-d4.png?v=1",v:[],k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",d:"dacic-d2.png?v=2",v:[],k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
+  {n:"Bogoljub Karić",d:"karic-d2.png?v=2",v:[],k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
 /* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
    kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
 const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
