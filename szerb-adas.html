@@ -1223,9 +1223,9 @@ const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,ma
 const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
-  {n:"Radomir Saičić",d:"saicic-d4.png?v=1",v:[],k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
-  {n:"Ivica Dačić",d:"dacic-d2.png?v=2",v:[],k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
-  {n:"Bogoljub Karić",d:"karic-d2.png?v=2",v:[],k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
+  {n:"Radomir Saičić",d:"saicic-d4.png?v=1",v:[],w:"saicic-d3.png?v=3",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
+  {n:"Ivica Dačić",d:"dacic-d2.png?v=2",v:[],w:"dacic-w.png?v=1",k:"dacic.png?v=3",ok:1,s:"a Szerb Szocialista Párt (SPS) elnöke",c:"#9E1B32"},
+  {n:"Bogoljub Karić",d:"karic-d2.png?v=2",v:[],w:"karic-w.png?v=1",k:"karic.png?v=10",ok:1,s:"üzletember, Snaga Srbije – BK",c:"#2459A8"}];
 /* a jelöltek hivatalos állapota a RIK közleményeiből (assets/data/rs-jeloltek.json – a „Szerb jelöltek (RIK)” munkafolyamat 20 percenként frissíti):
    kihirdetett = ok, elutasított = kimarad, sorsolás után a szavazólap sorrendje */
 const JST=(()=>{try{const x=new XMLHttpRequest();x.open("GET","assets/data/rs-jeloltek.json?_="+Math.floor(Date.now()/6e4),false);x.send();if(x.status===200)return JSON.parse(x.responseText);}catch(_){}return null;})();
@@ -1728,7 +1728,7 @@ function applyAnn(a){ANNA=a;const el=$("ann");if(!a||!a.k){el.classList.remove("
   if(a.k==="win")h='<span class="tg">Eredmény</span><h1>'+(a.a||"")+'</h1><div class="bar">Szerbia új elnöke'+(pc(a.a)?'<b>'+pc(a.a)+'</b>':'')+'</div>';
   else if(a.k==="r2")h='<span class="tg">Második forduló</span><h1>Második forduló jön</h1><div class="vs"><div style="--c:'+cl(a.a)+'"><b>'+(a.a||"")+'</b>'+(pc(a.a)?'<em>'+pc(a.a)+'</em>':'')+'</div><div style="--c:'+cl(a.b)+'"><b>'+(a.b||"")+'</b>'+(pc(a.b)?'<em>'+pc(a.b)+'</em>':'')+'</div></div><div class="bar">15 napon belül újra szavaznak</div>';
   $("annb").classList.toggle("wp",a.k==="win");
-  const P=$("annp");if(a.k==="win"){P.style.setProperty("--c",cl(a.a));P.innerHTML=QWAK&&/^\s*qwa\s*$/i.test(a.a||"")?'<img src="'+QWAK+'" alt="">':pic(a.a,true);P.hidden=false;}else{P.hidden=true;P.innerHTML="";}
+  const P=$("annp");if(a.k==="win"){P.style.setProperty("--c",cl(a.a));const jw=jelInfo(a.a);P.innerHTML=QWAK&&/^\s*qwa\s*$/i.test(a.a||"")?'<img src="'+QWAK+'" alt="">':(jw&&jw.w?'<img src="assets/rs/'+jw.w+'" alt="">':pic(a.a,true));/* győztesnél külön kép (w) */P.hidden=false;}else{P.hidden=true;P.innerHTML="";}
   $("annb").innerHTML=h;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");if(!a.t||Date.now()-a.t<15000)fx("announce",1);}
 window._st=(c)=>applyState(c);
 window._res=o=>applyRes(o);/* próbaüzemhez: adat közvetlen átadása */
