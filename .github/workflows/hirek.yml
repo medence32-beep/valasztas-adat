@@ -1,0 +1,40 @@
+name: Hírarchívum
+
+# A főoldali hírfolyam és a hirek oldal adatai (assets/data/hirek*.json): félóránként
+# összegyűjti az amerikai tudósításokat, a közvélemény-kutatásokat, a kézzel írt
+# eredményhíreket és a szerb elnökválasztás állását. A régi tételek megmaradnak.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hirek
+  cancel-in-progress: false
+
+jobs:
+  hirek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          path: _forras
+      - name: Hírek összegyűjtése
+        run: |
+          git fetch -q --depth=1 origin elo:refs/remotes/origin/elo || true
+          python3 _forras/tools/hirek.py
+          git config user.name "hirfrissito[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/hirek.json assets/data/hirek-friss.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Hírek frissítése"
+            for t in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 6; done
+          fi
