@@ -876,7 +876,13 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #v5 .scr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;contain:paint;background:#0A1E4C}
 /* a fal egyszer rajzolódik ki teljes felbontásban, a kamera csak mozgatja: így nem kell képkockánként újrarajzolni
    (ettől vibrált és lett helyenként fekete a fal); a falon ezért nincs folyamatosan villogó szűrő vagy vastagság-animáció */
-#v5 .scr{will-change:transform;backface-visibility:hidden}
+#v5 .scr{will-change:transform}
+/* 2026-12-20 vibrálás/hiányzó csempék: a perspektivikus falon belül ne legyen külön GPU-réteg, vágás és képkockánkénti újrafestés.
+   A falon kívüli részt a stúdiókép (#v5gl) úgyis takarja, ezért a fal saját vágása stúdióban nem kell. */
+#stage.st #v5 .scr{overflow:visible;contain:none}
+#stage.st #scr *,#stage.st #scr *::before,#stage.st #scr *::after{will-change:auto!important;backface-visibility:visible!important}
+#stage.st #scr .scene[data-s="vaj"]::after{animation:none;opacity:0}
+#stage.st #scr #rk .rb b::before,#stage.st #scr #elo .elt .r1 b::before,#stage.st #scr .ph::after{animation:none}
 #stage.st .mapw path.hi{animation:none;filter:none;stroke-width:calc(7px * var(--zs,1))}
 #stage.st .mapw g.mun path.fo2,#stage.st .mapw svg.zm2 g.mun path:not(.fo2){filter:none}
 #v5 .scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;background:linear-gradient(118deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),radial-gradient(120% 110% at 50% 45%,transparent 62%,rgba(0,0,0,.28))}
