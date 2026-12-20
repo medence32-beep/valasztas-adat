@@ -608,13 +608,13 @@ render();
     $("cvt").textContent=(d.allapot||"Eredmény")+(d.feld!=null?", "+d.feld+"% feldolgozva":"")+(d.reszv!=null?" · részvétel "+String(d.reszv).replace(".",",")+"%":"")+".";}).catch(()=>{});
 })();
 </script>
-<script src="assets/hirek.js?v=1"></script>
+<script src="assets/hirek.js?v=2"></script>
 <script>
 /* ---------- hírfolyam: szűrés, napokra bontás, korábbi hírek betöltése ---------- */
 (function(){"use strict";const H=window.VMHIREK,ul=document.getElementById("nl"),sc=document.getElementById("hfs"),end=document.getElementById("hfe"),fb=document.getElementById("hff");if(!H||!ul)return;
   const nagy=()=>matchMedia("(min-width:1081px)").matches,esc=H.esc;
   let ALL=[],LIVE=[],teljes=false,osszes=0,szuro="",kesz=new Set(),sor=[],utNap=null,elso=true,tolt=null,io=null;
-  const tetel=(x,uj)=>'<li class="hf-i c-'+x.c+(x.elo?' elo':'')+(elso?' fr':'')+(uj?' uj':'')+(H.ido(x)?'':' nt')+'"><a href="'+esc(x.href||"hirek")+'">'+(H.ido(x)?'<time>'+esc(H.ido(x))+'</time>':'')+'<span><b>'+esc(x.title)+'</b><small><img src="'+H.flag(x.k)+'" alt="" loading="lazy"><span class="tg'+H.tgCls(x)+'">'+esc(x.elo?"Élő":x.tag)+'</span>'+((x.sub||x.src)?'<span>· '+esc(x.sub||x.src)+'</span>':'')+'</small></span></a></li>';
+  const tetel=(x,uj)=>'<li class="hf-i c-'+x.c+(x.elo?' elo':'')+(elso?' fr':'')+(uj?' uj':'')+(H.ido(x)?'':' nt')+'"><a href="'+esc(x.href||"hirek")+'"'+(/^https?:/.test(x.href||"")?' target="_blank" rel="noopener"':'')+'>'+(H.ido(x)?'<time>'+esc(H.ido(x))+'</time>':'')+'<span><b>'+esc(x.title)+'</b><small><img src="'+H.flag(x.k)+'" alt="" loading="lazy"><span class="tg'+H.tgCls(x)+'">'+esc(x.elo?"Élő":x.tag)+'</span>'+((x.sub||x.src)?'<span>· '+esc(x.sub||x.src)+'</span>':'')+'</small></span></a></li>';
   function epit(){const L=(teljes?ALL:ALL).filter(x=>!kesz.has(x.id)&&(!szuro||x.c===szuro));sor=H.csoport(L);}
   function rajzol(n){let h="";const uj=true;
     for(let i=0;i<n&&sor.length;i++){const e=sor.shift(),x=e.x;
