@@ -1430,7 +1430,7 @@ window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komU=komU;window._komState=()=>[KO
 function unmuteAd(){const v=$("adv");if(BREAK&&v.muted&&!Q.get("nohang")){v.muted=false;}}
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
 window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
-function go(i,force){if(BREAK||PIN||(FOC&&!force))return;if(ACT[i]===cur&&!force&&!UPD)return;fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+function go(i,force){if(BREAK||PIN||(FOC&&!force))return;if(ACT[i]===cur&&!force&&!UPD)return;fx("wipe",.7);try{msPrep(ACT[i]);}catch(_){}const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
   setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}show(i);},420);}
 function next(){FOC=null;OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
 function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
@@ -1716,7 +1716,7 @@ function applyAnn(a){ANNA=a;const el=$("ann");if(!a||!a.k){el.classList.remove("
 window._st=(c)=>applyState(c);
 window._res=o=>applyRes(o);/* próbaüzemhez: adat közvetlen átadása */
 /* próbaüzem: képernyő kitűzése (név) vagy vissza a körforgásra (null) – újraindítás nélkül */
-window._jump=n=>{PIN=n||null;refreshAct();if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
+window._jump=n=>{PIN=n||null;refreshAct();if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){fx("wipe",.7);try{msPrep(ACT[k]);}catch(_){}const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
   if(!BREAK)go(slotIdx(),true);return true;};
 function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
@@ -2441,7 +2441,16 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   if(side)scr.appendChild(side);S.querySelectorAll(".scene").forEach(e=>scr.appendChild(e));const w=$("wipe");if(w)scr.appendChild(w);
 })();
 function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textContent=MS_SZ===3?"Riporter":MS_SZ===2?"Elemző":"Műsorvezető";}
-function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",!(NOST||Q.get("nost")));}
+/* OKOS VÁLTÁS (2026-12-20): a sűrű, apró betűs képernyők (térkép, Vajdaság, nagyvárosok, részvétel, görbe, az este eddig,
+   2022, ha így marad, út az 50%-hoz) teljes képen mennek, a többi a stúdióban. A váltás a jelenetváltás söprésének takarásában
+   történik; ha a mód változik, a söprés ilyenkor a teljes képet fedi, nem csak a falat. Élő kapcsolás a falon: marad a stúdió.
+   A vezérlő „Teljes kép” gombja továbbra is mindent teljes képre tesz; ?noauto=1: nincs automatikus váltás. */
+const MS_FULL=new Set(["map","vaj","var","turn","gorbe","tl","r22","elem","ut"]);let MS_WT=0;
+function msWantSt(el){const S=$("stage");if(NOST||Q.get("nost"))return false;if(Q.get("noauto")||!el)return true;if(S&&S.classList.contains("elofal"))return true;return !MS_FULL.has(el.dataset.s);}
+function msPrep(el){const S=$("stage"),w=$("wipe");if(!S||!w||!el)return;if(msWantSt(el)===S.classList.contains("st"))return;
+  S.appendChild(w);clearTimeout(MS_WT);MS_WT=setTimeout(()=>{const sc=$("scr");if(sc&&w.parentNode!==sc)sc.appendChild(w);},1700);}
+function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",msWantSt(cur));}
+{const sh0=show;show=function(i){sh0(i);try{msStApply();}catch(_){}};}
 window._studio=on=>{NOST=on===false;msStApply();};
 msStApply();setInterval(msStApply,500);
 
