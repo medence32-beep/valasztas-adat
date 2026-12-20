@@ -1,0 +1,112 @@
+/* Szerb adás – „Adatfal” (B) stílus, design-teszt. Csak ?tema=b mellett töltődik be (html.tb).
+   Sötét, lapos háttér; a fejléc egy sáv, alatta sárga csíkként a feldolgozottság; nagy Big Shoulders számok;
+   sötétkék kártyák vékony kerettel; sárga címkék; fehér főcím-sáv alul. */
+html.tb{--row:#0E1C40;--panel:#0B1736;--glass:#0B1736;--line:#22325A;--mist:#A9B5CB;--dim:#7D8AA4;--hi:#F5B83D;--gold:#F5B83D;
+  --bn:#071026;--bc:#0E1C40;--bl:#22325A;--fd:"Big Shoulders Display","Barlow Condensed",sans-serif}
+
+/* háttér */
+html.tb #stage{background:radial-gradient(70% 60% at 88% -6%,rgba(46,104,214,.30),transparent 62%),radial-gradient(50% 45% at -4% 104%,rgba(198,54,60,.12),transparent 60%),#071026!important}
+html.tb #stage>.studio,html.tb #stage>.led,html.tb #stage>.glow2,html.tb #stage>.sweep{display:none!important}
+
+/* fejléc-sáv: logó, állapot, feldolgozottság; alatta végig a sárga csík */
+html.tb .bug{left:96px;right:auto;top:26px;opacity:1}
+html.tb .bug svg,html.tb .bug .on{display:none}
+html.tb .bug b{font:800 38px/1 var(--f-b);letter-spacing:-.02em}
+html.tb .phs{left:0;right:0;top:0;height:96px;padding:0 96px 0 330px;align-items:center;gap:26px;background:#071026;filter:none;border-bottom:0}
+html.tb .phs::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:#1A2748}
+html.tb .phs .pt{background:none;border:0;padding:0;font:700 26px/1 var(--f-c);letter-spacing:.08em;color:#A9B5CB}
+html.tb .phs .pt img{height:20px}
+html.tb .phs .pc2,html.tb .phs.bec .pc2,html.tb .phs.fin .pc2{position:static;background:none;color:#EEF2F9;padding:0;margin-left:auto;gap:14px;overflow:visible;font:800 26px/1 var(--f-c);letter-spacing:.06em}
+html.tb .phs .pc2 em,html.tb .phs.bec .pc2 em,html.tb .phs.fin .pc2 em{font:900 44px/1 var(--fd);color:#F5B83D;letter-spacing:0}
+html.tb .phs .pc2 i{background:#FF4A3D}
+html.tb .phs .pc2 s{left:0;bottom:-8px;height:8px;z-index:1;background:#F5B83D}
+
+/* jelenetek: sávcím helyett sárga címke + nagy cím */
+html.tb .scene{left:96px;right:96px;top:136px}
+html.tb #stage.sd .scene{right:560px}
+html.tb .ph{height:auto;background:none;color:#EEF2F9;align-items:baseline;gap:22px;padding:0 0 14px;margin-bottom:6px;border-bottom:2px solid var(--bl);animation:none}
+html.tb .ph .tg{height:auto;padding:0;background:none;clip-path:none;color:#F5B83D;font:800 26px/1 var(--f-c);letter-spacing:.08em}
+html.tb .ph .t{flex:1;min-width:0;padding:0;font:900 50px/1 var(--fd);letter-spacing:0;color:#EEF2F9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tb .ph .x{margin-left:auto;padding:0;background:none;color:#A9B5CB;font:700 22px/1 var(--f-c);letter-spacing:.06em}
+html.tb .ph .x b{font:900 34px/1 var(--fd);color:#F5B83D}
+
+/* kártyák és panelek */
+html.tb .mk,html.tb .c,html.tb .steps .c,html.tb .facts>div{background:var(--bc)!important;border:1px solid var(--bl);border-radius:14px;box-shadow:none}
+html.tb .mk{border-top:6px solid var(--c,#4A5878)}
+html.tb .mk h3{font:800 38px/1 var(--f-c)}
+html.tb #stage em{font-family:var(--fd)}
+
+/* jobb oldali „Állás” panel */
+html.tb #side{right:96px;top:136px;background:#0B1736;border:1px solid var(--bl);border-radius:16px;box-shadow:none;overflow:hidden}
+html.tb #side .sh{background:none;border-bottom:2px solid var(--bl);color:#EEF2F9}
+html.tb #side .sh .tg{background:none;clip-path:none;color:#F5B83D;padding:0 18px;font:800 26px/1 var(--f-c);letter-spacing:.08em}
+html.tb #side .sh .sx{color:#A9B5CB}
+html.tb #side .sr{background:var(--bc);border-radius:10px}
+html.tb #side .sr.w{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#0E1C40),#0E1C40)}
+html.tb #side .sr em{font:900 44px/1 var(--fd)}
+html.tb #side .mt{background:var(--bc);border:1px solid var(--bl);border-radius:12px;box-shadow:none}
+html.tb #side .mt b{font:900 44px/1 var(--fd)}
+
+/* alsó harmad: sárga címke, sötét eredménysor, világos főcím, sötét hírszalag */
+html.tb .low{left:96px;right:96px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+html.tb .low .tg{background:#F5B83D;color:#14100a;clip-path:none;padding:0 20px;letter-spacing:.06em}
+html.tb .low .tg img{display:none}
+html.tb .low .rs .c{background:#071026;color:#EEF2F9;border-left:0}
+html.tb .low .rs .c em{color:#EEF2F9;font:900 40px/1 var(--fd)}
+html.tb .low .rs .c.w{background:var(--c)}
+html.tb .low .rs .p,html.tb .low .nx{background:#0E1C40}
+html.tb .low .rs .p b,html.tb .low .nx b{font:900 38px/1 var(--fd);color:#F5B83D}
+html.tb .low .hl{background:#F1F3F7;border-top:0;border-left:12px solid #C6363C;height:96px}
+html.tb .low .hl.off{height:0;border-left-width:0}
+html.tb .low .hlt{color:#071026;font:900 70px/1 var(--fd);letter-spacing:0}
+html.tb .low .bt{background:#071026}
+html.tb .low .tkl{background:#C6363C;color:#fff}
+html.tb .low .tkc{background:#071026;color:#F5B83D;font:900 40px/1 var(--fd)}
+
+/* nagy címek */
+html.tb .intro h1,html.tb .cd h1{font-family:var(--fd)!important;font-weight:900!important;letter-spacing:0!important}
+
+/* Vajdaság: saját elrendezés (b-tema.js tölti) */
+html.tb .scene[data-s="vaj"]::before,html.tb .scene[data-s="vaj"]::after{display:none}
+html.tb .scene[data-s="vaj"] .vg8{display:none}
+html.tb .bvj{flex:1;min-height:0;display:grid;grid-template-columns:clamp(320px,30%,520px) minmax(0,1fr);gap:28px;margin-top:14px}
+html.tb .bvj .bp{position:relative;border-radius:16px;overflow:hidden;background:#0B1736}
+html.tb .bvj .bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% center}
+html.tb .bvj .bp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;background:linear-gradient(to top,#071026 46%,rgba(7,16,38,.86) 70%,rgba(7,16,38,0))}
+html.tb .bvj .bt{position:absolute;left:30px;right:24px;bottom:26px;z-index:1;display:flex;flex-direction:column;gap:6px}
+html.tb .bvj .bt .k{font:800 24px/1 var(--f-c);letter-spacing:.08em;color:#F5B83D;text-transform:uppercase}
+html.tb .bvj .bt .w{font:700 30px/1.1 var(--f-b)}
+html.tb .bvj .bt .n{font:900 150px/.84 var(--fd)}
+html.tb .bvj .bt .n small{font-size:76px}
+html.tb .bvj .bt .r{font:600 22px/1.35 var(--f-b);color:#C9D3E5}
+html.tb .bvj .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;min-height:0}
+html.tb .bvj .m{background:var(--bc);border:1px solid var(--bl);border-top:6px solid var(--c,#4A5878);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0}
+html.tb .bvj .m .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+html.tb .bvj .m .h b{font:800 32px/1 var(--f-c);text-transform:uppercase}
+html.tb .bvj .m .h span{font:600 17px/1 var(--f-b);color:#8C98B2;white-space:nowrap}
+html.tb .bvj .m .v{display:flex;align-items:baseline;gap:12px}
+html.tb .bvj .m .v span{font:700 24px/1 var(--f-b)}
+html.tb .bvj .m .v b{font:900 54px/.9 var(--fd)}
+html.tb .bvj .m .s{font:600 18px/1.2 var(--f-b);color:#A9B5CB}
+html.tb .bvj .m.na .v b{font-size:30px;color:var(--dim)}
+html.tb #stage.sd .bvj .bt .n{font-size:120px}html.tb #stage.sd .bvj .m .v b{font-size:46px}html.tb #stage.sd .bvj .m .h b{font-size:28px}
+html.tb .mapw .call .hd2 b{font:900 64px/.92 var(--fd);white-space:normal}
+
+/* becslés-bejelentés */
+html.tb #rev{left:96px;right:96px;top:136px;background:#0B1736;border:1px solid var(--bl);border-radius:16px;overflow:hidden}
+html.tb #rev .rh{height:auto;background:none;color:#EEF2F9;align-items:baseline;gap:22px;padding:22px 30px 16px;border-bottom:2px solid var(--bl)}
+html.tb #rev .rh .tg{height:auto;padding:0;background:none;clip-path:none;color:#F5B83D;font:800 28px/1 var(--f-c);letter-spacing:.08em}
+html.tb #rev .rh span{padding:0;font:900 52px/1 var(--fd);letter-spacing:0}
+html.tb #rev .rh em{background:none;padding:0;color:#FF6B5E;font:800 24px/1 var(--f-c);letter-spacing:.06em}
+html.tb #rev .rr{background:var(--bc);border-radius:12px;box-shadow:inset 8px 0 0 var(--c)}
+html.tb #rev .rr.w{box-shadow:inset 8px 0 0 var(--c),0 0 0 3px #F5B83D}
+html.tb #rev .rr em{font:900 84px/1 var(--fd)}
+html.tb #rev .rv{background:#F5B83D;font:900 54px/1 var(--fd)}
+/* rendkívüli, urnazárás */
+html.tb #rk{background:linear-gradient(180deg,rgba(7,16,38,.6),rgba(7,16,38,.94) 40%,#071026)}
+html.tb #rk .rb b{background:#C6363C}
+html.tb #rk .rb .rc{background:#F5B83D;color:#14100a}
+html.tb #rk h2{font:900 140px/.9 var(--fd);letter-spacing:0}
+html.tb #zarc{background:radial-gradient(70% 60% at 50% 40%,rgba(46,104,214,.35),transparent 70%),#071026}
+html.tb #zarc .zd{font-family:var(--fd)}html.tb #zarc .zt{font-family:var(--fd)}html.tb #zarc .zr s{background:#F5B83D}
+html.tb #side .sl{height:250px}

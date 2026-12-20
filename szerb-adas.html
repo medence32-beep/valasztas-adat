@@ -1009,6 +1009,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 .el .nd{grid-column:1/-1;display:grid;place-items:center;font:800 48px var(--f-c);color:var(--dim);text-transform:uppercase}
 </style>
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
+<script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
 </head>
 <body>
 
@@ -1301,7 +1302,7 @@ tset(tkBase());let TKL=performance.now();(function run(t){t=t||performance.now()
   if(tw&&-tx>=tw){tx=-((-tx)%tw);if(PEND){const a=PEND;PEND=null;tset(a);}}
   $("tk").style.transform="translate("+tx.toFixed(1)+"px,-50%)";requestAnimationFrame(run);})();
 /* képernyők: a data-need-es (élő adatos) képernyők csak akkor kerülnek a körforgásba, ha van hozzájuk adat */
-let RES=null,MAPD=null,HLX=null,PIN=null,FOC=null,NOUG=false,NOFEL=false;
+let RES=null,MAPD=null,HLX=null,PIN=null,FOC=null,NOUG=false,NOFEL=false;window._RES=()=>RES;
 /* Meglepetés-kép: csak a győztes-bejelentésnél jelenik meg, ha a győztes neve „QWA”. */
 const QWAK="assets/rs/qwa.png?v=1";
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
@@ -2582,5 +2583,6 @@ window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||40
 
 })();
 </script>
+<script>if(document.documentElement.classList.contains("tb")){const s=document.createElement("script");s.src="assets/adas/b-tema.js?v=1";document.body.appendChild(s);}</script>
 </body>
 </html>
