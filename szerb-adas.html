@@ -874,6 +874,11 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #v5{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#03060E}
 #v5cam{position:absolute;left:0;top:0;width:1920px;height:1080px;will-change:transform;transform-origin:960px 480px}
 #v5 .scr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;contain:paint;background:#0A1E4C}
+/* a fal egyszer rajzolódik ki teljes felbontásban, a kamera csak mozgatja: így nem kell képkockánként újrarajzolni
+   (ettől vibrált és lett helyenként fekete a fal); a falon ezért nincs folyamatosan villogó szűrő vagy vastagság-animáció */
+#v5 .scr{will-change:transform;backface-visibility:hidden}
+#stage.st .mapw path.hi{animation:none;filter:none;stroke-width:calc(7px * var(--zs,1))}
+#stage.st .mapw g.mun path.fo2,#stage.st .mapw svg.zm2 g.mun path:not(.fo2){filter:none}
 #v5 .scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;background:linear-gradient(118deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),radial-gradient(120% 110% at 50% 45%,transparent 62%,rgba(0,0,0,.28))}
 #v5 .bgi{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;visibility:hidden}
 #v5 .bgi.on{visibility:visible}
@@ -1624,7 +1629,7 @@ function mxSet(n){const X=$("mx");if(!X)return;const f=RES&&RES.okrf&&n!=null?RE
 let LASTN=null;
 function mapCall(redraw){const C=$("mcall"),M=$("map");if(!C||!M||!MAPD)return;const names=Object.keys(MAPD.d).filter(n=>okrRes(n));
   const svg=M.querySelector("svg");let h=svg&&svg.querySelector("path.hi");
-  if(!names.length){C.innerHTML='<div class="k">Körzeti eredmények</div><div class="hd2"><b>Még nincs adat</b></div>';if(h)h.remove();mxSet(null);return;}
+  if(!names.length){if(C.dataset.n!=="_"){C.dataset.n="_";C.innerHTML='<div class="k">Körzeti eredmények</div><div class="hd2"><b>Még nincs adat</b></div>';}if(h)h.remove();mxSet(null);return;}
   let n;if(redraw&&LASTN&&names.includes(LASTN))n=LASTN;else{const all=Object.keys(MAPD.d),i0=LASTN?all.indexOf(LASTN):-1;
     for(let k=1;k<=all.length;k++){const c=all[(i0+k+all.length)%all.length];if(okrRes(c)){n=c;break;}}}
   if(!n)n=names[0];
@@ -2457,7 +2462,7 @@ function msPrep(el){const S=$("stage"),w=$("wipe");if(!S||!w||!el)return;if(msWa
   S.appendChild(w);clearTimeout(MS_WT);MS_WT=setTimeout(()=>{const sc=$("scr");if(sc&&w.parentNode!==sc)sc.appendChild(w);},1700);}
 function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",msWantSt(cur));}
 {const sh0=show;show=function(i){sh0(i);try{msStApply();}catch(_){}};}
-/* OKOS ELTŰNÉS (2026-12-20): a felső sáv (állapotcsík és logó) animációval eltűnik, amíg a kamera ráközelít a falra,
+/* OKOS ELTŰNÉS (2026-12-20): a felső sáv (állapotcsík és logó) animációval eltűnik, amíg a kamera annyira ráközelít a falra, hogy a fal a sáv alá érne,
    amíg friss adat jön (FRISS bevágás), vagy amíg a térkép egy körzetre/községre nagyít. Élő kapcsolásnál (teljes kép)
    a felső sáv és az alsó rész is eltűnik, hogy ne lógjon bele a képbe: az első 9 másodpercben még látszanak
    (a néző lássa, hova kapcsoltunk), és friss adatnál vagy rendkívüli hírnél az alsó rész egy időre visszajön. */
@@ -2466,7 +2471,9 @@ function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",msW
     const fr=on("fr"),brk=on("brk"),st=S.classList.contains("st"),fal=S.classList.contains("elofal");
     const eloFull=!!ELO&&on("elo")&&!fal;if(eloFull&&eloK!==ELO){eloK=ELO;eloT0=Date.now();}if(!eloFull)eloK=null;
     const friss=eloFull&&Date.now()-eloT0<9000;
-    const zoom=(st&&MS_CAM==="z")||(!!MS_ZN&&cur&&cur.dataset.s==="map");
+    /* ráközelítés: a fal a kép szélességének kb. kétharmadánál nagyobb (közeli), vagy a térkép körzetre nagyít */
+    let falFel=false;if(st){const sc=$("scr"),a=S.getBoundingClientRect(),b=sc&&sc.getBoundingClientRect();if(b&&a.width>0){const r=b.width/a.width;falFel=S.classList.contains("fejki")?r>.635:r>.67;}}
+    const zoom=falFel||(!!MS_ZN&&cur&&cur.dataset.s==="map");
     const fejki=eloFull?!friss:(zoom||fr);
     const alki=eloFull&&!friss&&!fr&&!brk;
     S.classList.toggle("fejki",fejki);S.classList.toggle("alki",alki);},300);}
