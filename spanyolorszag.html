@@ -139,7 +139,7 @@
 .klg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2)}.klg span{display:inline-flex;align-items:center;gap:6px}.klg i{width:16px;height:3px;border-radius:2px;background:var(--c)}.klg .el i{width:9px;height:9px;border-radius:1px;transform:rotate(45deg);background:var(--ink2)}
 .chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .chart .gr line{stroke:var(--line);stroke-width:1}.chart .gr text,.chart .ax text{font:500 11px var(--f-mono);fill:var(--ink3)}
-.chart .tr{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .dot{stroke:var(--card);stroke-width:1.2;opacity:.85}
+.chart .tr{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .dot{stroke:none;opacity:.32;transition:opacity .15s}.chart .dot.on{opacity:1;stroke:var(--card);stroke-width:2}
 .chart .elx line{stroke:var(--ink3);stroke-dasharray:4 4}.chart .elx text{font:700 11px var(--f-body);fill:var(--ink2)}.chart .hl line{stroke:var(--ink2);stroke-width:1}
 .ctip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font:600 13px/1.45 var(--f-body);box-shadow:var(--shadow2);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}.ctip.on{opacity:1}.ctip b{display:block;font-weight:800}.ctip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .cnav{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -300,10 +300,11 @@ function trend(K,avg,d,E,ds,f1,esc){const ch=$("kchart");if(!ch)return;const DAY
     if(up){const ex=X(KD);g+='<g class="elx"><line x1="'+ex+'" x2="'+ex+'" y1="'+T+'" y2="'+(H-Bm)+'"/><text x="'+(ex-6)+'" y="'+(T+10)+'" text-anchor="end">Választás</text></g>';}
     PS.forEach(p=>{let dd="";for(let t=first;t<=lastT;t+=DAY){const qs=pts.filter(q=>q.v[p.n]!=null);if(!qs.length)continue;const ds=qs.map(q=>Math.abs(dt(q.d)-t)).sort((a,b)=>a-b),h=Math.max(3*DAY,ds[Math.min(4,ds.length-1)]*1.5);let sw=0,sv=0;qs.forEach(q=>{const u=Math.abs(dt(q.d)-t)/h;if(u<1){const w=Math.pow(1-u*u*u,3);sw+=w;sv+=w*q.v[p.n];}});if(sw>0)dd+=(dd?"L":"M")+X(t).toFixed(1)+" "+Y(sv/sw).toFixed(1);}
       g+='<path class="tr" d="'+dd+'" style="stroke:'+p.c+'"/>';
-      pts.forEach(q=>{const v=q.v[p.n];if(v==null)return;g+='<circle class="dot" cx="'+X(dt(q.d)).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(nar?2.6:3.8)+'" style="fill:'+p.c+'"/>';});});
+      pts.forEach((q,qi)=>{const v=q.v[p.n];if(v==null)return;g+='<circle class="dot" data-i="'+qi+'" cx="'+X(dt(q.d)).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(nar?1.7:2.3)+'" style="fill:'+p.c+'"/>';});});
     g+='<g class="hl"><line id="khll" y1="'+T+'" y2="'+(H-Bm)+'"/></g></svg>';ch.insertAdjacentHTML("afterbegin",g);}
   const nav=i=>{CUR=i;const q=pts[i];$("kcni").innerHTML='<b>'+esc(q.f)+'</b> · '+ds(q.d)+(q.n?' · '+String(q.n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+' fő':'')+'<br>'+PS.map(p=>q.v[p.n]==null?'':'<span><i style="background:'+p.c+'"></i>'+esc(p.n)+' '+f1(q.v[p.n])+'%</span>').join("");
-    const bs=$("kcnav").querySelectorAll("button");bs[0].disabled=i<=0;bs[1].disabled=i>=pts.length-1;const x=X(dt(q.d));const l=$("khll");if(l){l.setAttribute("x1",x);l.setAttribute("x2",x);}};
+    const bs=$("kcnav").querySelectorAll("button");bs[0].disabled=i<=0;bs[1].disabled=i>=pts.length-1;const x=X(dt(q.d));const l=$("khll");if(l){l.setAttribute("x1",x);l.setAttribute("x2",x);}
+    ch.querySelectorAll(".dot.on").forEach(c=>{c.classList.remove("on");c.setAttribute("r",c.dataset.r0);});ch.querySelectorAll('.dot[data-i="'+i+'"]').forEach(c=>{c.dataset.r0=c.getAttribute("r");c.classList.add("on");c.setAttribute("r",W<620?4:5.5);c.parentNode.appendChild(c);});};
   const near=cx=>{const sv=ch.querySelector("svg");if(!sv)return -1;const r=sv.getBoundingClientRect(),px=(cx-r.left)/r.width*W;let bi=-1,bd=1e9;pts.forEach((q,i)=>{const dd=Math.abs(X(dt(q.d))-px);if(dd<bd){bd=dd;bi=i;}});return bi;};
   const showTip=i=>{const q=pts[i];tip.innerHTML='<b>'+esc(q.f)+'</b>'+ds(q.d)+'<br>'+PS.map(p=>q.v[p.n]==null?'':'<i style="background:'+p.c+'"></i>'+esc(p.n)+': '+f1(q.v[p.n])+'%').filter(Boolean).join("<br>");
     tip.classList.add("on");const r=ch.getBoundingClientRect(),sx=X(dt(q.d))/W*r.width;let lx=sx+14;if(lx+tip.offsetWidth>r.width)lx=sx-tip.offsetWidth-14;tip.style.left=Math.max(0,lx)+"px";tip.style.top="10px";};
