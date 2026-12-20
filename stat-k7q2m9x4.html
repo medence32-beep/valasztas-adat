@@ -158,7 +158,10 @@ let N=7;
 const PAGES=[["index","Főoldal"],["spanyol-valasztas","Spanyol választás 2026"],["spanyol-szimulator","Spanyol szimulátor"],["spanyol-tippjatek","Spanyol tippjáték"],["spanyolorszag","Spanyolország"],
   ["eredmenyek","USA 2026 – eredmények"],["egyesult-allamok","Egyesült Államok"],["usa-terkep","USA-térképrajzoló"],["magyarorszag","Magyarország"],["szimulator","Magyar szimulátor"],["telepulesem","Hogy szavazott a településed?"],
   ["magyar-valasztasok-tortenete","Magyar választások története"],["napi-rejtveny","Országrejtvény"],["napi-szo","Napi szó"],["naptar","Naptár"],["orszag","Országoldalak (orszag?k=…)"],["valasztasi-rendszer","Választási rendszer"],
-  ["zold-foki-szigetek-valasztas","Zöld-foki-szigetek"],["ausztria","Ausztria"],["nemetorszag","Németország"],["romania","Románia"],["szlovakia","Szlovákia"]];
+  ["zold-foki-szigetek-valasztas","Zöld-foki-szigetek"],["ausztria","Ausztria"],["nemetorszag","Németország"],["romania","Románia"],["szlovakia","Szlovákia"],
+  ["szerb-valasztas","Szerb választás 2026"],["szerbia","Szerbia"],["szerb-jeloltek","Szerb jelöltek"],["serbia-election-2026","Serbia election (angol)"],
+  ["hirek","Hírek"],["valasztasok","Választások"],["valasztasok-2026","2026 választásai"],["zold-foki-szigetek","Zöld-foki-szigetek (ország)"],
+  ["szimulatorok","Szimulátorok"],["tartomanyparbaj","Tartománypárbaj"],["telepulesparbaj","Településpárbaj"],["fogalomtar","Fogalomtár"],["modszertan","Rólunk és módszertan"],["adatvedelem","Adatvédelem"]];
 const SRC=[["google","Google-keresés"],["facebook","Facebook / Messenger"],["kereso","Más kereső"],["egyeb","Más oldal"],["kozvetlen","Közvetlen (beírt cím, könyvjelző)"],["app","Android-alkalmazás"]];
 function tile(el,label,v,prev,extra){const d=v!=null&&prev!=null?v-prev:null;
   el.insertAdjacentHTML("beforeend",'<div class="t"><b>'+fmt(v)+'</b><span>'+label+'</span>'+(prev!==undefined?'<small>tegnap: '+fmt(prev)+(d?' <span class="'+(d>0?"up":"dn")+'">('+(d>0?"+":"")+d+')</span>':'')+'</small>':'')+(extra?'<small>'+extra+'</small>':'')+'</div>');}
