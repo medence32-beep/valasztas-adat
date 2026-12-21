@@ -459,7 +459,7 @@ function sceneShot(k,o){const M=MAPZ,y=YW;
 function pickO(k){if(k==="kor"){const c=CALLS.slice(-6);if(!c.length)return null;const f=c.filter(x=>x.flip);return (f.length?f[f.length-1]:c[c.length-1]).o;}
   if(k==="szo"){let b=null,bm=1e9;for(let o=0;o<G.no;o++)if(ST.ocn[o]&&ST.called[o]<0){const m=margin(o).m;if(m<bm){bm=m;b=o;}}return b;}return null;}
 function nextScene(rt){for(let n=0;n<ORDER.length;n++){SI=(SI+1)%ORDER.length;const k=ORDER[SI];if(k==="hem"&&!SEATS)continue;const o=pickO(k);if((k==="kor"||k==="szo")&&o==null)continue;if(k==="bud"&&!TILES.some((t,i)=>J.o[i].m==="Budapest"&&ST.ocn[i]))continue;SCN={k:k,o:o};break;}
-  shot(sceneShot(SCN.k,SCN.o),.6);SNEXT=rt+Math.max(9,Math.min(15,HOSSZ*60/45));}
+  shot(sceneShot(SCN.k,SCN.o),.85);SNEXT=rt+Math.max(9,Math.min(15,HOSSZ*60/45));}
 function setPh(p,rt){if(p===PH)return;PH=p;
   $("intro").classList.toggle("on",p==="pre");$("fin").classList.toggle("on",p==="fin");$("sb").classList.toggle("ki",p!=="run"&&p!=="fin");$("clk").classList.toggle("ki",p!=="run"&&p!=="pre");
   ["bug","logo"].forEach(id=>$(id).classList.toggle("ki",p==="sti"));
