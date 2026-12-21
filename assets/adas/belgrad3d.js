@@ -186,7 +186,7 @@ function ritkit(){if(!MUN||!MUN.on)return;const mu=U.mun,L=[];Object.keys(MUN.T)
     if(k!==mu&&t.s*1100/C0.R<=62){t.lb=0;return;}_v.set(t.c.x,.14+t.h,t.c.z).project(cam);if(!t.w2)t.w2=t.el.offsetWidth/2;const x=(_v.x+1)*960,y=(1-_v.y)*540,g=t.lb?2:12;
     if(L.some(q=>Math.abs(q[0]-x)<q[2]+t.w2+g&&Math.abs(q[1]-y)<30+g/2)){t.lb=0;return;}t.lb=1;L.push([x,y,t.w2]);});}
 function anim(dt){const k=1-Math.exp(-dt*3),kM=KIND==="map"&&!WINNER?1:0,kP=KIND==="pil"&&!WINNER?1:0;VIS.map+=(kM-VIS.map)*(1-Math.exp(-dt*2.6));VIS.pil+=(kP-VIS.pil)*(1-Math.exp(-dt*2.6));
-  MAPG.visible=VIS.map>.01;MAPG.position.y=-(1-VIS.map)*2.6;PILG.visible=VIS.pil>.01;PILG.position.y=-(1-VIS.pil)*13;lM.intensity=430*VIS.map;lP.intensity=420*VIS.pil;
+  CITY.visible=!(KIND==="map"&&ZN&&!WINNER&&C0.el>.76);MAPG.visible=VIS.map>.01;MAPG.position.y=-(1-VIS.map)*2.6;PILG.visible=VIS.pil>.01;PILG.position.y=-(1-VIS.pil)*13;lM.intensity=430*VIS.map;lP.intensity=420*VIS.pil;
   if(MAPG.visible)Object.keys(TILE).forEach(n=>{const t=TILE[n],rv=smooth(0,1,(CT-REV-(t.c.z-8)/19*1.1)/.5),th=t.th;t.th=Math.max(.03,th*rv);step(t,k,dt);t.th=th;t.m.visible=!(MUN&&MUN.n===n&&MUN.r>.5);});
   Object.values(MUNS).forEach(g=>{g.r=clamp((g.r||0)+(g.on?dt*1.6:-dt*2),0,1);g.g.visible=g.r>.01;if(g.g.visible)Object.values(g.T).forEach(t=>{step(t,k,dt);place(t.el,_t.set(t.c.x,.14+t.h+MAPG.position.y,t.c.z),g.on&&g.r>.6&&t.lb);});else Object.values(g.T).forEach(t=>place(t.el,t.c,false));});
   CITYL.forEach(c=>{if(c.el){const t=TILE[c.o];place(c.el,_t.set(c.p.x,.16+(t?t.h:0),c.p.z),KIND==="map"&&!ZN&&!WINNER&&VIS.map>.9&&t,4);}});
