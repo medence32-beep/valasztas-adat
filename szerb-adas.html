@@ -1158,6 +1158,7 @@ html.bg3 .duel .pic,html.bg3 .duel .tx{backdrop-filter:none}
 .b3.pl i{display:block;margin-top:5px;font:700 19px/1 var(--f-c);font-style:normal;text-transform:uppercase;letter-spacing:.3px;color:#AFC2E4}
 .b3.l5 div{font:800 24px/1 var(--f-c);text-transform:uppercase;color:#1A1200;background:var(--gold);padding:7px 12px}
 .b3.l5 b{font-size:30px}
+html.uj #stage:not(:has(.scene.on[data-s="map"])) #tdk{opacity:0}
 html.bg3 #stage:has(#win.on) .scene.on,html.bg3 #stage:has(#win.on) .low,html.bg3 #stage:has(#win.on) #phs,html.bg3 #stage:has(#win.on) .bug,html.bg3 #stage:has(#win.on) #tdk{visibility:hidden}
 html.bg3 #win{background:none}
 html.bg3 #win .wbg{background:linear-gradient(90deg,rgba(2,8,21,.35),rgba(2,8,21,.55) 45%,rgba(2,8,21,.72)),radial-gradient(60% 80% at 22% 70%,var(--wa),transparent 70%)}
@@ -1369,6 +1370,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 (function(){"use strict";
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
 const UJ=document.documentElement.classList.contains("uj");   /* ?uj=1: új elemek tesztje */
+const SZL={"Bogoljub Karić":1,"Ivica Dačić":2,"Radomir Saičić":3};let ZART=null;/* itt fent, mert az első képernyő már használhatja */
 const MS_LH=[],MS_LE=[]; /* korán kell: a demó már induláskor hívja az msLocal-t */
 function fit(){const SW=1920,SH=1080,W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight,s=Math.min(W/SW,H/SH);$("stage").style.transform="translate("+((W-SW*s)/2)+"px,"+((H-SH*s)/2)+"px) scale("+s+")";}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));if(window.visualViewport)visualViewport.addEventListener("resize",fit);fit();
@@ -2577,7 +2579,7 @@ function msTudta(){const o=RES||{},out=[],nv=n=>n.split(" ").slice(-1)[0],L=sort
     out.push(["50","Az első fordulóban az nyer, aki a leadott szavazatok több mint felét megszerzi; különben az első két helyezett között második forduló jön."]);
     if(o.rv!=null&&o.rvt&&R22H[o.rvt]!=null){const k=o.rv-R22H[o.rvt];out.push(["rv",o.rvt+"-ig "+fmt(o.rv,2)+"% szavazott, "+(Math.abs(k)<.3?"szinte pontosan annyi, mint 2022-ben.":fmt(Math.abs(k),2)+" ponttal "+(k>0?"több":"kevesebb")+", mint 2022-ben ugyanekkor.")]);}}
   return out;}
-function tdShow(){const T=$("tdk");if(!T||msOvl()||KOMP||$("kom").classList.contains("on")||!cur||cur.dataset.s==="intro"||Q.get("notd"))return false;
+function tdShow(){const T=$("tdk");if(!T||msOvl()||KOMP||$("kom").classList.contains("on")||!cur||cur.dataset.s==="intro"||(UJ&&cur.dataset.s!=="map")||Q.get("notd"))return false;
   MS_TDN++;
   if(MS_TDN%4===0){T.className="qr";T.innerHTML='<span class="tk">Élőben</span><img src="assets/rs/qr-szerb.svg?v=1" alt=""><div class="tq"><b>Kövesd a voksmero.hu-n</b><small>voksmero.hu/szerb-valasztas · eredmények községenként</small></div>';}
   else{const F=msTudta().filter(f=>!(MS_TDL[f[0]]&&Date.now()-MS_TDL[f[0]]<15*60000));if(!F.length)return false;const f=F[MS_TDI++%F.length];MS_TDL[f[0]]=Date.now();
@@ -2791,7 +2793,6 @@ window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||40
 
 /* PÓDIUM (uj): a három jelölt egy színpadon. Eredmény előtt a szavazólapi sorrendben („1–2–3”), utána az állás szerint,
    mindegyiknél az országos százalék és hány körzetben vezet; alul: mennyi hiányzik a vezetőnek az 50%-hoz. */
-const SZL={"Bogoljub Karić":1,"Ivica Dačić":2,"Radomir Saičić":3};
 function renderPod(fresh){const D=$("pod");if(!D)return;rspSet();const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0);
   const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,null,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
   const col={};(o.jel||[]).forEach(j=>col[j[0]]=j[2]);const cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);const nk=o.okr?Object.keys(o.okr).length:0;
@@ -2806,7 +2807,6 @@ function renderPod(fresh){const D=$("pod");if(!D)return;rspSet();const o=RES||{}
   else{const a=L[0];F.innerHTML=+a[1]>50?a[0]+' <b>'+fmt(+a[1],2)+'%</b> · most az első fordulóban nyerne':a[0]+'nak még <b>'+fmt(50-a[1],2)+'</b> százalékpont hiányzik az 50%-hoz';if(T)T.textContent=nk?"Az állás · "+nk+" / 30 körzetből van adat":"Az állás";}}
 /* URNAZÁRÁS képernyő (uj): 19:45-től a zárás utáni 20 percig (amíg nincs eredmény) – visszaszámlálás, a teljes ország sárgán, részvétel, választók */
 function zarAktiv(){const n=now(),o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0)||(o.okrp&&Object.keys(o.okrp).length);return !van&&n>=ZAR-15*6e4&&n<ZAR+20*6e4;}
-let ZART=null;
 function renderZar(fresh){const E=$("zarsc");if(!E)return;const o=RES||{};
   if(fresh||!E.childElementCount){const P=MAPD?Object.keys(MAPD.d).map((n,i)=>'<path style="--i:'+i+'" d="'+MAPD.d[n]+'"/>').join(""):"";
     E.innerHTML='<div class="zm">'+(P?'<svg viewBox="'+MAPD.vb.join(" ")+'">'+P+'</svg>':'')+'<div class="zl">Mind a 30 körzetben egyszerre zárnak</div></div>'+
@@ -2847,7 +2847,7 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import("./assets/adas/belgrad3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import("./assets/adas/belgrad3d.js?v=6").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
