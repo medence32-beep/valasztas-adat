@@ -285,13 +285,13 @@ const mirror=new Reflector(new THREE.PlaneGeometry(900,900),{textureWidth:1280,t
 const water=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x16305A,roughness:.3,metalness:.4,transparent:true,opacity:.5,depthWrite:false}));water.rotation.x=-Math.PI/2;sc.add(water);
 /* Budapest a háttérben: budai hegyek sziluettje, pesti és budai fények, két kivilágított híd, hold */
 function buildCity(){const rr=(()=>{let q=77;return ()=>{q=(q*16807)%2147483647;return q/2147483647;};})();const P=[],C=[];
-  const warm=[[1,.78,.45],[1,.86,.6],[1,.95,.85],[.85,.9,1]];const hill=(x,z)=>Math.max(0,(z-55)*.09+Math.sin(x*.035)*3+Math.sin(x*.011+1.3)*5+Math.sin(x*.07+z*.03)*1.2);
+  const warm=[[1,.72,.38],[1,.8,.5],[1,.88,.66],[.95,.92,.85]];const hill=(x,z)=>Math.max(0,(z-55)*.09+Math.sin(x*.035)*3+Math.sin(x*.011+1.3)*5+Math.sin(x*.07+z*.03)*1.2);
   const add=(x,y,z,b)=>{P.push(x,y,z);const c=warm[Math.floor(rr()*warm.length)],d=Math.hypot(x,z),f=b*Math.min(1,1.6/(1+d/90));C.push(c[0]*f,c[1]*f,c[2]*f);};
   for(let i=0;i<3200;i++){const x=(rr()-.5)*420,z=-35-Math.pow(rr(),.7)*220;if(Math.abs(x)<26&&z>-40)continue;add(x,YW+.3+rr()*1.4+(rr()<.04?rr()*5:0),z,.5+rr()*.8);}/* Pest */
   for(let i=0;i<2600;i++){const x=(rr()-.5)*420,z=50+Math.pow(rr(),.8)*200;add(x,YW+.4+hill(x,z)*(rr()*.9+.1),z,.45+rr()*.7);}/* Buda */
   [[-62,1],[78,0]].forEach(([bx,arc])=>{for(let i=0;i<=60;i++){const z=-4+i*0.85,u=i/60,y=YW+1.4+(arc?Math.abs(Math.sin(u*Math.PI*2))*2.2:Math.sin(u*Math.PI)*.8);add(bx-.6,y,z,1.3);add(bx+.6,y,z,1.3);}});/* hidak */
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("color",new THREE.Float32BufferAttribute(C,3));
-  CITY=new THREE.Points(g,new THREE.PointsMaterial({size:2.2,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,fog:false}));sc.add(CITY);
+  CITY=new THREE.Points(g,new THREE.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.75,depthWrite:false,fog:false}));sc.add(CITY);
   const hg=new THREE.PlaneGeometry(520,240,80,40);hg.rotateX(-Math.PI/2);const pa=hg.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i)+170;pa.setZ(i,z);pa.setY(i,YW-.2+hill(x,z)*(z>52?1:0));}hg.computeVertexNormals();
   HILLS=new THREE.Mesh(hg,new THREE.MeshBasicMaterial({color:0x050913,fog:false}));sc.add(HILLS);
   const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:fwTex,color:0xFFF4DC,transparent:true,fog:false,depthWrite:false}));moon.position.set(-160,95,240);moon.scale.set(26,26,1);sc.add(moon);MOON=moon;}
@@ -302,7 +302,7 @@ function setMode(m){MODE3=m;$("bN").classList.toggle("on",m==="n");$("bD").class
     mat.color.set(0x404858);mat.emissiveMap=mat.map;mat.emissive.set(0xFFB060);mat.emissiveIntensity=.58;stars.visible=true;water.material.color.set(0x0E2244);water.material.opacity=.45;r.toneMappingExposure=1.1;}
   else{skyM.map=SKY.d;sc.fog=new THREE.Fog(0xB9CCE4,40,130);hemi.color.set(0xffffff);hemi.groundColor.set(0x666666);hemi.intensity=1.1;sun.intensity=.9;
     mat.color.set(0xffffff);mat.emissiveMap=null;mat.emissive.set(0);mat.emissiveIntensity=0;stars.visible=false;water.material.color.set(0x3C5B76);water.material.opacity=.7;r.toneMappingExposure=1.15;}
-  LIGHTS.forEach(l=>l.m.visible=m==="n");if(CITY){CITY.material.opacity=m==="n"?.9:.15;MOON.visible=m==="n";HILLS.material.color.set(m==="n"?0x050913:0x6F8478);}skyM.needsUpdate=true;mat.needsUpdate=true;}
+  LIGHTS.forEach(l=>l.m.visible=m==="n");if(CITY){CITY.material.opacity=m==="n"?.75:.12;MOON.visible=m==="n";HILLS.material.color.set(m==="n"?0x050913:0x6F8478);}skyM.needsUpdate=true;mat.needsUpdate=true;}
 
 /* fényszórók: átlátszó, felfelé halványuló kúpok az épület körül */
 const beamG=new THREE.CylinderGeometry(1.3,.1,36,32,1,true);beamG.translate(0,18,0);
@@ -528,7 +528,7 @@ const ipHTML={
   mt(){const m=SCN.o,os=(CNTY||counties())[m]||[];const cd={},ld={};let cal=0;os.forEach(o=>{if(!ST.ocn[o])return;const w=ST.called[o];if(w>=0){cal++;cd[w]=(cd[w]||0)+1;}else{const a=margin(o).a;ld[a]=(ld[a]||0)+1;}});
     const ks=[...new Set([...Object.keys(cd),...Object.keys(ld)].map(Number))].sort((a,b)=>(cd[b]||0)-(cd[a]||0)||(ld[b]||0)-(ld[a]||0));
     setLT("Vármegye",m,cal+" / "+os.length+" körzet eldőlt"+(ks.length?" · "+ks.map(j=>pname(j)+" "+((cd[j]||0)+(ld[j]||0))).join(", "):""));
-    return '<h3>'+esc(m)+'<span>'+os.length+' egyéni körzet</span></h3>'+os.map(o=>{const w=ST.called[o],a=ST.ocn[o]?margin(o):null;return '<div class="r" style="--c:'+(w>=0?pcol(w):a?mix(pcol(a.a),.45):"#23314F")+'"><i></i><span>'+esc(lab(o))+'</span><em>'+(w>=0?'eldőlt · '+esc(pname(w)):a?'vezet: '+esc(pname(a.a)):'nincs adat')+'</em><b>'+(a?'+'+f1(a.m):'–')+'</b></div>';}).join("");},
+    return '<h3>'+esc(m)+'<span>'+os.length+' egyéni körzet</span></h3>'+os.map(o=>{const w=ST.called[o],a=ST.ocn[o]?margin(o):null;return '<div class="r" style="--c:'+(w>=0?pcol(w):a?mix(pcol(a.a),.45):"#23314F")+'"><i></i><span>'+String(J.o[o].n).padStart(2,"0")+'. körzet</span><em>'+(w>=0?'eldőlt · '+esc(pname(w)):a?'vezet: '+esc(pname(a.a)):'nincs adat')+'</em><b>'+(a?'+'+f1(a.m):'–')+'</b></div>';}).join("");},
   bud(){const bo=[...Array(G.no).keys()].filter(o=>J.o[o].m==="Budapest");const cd={},ld={};let cal=0;bo.forEach(o=>{if(!ST.ocn[o])return;const w=ST.called[o];if(w>=0){cal++;cd[w]=(cd[w]||0)+1;}else{const a=margin(o).a;ld[a]=(ld[a]||0)+1;}});
     const ks=[...new Set([...Object.keys(cd),...Object.keys(ld)].map(Number))].sort((a,b)=>(cd[b]||0)-(cd[a]||0));
     setLT("Főváros","Budapest",cal+" / "+bo.length+" körzet eldőlt");
