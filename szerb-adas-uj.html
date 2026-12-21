@@ -43,20 +43,20 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 <body>
 <aside>
   <h1>Szerb adás<span>Új elemek tesztje</span></h1>
-  <p class="n">Az élő adás, az új elemekkel: <b>állásjelző sáv</b> alul (urnazárásig visszaszámlálás, majd körzetenként forgó eredmény pipával, a jelöltek százaléka, feldolgozottság) és <b>Szoros verseny</b> képernyő (a legkisebb különbségű körzet vagy község, a terület alakjával). Az igazi adásoldalhoz és a vezérlőhöz ez nem nyúl.</p>
+  <p class="n">Az élő adás, az új elemekkel: <b>állásjelző sáv</b> alul (urnazárásig visszaszámlálás, majd körzetenként forgó eredmény pipával, a jelöltek százaléka, feldolgozottság) <b>Szoros verseny</b> képernyő, <b>Urnazárás</b> képernyő (19:45-től) és <b>Eldőlt</b> jelzés, amikor egy körzet teljesen feldolgozott (a legkisebb különbségű körzet vagy község, a terület alakjával). Az igazi adásoldalhoz és a vezérlőhöz ez nem nyúl.</p>
   <div class="k">Adatok</div>
   <div class="seg" id="mod"><button type="button" data-m="sim" aria-pressed="true">Próbaüzem</button><button type="button" data-m="elo" aria-pressed="false">Élő adatok</button></div>
   <div class="seg" id="seb"><button type="button" data-x="3" aria-pressed="false">Lassú</button><button type="button" data-x="8" aria-pressed="true">Gyors</button></div>
   <div class="k">Képernyő kitűzése</div>
-  <div class="g" id="sc"><button type="button" data-s="" aria-pressed="true">Körforgás (mind)</button><button type="button" data-s="intro">Nyitókép</button><button type="button" data-s="cd">Visszaszámlálás</button><button type="button" data-s="tet">Háttér: hogyan jutottunk ide</button><button type="button" data-s="jel">A jelöltek</button><button type="button" data-s="r22">2022-es eredmény</button><button type="button" data-s="num">Számokban</button><button type="button" data-s="fig">Erre figyelünk</button><button type="button" data-s="men">Menetrend</button><button type="button" data-s="bec">Becslés</button><button type="button" data-s="res">Az állás</button><button type="button" data-s="szo">Szoros verseny (új)</button><button type="button" data-s="duel">Fej fej mellett</button><button type="button" data-s="ut">Út az 50%-hoz</button><button type="button" data-s="elem">Ha így marad</button><button type="button" data-s="gorbe">Számolás görbéje</button><button type="button" data-s="tl">Az este eddig</button><button type="button" data-s="map">Térkép (okos nagyítás)</button><button type="button" data-s="vaj">Vajdaság</button><button type="button" data-s="var">Nagyvárosok</button><button type="button" data-s="turn">Részvétel</button></div>
+  <div class="g" id="sc"><button type="button" data-s="" aria-pressed="true">Körforgás (mind)</button><button type="button" data-s="intro">Nyitókép</button><button type="button" data-s="cd">Visszaszámlálás</button><button type="button" data-s="tet">Háttér: hogyan jutottunk ide</button><button type="button" data-s="jel">A jelöltek</button><button type="button" data-s="r22">2022-es eredmény</button><button type="button" data-s="num">Számokban</button><button type="button" data-s="fig">Erre figyelünk</button><button type="button" data-s="men">Menetrend</button><button type="button" data-s="bec">Becslés</button><button type="button" data-s="res">Az állás</button><button type="button" data-s="zar">Urnazárás (új)</button><button type="button" data-s="szo">Szoros verseny (új)</button><button type="button" data-s="duel">Fej fej mellett</button><button type="button" data-s="ut">Út az 50%-hoz</button><button type="button" data-s="elem">Ha így marad</button><button type="button" data-s="gorbe">Számolás görbéje</button><button type="button" data-s="tl">Az este eddig</button><button type="button" data-s="map">Térkép (okos nagyítás)</button><button type="button" data-s="vaj">Vajdaság</button><button type="button" data-s="var">Nagyvárosok</button><button type="button" data-s="turn">Részvétel</button></div>
   <div class="k">Egyéb</div>
-  <div class="g"><button type="button" id="soon">Várakozókép (Mindjárt kezdünk)</button><button type="button" id="uj">Újratöltés</button></div>
+  <div class="g"><button type="button" id="zt">Urnazárás-próba (19:50-es órával)</button><button type="button" id="soon">Várakozókép (Mindjárt kezdünk)</button><button type="button" id="uj">Újratöltés</button></div>
   <p class="n">A próbaüzem kitalált számokkal, gyorsítva lejátssza a választási estét. Élő adatoknál ugyanazt mutatja, mint az adás.</p>
 </aside>
 <main><div class="fr"><iframe id="f" title="Szerb adás – új elemek tesztje" allow="autoplay"></iframe></div></main>
 <script>
-(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="";
-function url(){var q=["uj=1","nokep=1","nohang=1"];if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");return "szerb-adas.html?"+q.join("&");}
+(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="",ZT=false;
+function url(){var q=["uj=1","nokep=1","nohang=1"];if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");if(ZT)q.push("t="+encodeURIComponent("2026-12-27T19:50:00+01:00"));return "szerb-adas.html?"+q.join("&");}
 function load(){F.src=url();if(PIN)setTimeout(function(){pin(PIN);},M==="sim"?6000:3000);}
 function pin(s){try{F.contentWindow._jump(s||null);}catch(e){}}
 function press(box,el){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===el);});}
@@ -65,6 +65,7 @@ document.getElementById("seb").onclick=function(e){var b=e.target.closest("butto
 document.getElementById("sc").onclick=function(e){var b=e.target.closest("button");if(!b)return;PIN=b.dataset.s;press(this,b);pin(PIN);};
 document.getElementById("soon").onclick=function(){SOON=!SOON;this.setAttribute("aria-pressed",SOON);load();};
 document.getElementById("uj").onclick=load;
+document.getElementById("zt").onclick=function(){ZT=!ZT;this.setAttribute("aria-pressed",ZT);if(ZT){M="elo";press(document.getElementById("mod"),document.querySelector('#mod [data-m="elo"]'));PIN="zar";press(document.getElementById("sc"),document.querySelector('#sc [data-s="zar"]'));}load();};
 load();})();
 </script>
 </body>
