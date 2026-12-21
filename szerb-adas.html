@@ -1076,6 +1076,23 @@ html.uj #sbr{display:flex;height:72px;align-items:stretch;background:#fff;color:
 /* körzet eldőlt (uj) */
 #sbr .slk.cl{background:var(--gold);color:var(--ink)}
 #sbr .slb.cl{background:color-mix(in srgb,var(--c) 30%,#071C44)}
+/* 3D parlament (uj) */
+.scene[data-s="par"]{padding:0!important;overflow:hidden;background:#071230}
+.scene[data-s="par"] .p3{position:absolute;inset:0;z-index:0}
+.scene[data-s="par"] .p3t{position:absolute;left:44px;top:36px;z-index:2;display:flex;align-items:stretch;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.scene[data-s="par"] .p3t b{display:flex;align-items:center;padding:0 22px;background:var(--red);color:#fff;font:800 34px/1 var(--f-c);text-transform:uppercase;height:58px}
+.scene[data-s="par"] .p3t span{display:flex;align-items:center;padding:0 22px;background:#fff;color:var(--ink);font:800 26px/1 var(--f-c);text-transform:uppercase;letter-spacing:.3px}
+.scene[data-s="par"] .p3b{position:absolute;left:44px;right:44px;bottom:40px;z-index:2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end}
+.p3b .bd{display:grid;grid-template-columns:150px 1fr;background:linear-gradient(180deg,#0E2554,#081838);border:1px solid rgba(255,255,255,.18);border-bottom:8px solid var(--c);box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden}
+.p3b .bd.ld{border-color:var(--gold);border-bottom-color:var(--c);box-shadow:0 0 0 3px var(--gold),0 18px 40px rgba(0,0,0,.55)}
+.p3b .ph3{position:relative;height:170px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));overflow:hidden}
+.p3b .ph3 img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%)}
+.p3b .tx3{padding:16px 20px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.p3b .tx3 small{font:800 20px/1 var(--f-c);text-transform:uppercase;color:#AFC2E4}
+.p3b .tx3 b{font:800 40px/1 var(--f-c);text-transform:uppercase;margin-top:4px}
+.p3b .tx3 em{font:800 64px/1 var(--f-c);font-style:normal;color:color-mix(in srgb,var(--c) 45%,#fff);font-variant-numeric:tabular-nums;margin-top:6px}
+.on .p3b .bd{animation:in .7s cubic-bezier(.2,.8,.2,1) both}.on .p3b .bd:nth-child(2){animation-delay:.12s}.on .p3b .bd:nth-child(3){animation-delay:.24s}
+.scene[data-s="par"] .p3c{position:absolute;left:50%;top:36px;transform:translateX(-50%);z-index:2;display:none}
 /* pódium (uj) */
 .duel.pod{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr) auto}
 .duel.pod .cd2{position:relative}
@@ -1118,6 +1135,11 @@ html.uj #sbr{display:flex;height:72px;align-items:stretch;background:#fff;color:
     <div class="bar">Elnökválasztás<b>2026. december 27., vasárnap</b></div>
   </div></section>
 
+  <section class="scene" data-s="par" data-need="par">
+    <div class="p3" id="p3"></div>
+    <div class="p3t"><b>Belgrád</b><span id="p3s">A Nemzetgyűlés épülete · választási est</span></div>
+    <div class="p3b" id="p3b"></div>
+  </section>
   <section class="scene" data-s="cd"><div class="cd"><div>
     <span class="tg" id="cdk">Az urnák zárásáig</span>
     <h1 id="cdh">Szerbia ma elnököt választ</h1>
@@ -1427,7 +1449,7 @@ const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
-  if(n==="szo")return UJ&&!!szoPick();if(n==="zar")return UJ&&zarAktiv();if(n==="pod")return UJ;if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
+  if(n==="szo")return UJ&&!!szoPick();if(n==="zar")return UJ&&zarAktiv();if(n==="pod")return UJ;if(n==="par")return UJ;if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
   if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length&&RES.jel.some(j=>+j[1]>0));if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
 function refreshAct(){ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);}
@@ -1609,7 +1631,7 @@ function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.
   b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=[[Object.keys(R22H)[0],0]];b._rvh0=1;}/* adat előtt csak az első óra (10:00) oszlopa látszik, a többi az adatokkal együtt érkezik */return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
-function rerender0(id,fresh){if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
+function rerender0(id,fresh){if(id==="par")renderPar(fresh);if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
@@ -2714,6 +2736,22 @@ window._smart=msSmart;window._focusWall=()=>msFocus(poseFor({x:0,y:0,w:1920,h:10
 
 window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||4000);};
 
+/* 3D PARLAMENT (uj): a belgrádi Nemzetgyűlés kódból épített 3D modellje éjjel, lassan körbeforgó kamerával (assets/adas/parlament3d.js, three.js),
+   előtte a három jelölt táblája (eredmény előtt szavazólapi sorrend, utána az állás). Csak akkor rajzol, amikor a képernyő látszik. */
+let P3=null,P3L=null;
+function renderPar(fresh){const B=$("p3b");if(!B)return;const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0);
+  const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,null,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));const col={};(o.jel||[]).forEach(j=>col[j[0]]=j[2]);
+  const key=(van?"v":"p")+L.map(r=>r[0]).join("|");
+  if(fresh||B.dataset.k!==key){B.dataset.k=key;B.innerHTML=L.slice(0,3).map(r=>{const j=jelInfo(r[0]);return '<div class="bd" style="--c:'+(col[r[0]]||j.c||"#55657F")+'"><div class="ph3">'+pic(r[0],1)+'</div><div class="tx3"><small></small><b>'+r[0].split(" ").pop()+'</b><em></em></div></div>';}).join("");}
+  [...B.children].forEach((d,i)=>{const r=L[i];if(!r)return;const em=d.querySelector("em"),sm=d.querySelector("small");
+    if(van){countTo(em,+r[1],2,"%",fresh?1200:700);sm.textContent=i===0?"Vezet":(i+1)+". helyen";}else{em.textContent=(SZL[r[0]]||"")+".";delete em.dataset.v;sm.textContent=r[0].split(" ")[0]+" · szavazólap";}
+    d.classList.toggle("ld",van&&i===0);});
+  const S=$("p3s");if(S)S.textContent=van?"Feldolgozva: "+fmt(o.rp||0,2)+"%":"A Nemzetgyűlés épülete · választási est";
+  const sec=document.querySelector('.scene[data-s="par"]');
+  if(!P3L&&UJ){P3L=import("./assets/adas/parlament3d.js?v=1").then(m=>{P3=m.create($("p3"),{lookY:11,r:150});return P3;}).catch(e=>{console.warn("3D parlament:",e);});}
+}
+if(UJ)setInterval(()=>{const sec=document.querySelector('.scene[data-s="par"]');if(!sec)return;const on=sec.classList.contains("on");
+  if(on&&!P3L)renderPar(true);if(P3){if(on)P3.start();else P3.stop();}},400);
 /* PÓDIUM (uj): a három jelölt egy színpadon. Eredmény előtt a szavazólapi sorrendben („1–2–3”), utána az állás szerint,
    mindegyiknél az országos százalék és hány körzetben vezet; alul: mennyi hiányzik a vezetőnek az 50%-hoz. */
 const SZL={"Bogoljub Karić":1,"Ivica Dačić":2,"Radomir Saičić":3};
