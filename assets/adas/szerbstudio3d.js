@@ -179,7 +179,7 @@ const _t=V(0,0,0);
 const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
 /* c: a kivágás eltolása, s: nagyítás eleje–vége, hz: a vízvonal (ez alatt hullámzik a tükörkép) */
 const FK={
- skup:{u:"e/e4/Belgrade_-_House_of_the_National_Assembly_of_the_Republic_of_Serbia_(55664682536).jpg",ar:2,n:"A szerb parlament",k:"Jorge Franganillo · CC BY 4.0",c:[[-.02,-.04],[.05,-.03]],s:[1.1,1.24]},
+ skup:{u:"e/e4/Belgrade_-_House_of_the_National_Assembly_of_the_Republic_of_Serbia_(55664682536).jpg",ar:2,n:"A szerb parlament",k:"Jorge Franganillo · CC BY 4.0",c:[[-.02,.0],[.04,.035]],s:[1.03,1.17]},
  hram:{u:"9/98/%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B3_%D0%A1%D0%B0%D0%B2%D0%B5,_%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4_(Church_of_Saint_Sava,_2023).jpg",ar:1.335,n:"A Szent Száva-templom",k:"Petar Milošević · CC BY-SA 4.0",c:[[0,.06],[0,.10]],s:[1.0,1.13]},
  gazela:{u:"f/f4/Ttvkbdfyvzip.jpg",ar:1.333,n:"A Gazela híd",k:"Imeao · CC0",c:[[-.03,.0],[.05,.03]],s:[1.12,1.2],hz:.42},
  skup2:{u:"0/06/National_Assembly_of_Serbia_building_by_night.jpg",ar:1.5,n:"A szerb parlament",k:"Skelanard · CC BY-SA 4.0",c:[[0,-.02],[0,.05]],s:[1.06,1.3]},
@@ -191,10 +191,11 @@ const FK={
 const FSOR=["skup","hram","gazela","kale","skup2","ada","foly","vodi"],FOT={on:"",p:0,d:7,i:0,last:performance.now(),n:0};
 const fMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{m:{value:null},ar:{value:1.5},t:{value:0},s:{value:1.1},c:{value:new THREE.Vector2()},hz:{value:0}},vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
   fragmentShader:`varying vec2 vUv;uniform sampler2D m;uniform float ar,t,s,hz;uniform vec2 c;float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
   void main(){vec2 q=(vUv-.5)/s;if(ar<1.7778)q.y*=ar/1.7778;else q.x*=1.7778/ar;vec2 u=.5+q+c;
    if(u.y<hz){float d=hz-u.y,a=smoothstep(0.,.05,d)*(.35+d*2.2);u.x+=(sin(u.y*300./(1.+d*7.)+t*2.1)+.6*sin(u.y*170.-t*1.4+u.x*9.))*.0013*a;u.y+=sin(u.x*38.+t*1.2+d*50.)*.0011*a;}
-   u=clamp(u,.001,.999);vec3 o=texture2D(m,u).rgb;vec3 w=vec3(.3,.6,.1);float l=dot(o,w),n=(dot(texture2D(m,u+vec2(.008,0.)).rgb,w)+dot(texture2D(m,u-vec2(.008,0.)).rgb,w)+dot(texture2D(m,u+vec2(0.,.011)).rgb,w)+dot(texture2D(m,u-vec2(0.,.011)).rgb,w))*.25;vec2 g=floor(u*vec2(90.,60.));
-   o*=1.+.4*sin(t*(1.4+hs(g)*2.4)+hs(g+7.)*6.28)*smoothstep(.12,.45,l-n)*step(.4,hs(g+3.));/* csak a pontszerű fények pislákolnak */
+   u=clamp(u,.001,.999);vec3 o=texture2D(m,u).rgb;vec3 w=vec3(.3,.6,.1);float l=dot(o,w),n=(dot(texture2D(m,u+vec2(.008,0.)).rgb,w)+dot(texture2D(m,u-vec2(.008,0.)).rgb,w)+dot(texture2D(m,u+vec2(0.,.011)).rgb,w)+dot(texture2D(m,u-vec2(0.,.011)).rgb,w))*.25;
+   o*=1.+.55*(vn(u*vec2(75.,50.)+vec2(t*.9,t*1.3))-.5)*smoothstep(.10,.4,l-n);/* csak a pontszerű fények pislákolnak */
    o=mix(o,o*vec3(.90,.98,1.12),.6);vec2 v=vUv-.5;o*=1.-dot(v,v)*.75;o*=mix(.62,1.,smoothstep(0.,.32,vUv.y));gl_FragColor=vec4(o,1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
