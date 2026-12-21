@@ -356,17 +356,17 @@ function tileStep(dt){const k=1-Math.exp(-dt*3);TILES.forEach(t=>{t.h+=(t.th-t.h
   t.pulse=Math.max(0,t.pulse-dt*.7);t.m.material.emissive.copy(t.col).multiplyScalar(.22+t.pulse*1.6);});}
 function mix(c,a){const n=parseInt(String(c).slice(1),16),r=n>>16,g=n>>8&255,b=n&255,R=0x23,G2=0x31,B=0x4F;return "rgb("+Math.round(R+(r-R)*a)+","+Math.round(G2+(g-G2)*a)+","+Math.round(B+(b-B)*a)+")";}
 /* 3D parlament a Kossuth téren */
-const HEMZ=-18;let HSEATS=[],HMESH=null;
+const HEMZ=-18;let HSEATS=[],HMESH=null;const HEMG=new THREE.Group(),COLG=new THREE.Group();sc.add(HEMG);sc.add(COLG);
 function buildHemi3D(){const HN=199,rows=9,R0=3.2,R1=7.6,seats=[],rad=[];let tl=0;for(let r=0;r<rows;r++){rad.push(R0+(R1-R0)*r/(rows-1));tl+=rad[r];}
   let left=HN;const cnt=rad.map((r,i)=>{const n=i===rows-1?left:Math.round(HN*r/tl);left-=n;return n;});
   rad.forEach((rr,i)=>{const n=cnt[i];for(let k=0;k<n;k++){const a=Math.PI-(Math.PI*(k+.5)/n);seats.push({x:-rr*Math.cos(a),z:rr*Math.sin(a),a:a,row:i});}});
   seats.sort((p,q)=>q.a-p.a);
   const g=new THREE.CylinderGeometry(.19,.19,.32,14);HMESH=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({roughness:.4,metalness:.1,emissive:0xffffff,emissiveIntensity:.0}),HN);
   const base=new THREE.Mesh(new THREE.RingGeometry(R0-.7,R1+.7,96,1,0,Math.PI),new THREE.MeshStandardMaterial({color:0x0B1838,roughness:.5,side:THREE.DoubleSide,transparent:true,opacity:.9}));
-  base.rotation.x=-Math.PI/2;base.rotation.z=Math.PI;base.position.set(0,YW+.12,HEMZ);sc.add(base);
+  base.rotation.x=-Math.PI/2;base.rotation.z=Math.PI;base.position.set(0,YW+.12,HEMZ);HEMG.add(base);
   /* a padsorok a ház felé (+z) ívelnek, nyitott oldaluk a tér felé néz */
   HSEATS=seats.map(s=>({x:s.x,z:HEMZ+s.z,y:YW+.3+s.row*.09,col:new THREE.Color(0x23314F),tc:new THREE.Color(0x23314F),drop:0}));
-  HMESH.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(HN*3),3);sc.add(HMESH);hemiStep(0,true);}
+  HMESH.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(HN*3),3);HEMG.add(HMESH);hemiStep(0,true);}
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new THREE.Vector3(1,1,1),_p=new THREE.Vector3();
 function hemiTargets(){const s=SEATS;const col=[];if(s){const PO={D:-6,K:-4,T:-1,I:0,U:0,F:5,M:8,O:9};const js=[...RES.ps.keys()].filter(j=>s.tot[j]>0).sort((a,b)=>{const pa=RES.ps[a],pb=RES.ps[b];return (pa.ide||PO[pa.prof]||0)-(pb.ide||PO[pb.prof]||0);});js.forEach(j=>{for(let k=0;k<s.tot[j];k++)col.push(pcol(j));});}
   HSEATS.forEach((h,i)=>{const c=col[i]||"#23314F";const prev="#"+h.tc.getHexString();h.tc.set(c);if("#"+h.tc.getHexString()!==prev)h.drop=1;});}
@@ -376,22 +376,27 @@ function hemiStep(dt,force){const k=1-Math.exp(-dt*4);HSEATS.forEach((h,i)=>{h.c
 /* pártoszlopok az északi szárny mellett */
 const COLX=17.5;let COLS=[];
 function buildCols3D(){const g=new THREE.BoxGeometry(1.5,1,1.5);g.translate(0,.5,0);
-  for(let i=0;i<6;i++){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x23314F,roughness:.35,metalness:.2,emissive:0x000000}));m.position.set(COLX,YW+.1,6.25-i*2.5);m.scale.y=.01;sc.add(m);
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x23314F,roughness:.35,metalness:.2,emissive:0x000000}));m.position.set(COLX,YW+.1,6.25-i*2.5);m.scale.y=.01;COLG.add(m);
     const el=document.createElement("div");el.className="l3 col";el.innerHTML='<b></b><span></span>';$("lab").appendChild(el);COLS.push({m:m,h:.01,th:.01,j:-1,el:el,col:new THREE.Color(0x23314F),tc:new THREE.Color(0x23314F)});}
   /* küszöbsík 5%-nál */
-  const tp=new THREE.Mesh(new THREE.PlaneGeometry(2.4,15.5),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));tp.rotation.x=-Math.PI/2;tp.position.set(COLX,YW+.1+5*COLH,0);sc.add(tp);COLS.thr=tp;}
+  const tp=new THREE.Mesh(new THREE.PlaneGeometry(2.4,15.5),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));tp.rotation.x=-Math.PI/2;tp.position.set(COLX,YW+.1+5*COLH,0);COLG.add(tp);COLS.thr=tp;}
 const COLH=.09;/* 1% = 0,09 egység */
 function colTargets(){const P=lpct();const js=ORD.slice(0,6);COLS.forEach((c,i)=>{const j=js[i];if(j==null){c.th=.01;c.j=-1;c.el.style.opacity=0;return;}c.j=j;c.th=Math.max(.02,P[j]*COLH);c.tc.set(pcol(j));
   c.el.querySelector("b").textContent=f1(P[j])+"%";c.el.querySelector("span").textContent=pname(j);c.el.style.setProperty("--c",pcol(j));});}
 function colStep(dt){const k=1-Math.exp(-dt*2.2);COLS.forEach(c=>{c.h+=(c.th-c.h)*k;c.m.scale.y=c.h;c.col.lerp(c.tc,k);c.m.material.color.copy(c.col);c.m.material.emissive.copy(c.col).multiplyScalar(.28);});}
+/* a három 3D-grafika csak a saját jelenetében látszik: a Dunából emelkedik ki, utána visszasüllyed */
+const VIS={map:{v:0,d:3.2},hem:{v:0,d:2.5},col:{v:0,d:8}};
+function visStep(dt){const k=PH==="run"&&SCN?SCN.k:"";const want={map:["map","bud","kor","szo","vm"].includes(k),hem:k==="hem",col:k==="lst"};
+  const q=1-Math.exp(-dt*2.4);for(const n in VIS){const o=VIS[n];o.v+=((want[n]?1:0)-o.v)*q;if(Math.abs((want[n]?1:0)-o.v)<.002)o.v=want[n]?1:0;
+    const e=o.v*o.v*(3-2*o.v),g=n==="map"?MAPG:n==="hem"?HEMG:COLG;if(!g)continue;g.visible=o.v>.003;g.position.y=(n==="map"?YW+.12:0)-(1-e)*o.d;}}
 /* képernyőre vetített feliratok */
 const _v=new THREE.Vector3();
 function place(el,pos,dy){_v.copy(pos).project(cam);const vis=_v.z<1&&Math.abs(_v.x)<1.2&&Math.abs(_v.y)<1.2;const x=(_v.x+1)/2*1920,y=(1-_v.y)/2*1080+(dy||0);el.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) translate(-50%,-100%)";return vis;}
 let HLAB=null,PIN=null;
 function labelsStep(){const k=PH==="run"&&SCN?SCN.k:"";
-  COLS.forEach(c=>{const on=k==="lst"&&c.j>=0;if(on)place(c.el,_p.set(c.m.position.x,c.m.position.y+c.h+.25,c.m.position.z),0);c.el.style.opacity=on?1:0;});
-  const hs=SEATS;if(HLAB){const on=k==="hem"&&hs;if(on){const top=[...RES.ps.keys()].filter(j=>!RES.ps[j].oth).sort((a,b)=>hs.tot[b]-hs.tot[a])[0];HLAB.querySelector("b").textContent=hs.tot[top];HLAB.querySelector("span").textContent=pname(top);HLAB.style.color=pcol(top);place(HLAB,_p.set(0,YW+.4,HEMZ+1.2),0);}HLAB.style.opacity=on?1:0;}
-  if(PIN){const on=(k==="kor"||k==="szo")&&SCN.o!=null;if(on){const t=TILES[SCN.o];place(PIN,_p.set(t.c.x,YW+.25+t.h,t.c.z),-62);}PIN.style.opacity=on?1:0;}}
+  COLS.forEach(c=>{const on=k==="lst"&&c.j>=0;if(on)place(c.el,_p.set(c.m.position.x,c.m.position.y+COLG.position.y+c.h+.25,c.m.position.z),0);c.el.style.opacity=on&&VIS.col.v>.8?1:0;});
+  const hs=SEATS;if(HLAB){const on=k==="hem"&&hs;if(on){const top=[...RES.ps.keys()].filter(j=>!RES.ps[j].oth).sort((a,b)=>hs.tot[b]-hs.tot[a])[0];HLAB.querySelector("b").textContent=hs.tot[top];HLAB.querySelector("span").textContent=pname(top);HLAB.style.color=pcol(top);place(HLAB,_p.set(0,YW+.4,HEMZ+1.2),0);}HLAB.style.opacity=on&&VIS.hem.v>.8?1:0;}
+  if(PIN){const on=(k==="kor"||k==="szo")&&SCN.o!=null;if(on){const t=TILES[SCN.o];place(PIN,_p.set(t.c.x,YW+.25+t.h,t.c.z),-62);}PIN.style.opacity=on&&VIS.map.v>.8?1:0;}}
 
 /* ================= 2D grafika ================= */
 let ORD=[];
@@ -504,7 +509,7 @@ function frameUI(force){const tt=simAt(RT);if(Math.abs(tt-T)>1e-6||force)advance
     if(PH==="run"&&SCN&&!ALT){const h=ipHTML[SCN.k]();setIP(h);}}}
 let last=performance.now(),TT=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;TT+=dt;if(started&&PLAY){RT+=dt;frameUI(false);}
-  camStep(dt);tileStep(dt);hemiStep(dt);colStep(dt);beams(TT,dt);fwAuto(RT);fwStep(dt);labelsStep();
+  camStep(dt);visStep(dt);tileStep(dt);hemiStep(dt);colStep(dt);beams(TT,dt);fwAuto(RT);fwStep(dt);labelsStep();
   if(BLOOM&&MODE3==="n")comp.render();else r.render(sc,cam);requestAnimationFrame(frame);}
 
 /* vezérlő */
@@ -533,8 +538,8 @@ HLAB=document.createElement("div");HLAB.className="l3 hm";HLAB.innerHTML="<b></b
 PIN=document.createElement("div");PIN.className="l3 pin";PIN.innerHTML="<div></div>";$("lab").appendChild(PIN);
 setInterval(()=>{if(PIN&&SCN&&SCN.o!=null){const d=PIN.firstChild;d.textContent=lab(SCN.o);const w=ST.called[SCN.o];d.style.setProperty("--c",w>=0?pcol(w):"#23314F");}},300);
 $("load").classList.add("ki");start();requestAnimationFrame(frame);
-window.__t=s=>{RT=s;frameUI(true);for(let i=0;i<40;i++){camStep(.25);tileStep(.25);hemiStep(.25);colStep(.25);}labelsStep();if(BLOOM&&MODE3==="n")comp.render();else r.render(sc,cam);};
-window.__seg=()=>SEG;window.__scn=k=>{ALQ.length=0;ALT=0;$("al").classList.remove("on");SCN={k:k,o:pickO(k)};cut(sceneShot(SCN.k,SCN.o));SNEXT=RT+999;const h=ipHTML[k]();setIP(h);for(let i=0;i<40;i++){tileStep(.25);hemiStep(.25);colStep(.25);}labelsStep();comp.render();};
+window.__t=s=>{RT=s;frameUI(true);for(let i=0;i<40;i++){camStep(.25);visStep(.25);tileStep(.25);hemiStep(.25);colStep(.25);}labelsStep();if(BLOOM&&MODE3==="n")comp.render();else r.render(sc,cam);};
+window.__seg=()=>SEG;window.__scn=k=>{ALQ.length=0;ALT=0;$("al").classList.remove("on");SCN={k:k,o:pickO(k)};cut(sceneShot(SCN.k,SCN.o));SNEXT=RT+999;const h=ipHTML[k]();setIP(h);for(let i=0;i<40;i++){visStep(.25);tileStep(.25);hemiStep(.25);colStep(.25);}labelsStep();comp.render();};
 window.READY=1;
 </script>
 </body>
