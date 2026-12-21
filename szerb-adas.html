@@ -1140,6 +1140,12 @@ html.bg3 #b3l{display:block;z-index:1;overflow:hidden}
 html.bg3 #stage{background:#02060F}
 html.bg3 #stage>.studio,html.bg3 #stage>.led,html.bg3 #stage>.glow2,html.bg3 #stage>.sweep{display:none}
 html.bg3{--panel:rgba(5,15,38,.80)}
+/* fal3: a képernyő a 3D-s videófal síkjában (a szerbstudio3d.js állítja a mátrixot); a vibrálás elleni szabályok ugyanazok, mint a régi stúdiónál */
+html.bg3 #stage.fal3 #v5,html.bg3 #stage.fal3 #v5cam{display:block!important;overflow:visible;background:none;transform:none!important;pointer-events:none}
+html.bg3 #stage.fal3 #v5cam>canvas,html.bg3 #stage.fal3 #v5cam>.bgi{display:none!important}
+html.bg3 #stage.fal3 #v5 .scr{display:block!important;position:absolute;left:0;top:0;width:1920px;height:1080px;transform:var(--m3)!important;transform-origin:0 0!important;overflow:visible!important;contain:none!important;background:none!important;will-change:transform}
+html.bg3 #stage.fal3 #scr *,html.bg3 #stage.fal3 #scr *::before,html.bg3 #stage.fal3 #scr *::after{will-change:auto!important;backface-visibility:visible!important}
+html.bg3 #stage.fal3 #scr .ph::after{animation:none}
 html.bg3 .scene .foot,html.bg3 .el .eh2{background:rgba(5,15,38,.8);padding:9px 14px;margin-top:0;color:#C4D0E8}
 html.bg3 [data-s=res] .rsw,html.bg3 [data-s=pod] .duel{display:none}
 html.bg3 [data-s=res] .foot{display:none}
@@ -2843,11 +2849,12 @@ function renderSzo(fresh){const x=szoPick();rspSet();if(!x)return;const D=$("szo
 const BG3=UJ&&document.documentElement.classList.contains("bg3");
 if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get scene(){return cur?cur.dataset.s:"";},get zn(){return MS_ZN;},get mun(){const f=document.querySelector("#map svg.zm2 path.fo2");return f?f.dataset.o:null;},
     get win(){const W=$("win");return W.classList.contains("on")&&!W.classList.contains("duo")?(W.style.getPropertyValue("--wc")||"#fff").trim():null;},
+    dur:DUR,ovl(){return $("nyit").classList.contains("on")?"hram":$("zarc").classList.contains("on")?"skup":"";},szabad(){return !msOvl()&&!KOMP&&!PIN&&fix==null&&!FOC&&!BREAK&&!!cur&&cur.dataset.s!=="map"&&!$("adl").classList.contains("on");},
     okrRes:okrRes0,opst:opst,fmt:fmt,hu:k=>{if(k==="Novi Sad")return "Újvidék";const m=MAG.find(x=>x[0]===k);return m?m[1]:(k.replace(/\s*\(.*\)$/,""));},
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import("./assets/adas/belgrad3d.js?v=7").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import("./assets/adas/szerbstudio3d.js?v=1").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
