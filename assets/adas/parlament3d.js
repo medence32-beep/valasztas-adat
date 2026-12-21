@@ -163,9 +163,10 @@ export function create(host, opt) {
     for (let i = 0; i < p.length; i += 3) { const x = fbase[i] + 6; p[i + 2] = Math.sin(x * .55 - t * 3.2) * .5 * (x / 12) + Math.sin(fbase[i + 1] * .7 + t * 2) * .15 * (x / 12); }
     flagG.attributes.position.needsUpdate = true; flagG.computeVertexNormals();
     renderer.render(scene, camera);
+    if ((++fc2 & 31) === 0) resize();
     raf = requestAnimationFrame(frame);
   }
-  let lw = 0, lh = 0;
+  let lw = 0, lh = 0, fc2 = 0;
   function resize() { const w = W(), h = H(); if (w === lw && h === lh) return; lw = w; lh = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   resize();
   return {
