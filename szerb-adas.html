@@ -1027,6 +1027,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 
 /* ===== ÚJ ELEMEK TESZTJE (?uj=1) ===== */
 #sbr{display:none}
+html.uj #fr{bottom:75px}
 html.uj .low .bt,html.uj .low .rs{display:none}
 html.uj .low .top{min-height:46px}
 html.uj #sbr{display:flex;height:72px;align-items:stretch;background:#fff;color:var(--ink);border-top:3px solid #fff;font-family:var(--f-c)}
@@ -2704,7 +2705,9 @@ if(UJ){try{msOpLoad();}catch(_){}
     const P=$("sbp");if(P){if(RES&&RES.rp!=null&&van)countTo(P,RES.rp,2,"%",600);else P.textContent="–";}}
   function sbLeft(force){const B=$("sbl"),K=$("sbk");if(!B||!K)return;const n=now(),o=RES||{};
     const okr=o.okrp?Object.keys(o.okrp).filter(k=>okrRes(k)):[],vanE=okr.length||(o.jel||[]).some(j=>+j[1]>0);
-    if(n<ZAR&&!vanE){K.innerHTML="Urnazárás<small>20:00</small>";const t=hms(ZAR-n);if(SBK!=="cd"){SBK="cd";B.innerHTML='<span class="slt"><b>Urnazárásig</b><small>A szavazás 20:00-ig tart</small></span><span class="cdn"></span>';}
+    const rvl=(o.rvh&&o.rvh.length&&!o._rvh0)?o.rvh[o.rvh.length-1]:null,rvs=rvl&&+rvl[1]>0?"Részvétel "+rvl[0]+"-kor: "+fmt(+rvl[1],2)+"%":"A szavazás 20:00-ig tart";
+    if(rvl&&!vanE&&(n>=ZAR||ZAR-n>864e5)){K.innerHTML="Szavazás<small>folyik</small>";if(SBK!=="rv"+rvl[0]){SBK="rv"+rvl[0];B.innerHTML='<span class="slt"><b>Részvétel '+rvl[0]+'-kor</b><small>Szerbia · RIK</small></span><span class="cdn">'+fmt(+rvl[1],2)+'%</span>';}return;}
+    if(n<ZAR&&!vanE){K.innerHTML="Urnazárás<small>20:00</small>";const t=hms(ZAR-n);if(SBK!=="cd"+rvs){SBK="cd"+rvs;B.innerHTML='<span class="slt"><b>Urnazárásig</b><small>'+rvs+'</small></span><span class="cdn"></span>';}
       B.querySelector(".cdn").textContent=t;return;}
     if(!okr.length){K.innerHTML="Urnák<small>bezártak</small>";if(SBK!=="wait"){SBK="wait";B.innerHTML='<span class="slt"><b>Várjuk az első eredményeket</b><small>A RIK a feldolgozott szavazóköröket közli</small></span>';}return;}
     if(!force&&Date.now()-SBT<6000)return;SBT=Date.now();K.innerHTML="Körzetek<small>"+okr.length+" / "+(MAPD?Object.keys(MAPD.d).length:30)+"</small>";
