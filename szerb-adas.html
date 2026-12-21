@@ -1076,6 +1076,19 @@ html.uj #sbr{display:flex;height:72px;align-items:stretch;background:#fff;color:
 /* körzet eldőlt (uj) */
 #sbr .slk.cl{background:var(--gold);color:var(--ink)}
 #sbr .slb.cl{background:color-mix(in srgb,var(--c) 30%,#071C44)}
+/* pódium (uj) */
+.duel.pod{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr) auto}
+.duel.pod .cd2{position:relative}
+.duel.pod .cd2.ld{box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(242,182,50,.35)}
+.duel.pod .tx{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.duel.pod .tx b{flex:1 1 100%}
+.duel.pod .tx em{font-size:84px;margin-top:2px}
+.duel.pod .tx small{margin:0 0 12px auto;text-align:right;font-size:22px}
+.duel.pod .tx small i{display:block;font:800 40px/1 var(--f-c);font-style:normal;color:#fff}
+.duel.pod .sz{position:absolute;left:14px;top:14px;z-index:3;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);font:800 38px/1 var(--f-c);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.duel.pod .ft{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:28px;padding:14px 20px;background:linear-gradient(180deg,#0E2554,#081838);border:1px solid var(--line);color:#fff;font:800 30px/1 var(--f-c);text-transform:uppercase;letter-spacing:.4px}
+.duel.pod .ft b{color:var(--gold);font-size:40px}
+.on .duel.pod .cd2.c{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
 .duel.szo{grid-template-columns:1fr 540px 1fr}
 .duel.szo .mid{justify-content:flex-start}
 .duel.szo .mid .sh{background:transparent!important;border:0!important;padding:6px 0!important;flex:1 1 0;min-height:120px;display:grid;place-items:center;overflow:hidden}
@@ -1174,6 +1187,11 @@ html.uj #sbr{display:flex;height:72px;align-items:stretch;background:#fff;color:
   <section class="scene" data-s="duel" data-need="res">
     <div class="ph"><span class="tg">Fej fej mellett</span><span class="t">Az első két helyezett</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
     <div class="duel" id="duel"></div>
+  </section>
+
+  <section class="scene" data-s="pod" data-need="pod">
+    <div class="ph"><span class="tg">A verseny</span><span class="t" id="podt">Három jelölt, egy forduló</span><span class="x">Feldolgozottság: <b class="rsp">–</b></span></div>
+    <div class="duel pod" id="pod"></div>
   </section>
 
   <section class="scene" data-s="zar" data-need="zar">
@@ -1397,7 +1415,7 @@ let RES=null,MAPD=null,HLX=null,PIN=null,FOC=null,NOUG=false,NOFEL=false;window.
 /* Meglepetés-kép: csak a győztes-bejelentésnél jelenik meg, ha a győztes neve „QWA”. */
 const QWAK="assets/rs/qwa.png?v=1";
 /* „Csak eredmények” mód (vezérlő): a körforgásban csak az eredmény-képernyők mennek */
-let CSAK=false;const CSAKS=["szo","res","duel","ut","elem","gorbe","map","vaj","var","turn","tl"];
+let CSAK=false;const CSAKS=["pod","szo","res","duel","ut","elem","gorbe","map","vaj","var","turn","tl"];
 const ALL=[...document.querySelectorAll(".scene")],DUR=+(Q.get("d")||15)*1000;let cur=null;
 const MAG=[["Subotica","Szabadka"],["Kanjiža","Magyarkanizsa"],["Senta","Zenta"],["Ada","Ada"],["Bačka Topola","Topolya"],["Mali Iđoš","Kishegyes"],["Čoka","Csóka"],["Bečej","Óbecse"]];
 const opst=n=>{const r=RES&&RES.opst&&RES.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
@@ -1409,7 +1427,7 @@ const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(!RES)return false;
-  if(n==="szo")return UJ&&!!szoPick();if(n==="zar")return UJ&&zarAktiv();if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
+  if(n==="szo")return UJ&&!!szoPick();if(n==="zar")return UJ&&zarAktiv();if(n==="pod")return UJ;if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
   if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length&&RES.jel.some(j=>+j[1]>0));if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
 function refreshAct(){ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);}
@@ -1591,7 +1609,7 @@ function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.
   b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=[[Object.keys(R22H)[0],0]];b._rvh0=1;}/* adat előtt csak az első óra (10:00) oszlopa látszik, a többi az adatokkal együtt érkezik */return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
-function rerender0(id,fresh){if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
+function rerender0(id,fresh){if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
@@ -2696,6 +2714,21 @@ window._smart=msSmart;window._focusWall=()=>msFocus(poseFor({x:0,y:0,w:1920,h:10
 
 window._beszel=(k,ms)=>{msSzolo(k);KOMP=true;setTimeout(()=>{KOMP=false;},ms||4000);};
 
+/* PÓDIUM (uj): a három jelölt egy színpadon. Eredmény előtt a szavazólapi sorrendben („1–2–3”), utána az állás szerint,
+   mindegyiknél az országos százalék és hány körzetben vezet; alul: mennyi hiányzik a vezetőnek az 50%-hoz. */
+const SZL={"Bogoljub Karić":1,"Ivica Dačić":2,"Radomir Saičić":3};
+function renderPod(fresh){const D=$("pod");if(!D)return;rspSet();const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0);
+  const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,null,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
+  const col={};(o.jel||[]).forEach(j=>col[j[0]]=j[2]);const cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);const nk=o.okr?Object.keys(o.okr).length:0;
+  const key=(van?"v":"p")+L.map(r=>r[0]).join("|");
+  if(fresh||D.dataset.k!==key){D.dataset.k=key;
+    D.innerHTML=L.slice(0,3).map((r,i)=>'<div class="cd2 '+["l","c","r"][i]+'" style="--c:'+(col[r[0]]||jelInfo(r[0]).c||"#55657F")+'">'+(SZL[r[0]]?'<span class="sz">'+SZL[r[0]]+'</span>':'')+'<div class="pic">'+pic(r[0],1)+'</div><div class="tx"><b>'+r[0]+'</b><em></em><small></small></div></div>').join("")+'<div class="ft"></div>';}
+  const C=D.querySelectorAll(".cd2"),ms=fresh?1200:700;L.slice(0,3).forEach((r,i)=>{const c=C[i];if(!c)return;const em=c.querySelector("em"),sm=c.querySelector("small");
+    if(van){countTo(em,+r[1],2,"%",ms);sm.innerHTML=nk?'<i>'+(cnt[r[0]]||0)+'</i>körzetben vezet':'országosan';}else{em.textContent=(SZL[r[0]]||"")+".";sm.innerHTML='<i>&nbsp;</i>a szavazólapon';}
+    c.classList.toggle("ld",van&&i===0);});
+  const F=D.querySelector(".ft"),T=$("podt");
+  if(!van){F.innerHTML='A győzelemhez <b>50% + 1 szavazat</b> kell · különben második forduló';if(T)T.textContent="Három jelölt, egy forduló";}
+  else{const a=L[0];F.innerHTML=+a[1]>50?a[0]+' <b>'+fmt(+a[1],2)+'%</b> · most az első fordulóban nyerne':a[0]+'nak még <b>'+fmt(50-a[1],2)+'</b> százalékpont hiányzik az 50%-hoz';if(T)T.textContent=nk?"Az állás · "+nk+" / 30 körzetből van adat":"Az állás";}}
 /* URNAZÁRÁS képernyő (uj): 19:45-től a zárás utáni 20 percig (amíg nincs eredmény) – visszaszámlálás, a teljes ország sárgán, részvétel, választók */
 function zarAktiv(){const n=now(),o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0)||(o.okrp&&Object.keys(o.okrp).length);return !van&&n>=ZAR-15*6e4&&n<ZAR+20*6e4;}
 let ZART=null;
