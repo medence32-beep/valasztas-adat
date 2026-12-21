@@ -43,7 +43,9 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 <body>
 <aside>
   <h1>Szerb adás<span>Új elemek tesztje</span></h1>
-  <p class="n">Az élő adás, az új elemekkel: <b>állásjelző sáv</b> alul (urnazárásig visszaszámlálás, majd körzetenként forgó eredmény pipával, a jelöltek százaléka, feldolgozottság) <b>Szoros verseny</b> képernyő, <b>A verseny</b> pódium (a három jelölt, szavazólapi szám, majd százalék és megnyert körzetek), <b>Urnazárás</b> képernyő (19:45-től) és <b>Eldőlt</b> jelzés, amikor egy körzet teljesen feldolgozott (a legkisebb különbségű körzet vagy község, a terület alakjával). Az igazi adásoldalhoz és a vezérlőhöz ez nem nyúl.</p>
+  <p class="n">Az élő adás új külsővel: <b>3D-s Belgrád</b> a háttérben, a jelöltek <b>oszlopokon</b>, a körzetek <b>kiemelkedő térképen</b>, a községekig. Alul az állásjelző sáv, ezért a külön „Állás” oszlop eltűnt, és minden képernyő nagyobb. A „Stúdió” gombbal ugyanez a stúdiófalon látható. Az éles adást nem érinti.</p>
+  <div class="k">Háttér</div>
+  <div class="seg" id="bg"><button type="button" data-b="3d" aria-pressed="true">3D Belgrád</button><button type="button" data-b="" aria-pressed="false">Stúdió</button></div>
   <div class="k">Adatok</div>
   <div class="seg" id="mod"><button type="button" data-m="sim" aria-pressed="true">Próbaüzem</button><button type="button" data-m="elo" aria-pressed="false">Élő adatok</button></div>
   <div class="seg" id="seb"><button type="button" data-x="3" aria-pressed="false">Lassú</button><button type="button" data-x="8" aria-pressed="true">Gyors</button></div>
@@ -55,11 +57,12 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </aside>
 <main><div class="fr"><iframe id="f" title="Szerb adás – új elemek tesztje" allow="autoplay"></iframe></div></main>
 <script>
-(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="",ZT=false;
-function url(){var q=["uj=1","nokep=1","nohang=1"];if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");if(ZT)q.push("t="+encodeURIComponent("2026-12-27T19:50:00+01:00"));return "szerb-adas.html?"+q.join("&");}
+(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="",ZT=false,BG="3d";
+function url(){var q=["uj=1","nokep=1","nohang=1"];if(BG)q.push("bg="+BG);if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");if(ZT)q.push("t="+encodeURIComponent("2026-12-27T19:50:00+01:00"));return "szerb-adas.html?"+q.join("&");}
 function load(){F.src=url();if(PIN)setTimeout(function(){pin(PIN);},M==="sim"?6000:3000);}
 function pin(s){try{F.contentWindow._jump(s||null);}catch(e){}}
 function press(box,el){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===el);});}
+document.getElementById("bg").onclick=function(e){var b=e.target.closest("button");if(!b)return;BG=b.dataset.b;press(this,b);load();};
 document.getElementById("mod").onclick=function(e){var b=e.target.closest("button");if(!b)return;M=b.dataset.m;press(this,b);load();};
 document.getElementById("seb").onclick=function(e){var b=e.target.closest("button");if(!b)return;X=+b.dataset.x;press(this,b);if(M==="sim")load();};
 document.getElementById("sc").onclick=function(e){var b=e.target.closest("button");if(!b)return;PIN=b.dataset.s;press(this,b);pin(PIN);};
