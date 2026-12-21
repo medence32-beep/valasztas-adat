@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style id="vmzs">html{visibility:hidden!important;background:#061632}</style><noscript><style>body{display:none!important}</style></noscript>
+<script>/* belépés: csak a tulajdonos GitHub-kulcsával (ugyanaz, mint a vezérlőben és a statisztikánál) */
+(function(){var KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",t=null,ok=null;
+try{t=localStorage.getItem(KEY);ok=localStorage.getItem(OKK);}catch(e){}
+function jel(x){return x?x.length+":"+x.slice(-6):"";}
+if(t&&ok===jel(t)){var zs=document.getElementById("vmzs");if(zs)zs.remove(); /* korábban már ellenőrzött kulcs: azonnal indul; a háttérben újra megnézzük (hálózati hibánál NEM zárunk ki, hogy adás közben ne álljon le) */
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
+    if(r.status===401||r.status===403)return false;if(!r.ok)return null;return r.json().then(function(j){return !!(j&&j.login&&j.login.toLowerCase()===OWN);});},function(){return null;})
+  .then(function(v){if(v===false){try{localStorage.removeItem(OKK);}catch(e){}location.reload();}});return;}
+/* nincs ellenőrzött kulcs: semmi ne látsszon, irány a belépés */
+document.documentElement.style.display="none";
+location.replace("zar-belepes.html?vissza="+encodeURIComponent(location.pathname+location.search));
+})();</script>
+<title>Magyar választási adás – 3D teszt | voksmérő</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Big+Shoulders+Display:wght@800;900&display=swap">
+<style>
+:root{--ink:#0A1E4C;--gold:#F2B632;--red:#D2232A;--f-c:"Barlow Condensed",system-ui,sans-serif;--f-d:"Big Shoulders Display","Barlow Condensed",sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#02060F;font-family:var(--f-c);color:#fff}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:800 40px/1 var(--f-c);letter-spacing:2px;text-transform:uppercase;color:#AFC2E4;transition:opacity .8s;z-index:9}
+#load.ki{opacity:0;pointer-events:none}
+.bug{position:absolute;left:70px;top:56px;display:flex;align-items:stretch;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));z-index:3}
+.bug b{background:var(--red);padding:0 20px;display:flex;align-items:center;font:800 30px/1 var(--f-c);text-transform:uppercase;height:54px}
+.bug span{background:#fff;color:var(--ink);padding:0 20px;display:flex;align-items:center;font:800 26px/1 var(--f-c);text-transform:uppercase;letter-spacing:.3px}
+.logo{position:absolute;right:70px;top:52px;font:800 44px/1 var(--f-c);letter-spacing:-.5px;z-index:3;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.logo i{color:var(--gold);font-style:normal}
+.logo small{display:block;text-align:right;font:800 18px/1 var(--f-c);letter-spacing:3px;color:#FF5A5F;margin-top:4px}
+#tit{position:absolute;left:70px;bottom:250px;z-index:3;transition:opacity 1s,transform 1s}
+#tit.ki{opacity:0;transform:translateY(30px)}
+#tit small{display:block;font:800 30px/1 var(--f-c);text-transform:uppercase;letter-spacing:4px;color:var(--gold);text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#tit h1{margin:8px 0 0;font:900 140px/.88 var(--f-d);text-transform:uppercase;letter-spacing:-1px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+#low{position:absolute;left:70px;right:70px;bottom:56px;z-index:3;transition:opacity .9s,transform .9s}
+#low.ki{opacity:0;transform:translateY(40px)}
+#low .hd{display:flex;align-items:stretch}
+#low .hd b{background:var(--red);padding:0 18px;display:flex;align-items:center;font:800 24px/1 var(--f-c);text-transform:uppercase;height:44px}
+#low .hd span{background:#0A1E4C;padding:0 18px;display:flex;align-items:center;font:800 22px/1 var(--f-c);text-transform:uppercase;color:#AFC2E4}
+#low .pr{display:grid;grid-template-columns:repeat(3,1fr) 340px;background:rgba(6,16,38,.88);border-top:4px solid #fff;backdrop-filter:blur(6px)}
+#low .p{display:flex;align-items:center;gap:18px;padding:18px 26px;border-right:1px solid rgba(255,255,255,.12);position:relative}
+#low .p::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--c)}
+#low .p .nm{font:800 34px/1 var(--f-c);text-transform:uppercase}
+#low .p .nm small{display:block;font:700 20px/1 var(--f-c);color:#AFC2E4;margin-top:6px}
+#low .p em{margin-left:auto;font:800 76px/1 var(--f-c);font-style:normal;font-variant-numeric:tabular-nums}
+#low .p em u{text-decoration:none;font-size:26px;color:#AFC2E4;margin-left:6px}
+#low .tw{display:flex;flex-direction:column;justify-content:center;padding:14px 22px;background:var(--gold);color:var(--ink)}
+#low .tw small{font:800 20px/1 var(--f-c);text-transform:uppercase}
+#low .tw b{font:900 44px/1 var(--f-d);text-transform:uppercase;margin-top:4px}
+#bar{position:relative;height:28px;background:rgba(6,16,38,.88);margin-top:0;overflow:hidden}
+#bar i{position:absolute;top:0;bottom:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+#bar .m{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+#bar .m span{position:absolute;top:5px;left:8px;font:800 17px/1 var(--f-c);white-space:nowrap;text-transform:uppercase;text-shadow:0 1px 4px #000}
+#cr{position:absolute;right:20px;bottom:10px;z-index:4;font:600 13px/1.2 Barlow,sans-serif;color:rgba(255,255,255,.55);text-align:right}
+#cr a{color:inherit}
+#ctl{position:fixed;left:12px;bottom:12px;z-index:20;display:flex;gap:6px;opacity:.25;transition:opacity .3s}
+#ctl:hover{opacity:1}
+#ctl button{font:700 14px/1 Barlow,sans-serif;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#0A1E4C;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="load">Az Országház betöltése…</div>
+  <div class="bug"><b>Választási est</b><span>2026. április 12. · Magyarország</span></div>
+  <div class="logo">voksmérő<i>.</i><small>● ÉLŐ</small></div>
+  <div id="tit" class="ki"><small>Országgyűlési választás · Budapest, Kossuth tér</small><h1>Magyarország<br>választott</h1></div>
+  <div id="low" class="ki">
+    <div class="hd"><b>Végeredmény</b><span>199 mandátum · 100 a többséghez · 133 a kétharmadhoz</span></div>
+    <div id="bar"></div>
+    <div class="pr" id="pr"></div>
+  </div>
+  <div id="cr">3D modell: <a href="https://funes.world/entities/hungarian-parliament-building/models/q5nxkuowafxbojlt26isif73" target="_blank" rel="noopener">FUNES.WORLD – Fengze Cao, Yixuan Xie</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.hu" target="_blank" rel="noopener">CC BY-NC 4.0</a> · módosítva (kicsinyítve, éjszakai fények)</div>
+</div></div>
+<div id="ctl"><button id="bN">Éjjel</button><button id="bD">Nappal</button><button id="bR">Újra</button><button id="bF">Teljes képernyő</button></div>
+<script>
+(function(){const S=document.getElementById("stage");function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.style.transform="scale("+k+")";}addEventListener("resize",fit);fit();})();
+</script>
+<script type="module">
+/* Magyar választási adás – 3D teszt. Az Országház fotókból készült 3D modellje (FUNES.WORLD, CC BY-NC 4.0, kicsinyítve: 139 ezer háromszög, 4K textúra),
+   éjszakai díszkivilágítással, lassan repülő kamerával; a 2026-os valódi végeredménnyel (hu_tortenet.json). */
+import * as THREE from "./assets/hu3d/lib/three.module.js";
+import {GLTFLoader} from "./assets/hu3d/lib/GLTFLoader.js";
+import {MeshoptDecoder} from "./assets/hu3d/lib/meshopt_decoder.module.js";
+const Q=new URLSearchParams(location.search);
+const cv=document.getElementById("gl");
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
+r.setPixelRatio(1);r.setSize(1920,1080,false);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,16/9,.05,800);
+const hemi=new THREE.HemisphereLight(0xffffff,0x444444,1);sc.add(hemi);const sun=new THREE.DirectionalLight(0xffffff,1);sun.position.set(10,8,12);sc.add(sun);
+function skyTex(a,b,c){const k=document.createElement("canvas");k.width=4;k.height=512;const x=k.getContext("2d"),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,a);g.addColorStop(.62,b);g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function skyTex2(a,b,c){const k=document.createElement("canvas");k.width=4;k.height=512;const x=k.getContext("2d"),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,a);g.addColorStop(.38,b);g.addColorStop(.5,c);g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const SKY={n:skyTex2("#01040C","#0A1938","#15264D"),d:skyTex2("#2F67B8","#8DB6E6","#B9CCE4")};
+const skyM=new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,depthWrite:false});const skyS=new THREE.Mesh(new THREE.SphereGeometry(350,48,24),skyM);sc.add(skyS);
+/* csillagok */
+const sp=[];let sd=9;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+for(let i=0;i<900;i++){const th=rnd()*Math.PI*2,ph=Math.acos(rnd()*.85+.12),R=400;sp.push(R*Math.sin(ph)*Math.cos(th),R*Math.cos(ph),R*Math.sin(ph)*Math.sin(th));}
+const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xCFE0FF,size:1.5,sizeAttenuation:false,transparent:true,opacity:.85,fog:false}));sc.add(stars);
+/* víz és talaj, hogy a modell széle ne lógjon a semmibe */
+const water=new THREE.Mesh(new THREE.PlaneGeometry(680,680),new THREE.MeshStandardMaterial({color:0x16305A,roughness:.35,metalness:.3}));water.rotation.x=-Math.PI/2;sc.add(water);
+const load=document.getElementById("load");
+const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("assets/hu3d/orszaghaz.glb?v=1");
+const M=g.scene;sc.add(M);let mat;M.traverse(o=>{if(o.isMesh){mat=o.material;o.frustumCulled=false;}});
+const bb=new THREE.Box3().setFromObject(M);water.position.y=bb.min.y+.05;
+/* díszkivilágítás: a textúra maga világít meleg fénnyel, a környezet sötétkék */
+let MODE=Q.get("nap")?"d":"n";
+function setMode(m){MODE=m;if(m==="n"){skyM.map=SKY.n;skyM.needsUpdate=true;sc.fog=new THREE.Fog(0x15264D,22,70);hemi.color.set(0x4060A0);hemi.groundColor.set(0x101018);hemi.intensity=.35;sun.intensity=0;
+    mat.color.set(0x404858);mat.emissiveMap=mat.map;mat.emissive.set(0xFFB060);mat.emissiveIntensity=.58;stars.visible=true;water.material.color.set(0x16305A);r.toneMappingExposure=1.1;}
+  else{skyM.map=SKY.d;skyM.needsUpdate=true;sc.fog=new THREE.Fog(0xB9CCE4,30,95);hemi.color.set(0xffffff);hemi.groundColor.set(0x666666);hemi.intensity=1.1;sun.intensity=.9;
+    mat.color.set(0xffffff);mat.emissiveMap=null;mat.emissive.set(0);mat.emissiveIntensity=0;stars.visible=false;water.material.color.set(0x3C5B76);r.toneMappingExposure=1.15;}
+  mat.needsUpdate=true;}
+setMode(MODE);
+/* kamera-útvonal: [azimut, emelkedés, távolság, célpont-magasság] kulcskockák, simán interpolálva (Catmull–Rom) */
+const K=[[.55,.09,20,.6],[.28,.12,17,.9],[-.02,.18,14,1.3],[-.32,.10,15,1.0],[-.68,.16,18,.7],[-1.15,.20,19,.6],[-2.2,.20,18,.7],[-2.85,.14,14,1.1],[-3.45,.18,17,.8],[-4.3,.16,19,.6],[-5.0,.12,20,.6],[-5.73,.09,20,.6]];
+const DUR=96;/* másodperc egy kör */
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);}
+function camAt(time){const n=K.length-1,u=((time/DUR)%1+1)%1*n,i=Math.floor(u),f=u-i,k=j=>K[Math.max(0,Math.min(n,j))];
+  const v=[0,1,2,3].map(c=>cr(k(i-1)[c],k(i)[c],k(i+1)[c],k(i+2)[c],f));const [az,el,R,ty]=v;
+  cam.position.set(Math.sin(az)*Math.cos(el)*R,Math.sin(el)*R+ty,Math.cos(az)*Math.cos(el)*R);cam.lookAt(0,ty,0);}
+/* felirat-időzítés */
+const tit=document.getElementById("tit"),low=document.getElementById("low");
+const D=await fetch("assets/data/hu_tortenet.json").then(x=>x.json()).catch(()=>null);
+const E=D&&D.e.find(x=>x.y===2026);
+function eredmeny(){if(!E)return;const P=E.p,tot=E.n;
+  document.getElementById("pr").innerHTML=P.map(p=>'<div class="p" style="--c:'+p[1]+'"><span class="nm">'+p[0]+'<small>'+String(p[2]).replace(".",",")+'% listán</small></span><em data-v="'+p[3]+'">0<u>mandátum</u></em></div>').join("")+
+    '<div class="tw"><small>Eredmény</small><b>'+(P[0][3]>=133?"Kétharmad":P[0][3]>=100?"Többség":"Nincs többség")+'</b></div>';
+  let x=0;document.getElementById("bar").innerHTML=P.map(p=>{const w=p[3]/tot*100,h='<i style="left:'+x+'%;width:0;background:'+p[1]+'" data-w="'+w+'"></i>';x+=w;return h;}).join("")+
+    '<span class="m" style="left:'+(100/199*100)+'%"><span>100</span></span><span class="m" style="left:'+(133/199*100)+'%"><span>133 · kétharmad</span></span>';}
+eredmeny();
+function anim(){document.querySelectorAll("#bar i").forEach(i=>{i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.width=i.dataset.w+"%";}));});
+  document.querySelectorAll("#pr em").forEach(e=>{const v=+e.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),z=1-Math.pow(1-k,3);e.firstChild.nodeValue=Math.round(v*z);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+let T0=performance.now(),last=-1;
+function ui(t){const c=t%DUR;const ph=c<3?0:c<16?1:c<20?0:c<70?2:0;if(ph!==last){last=ph;tit.classList.toggle("ki",ph!==1);low.classList.toggle("ki",ph!==2);if(ph===2)anim();}}
+function frame(now){const t=(now-T0)/1000;camAt(t);ui(t);r.render(sc,cam);requestAnimationFrame(frame);}
+load.classList.add("ki");requestAnimationFrame(frame);
+window.__shot=t=>{T0=performance.now()-t*1000;};
+document.getElementById("bN").onclick=()=>setMode("n");document.getElementById("bD").onclick=()=>setMode("d");
+document.getElementById("bR").onclick=()=>{T0=performance.now();last=-1;};document.getElementById("bF").onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+window.READY=1;
+</script>
+</body>
+</html>

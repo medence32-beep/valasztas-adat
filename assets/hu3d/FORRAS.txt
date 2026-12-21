@@ -1,0 +1,8 @@
+orszaghaz.glb
+Eredeti: "Hungarian Parliament Building" – FUNES.WORLD (AAANY Limited), rögzítette: Fengze Cao, Yixuan Xie
+https://funes.world/entities/hungarian-parliament-building/models/q5nxkuowafxbojlt26isif73
+Licenc: CC BY-NC 4.0 – https://creativecommons.org/licenses/by-nc/4.0/
+Módosítás: OBJ -> glTF, háromszögszám csökkentve (~139 ezer), textúrák 4096/2048 px-re kicsinyítve, meshopt tömörítés.
+Nem kereskedelmi célú felhasználás, forrásmegjelöléssel.
+
+lib/: three.js 0.170.0 (MIT, lásd three-LICENSE.txt), meshoptimizer decoder (MIT).
