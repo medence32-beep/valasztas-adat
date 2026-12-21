@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Szerb adás – új elemek tesztje | voksmérő</title>
+<style id="vmzs">html{visibility:hidden!important;background:#061632}</style><noscript><style>body{display:none!important}</style></noscript>
+<script>/* belépés: csak a tulajdonos GitHub-kulcsával (ugyanaz, mint a vezérlőben és a statisztikánál) */
+(function(){var KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",t=null,ok=null;
+try{t=localStorage.getItem(KEY);ok=localStorage.getItem(OKK);}catch(e){}
+function jel(x){return x?x.length+":"+x.slice(-6):"";}
+if(t&&ok===jel(t)){var zs=document.getElementById("vmzs");if(zs)zs.remove(); /* korábban már ellenőrzött kulcs: azonnal indul; a háttérben újra megnézzük (hálózati hibánál NEM zárunk ki, hogy adás közben ne álljon le) */
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
+    if(r.status===401||r.status===403)return false;if(!r.ok)return null;return r.json().then(function(j){return !!(j&&j.login&&j.login.toLowerCase()===OWN);});},function(){return null;})
+  .then(function(v){if(v===false){try{localStorage.removeItem(OKK);}catch(e){}location.reload();}});return;}
+/* nincs ellenőrzött kulcs: semmi ne látsszon, irány a belépés */
+document.documentElement.style.display="none";
+location.replace("zar-belepes.html?vissza="+encodeURIComponent(location.pathname+location.search));
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050B1A;color:#EEF2F9;font:500 15px/1.4 Barlow,system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}
+aside{padding:18px 16px;border-right:1px solid #22325A;background:#071026;display:flex;flex-direction:column;gap:14px;height:100vh;overflow:auto;position:sticky;top:0}
+h1{margin:0;font:800 22px/1.1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em}
+h1 span{display:block;color:#F5B83D;font-size:15px;letter-spacing:.08em;margin-top:4px}
+.k{font:800 13px/1 "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:#8C98B2;margin-top:6px}
+.g{display:grid;gap:6px}
+button{font:600 14.5px/1.2 Barlow;color:#EEF2F9;background:#0E1C40;border:1px solid #22325A;border-radius:8px;padding:9px 11px;text-align:left;cursor:pointer}
+button:hover{border-color:#5A6C93}button[aria-pressed="true"]{background:#F5B83D;color:#14100a;border-color:#F5B83D}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{text-align:center}
+p.n{margin:0;color:#8C98B2;font-size:13px;line-height:1.45}
+p.n a{color:#7EA6FF}
+main{display:grid;place-items:center;padding:20px;min-width:0}
+.fr{width:min(100%,calc((100vh - 40px) * 16 / 9));aspect-ratio:16/9;position:relative;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{height:auto;position:static}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Szerb adás<span>Új elemek tesztje</span></h1>
+  <p class="n">Az élő adás, az új elemekkel: <b>állásjelző sáv</b> alul (urnazárásig visszaszámlálás, majd körzetenként forgó eredmény pipával, a jelöltek százaléka, feldolgozottság) és <b>Szoros verseny</b> képernyő (a legkisebb különbségű körzet vagy község, a terület alakjával). Az igazi adásoldalhoz és a vezérlőhöz ez nem nyúl.</p>
+  <div class="k">Adatok</div>
+  <div class="seg" id="mod"><button type="button" data-m="sim" aria-pressed="true">Próbaüzem</button><button type="button" data-m="elo" aria-pressed="false">Élő adatok</button></div>
+  <div class="seg" id="seb"><button type="button" data-x="3" aria-pressed="false">Lassú</button><button type="button" data-x="8" aria-pressed="true">Gyors</button></div>
+  <div class="k">Képernyő kitűzése</div>
+  <div class="g" id="sc"><button type="button" data-s="" aria-pressed="true">Körforgás (mind)</button><button type="button" data-s="intro">Nyitókép</button><button type="button" data-s="cd">Visszaszámlálás</button><button type="button" data-s="tet">Háttér: hogyan jutottunk ide</button><button type="button" data-s="jel">A jelöltek</button><button type="button" data-s="r22">2022-es eredmény</button><button type="button" data-s="num">Számokban</button><button type="button" data-s="fig">Erre figyelünk</button><button type="button" data-s="men">Menetrend</button><button type="button" data-s="bec">Becslés</button><button type="button" data-s="res">Az állás</button><button type="button" data-s="szo">Szoros verseny (új)</button><button type="button" data-s="duel">Fej fej mellett</button><button type="button" data-s="ut">Út az 50%-hoz</button><button type="button" data-s="elem">Ha így marad</button><button type="button" data-s="gorbe">Számolás görbéje</button><button type="button" data-s="tl">Az este eddig</button><button type="button" data-s="map">Térkép (okos nagyítás)</button><button type="button" data-s="vaj">Vajdaság</button><button type="button" data-s="var">Nagyvárosok</button><button type="button" data-s="turn">Részvétel</button></div>
+  <div class="k">Egyéb</div>
+  <div class="g"><button type="button" id="soon">Várakozókép (Mindjárt kezdünk)</button><button type="button" id="uj">Újratöltés</button></div>
+  <p class="n">A próbaüzem kitalált számokkal, gyorsítva lejátssza a választási estét. Élő adatoknál ugyanazt mutatja, mint az adás.</p>
+</aside>
+<main><div class="fr"><iframe id="f" title="Szerb adás – új elemek tesztje" allow="autoplay"></iframe></div></main>
+<script>
+(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="";
+function url(){var q=["uj=1","nokep=1","nohang=1"];if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");return "szerb-adas.html?"+q.join("&");}
+function load(){F.src=url();if(PIN)setTimeout(function(){pin(PIN);},M==="sim"?6000:3000);}
+function pin(s){try{F.contentWindow._jump(s||null);}catch(e){}}
+function press(box,el){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===el);});}
+document.getElementById("mod").onclick=function(e){var b=e.target.closest("button");if(!b)return;M=b.dataset.m;press(this,b);load();};
+document.getElementById("seb").onclick=function(e){var b=e.target.closest("button");if(!b)return;X=+b.dataset.x;press(this,b);if(M==="sim")load();};
+document.getElementById("sc").onclick=function(e){var b=e.target.closest("button");if(!b)return;PIN=b.dataset.s;press(this,b);pin(PIN);};
+document.getElementById("soon").onclick=function(){SOON=!SOON;this.setAttribute("aria-pressed",SOON);load();};
+document.getElementById("uj").onclick=load;
+load();})();
+</script>
+</body>
+</html>
