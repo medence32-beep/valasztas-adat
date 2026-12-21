@@ -79,6 +79,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #ip .r em{font-style:normal;color:var(--mute);font-size:20px;font-weight:700}
 #ip .r b{font-size:36px;font-variant-numeric:tabular-nums;min-width:60px;text-align:right}
 #ip .ft{margin-top:10px;font:600 17px/1.25 Barlow,sans-serif;color:var(--mute)}
+/* nagy számok */
+#num{position:absolute;left:70px;right:70px;top:210px;z-index:4;display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:18px;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .7s var(--ez);pointer-events:none}
+#num.on{opacity:1;transform:none}
+#num div{background:var(--pan);border-top:5px solid var(--c,#fff);padding:22px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#num b{display:block;white-space:nowrap;font:900 84px/.9 var(--f-d);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#num span{display:block;margin-top:10px;font:800 24px/1.1 var(--f-c);text-transform:uppercase;color:var(--mute)}
+#num.on div{animation:nu .7s var(--ez) both}#num.on div:nth-child(2){animation-delay:.12s}#num.on div:nth-child(3){animation-delay:.24s}#num.on div:nth-child(4){animation-delay:.36s}
+@keyframes nu{0%{opacity:0;transform:translateY(30px)}}
 /* körzetkártya */
 .cd .nm{font:900 54px/1 var(--f-d);text-transform:uppercase}
 .cd .st{display:inline-block;margin:8px 0 14px;padding:6px 10px;font:800 20px/1 var(--f-c);text-transform:uppercase;background:var(--c,#23314F)}
@@ -128,6 +136,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #sbp .p.ld::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in oklab,var(--c) 30%,transparent),transparent 70%)}
 #sbp .nm{font:800 30px/1 var(--f-c);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;position:relative}
 #sbp .nm small{display:block;font:700 19px/1 var(--f-c);color:var(--mute);margin-top:6px}
+#sbp em q{position:absolute;right:0;top:-22px;font:800 20px/1 var(--f-c);padding:3px 6px;background:var(--gold);color:var(--ink);opacity:0;transition:opacity .4s}
+#sbp em q::before,#sbp em q::after{content:none}
+#sbp em q.on{opacity:1}
+#sbp em q.dn{background:#E5484D;color:#fff}
 #sbp em{margin-left:auto;font:800 60px/1 var(--f-c);font-style:normal;font-variant-numeric:tabular-nums;flex:none;position:relative}
 #sbp .x{display:flex;flex-direction:column;justify-content:center;padding:12px 20px;background:var(--gold);color:var(--ink)}
 #sbp .x small{font:800 19px/1 var(--f-c);text-transform:uppercase}
@@ -189,7 +201,7 @@ html.fs,html.fs *{cursor:none}
   <div id="load">Az Országház betöltése…</div>
   <div class="bug ki" id="bug"><b>Választási est</b><span>Országgyűlési választás · szimuláció</span></div>
   <div class="logo ki" id="logo">voksmérő<i>.</i><small>SZIMULÁCIÓ</small></div>
-  <div id="clk" class="ki"><b id="ck">19:00</b><span id="cks">Bezártak az urnák</span><em id="ckp">0,00%</em></div>
+  <div id="clk" class="ki"><b id="ck">19:00</b><span id="cks">Bezártak az urnák</span><em id="ckp">0,00%</em><span id="ckv" style="color:#fff">0 szavazat</span></div>
 
   <div id="sti"><div class="w"><div class="bar"></div><h1>Választási est</h1><p>Országgyűlési választás · szimuláció</p></div></div>
   <div id="intro" class="big"><small id="intk">Budapest, Kossuth tér</small><h1 id="inth">Bezártak<br>az urnák</h1><p id="introp"></p></div>
@@ -199,6 +211,7 @@ html.fs,html.fs *{cursor:none}
 
   <div id="lt"><div class="k" id="ltk"></div><h2 id="lth"></h2><div class="s" id="lts"></div></div>
   <div id="ip"><div class="box" id="ipb"></div></div>
+  <div id="num"></div>
 
   <div id="al"><div class="in"><div class="t">Fontos</div><div class="x" id="alt"></div></div></div>
   <div id="flash"></div>
@@ -220,10 +233,10 @@ html.fs,html.fs *{cursor:none}
   </div>
   <div class="row">
     <a class="b" href="szimulator" target="_blank" rel="noopener">Adatok beírása a szimulátorban</a><button id="bL">Új adatok betöltése</button>
-    <button id="bN" class="on">Éjjel</button><button id="bD">Nappal</button><button id="bB" class="on">Ragyogás</button><button id="bS" class="on">Hang</button><button id="bF">Teljes képernyő</button>
+    <button id="bN" class="on">Éjjel</button><button id="bD">Nappal</button><button id="bB" class="on">Ragyogás</button><button id="bS" class="on">Hang</button><button id="bZ" class="on">Zene</button><button id="bF">Teljes képernyő</button>
   </div>
   <div class="row" id="spr"><span class="sc2">Sebesség:</span><button data-sp="0.25">0,25×</button><button data-sp="0.5">0,5×</button><button data-sp="1" class="on">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button><button data-sp="8">8×</button><button data-sp="16">16×</button></div>
-  <div class="sc2" style="margin-top:6px">Billentyűk: <b>+</b> / <b>−</b> gyorsabb / lassabb, <b>0</b> normál sebesség, <b>Szóköz</b> szünet, <b>F</b> teljes képernyő, <b>M</b> hang, <b>H</b> vezérlő. Teljes képernyőn a vezérlő rejtve marad, H-val előhívható.</div>
+  <div class="sc2" style="margin-top:6px">Billentyűk: <b>+</b> / <b>−</b> gyorsabb / lassabb, <b>0</b> normál sebesség, <b>Szóköz</b> szünet, <b>F</b> teljes képernyő, <b>M</b> hang, <b>Z</b> zene, <b>H</b> vezérlő. Teljes képernyőn a vezérlő rejtve marad, H-val előhívható.</div>
 </div>
 <div id="toast"></div><div id="spd"></div>
 <script>
@@ -260,6 +273,19 @@ function tone(f,t0,d,type,g,f2){const a=ac();if(!a||!SND||a.state!=="running")re
 function noise(t0,d,f1,f2,g){const a=ac();if(!a||!SND||a.state!=="running")return;const t=a.currentTime+t0,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
   const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+d*.35);v.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(v).connect(MG);s.start(t);}
 let callSnd=0;
+/* aláfestő zene: halk, lüktető hírháttér (A-moll), menet közben generálva */
+let MUS=localStorage.getItem("hu_adas_zene")!=="0",musT=0,musStep=0;const MUSG={g:null};
+function musGain(){const a=ac();if(!a)return null;if(!MUSG.g){MUSG.g=a.createGain();MUSG.g.gain.value=0;MUSG.g.connect(MG);}return MUSG.g;}
+function mtone(f,t,d,type,g){const a=AC,o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(MUSG.g);o.start(t);o.stop(t+d+.05);}
+const PROG=[[110,220,261.6,329.6],[87.3,174.6,261.6,349.2],[130.8,261.6,329.6,392],[98,196,293.7,392]];
+function musicTick(){const a=AC;if(!a||a.state!=="running"||!SND)return;const g=musGain();const want=MUS&&started&&PLAY?(PH==="run"||PH==="fin"?.55:.35):0;g.gain.setTargetAtTime(want,a.currentTime,.6);if(!want){musT=0;return;}
+  const st=60/104/2;if(!musT||musT<a.currentTime)musT=a.currentTime+.05;
+  while(musT<a.currentTime+.25){const bar=Math.floor(musStep/16)%4,ch=PROG[bar],i=musStep%16;
+    if(i%4===0)mtone(ch[0],musT,st*3.5,"sine",.22);if(i%2===0)mtone(ch[0]*2,musT,st*.9,"triangle",.04);
+    if(i===0)ch.slice(1).forEach(f=>mtone(f,musT,st*15,"sine",.018));if([3,6,11,14].includes(i))mtone(ch[1+(i%3)]*2,musT,st*1.4,"triangle",.028);
+    if(i%2===1){const n=Math.floor(a.sampleRate*.04),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let k=0;k<n;k++)x[k]=(Math.random()*2-1)*(1-k/n);const sN=a.createBufferSource();sN.buffer=b;const f=a.createBiquadFilter();f.type="highpass";f.frequency.value=7000;const v=a.createGain();v.gain.value=.05;sN.connect(f).connect(v).connect(MUSG.g);sN.start(musT);}
+    musT+=st;musStep++;}}
+setInterval(musicTick,90);
 const SFX={whoosh(){noise(0,.75,250,3200,.35);},call(){const n=performance.now();if(n-callSnd<1300)return;callSnd=n;tone(1046,0,.4,"sine",.09);tone(1568,.07,.55,"sine",.07);},
   alert(){tone(880,0,.12,"square",.045);tone(880,.16,.12,"square",.045);[220,277,330].forEach(f=>tone(f,.3,1.2,"sawtooth",.035));tone(110,.3,1.3,"sine",.22);},
   tick(){tone(1250,0,.07,"square",.04);},boom(){tone(95,0,1.5,"sine",.4,38);noise(0,1,300,70,.25);[262,330,392,523].forEach(f=>tone(f,.06,1.8,"triangle",.06));},
@@ -430,7 +456,8 @@ function flare(o){if(!MAPG||VIS.map.v<.5||FLS.length>14)return;const t=TILES[o],
   m.position.set(t.c.x,MAPG.position.y+.1+t.th,t.c.z);m.scale.y=.01;sc.add(m);FLS.push({m:m,age:0});}
 function flareStep(dt){for(let i=FLS.length-1;i>=0;i--){const f=FLS[i];f.age+=dt;const a=f.age/1.8;f.m.scale.y=7*Math.min(1,f.age/.35);f.m.material.uniforms.o.value=Math.max(0,1.1*(1-a));
   if(VIS.map.v<.3||a>=1){sc.remove(f.m);f.m.material.dispose();FLS.splice(i,1);}}}
-function tileTargets(){const isM=LIVE()&&SCN&&SCN.k==="mt"?SCN.o:null,isB=LIVE()&&SCN&&SCN.k==="bud",isA=LIVE()&&SCN&&SCN.k==="atb",FL=isA?new Set(CALLS.filter(c=>c.flip).map(c=>c.o)):null;for(let o=0;o<G.no;o++){const T_=TILES[o];if(isA&&!FL.has(o)){T_.th=.03;T_.tc.set(0x16223F);continue;}if(!ST.ocn[o]){T_.th=.05;T_.tc.set(0x23314F);continue;}
+function tileTargets(){if(LIVE()&&SCN&&SCN.k==="elm"){const sw=SWING();if(sw){sw.L.forEach(x=>{const T_=TILES[x.o];if(x.s==null){T_.th=.03;T_.tc.set(0x16223F);return;}const a=Math.min(1,Math.abs(x.s)/18);T_.th=.08+a*1.3;T_.tc.set(mix(pcol(x.s>=0?sw.jT:sw.jF),.35+.65*a));});return;}}
+const isM=LIVE()&&SCN&&SCN.k==="mt"?SCN.o:null,isB=LIVE()&&SCN&&SCN.k==="bud",isA=LIVE()&&SCN&&SCN.k==="atb",FL=isA?new Set(CALLS.filter(c=>c.flip).map(c=>c.o)):null;for(let o=0;o<G.no;o++){const T_=TILES[o];if(isA&&!FL.has(o)){T_.th=.03;T_.tc.set(0x16223F);continue;}if(!ST.ocn[o]){T_.th=.05;T_.tc.set(0x23314F);continue;}
   if(isB&&J.o[o].m!=="Budapest"){T_.th=.03;T_.tc.set(0x16223F);continue;}if(isM&&J.o[o].m!==isM){T_.th=.03;T_.tc.set(0x16223F);continue;}const mg=margin(o),w=ST.called[o];const bp=J.o[o].m==="Budapest",k=isM?.55:bp?(isB?.18:.6):(isB?.5:1);
   if(w>=0){T_.th=(.35+Math.min(1.25,mg.m/28*1.25))*k;T_.tc.set(pcol(w));}else{T_.th=(.12+.25*Math.min(1,ST.ocn[o]/N.cnt[o]))*k;T_.tc.set(mix(pcol(mg.a),.45));}}}
 let MAPREV=0,HEMREV=0;
@@ -481,7 +508,7 @@ function colTargets(){const P=lpct();const js=ORD.filter(j=>!RES.ps[j].oth&&P[j]
 function colStep(dt){const k=1-Math.exp(-dt*2.2);COLS.forEach(c=>{c.h+=(c.th-c.h)*k;c.m.scale.y=c.h;c.gh.visible=c.gth>0&&c.j>=0;if(c.gh.visible)c.gh.scale.y+=(c.gth-c.gh.scale.y)*k;c.col.lerp(c.tc,k);c.m.material.color.copy(c.col);c.m.material.emissive.copy(c.col).multiplyScalar(.28);});}
 /* a három 3D-grafika csak a saját jelenetében látszik: a Dunából emelkedik ki, utána visszasüllyed */
 const VIS={map:{v:0,d:3.2},hem:{v:0,d:2.5},col:{v:0,d:8}};
-function visStep(dt){const k=LIVE()&&SCN&&!CALLT?SCN.k:"";const want={map:["map","bud","kor","szo","vm","atb","mt"].includes(k),hem:k==="hem",col:k==="lst"};
+function visStep(dt){const k=LIVE()&&SCN&&!CALLT?SCN.k:"";const want={map:["map","bud","kor","szo","vm","atb","mt","elm"].includes(k),hem:k==="hem",col:k==="lst"};
   const q=1-Math.exp(-dt*2.4);for(const n in VIS){const o=VIS[n];o.v+=((want[n]?1:0)-o.v)*q;if(Math.abs((want[n]?1:0)-o.v)<.002)o.v=want[n]?1:0;
     const e=o.v*o.v*(3-2*o.v),g=n==="map"?MAPG:n==="hem"?HEMG:COLG;if(!g)continue;g.visible=o.v>.003;g.position.y=(n==="map"?YW+.12:0)-(1-e)*o.d;}}
 /* képernyőre vetített feliratok */
@@ -501,11 +528,11 @@ function order(){const l=Array.from(ST.lst);ORD=[...RES.ps.keys()].sort((a,b)=>(
 function lpct(){const l=Array.from(ST.lst);if(ST.mail)RES.mail.forEach((m,j)=>l[j]+=m);const s=l.reduce((a,b)=>a+b,0)||1;return l.map(x=>x/s*100);}
 const NUM=new WeakMap();
 function tween(el,to,fmt){const from=NUM.has(el)?NUM.get(el):0;NUM.set(el,to);if(from===to){el.textContent=fmt?fmt(to):to;return;}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),z=1-Math.pow(1-k,3),v=from+(to-from)*z;el.textContent=fmt?fmt(v):Math.round(v);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
-let sbKey="";const TK={n:0,t:0,i:0,cur:null};
+let sbKey="",SBPREV={};const TK={n:0,t:0,i:0,cur:null};
 function paintSb(){const P=lpct(),s=SEATS,js=ORD.filter(j=>!RES.ps[j].oth).slice(0,4),n=js.length;const key=js.join(",");
-  if(key!==sbKey){sbKey=key;$("sbp").style.setProperty("--n",n);$("sbp").innerHTML=js.map(j=>'<div class="p" data-j="'+j+'" style="--c:'+pcol(j)+'"><span class="nm">'+esc(pname(j))+'<small></small></span><em>–</em></div>').join("")+'<div class="x"><small></small><b></b></div>';}
+  if(key!==sbKey){sbKey=key;$("sbp").style.setProperty("--n",n);$("sbp").innerHTML=js.map(j=>'<div class="p" data-j="'+j+'" style="--c:'+pcol(j)+'"><span class="nm">'+esc(pname(j))+'<small></small></span><em><b>–</b><q></q></em></div>').join("")+'<div class="x"><small></small><b></b></div>';}
   const lead=s?js.slice().sort((a,b)=>s.tot[b]-s.tot[a])[0]:-1;
-  $("sbp").querySelectorAll(".p").forEach(e=>{const j=+e.dataset.j;e.querySelector("small").textContent=f2(P[j])+"% listán";const em=e.querySelector("em");if(s)tween(em,s.tot[j]);else em.textContent="–";e.style.setProperty("--w",s?Math.max(4,s.tot[j]/133*100)+"%":"100%");e.classList.toggle("ld",j===lead&&s&&s.tot[j]>0);});
+  $("sbp").querySelectorAll(".p").forEach(e=>{const j=+e.dataset.j;e.querySelector("small").textContent=f2(P[j])+"% listán";const em=e.querySelector("em b"),qq=e.querySelector("em q");if(s){const pv=SBPREV[j];if(pv!=null&&pv!==s.tot[j]){const d=s.tot[j]-pv;qq.textContent=(d>0?"+":"−")+Math.abs(d);qq.className="on"+(d<0?" dn":"");clearTimeout(qq._t);qq._t=setTimeout(()=>qq.className=d<0?"dn":"",3200);}SBPREV[j]=s.tot[j];tween(em,s.tot[j]);}else em.textContent="–";e.style.setProperty("--w",s?Math.max(4,s.tot[j]/133*100)+"%":"100%");e.classList.toggle("ld",j===lead&&s&&s.tot[j]>0);});
   $("sbp").querySelector(".x small").textContent=ST.mail?"Végeredmény":"Feldolgozottság";$("sbp").querySelector(".x b").textContent=ST.mail?"100%":f2(ST.cn/N.ch.length*100)+"%";
   let x=0,h="";if(s){[...RES.ps.keys()].filter(j=>s.tot[j]>0).sort((a,b)=>s.tot[b]-s.tot[a]).forEach(j=>{const w=s.tot[j]/199*100;h+='<i style="left:'+x+'%;width:'+w+'%;background:'+pcol(j)+'"></i>';x+=w;});}
   $("bar").innerHTML=h+'<span class="m" style="left:0;width:0"><span>Mandátum-előrejelzés</span></span><span class="m" style="left:'+(100/199*100)+'%"><span>100 · többség</span></span><span class="m" style="left:'+(133/199*100)+'%"><span>133 · kétharmad</span></span>';
@@ -513,11 +540,12 @@ function paintSb(){const P=lpct(),s=SEATS,js=ORD.filter(j=>!RES.ps[j].oth).slice
   if(FEED.length!==TK.n){TK.n=FEED.length;TK.t=now;TK.i=col.length-1;last=FEED[FEED.length-1];}
   else if(col.length>1&&now-TK.t>4500){TK.t=now;TK.i=(TK.i-1+col.length)%col.length;last=col[TK.i];}else last=TK.cur||last;
   TK.cur=last;const e=$("sbn");if(last&&e.dataset.h!==last.h){e.dataset.h=last.h;e.innerHTML=(last.c?'<span class="d" style="--c:'+last.c+'"></span>':'')+'<span>'+last.h+'</span>';e.classList.remove("nw");void e.offsetWidth;e.classList.add("nw");}}
-function paintClock(){const c=clockOf(T);$("ck").textContent=c[0];$("cks").textContent=c[1];$("ckp").textContent=f2(ST.cn/N.ch.length*100)+"%";}
+function votesCounted(){let v=0;for(let j=0;j<ST.lst.length;j++)v+=ST.lst[j];if(ST.mail)RES.mail.forEach(m=>v+=m);return v;}
+function paintClock(){const c=clockOf(T);$("ck").textContent=c[0];$("cks").textContent=c[1];$("ckp").textContent=f2(ST.cn/N.ch.length*100)+"%";tween($("ckv"),votesCounted(),v=>fm(v)+" szavazat");}
 function rows(list){return list.map(x=>'<div class="r" style="--c:'+x.c+'"><i></i><span>'+esc(x.n)+'</span><em>'+(x.e||"")+'</em><b>'+x.v+'</b></div>').join("");}
 function LIVE(){return PH==="run"||PH==="fin";}
 function setLT(k,h,s){if(PH==="fin")k="Végeredmény · "+k;const e=$("lt"),id=(SCN?SCN.k+":"+SCN.o+":"+SI:"-");if(e.dataset.h===id){if(e.classList.contains("on")){$("ltk").textContent=k;$("lth").textContent=h;$("lts").innerHTML=s;}return;}e.dataset.h=id;e.classList.remove("on");setTimeout(()=>{$("ltk").textContent=k;$("lth").textContent=h;$("lts").innerHTML=s;void e.offsetWidth;e.classList.add("on");},380);}
-function setIP(html){const e=$("ip");if(html==null){e.classList.remove("on");return;}$("ipb").innerHTML=html;e.classList.add("on");}
+function setIP(html){const e=$("ip");if(!(SCN&&SCN.k==="num"&&LIVE()))$("num").classList.remove("on");if(html==null){e.classList.remove("on");return;}$("ipb").innerHTML=html;e.classList.add("on");}
 
 /* jelenetek tartalma (minden frissítéskor újraírjuk az oldalpanelt) */
 const ipHTML={
@@ -557,13 +585,21 @@ const ipHTML={
     return '<h3>Átbillent körzetek<span>2026-hoz képest</span></h3>'+rows(Object.keys(gain).map(Number).sort((a,b)=>gain[b]-gain[a]).map(j=>({c:pcol(j),n:pname(j),e:'elhódított',v:'+'+gain[j]})))+
       rows(Object.keys(lose).sort((a,b)=>lose[b]-lose[a]).map(pv=>({c:pvCol(pv),n:pvName(pv),e:'elvesztett',v:'−'+lose[pv]})))+
       '<div class="ft">Legutóbb: '+F.slice(-4).reverse().map(c=>esc(lab(c.o))+' ('+esc(pname(c.a))+')').join(", ")+'.</div>';},
+  num(){const fr=ST.cn/N.ch.length*100,fl=CALLS.filter(c=>c.flip).length;setLT("A számok","Hol tart a számlálás?",clk0(T)+"-kor");
+    const box=$("num");if(!box.dataset.b){box.dataset.b=1;box.innerHTML='<div style="--c:#F2B632"><b id="n1">0</b><span>megszámolt szavazat</span></div><div style="--c:#fff"><b id="n2">0%</b><span>feldolgozottság</span></div><div style="--c:#2F6FE4"><b id="n3">0</b><span>eldőlt egyéni körzet a 106-ból</span></div><div style="--c:#D2232A"><b id="n4">0</b><span>átbillent körzet 2026-hoz képest</span></div>';}
+    tween($("n1"),votesCounted(),v=>fm(v));tween($("n2"),fr,v=>f1(v)+"%");tween($("n3"),CALLS.length);tween($("n4"),fl);box.classList.add("on");return null;},
+  elm(){const sw=SWING();if(!sw)return null;const L=sw.L.filter(x=>x.s!=null);const avg=L.reduce((a,x)=>a+x.s,0)/(L.length||1),jt=sw.jT,jf=sw.jF;
+    setLT("Elmozdulás 2026-hoz képest",Math.abs(avg)<.5?"Nagyjából változatlan":"Átlagosan "+f1(Math.abs(avg))+" pont",(Math.abs(avg)<.5?"":(avg>=0?pname(jt):pname(jf))+" felé · ")+"a "+pname(jt)+"–"+pname(jf)+" különbség változása körzetenként");
+    const top=L.slice().sort((a,b)=>b.s-a.s),fa=top.slice(0,3).filter(x=>x.s>0),fb=top.slice(-3).reverse().filter(x=>x.s<0);
+    return '<h3>Legnagyobb elmozdulások<span>pont</span></h3>'+rows(fa.map(x=>({c:pcol(jt),n:lab(x.o),e:esc(pname(jt))+' felé',v:'+'+f1(x.s)})))+rows(fb.map(x=>({c:pcol(jf),n:lab(x.o),e:esc(pname(jf))+' felé',v:'−'+f1(-x.s)})))+
+      '<div class="ft">A magasság az elmozdulás nagysága, a szín az irány. Az összevetés alapja a 2026-os egyéni eredmény.</div>';},
   vm(){const by={};for(let o=0;o<G.no;o++){const m=J.o[o].m;(by[m]=by[m]||[]).push(o);}
     setLT("Vármegyék","Körzetek megyénként",Object.keys(by).length+" terület");
     return '<h3>Vármegyék<span>egy négyzet = egy körzet</span></h3><div class="vm">'+Object.keys(by).sort((a,b)=>a==="Budapest"?-1:b==="Budapest"?1:a.localeCompare(b,"hu")).map(m=>'<div><span>'+esc(m)+'</span><q>'+by[m].map(o=>{const w=ST.called[o];return '<i style="--c:'+(w>=0?pcol(w):ST.ocn[o]?mix(pcol(margin(o).a),.45):"#23314F")+'"></i>';}).join("")+'</q></div>').join("")+'</div><div class="ft">Teli: eldőlt · halvány: vezet · sötét: nincs adat.</div>';}};
 
 /* ================= rendező ================= */
 let PH="",SCN=null,SNEXT=0,ALT=0,SI=-1,CALLT=0;
-const ORDER=["map","hem","kor","lst","mt","szo","atb","bud","hem","kor","mt","vm","map","lst","atb","kor","mt"];
+const ORDER=["map","hem","kor","lst","mt","num","szo","atb","bud","hem","elm","kor","mt","vm","map","lst","num","atb","kor","elm","mt"];
 function sceneShot(k,o){const M=MAPZ,y=YW;
   if(k==="map")return [{t:V(0,y+1,M-2),az:(Math.random()-.5)*.5,el:.62,R:29},{t:V(-1,y+1,M-2.5),az:.5,el:.45,R:27},{t:V(1,y+1,M-2.5),az:-.45,el:.4,R:28}][Math.floor(Math.random()*3)];
   if(k==="bud"){const c=TILES.filter((t,i)=>J.o[i].m==="Budapest").reduce((a,t)=>a.add(t.c),V(0,0,0)).multiplyScalar(1/16);return {t:V(c.x,y+.2,c.z),az:.3,el:1.05,R:5.5,dr:.03};}
@@ -572,14 +608,19 @@ function sceneShot(k,o){const M=MAPZ,y=YW;
   if(k==="lst")return {t:V(COLX,y+2.6,2.6),az:Math.PI/2+.2,el:.16,R:24,dr:-.008};
   if(k==="vm")return {t:V(0,y+.5,M),az:0,el:1.05,R:24,dr:.004};
   if(k==="mt"){const os=CNTY[o]||[];const c=os.reduce((a,i)=>a.add(TILES[i].c),V(0,0,0)).multiplyScalar(1/Math.max(1,os.length));let e=0;os.forEach(i=>e=Math.max(e,TILES[i].c.distanceTo(c)));return {t:V(c.x,y+.3,c.z),az:(Math.random()-.5)*.8,el:.9,R:8+e*3.2,dr:.02};}
+  if(k==="elm")return {t:V(0,y+.6,M-1.5),az:(Math.random()-.5)*.5,el:.6,R:28,dr:.006};
+  if(k==="num")return {t:V(0,YW+4.8,0),az:(Math.random()-.5)*.8,el:.04,R:26,dr:.015};
   if(k==="atb")return {t:V(0,y+.6,M-1),az:(Math.random()-.5)*.4,el:.85,R:27,dr:.006};
   return SH.tot;}
-let CNTY=null,MTI=0;
+let CNTY=null,MTI=0,M26=null;
+function SWING(){const jT=RES.ps.findIndex(p=>p.prof==="T"&&!p.oth),jF=RES.ps.findIndex(p=>p.prof==="F"&&!p.oth);if(jT<0||jF<0)return null;
+  if(!M26){M26=new Float64Array(G.no);const w=new Float64Array(G.no);G.U.forEach(u=>{M26[u.oi]+=(u.c[0]-u.c[1])*u.v;w[u.oi]+=u.v;});for(let o=0;o<G.no;o++)M26[o]=w[o]?M26[o]/w[o]*100:0;}
+  const L=[];for(let o=0;o<G.no;o++){if(!ST.ocn[o]){L.push({o:o,s:null});continue;}const oc=ST.oc[o];let tot=0;for(let j=0;j<oc.length;j++)tot+=oc[j];L.push({o:o,s:tot?(oc[jT]-oc[jF])/tot*100-M26[o]:null});}return {L:L,jT:jT,jF:jF};}
 function counties(){if(CNTY)return CNTY;const by={};for(let o=0;o<G.no;o++){const m=J.o[o].m;if(m==="Budapest")continue;(by[m]=by[m]||[]).push(o);}CNTY=by;return by;}
 function pickO(k){if(k==="mt"){const by=counties(),ks=Object.keys(by).filter(m=>by[m].some(o=>ST.ocn[o]));if(!ks.length)return null;ks.sort((a,b)=>a.localeCompare(b,"hu"));MTI=(MTI+1+Math.floor(Math.random()*3))%ks.length;return ks[MTI];}if(k==="kor"){const c=CALLS.slice(-6);if(!c.length)return null;const f=c.filter(x=>x.flip);return (f.length?f[f.length-1]:c[c.length-1]).o;}
   if(k==="szo"){let b=null,bm=1e9;for(let o=0;o<G.no;o++)if(ST.ocn[o]&&ST.called[o]<0){const m=margin(o).m;if(m<bm){bm=m;b=o;}}return b;}return null;}
 function onScene(k){const now=performance.now()/1000;if(["map","atb","vm"].includes(k)&&VIS.map.v<.3)MAPREV=now+.5;if(k==="hem"&&VIS.hem.v<.3){HEMREV=now+.7;}if(k==="lst"&&VIS.col.v<.3)COLS.forEach(c=>{c.h=.01;c.gh.scale.y=.01;});}
-function nextScene(rt){for(let n=0;n<ORDER.length;n++){SI=(SI+1)%ORDER.length;const k=ORDER[SI];if(k==="hem"&&!SEATS)continue;const o=pickO(k);if((k==="kor"||k==="szo")&&o==null)continue;if(k==="bud"&&!TILES.some((t,i)=>J.o[i].m==="Budapest"&&ST.ocn[i]))continue;if(k==="atb"&&CALLS.filter(c=>c.flip).length<2)continue;if(k==="mt"&&o==null)continue;SCN={k:k,o:o};break;}
+function nextScene(rt){for(let n=0;n<ORDER.length;n++){SI=(SI+1)%ORDER.length;const k=ORDER[SI];if(k==="hem"&&!SEATS)continue;const o=pickO(k);if((k==="kor"||k==="szo")&&o==null)continue;if(k==="bud"&&!TILES.some((t,i)=>J.o[i].m==="Budapest"&&ST.ocn[i]))continue;if(k==="atb"&&CALLS.filter(c=>c.flip).length<2)continue;if(k==="mt"&&o==null)continue;if(k==="elm"&&(!SWING()||ST.cn/N.ch.length<.25))continue;if(k==="num"&&ST.cn<50)continue;SCN={k:k,o:o};break;}
   onScene(SCN.k);const s=sceneShot(SCN.k,SCN.o),far=s.t.distanceTo(CAM.t)>8;
   if(far&&!NOWIPE){const w=$("wp");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");SFX.whoosh();const k=SCN.k;
     setTimeout(()=>{cut(Object.assign({},s,{R:s.R*1.25}));shot(s,.9);},520);setTimeout(()=>w.classList.remove("go"),1300);}
@@ -637,7 +678,7 @@ function start(){if(!G)return;loadSC();const P=scen();if(P.reduce((a,p)=>a+p.pct
   RES=SZ.run(G,P,{turn:+SC.turn||79.69,mail:+SC.mail||0,unc:SC.unc==null?1:+SC.unc,seed:seed,nat:!!SC.nat});
   RES.prevWin=J.o.map((o,i)=>{const u=G.U.filter(u=>u.oi===i);let t=0,f=0;u.forEach(x=>{t+=x.c[0]*x.v;f+=x.c[1]*x.v;});return t>f?"T":"F";});
   RES.mailTot=RES.mail.reduce((a,b)=>a+b,0);
-  N=SZ.night(G,RES);END=Math.ceil(N.end)+5;MAILT=RES.mailTot>0?END+25:END+1;reset();buildSeg();order();sbKey="";
+  N=SZ.night(G,RES);END=Math.ceil(N.end)+5;MAILT=RES.mailTot>0?END+25:END+1;M26=null;reset();buildSeg();order();sbKey="";SBPREV={};
   ev(0,"Bezártak a szavazókörök. Megkezdődik a szavazatszámlálás.","");RT=0;PH="";ALT=0;CALLT=0;$("call").classList.remove("on");INST="";SCN=null;FWON=0;beamColor(null);$("al").classList.remove("on");PLAY=true;$("bP").textContent="Szünet";started=true;
   $("sti").className="";
   $("scn").innerHTML='Forgatókönyv ('+esc(SRC)+'): '+SC.p.filter(p=>+p.pct>0).map(p=>'<b>'+esc(p.name)+'</b> '+f1(+p.pct)).join(" · ")+' · részvétel '+f1(+SC.turn||0)+'%'+(SC.mode&&SC.mode!=="ogy"?' · <b>Figyelem:</b> a szimulátor most nem országgyűlési módban van, itt országgyűlési választásként fut.':'');
@@ -646,7 +687,7 @@ function frameUI(force){const tt=simAt(RT);if(Math.abs(tt-T)>1e-6||force)advance
   director(RT);alerts(RT);
   if(force||performance.now()-paintT>350){paintT=performance.now();order();if(PH==="run"&&ST.cn/N.ch.length>=.12*(INS+1)&&INS<8)insight();if(ST.cn>=200||ST.mail)SEATS=curSeats(ST.mail);
     tileTargets();hemiTargets();colTargets();paintClock();paintSb();
-    if(LIVE()&&SCN&&!ALT){const h=ipHTML[SCN.k]();setIP(h);}}}
+    if(LIVE()&&SCN&&!ALT){const h=ipHTML[SCN.k]();setIP(h);}else $("num").classList.remove("on");}}
 let last=performance.now(),TT=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;TT+=dt;if(started&&PLAY){RT+=dt*SPD;frameUI(false);}
   camStep(dt);visStep(dt);tileStep(dt);flareStep(dt);hemiStep(dt);colStep(dt);beams(TT,dt);fwAuto(RT);fwStep(dt);labelsStep();
@@ -666,13 +707,15 @@ addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeEl
   if(e.key==="-"||e.code==="NumpadSubtract"){const i=SPS.indexOf(SPD);setSpd(SPS[Math.max(0,i-1)]);}
   if(e.key==="0"||e.code==="Numpad0")setSpd(1);
   if(e.key==="f"||e.key==="F")$("bF").click();
-  if(e.key==="m"||e.key==="M")$("bS").click();});
+  if(e.key==="m"||e.key==="M")$("bS").click();
+  if(e.key==="z"||e.key==="Z")$("bZ").click();});
 $("bP").onclick=()=>{PLAY=!PLAY;$("bP").textContent=PLAY?"Szünet":"Folytatás";last=performance.now();};
 $("bR").onclick=()=>start();
 $("bE").onclick=()=>{RT=segEnd()+.01;frameUI(true);};
 $("bL").onclick=()=>{LINK=false;start();toast("Betöltve: "+SRC);};
 $("hz").onchange=()=>{const f=RT/(segEnd()||1);HOSSZ=+$("hz").value;try{localStorage.setItem("hu_adas_hossz",HOSSZ);}catch(e){}if(started){buildSeg();RT=f*segEnd();}};
 $("bN").onclick=()=>setMode("n");$("bD").onclick=()=>setMode("d");
+$("bZ").classList.toggle("on",MUS);$("bZ").onclick=()=>{MUS=!MUS;$("bZ").classList.toggle("on",MUS);try{localStorage.setItem("hu_adas_zene",MUS?"1":"0");}catch(e){}if(MUS)ac();};
 $("bS").classList.toggle("on",SND);$("bS").onclick=()=>{SND=!SND;$("bS").classList.toggle("on",SND);try{localStorage.setItem("hu_adas_hang",SND?"1":"0");}catch(e){}if(SND){ac();setTimeout(()=>SFX.call(),50);}};
 $("bB").onclick=()=>{BLOOM=!BLOOM;$("bB").classList.toggle("on",BLOOM);};$("bB").classList.toggle("on",BLOOM);
 $("bF").onclick=()=>{if(isFS())document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();};
