@@ -207,7 +207,7 @@ function lap(k,c,h){ffc(k);const o=F.querySelector("#f-"+k);if(o)o.remove();cons
 function lapKi(k){ffc(k);const o=F.querySelector("#f-"+k);if(!o)return;o.id="";o.classList.remove("on");o.classList.add("off");setTimeout(()=>o.remove(),900);}
 const FF={
  /* rendkívüli: teljes képes, a hír a főszereplő */
- rk:{be(){const q=A.$("rk"),h=q.querySelector("h2").innerHTML.replace(/<em>/g,"<u>").replace(/<\/em>/g,"</u>"),p=q.querySelector("p").textContent,n=lap("rk","rk",'<div class="fel1"></div><div class="fel2"></div><div class="tx"><b class="cm">Rendkívüli</b><h2>'+h+'</h2><p>'+p+'</p></div>');const H=n.querySelector("h2");if(H.scrollHeight>300)H.style.fontSize="112px";},ki(){lapKi("rk");}},
+ rk:{be(){const q=A.$("rk"),h=q.querySelector("h2").innerHTML.replace(/<em>/g,"<u>").replace(/<\/em>/g,"</u>"),p=q.querySelector("p").textContent.replace(/^0,0%-os feldolgozottságnál /,""),n=lap("rk","rk",'<div class="fel1"></div><div class="fel2"></div><div class="tx"><b class="cm">Rendkívüli</b><h2>'+h+'</h2><p>'+p+'</p></div>');const H=n.querySelector("h2");if(H.scrollHeight>300)H.style.fontSize="112px";},ki(){lapKi("rk");}},
  /* becslés-leleplezés: harmadik, második, első; a vezető sávja a sárga vonal felé nő */
  rev:{ki(){lapKi("rev");}},
  nyit:{be(){const z=A.$("nyit"),t=z.querySelector(".nc").textContent,L=[...z.querySelectorAll("li")].map(x=>x.textContent);lap("nyit","ny",'<div class="ort">'+t+'</div><div class="sz"><b>Választási est a voksmérőn</b>'+L.map((x,i)=>'<p style="--i:'+i+'">'+x+'</p>').join("")+'</div>');},ki(){lapKi("nyit");}},
