@@ -64,6 +64,8 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 .st.nagy .hn{font-size:62px}.st.nagy .hn small{font-size:28px;margin-top:8px}.st.nagy .rk div{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding-left:24px;font:600 30px/1 "Archivo V"}.st.nagy .rk div .pc{font:800 58px/1 "Archivo V";letter-spacing:-.04em}.st.nagy .rk .pc i{font-size:.5em}
 .st.nagy .vz{flex-direction:column;gap:10px;align-items:flex-start}.st.nagy .vz b{font-size:58px;letter-spacing:-.02em}
 .nincs{position:absolute;inset:0;display:grid;place-items:center;font:640 46px/1.2 "Archivo V";color:var(--hal);text-align:center}
+.rkt .fel{z-index:0}.rkt .st{z-index:1}.rkt .rk::before,.rkt .rk::after{content:"";position:absolute;left:497px;width:6px;height:16%;background:var(--fel);z-index:3}.rkt .rk::before{top:0}.rkt .rk::after{bottom:0}
+.nagyobb .st .hn{font-size:56px}.nagyobb .st .hn small{font-size:28px;margin-top:8px}.nagyobb .st .rk div{font-size:40px}.nagyobb .st .vz b{font-size:56px}
 .st .nincs{inset:0 0 0 388px;font-size:28px;place-items:center start;padding-left:16px;text-align:left}
 /* --- párbaj --- */
 .pj{position:absolute;top:236px;height:736px;width:960px;background:var(--c);overflow:hidden}
@@ -79,7 +81,7 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 /* --- a jelöltek --- */
 .jl{position:absolute;top:236px;height:736px;width:638px;background:var(--c);overflow:hidden;left:calc(var(--n)*641px)}
 .jl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0E1428 0 33%,rgba(14,20,40,0) 58%)}
-.jl .sz{position:absolute;right:34px;top:20px;font:820 190px/1 "Archivo V";letter-spacing:-.05em;color:rgba(255,255,255,.92)}
+.jl .sz{position:absolute;right:44px;top:20px;font:820 190px/1 "Archivo V";letter-spacing:-.05em;color:rgba(255,255,255,.92)}
 .jl .fej{inset:0}.jl .s{position:absolute;left:44px;right:24px;bottom:84px;z-index:2}
 .jl .s small{display:block;font:600 38px/1.05 "Archivo V"}.jl .s b{display:block;font:800 88px/1 "Archivo V";letter-spacing:-.03em}.jl .s span{display:block;font:500 29px/1.25 "Archivo V";margin-top:14px;color:#E4E9F6}
 /* --- visszaszámlálás --- */
@@ -108,7 +110,7 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 .rv .h i{flex:1;height:var(--v,0%);position:relative;transition:height 1.2s var(--e)}.rv .h .a{background:#fff}.rv .h .b{border:4px solid #8C99BC;border-bottom:0;flex:.62}
 .rv .h em{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);font:760 34px/1 "Archivo V";font-style:normal;white-space:nowrap}.rv .h .b em{font:560 25px/1 "Archivo V";color:var(--hal)}
 .rv .h span{position:absolute;left:0;right:0;top:calc(100% + 14px);font:640 32px/1 "Archivo V";text-align:center}
-.rvj{position:absolute;left:1270px;right:0;top:0}.rvj small{display:block;font:560 34px/1.2 "Archivo V";color:var(--hal)}.rvj .pc{display:block;font:820 178px/1 "Archivo V";letter-spacing:-.06em;margin:6px 0 34px}.rvj p{font:640 40px/1.25 "Archivo V";margin-bottom:30px}.rvj u{text-decoration:none;display:flex;align-items:center;gap:16px;font:500 28px/1 "Archivo V";margin-top:16px}.rvj u::before{content:"";width:34px;height:26px;background:#fff}.rvj u.o::before{background:none;border:4px solid #8C99BC}
+.rvj{position:absolute;left:1270px;right:0;top:0}.rvj small{display:block;font:560 34px/1.2 "Archivo V";color:var(--hal)}.rvj .pc{display:block;font:820 164px/1 "Archivo V";letter-spacing:-.06em;margin:6px 0 34px}.rvj p{font:640 40px/1.25 "Archivo V";margin-bottom:30px}.rvj u{text-decoration:none;display:flex;align-items:center;gap:16px;font:500 28px/1 "Archivo V";margin-top:16px}.rvj u::before{content:"";width:34px;height:26px;background:#fff}.rvj u.o::before{background:none;border:4px solid #8C99BC}
 /* --- út az 50%-hoz, ha így marad --- */
 .utf{position:absolute;left:0;top:0;width:470px;height:360px;background:var(--c)}
 .utx{position:absolute;left:520px;right:0;top:0}.utx small{display:block;font:560 38px/1.2 "Archivo V";color:#DCE3F3}.utx>b{display:block;font:820 210px/.95 "Archivo V";letter-spacing:-.055em;margin:8px 0}.utx>b.sz{font-size:140px;line-height:1.02}.utx p{font:560 38px/1.25 "Archivo V"}
@@ -140,7 +142,7 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 /* 3D-feliratok */
 #b3l .b3{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;white-space:nowrap;color:#fff;font-family:"Archivo V",sans-serif;text-align:center;will-change:transform}
 #b3l .vr div{font:640 27px/1 "Archivo V";text-shadow:0 0 10px #0A0F1E,0 0 4px #0A0F1E,0 2px 3px #0A0F1E}#b3l .mn div{font:660 27px/1 "Archivo V";text-shadow:0 0 10px #0A0F1E,0 0 4px #0A0F1E,0 2px 3px #0A0F1E}
-#b3l .pl b{display:block;font:820 108px/1 "Archivo V";letter-spacing:-.05em;margin:2px 0}#b3l .pl b i{font-style:normal;font-size:.52em;font-weight:640;margin-left:.06em}#b3l .pl span{display:block;font:740 40px/1.05 "Archivo V";letter-spacing:-.015em}#b3l .pl em{display:block;font:500 28px/1.3 "Archivo V";font-style:normal;color:#DCE3F3}
+#b3l .pl b{display:block;font:840 138px/.95 "Archivo V";letter-spacing:-.06em}#b3l .pl b i{font-style:normal;font-size:.5em;font-weight:640;margin-left:.06em;letter-spacing:-.02em}#b3l .pl span{display:block;font:760 44px/1.1 "Archivo V";letter-spacing:-.02em;margin-top:6px}#b3l .pl em{display:block;font:500 28px/1.3 "Archivo V";font-style:normal;color:#DCE3F3}
 #b3l .l5 div{font:760 34px/1 "Archivo V";color:var(--fel);text-shadow:0 0 12px #0A0F1E,0 0 4px #0A0F1E}
 html.est #stage.fot #b3l{visibility:hidden}
 /* --- közlősáv (a sáv fölött) --- */
@@ -194,10 +196,13 @@ html.est #stage.fot #b3l{visibility:hidden}
 /* tipp */
 .tp{background:var(--ink)}.tp .kp{position:absolute;left:0;top:0;bottom:0;width:860px;background:repeating-linear-gradient(115deg,var(--c) 0 40px,color-mix(in srgb,var(--c) 70%,#0A0F1E) 40px 80px);overflow:hidden}.tp .kp img{position:absolute;max-width:none}.tp .sz{position:absolute;left:940px;right:72px;top:50%;transform:translateY(-50%)}.tp .sz b{font:640 38px/1.2 "Archivo V";color:var(--fel)}.tp h2{font:820 112px/1 "Archivo V";letter-spacing:-.04em;margin:28px 0}.tp p{font:600 50px/1.2 "Archivo V"}.tp small{display:block;font:500 32px/1.3 "Archivo V";color:var(--hal);margin-top:44px}
 /* győztes */
-.gy .hat{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(10,15,30,.93) 38%,rgba(10,15,30,.25) 66%,rgba(10,15,30,0)),linear-gradient(0deg,rgba(10,15,30,.9),rgba(10,15,30,0) 34%)}
-.gy .kp{right:-40px;top:0;bottom:150px;width:1160px;animation:eGy 1s .25s var(--e) both}@keyframes eGy{from{opacity:0;transform:translateX(120px)}}
-.gy .sz{position:absolute;left:72px;top:118px;animation:eTx .8s .35s var(--e) both}.gy .sz p{font:680 52px/1 "Archivo V";color:var(--fel)}.gy .sz small{display:block;font:640 72px/1 "Archivo V";margin-top:62px;letter-spacing:-.02em}.gy .sz h1{font:860 210px/.95 "Archivo V";letter-spacing:-.055em;margin-left:-8px;white-space:nowrap}.gy .sz .pc{display:block;font:840 260px/1 "Archivo V";letter-spacing:-.065em;margin:22px 0 0 -10px}.gy .sz em{font:600 46px/1 "Archivo V";font-style:normal;color:#DCE3F3;display:block;margin-top:10px}
-.gy .sv{position:absolute;left:0;right:0;bottom:92px;height:58px;background:#2A3558;display:flex}.gy .sv i{flex:none;width:var(--w,0%);background:var(--c);transition:width 2.2s cubic-bezier(.3,.6,.2,1)}.gy .kz{position:absolute;left:956px;bottom:76px;height:90px;width:8px;background:var(--fel)}
+/* győztes: a szín a felező vonalig nő, megáll, majd átlépi és elönti a képet */
+.gy{background:var(--ink)}.gy .hat{position:absolute;left:0;right:0;top:0;bottom:150px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 84%,#0A0F1E),var(--c) 58%);animation:eGf 2.5s linear both}
+@keyframes eGf{0%{clip-path:inset(0 100% 0 0);animation-timing-function:cubic-bezier(.3,.5,.25,1)}56%{clip-path:inset(0 50% 0 0);animation-timing-function:linear}68%{clip-path:inset(0 50% 0 0);animation-timing-function:cubic-bezier(.7,0,.15,1)}100%{clip-path:inset(0 0 0 0)}}
+.gy .fv{position:absolute;left:956px;top:0;bottom:0;width:8px;background:var(--fel);transform-origin:50% 100%;animation:eGv 2.7s both}@keyframes eGv{0%{transform:scaleY(0);animation-timing-function:cubic-bezier(.2,.7,.2,1)}22%,74%{transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{transform:scaleY(.0833)}}
+.gy .kp{right:-40px;top:0;bottom:150px;width:1160px;animation:eGy .9s 2s var(--e) both}@keyframes eGy{from{opacity:0;transform:translateX(120px)}}
+.gy .sz{position:absolute;left:72px;top:118px;animation:eTx .8s 2.05s var(--e) both}.gy .sz p{font:680 52px/1 "Archivo V";color:#fff}.gy .sz small{display:block;font:640 72px/1 "Archivo V";margin-top:62px;letter-spacing:-.02em}.gy .sz h1{font:860 210px/.95 "Archivo V";letter-spacing:-.055em;margin-left:-8px;white-space:nowrap}.gy .sz .pc{display:block;font:840 260px/1 "Archivo V";letter-spacing:-.065em;margin:22px 0 0 -10px}.gy .sz em{font:600 46px/1 "Archivo V";font-style:normal;color:#fff;display:block;margin-top:10px}
+.gy .sv{position:absolute;left:0;right:0;bottom:92px;height:58px;background:#2A3558;display:flex}.gy .sv i{flex:none;width:var(--w,0%);background:var(--c);transition:width 2.2s cubic-bezier(.3,.6,.2,1)}.gy .sv{box-shadow:0 -10px 0 var(--ink)}
 .gy .lb{position:absolute;left:0;right:0;bottom:0;height:92px;padding:0 72px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;font:560 30px/1 "Archivo V";color:#DCE3F3}
 /* második forduló */
 .kt .pj{top:0;height:1080px}.kt .pj .s{top:430px}.kt .vn{position:absolute;left:956px;top:0;bottom:0;width:8px;background:var(--fel)}.kt .cm{position:absolute;left:0;right:0;top:0;background:var(--ink);padding:36px 72px 38px;display:flex;align-items:baseline;gap:44px;z-index:5}.kt .cm b{font:820 78px/1 "Archivo V";letter-spacing:-.035em;white-space:nowrap}.kt .cm span{font:520 32px/1.25 "Archivo V";color:var(--hal)}
@@ -215,7 +220,7 @@ html.est #elo .elt{left:72px;top:48px;font-family:"Archivo V"}html.est #elo .elt
 /* belgrádi bevágás */
 #e-be{position:absolute;left:72px;bottom:172px;z-index:9;display:none}#est.bev #e-be{display:block}#e-be small{display:block;font:640 40px/1 "Archivo V";color:var(--fel);animation:eTx .6s .3s var(--e) both}#e-be b{display:block;font:840 124px/1 "Archivo V";letter-spacing:-.045em;margin-top:12px;text-shadow:0 4px 40px rgba(10,15,30,.7);animation:eTx .6s .4s var(--e) both}
 #est.bev #e-sc,#est.bev #e-in,#est.gyz #e-sc,#est.gyz #e-in,#est.gyz #e-top,#est.var>*{visibility:hidden!important}#est.bev #e-fa{background:linear-gradient(0deg,rgba(10,15,30,.85),rgba(10,15,30,0) 45%)}
-#e-osm{position:absolute;right:72px;bottom:126px;font:500 24px/1 "Archivo V";color:rgba(255,255,255,.78);text-shadow:0 1px 6px #0A0F1E;display:none;z-index:9}#stage.fot #e-osm{display:block}
+#e-osm{position:absolute;right:72px;bottom:190px;font:500 24px/1 "Archivo V";color:rgba(255,255,255,.78);text-shadow:0 1px 6px #0A0F1E;display:none;z-index:9}#stage.fot #e-osm{display:block}
 #stg3{position:absolute;inset:0;z-index:50;display:none}#stg3.go{display:block}#stg3 i{position:absolute;top:0;bottom:0;width:961px;background:var(--ink)}#stg3 i:nth-child(1){left:0;animation:eS1 1.14s cubic-bezier(.75,0,.2,1) both}#stg3 i:nth-child(2){right:0;animation:eS2 1.14s cubic-bezier(.75,0,.2,1) both}#stg3 u{position:absolute;left:956px;top:0;bottom:0;width:8px;background:var(--fel);animation:eS3 1.14s both}
 @keyframes eS1{0%,100%{transform:translateX(-100%)}42%,54%{transform:none}}@keyframes eS2{0%,100%{transform:translateX(100%)}42%,54%{transform:none}}@keyframes eS3{0%{transform:scaleY(0)}30%,60%{transform:none}100%{transform:scaleY(0)}}
 /* rétegsorrend: 3D (0), fátyol (1), 3D-feliratok (2), jelenet (3), vonal (5), élő kapcsolás (10), felső sor (11), közlősáv (12), eredménysáv (13) */

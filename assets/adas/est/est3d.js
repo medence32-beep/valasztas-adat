@@ -92,11 +92,15 @@ Promise.all([fetch("assets/rs/okruzi.json?v=3").then(x=>x.json()),fetch("assets/
 const MUNS={};let MUN=null;function munGroup(n){if(MUNS[n])return MUNS[n];const g=new THREE.Group();MAPG.add(g);const T={};Object.keys(OP.o).filter(k=>OP.o[k]===n&&OP.d[k]).forEach(k=>{T[k]=tile(OP.d[k],g);T[k].el=lab("mn",U.hu(k));T[k].el.style.opacity=0;});return MUNS[n]={g:g,T:T,n:n};}
 
 /* ================= a jelöltek oszlopai ================= */
-const PIL=[],PILG=new THREE.Group();sc.add(PILG);let PH=.085;const PB=5.6,PX=[-11.4,0,11.4],PZ=17,L50={};/* PB: egyforma talapzat, a százalék efölött indul */
-{const g=new THREE.BoxGeometry(7.4,1,3.6);g.translate(0,.5,0);for(let i=0;i<3;i++){const c=ctex(4,256,(x,w,h)=>{const G=x.createLinearGradient(0,0,0,h);G.addColorStop(0,"#fff");G.addColorStop(1,"#6f6f6f");x.fillStyle=G;x.fillRect(0,0,w,h);});
-    const m=new THREE.Mesh(g,std(0x26314F,{map:c,roughness:.4,metalness:.15}));m.position.set(PX[i],PB,PZ);m.scale.y=.01;const bs=new THREE.Mesh(new THREE.BoxGeometry(10.2,PB-.1,4.8),std(0x10172C,{roughness:.5,metalness:.1,emissive:0x0C1224,emissiveIntensity:1}));bs.position.set(PX[i],PB/2+.05,PZ);const st=new THREE.Mesh(new THREE.BoxGeometry(10.24,.14,4.84),bas(0x26314F));st.position.set(PX[i],PB-.02,PZ);PILG.add(bs,st);const im=new THREE.Mesh(new THREE.PlaneGeometry(6.6,4),new THREE.MeshBasicMaterial({transparent:true,opacity:0,toneMapped:false,alphaTest:.02}));im.position.set(PX[i],3,PZ-.4);im.renderOrder=2;PILG.add(m,im);
-    const el=lab("pl","");el.innerHTML="<span></span><b></b><em></em>";PIL.push({m:m,im:im,el:el,st:st,h:.01,th:.01,x:PX[i],tx:PX[i],col:new THREE.Color(0x26314F),tc:new THREE.Color(0x26314F),n:""});}
-  L50.m=new THREE.Mesh(new THREE.BoxGeometry(38,.11,.11),new THREE.MeshBasicMaterial({color:new THREE.Color(1.7,1.18,.2)}));L50.m.position.set(0,PB+50*PH,PZ-1.3);L50.p=new THREE.Mesh(new THREE.PlaneGeometry(38,3.6),bas(0xFFD23F,{transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));L50.p.rotation.x=-Math.PI/2;L50.p.position.set(0,PB+50*PH,PZ);PILG.add(L50.m,L50.p);L50.el=lab("l5","50%");}
+const PIL=[],PILG=new THREE.Group();sc.add(PILG);const PH=14.4/100,PX=[-13.1,0,13.1],PZ=17,PD=2.6,PF=PZ+PD/2,L50={};
+/* három egyforma tábla = 100%; a jelölt színe az eredményéig tölti fel, az arcok egyforma méretűek */
+{const g=new THREE.BoxGeometry(12.24,1,PD+.06);g.translate(0,.5,0);const slab=std(0x131B33,{roughness:.42,metalness:.25,emissive:0x0E1529,emissiveIntensity:1}),perem=new THREE.MeshBasicMaterial({color:new THREE.Color(.30,.38,.62)});
+  for(let i=0;i<3;i++){const c=ctex(4,256,(x,w,h)=>{const G=x.createLinearGradient(0,0,0,h);G.addColorStop(0,"#fff");G.addColorStop(1,"#a8a8a8");x.fillStyle=G;x.fillRect(0,0,w,h);});
+    const b=new THREE.Mesh(new THREE.BoxGeometry(12.2,14.4,PD),slab);b.position.set(PX[i],7.2,PZ);const pe=new THREE.Mesh(new THREE.BoxGeometry(12.2,.05,PD+.02),perem);pe.position.set(PX[i],14.42,PZ);
+    const m=new THREE.Mesh(g,std(0x26314F,{map:c,roughness:.45,metalness:.05}));m.position.set(PX[i],0,PZ);m.scale.y=.01;const st=new THREE.Mesh(new THREE.BoxGeometry(12.24,.10,PD+.10),bas(0xffffff));st.position.set(PX[i],0,PZ);
+    const im=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,toneMapped:false,alphaTest:.02,depthWrite:false}));im.position.set(PX[i],3,PF+.42);im.renderOrder=3;PILG.add(b,pe,m,st,im);
+    const el=lab("pl","");el.innerHTML="<b></b><span></span><em></em>";PIL.push({m:m,im:im,el:el,st:st,h:.01,th:.01,x:PX[i],col:new THREE.Color(0x26314F),tc:new THREE.Color(0x26314F),n:""});}
+  L50.m=new THREE.Mesh(new THREE.BoxGeometry(40,.13,.13),new THREE.MeshBasicMaterial({color:new THREE.Color(1.75,1.2,.2)}));L50.m.position.set(0,50*PH,PF+.16);PILG.add(L50.m);L50.el=lab("l5","50%");}
 const TEX={};function ptex(f){if(!TEX[f]){TEX[f]=new THREE.TextureLoader().load("assets/rs/"+f);TEX[f].colorSpace=THREE.SRGBColorSpace;TEX[f].anisotropy=8;}return TEX[f];}
 /* színpadi fények */
 const lM=new THREE.PointLight(0xffffff,0,22,2);lM.position.set(MX,11,MZ+3);const lP=new THREE.PointLight(0xffffff,0,34,2);lP.position.set(0,9,PZ+13);sc.add(lM,lP);
@@ -118,7 +122,7 @@ function data(){const o=U.RES||{},id=U.scene||"";const w=U.win;if(w&&!WINNER){WI
   const van=(o.jel||[]).some(j=>+j[1]>0),kind=id==="map"?"map":id==="pod"?"pil":"";
   if(!WINNER&&id!==SID){const far=(KIND!==kind)||kind==="";SID=id;KIND=kind;ZN="";
     if(kind==="map"){shot({t:V(MX,.6,MZ+.4),az:-.08,el:.74,R:37,ox:330,oy:-20,dr:.004},far);Object.values(TILE).forEach(t=>t.h=.03);REV=CT+.4;}
-    else if(kind==="pil"){shot({t:V(0,8.2,PZ),az:.10,el:.05,R:47,ox:0,oy:34,dr:-.004},far);PIL.forEach(p=>p.h=.01);}
+    else if(kind==="pil"){shot({t:V(0,7.2,PF),az:.055,el:.02,R:44.6,ox:0,oy:-32,dr:-.006,k:1.3},far);PIL.forEach(p=>p.h=.01);}
     else if(id==="intro"){shot(Object.assign({},SHOTS.wide,{az:-.3,dr:.02}),true);BOOST=1;}
     else shot(PANEL[PI++%PANEL.length],KIND0!=="");KIND0=kind;}
   /* térkép */
@@ -126,24 +130,25 @@ function data(){const o=U.RES||{},id=U.scene||"";const w=U.win;if(w&&!WINNER){WI
     if(kind==="map"&&(zn||"")!==ZN){ZN=zn||"";if(zn&&TILE[zn]){const t=TILE[zn];MUN=OP?munGroup(zn):null;shot({t:V(t.c.x,.7,t.c.z),az:(Math.random()-.5)*.5,el:.88,R:6.5+t.s*2.15,ox:330,oy:-30,dr:.012,k:1.3});}else{MUN=null;shot({t:V(MX,.6,MZ+.4),az:-.08,el:.74,R:37,ox:330,oy:-20,dr:.004,k:1.1});}}
     if(!zn)MUN=null;
     Object.keys(TILE).forEach(n=>{const t=TILE[n],w=o.okr&&o.okr[n],p=U.okrRes(n);if(!w){t.th=.05;t.tc.set(zn?0x1A2340:0x26314F);t.w="";return;}const mg=p&&p[1]&&p[0][1]!=null?p[0][1]-p[1][1]:12,c=col[w]||"#55657F";if(t.w&&t.w!==w)t.pulse=1;t.w=w;
-      t.th=(.3+Math.min(1,mg/45)*.95)*(zn?.35:1);t.tc.set(zn&&zn!==n?"#2B3757":mix(c,.52+.48*Math.min(1,mg/30)));});
+      t.th=(.3+Math.min(1,mg/45)*.95)*(zn?.35:1);if(zn&&zn!==n)t.tc.set(c).multiplyScalar(.09);/* a saját színe sötéten: nem csúszik át más jelölt színébe */else t.tc.set(mix(c,.52+.48*Math.min(1,mg/30)));});
     Object.values(MUNS).forEach(g=>{const on=g===MUN;g.on=on;if(on)Object.keys(g.T).forEach(k=>{const t=g.T[k],p=U.opst(k);t.th=(p?.32+Math.min(1,((p[0][1]||0)-(p[1]?p[1][1]:0))/45)*.4:.15)*(mu&&mu!==k?.6:1)*(mu===k?1.5:1);t.tc.set(p?mix(col[p[0][0]]||"#55657F",mu&&mu!==k?.68:1):0x2A3A5E);});else Object.values(g.T).forEach(t=>t.th=.02);});}
   /* oszlopok */
-  if(kind==="pil"){const S=U.jeloltek();S.slice(0,3).forEach((c,i)=>{const p=PIL[i];if(p.n!==c.n){p.n=c.n;p.im.material.map=ptex(c.kep);p.im.material.needsUpdate=true;p.im.userData.ar=0;p.el.style.setProperty("--c",c.c);}
-      p.tc.set(c.c);p.th=van?Math.max(.12,c.v*PH):1.6;p.el.querySelector("b").innerHTML=van?U.fmt(c.v,2)+"<i>%</i>":c.sor+"<i>"+({1:"-es",2:"-es",3:"-as"}[c.sor]||".")+"</i>";p.el.querySelector("span").textContent=c.n;p.el.querySelector("em").textContent=van?(c.sz?U.fmt(c.sz)+" szavazat":(c.k?c.k+" körzetben vezet":"")):"sorszám a szavazólapon";});const mx=Math.max(50,...S.map(c=>c.v));PH=Math.min(.10,5.6/mx);L50.m.position.y=L50.p.position.y=PB+50*PH;L50.on=van;}}
+  if(kind==="pil"){const S=U.jeloltek();S.slice(0,3).forEach((c,i)=>{const p=PIL[i];if(p.n!==c.n){p.n=c.n;p.im.material.map=ptex(c.kep);p.im.material.needsUpdate=true;p.im.userData.ar=0;p.kep=c.kep;p.el.style.setProperty("--c",c.c);}
+      p.tc.set(c.c);p.th=van?Math.max(.05,c.v*PH):.02;p.el.querySelector("b").innerHTML=van?U.fmt(c.v,2)+"<i>%</i>":c.sor+"<i>"+({1:"-es",2:"-es",3:"-as"}[c.sor]||".")+"</i>";p.el.querySelector("span").textContent=c.n;p.el.querySelector("em").textContent=van?(c.sz?U.fmt(c.sz)+" szavazat":(c.k?c.k+" körzetben vezet":"")):"sorszám a szavazólapon";});L50.on=van;}}
 let REV=0;
 /* községnevek: a kiemelt mindig látszik, utána a nagyobbak; ami egymásra lógna, kimarad */
 function ritkit(){if(!MUN||!MUN.on)return;const mu=(window._EST&&window._EST.T3.mun),L=[];Object.keys(MUN.T).map(k=>[k,MUN.T[k]]).sort((a,b)=>(b[0]===mu)-(a[0]===mu)||b[1].s-a[1].s).forEach(([k,t])=>{
     if(k!==mu&&t.s*1100/C0.R<=62){t.lb=0;return;}_v.set(t.c.x,.14+t.h,t.c.z).project(cam);if(!t.w2)t.w2=t.el.offsetWidth/2;const x=(_v.x+1)*960,y=(1-_v.y)*540,g=t.lb?2:12;
     if(L.some(q=>Math.abs(q[0]-x)<q[2]+t.w2+g&&Math.abs(q[1]-y)<30+g/2)){t.lb=0;return;}t.lb=1;L.push([x,y,t.w2]);});}
 function anim(dt){const k=1-Math.exp(-dt*3),kM=KIND==="map"&&!WINNER?1:0,kP=KIND==="pil"&&!WINNER?1:0;VIS.map+=(kM-VIS.map)*(1-Math.exp(-dt*2.6));VIS.pil+=(kP-VIS.pil)*(1-Math.exp(-dt*2.6));
-  DISC.material.uniforms.o.value=VIS.map;MAPG.visible=VIS.map>.01;MAPG.position.y=-(1-VIS.map)*2.6;PILG.visible=VIS.pil>.01;PILG.position.y=-(1-VIS.pil)*13;lM.intensity=430*VIS.map;lP.intensity=420*VIS.pil;
+  DISC.material.uniforms.o.value=VIS.map;MAPG.visible=VIS.map>.01;MAPG.position.y=-(1-VIS.map)*2.6;PILG.visible=VIS.pil>.01;PILG.position.y=-(1-VIS.pil)*13;lM.intensity=430*VIS.map;lP.intensity=26*VIS.pil;
   if(MAPG.visible)Object.keys(TILE).forEach(n=>{const t=TILE[n],rv=smooth(0,1,(CT-REV-(t.c.z-8)/19*1.1)/.5),th=t.th;t.th=Math.max(.03,th*rv);step(t,k,dt);t.th=th;t.m.visible=!(MUN&&MUN.n===n&&MUN.r>.5);});
   Object.values(MUNS).forEach(g=>{g.r=clamp((g.r||0)+(g.on?dt*1.6:-dt*2),0,1);g.g.visible=g.r>.01;if(g.g.visible)Object.values(g.T).forEach(t=>{step(t,k,dt);place(t.el,_t.set(t.c.x,.14+t.h+MAPG.position.y,t.c.z),g.on&&g.r>.6&&t.lb);});else Object.values(g.T).forEach(t=>place(t.el,t.c,false));});
   CITYL.forEach(c=>{if(c.el){const t=TILE[c.o];place(c.el,_t.set(c.p.x,.16+(t?t.h:0),c.p.z),KIND==="map"&&!ZN&&!WINNER&&VIS.map>.9&&t,4);}});
-  PIL.forEach((p,i)=>{p.h+=(p.th-p.h)*(1-Math.exp(-dt*2));p.m.scale.y=p.h;p.col.lerp(p.tc,k);p.m.material.color.copy(p.col);p.m.material.emissive.copy(p.col).multiplyScalar(.5);const mp=p.im.material.map;if(mp&&mp.image&&mp.image.width&&!p.im.userData.ar){p.im.userData.ar=mp.image.width/mp.image.height;p.im.scale.x=p.im.userData.ar*4/6.6;}
-    p.im.position.y=PB+p.h+1.98;p.st.material.color.copy(p.col);p.im.material.opacity+=((p.im.userData.ar&&VIS.pil>.6?1:0)-p.im.material.opacity)*k;place(p.el,_t.set(p.x,.12+PILG.position.y,PZ+2.45),VIS.pil>.85,0);});
-  L50.m.visible=L50.p.visible=!!L50.on;place(L50.el,_t.set(17.6,PB+.1+50*PH,PZ-1.3),VIS.pil>.85&&L50.on,-8);}
+  PIL.forEach((p,i)=>{p.h+=(p.th-p.h)*(1-Math.exp(-dt*1.7));p.m.scale.y=p.h;p.st.position.y=p.h;p.st.visible=p.th>.04;p.col.lerp(p.tc,k);p.m.material.color.copy(p.col);p.m.material.emissive.copy(p.col).multiplyScalar(.62);const mp=p.im.material.map;
+    if(mp&&mp.image&&mp.image.width&&!p.im.userData.ar){p.im.userData.ar=1;const q=(window._EST&&window._EST.FEJ[p.kep.split("?")[0]])||[.1,.7,.5],top=7.7,H=Math.max(5.0/(q[1]-q[0]),top/(1-q[0])),W=H*mp.image.width/mp.image.height;p.im.scale.set(W,H,1);p.im.position.set(p.x+(.5-q[2])*W,top+q[0]*H-H/2,PF+.42);}
+    p.im.material.opacity+=((p.im.userData.ar&&VIS.pil>.6?1:0)-p.im.material.opacity)*k;place(p.el,_t.set(p.x,14.4*.65+PILG.position.y,PF),VIS.pil>.85,0);});
+  L50.m.visible=true;place(L50.el,_t.set(20.75,50*PH-.42,PF),VIS.pil>.85,0);}
 const _t=V(0,0,0);
 /* ================= bevágások: Belgrád 3D-ben ================= */
 const BM=modell(r,ctex),FOT={on:"",i:0,last:performance.now()};
