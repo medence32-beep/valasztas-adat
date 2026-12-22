@@ -124,9 +124,10 @@
 .xpage-h+.xsec{padding-top:clamp(34px,4vw,60px)!important}
 @media(max-width:640px){.kutc div{display:block!important}.kutc span{display:block;margin-top:5px}}
 /* az idővonal keskeny kijelzőn függőleges, hogy egyetlen felirat se lógjon ki */
-@media(max-width:1000px){
+@media(max-width:1180px){
   .iv{min-width:0;height:auto;border-left:3px solid var(--ink);margin:0 0 0 7px;display:grid;gap:22px}.iv::before,.ho{display:none}
   .pt,.pt.fent{position:relative;left:0;top:auto;bottom:auto;width:auto;border:0;padding:0 0 0 20px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 10px}.pt::before,.pt.fent::before{left:-9px;top:9px;bottom:auto}.pt b,.pt.fo b{font-size:30px;grid-row:span 2}.pt span{margin:0}.pt small{white-space:normal;margin:0}
   .idov{overflow:visible}
 }
-@media(min-width:641px) and (max-width:1000px){.iv{gap:18px}.pt,.pt.fent{grid-template-columns:110px minmax(0,1fr)}}
+@media(min-width:641px) and (max-width:1180px){.iv{gap:18px}.pt,.pt.fent{grid-template-columns:110px minmax(0,1fr)}}
+@media(min-width:1001px) and (max-width:1180px){.magy-g{grid-template-columns:minmax(0,1fr)}.kutv{max-width:820px}.magy-g>:last-child{max-width:760px}.magy-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
