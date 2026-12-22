@@ -11,8 +11,8 @@ fetch("assets/data/kutatas/hu.json").then(function(r){return r.json();}).then(fu
  var most=atl(last),e="",elo=-99;
  N.forEach(function(k){P.forEach(function(p){if(p.v[k]!=null)s+='<circle cx="'+x(p.t).toFixed(1)+'" cy="'+y(p.v[k]).toFixed(1)+'" r="3.4" fill="'+SZ[k]+'" opacity=".45"/>';});
   var d="",el=0;for(var t=t0;t<=last+D/2;t+=3*D){var a=atl(Math.min(t,last))[k];if(a!=null){d+=(el?"L":"M")+x(Math.min(t,last)).toFixed(1)+" "+y(a).toFixed(1);el=1;}}d+="L"+x(last).toFixed(1)+" "+y(most[k]).toFixed(1);
-  s+='<path d="'+d+'" fill="none" stroke="'+SZ[k]+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-  var yy=Math.max(y(most[k])/H*100,elo+15);elo=yy;e+='<div style="--c:'+SZ[k]+';--y:'+yy.toFixed(2)+'%"><b>'+f1(most[k])+'%</b><span>'+k+'</span></div>';});
+  s+='<path pathLength="1" d="'+d+'" fill="none" stroke="'+SZ[k]+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+  var yy=Math.max(y(most[k])/H*100,elo+19);elo=yy;e+='<div style="--c:'+SZ[k]+';--y:'+yy.toFixed(2)+'%"><b>'+f1(most[k])+'%</b><span>'+k+'</span></div>';});
  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pártok támogatottsága: '+N.map(function(k){return k+" "+f1(most[k])+"%";}).join(", ")+'">'+s+'</svg><div class="kutc">'+e+'</div>';
  var l=new Date(last);document.getElementById("hukutn").textContent=most.n+" intézet friss méréseinek átlaga a biztos pártválasztók körében. Utolsó mérés: "+MS[l.getMonth()]+" "+l.getDate()+".";
 }).catch(function(){box.innerHTML='<p class="apro">A kutatások most nem töltődtek be.</p>';});})();

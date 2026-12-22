@@ -150,3 +150,16 @@
 /* Atlasz */
 .ha-r{background:none!important;border:0!important;padding:0!important}.ha-fb{background:var(--bg)!important;border-color:var(--line2)!important}
 .ha-q{border:0!important;border-bottom:2px solid var(--line2)!important;border-radius:0!important;background:none!important}
+.ha-fb .hf-f{gap:0 26px!important}
+.ha-cc{gap:2px 22px!important}.ha-cc button,.ha-cc button[aria-pressed="true"]{background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;padding:7px 0!important}.ha-cc button[aria-pressed="true"]{border-color:var(--ink)!important}
+.ha-d{grid-template-columns:190px minmax(0,1fr);padding:26px 0 18px;border-bottom:0;border-top:3px solid var(--line2)}.ha-d:first-child{border-top:0}
+.ha-dh b{font-weight:800;font-size:46px}.ha-dh span{font-size:16px}.ha-dh em{display:none}
+.ha-is{gap:0}.ha-i,.ha-i.c-e,.ha-i.c-k,.ha-i.c-h{background:none;border:0;border-top:1px solid var(--line2);border-radius:0}.ha-i:first-child{border-top:0!important}
+.ha-i>button{grid-template-columns:64px minmax(0,1fr) 18px;padding:15px 0;gap:14px}.ha-i:first-child>button{padding-top:4px}
+.ha-i>button:has(.ha-sav){grid-template-columns:64px minmax(0,1fr) minmax(160px,34%) 18px}
+.ha-i b{font:700 19px/1.3 var(--fb)}.ha-i small{font-size:15.5px}.ha-i time{font-size:15.5px;line-height:25px;font-variant-numeric:tabular-nums}
+.ha-i>button:hover b{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ha-sav{display:flex;gap:2px;height:16px;align-self:center}.ha-sav i{display:block;min-width:2px;background:var(--s3)}
+.ha-x{padding:0 0 18px 78px!important;max-width:78ch;font-size:16.5px}
+.ha-i.hl{box-shadow:none;background:var(--s2)}
+@media(max-width:760px){.ha-d{grid-template-columns:minmax(0,1fr);padding:18px 0 8px}.ha-dh b{font-size:32px}.ha-dh{background:var(--bg)!important}.ha-i>button,.ha-i>button:has(.ha-sav){grid-template-columns:minmax(0,1fr) 18px;gap:9px 12px}.ha-i>button:has(.ha-sav) .ha-sav{grid-column:1/-1;grid-row:2;height:12px}.ha-i>button .chev{grid-column:2;grid-row:1}.ha-x{padding-left:0!important}.ha-i b{font-size:18px}}
