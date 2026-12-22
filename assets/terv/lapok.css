@@ -273,11 +273,11 @@ main #res .rr .v,main #res .rr .s{font-size:22px!important}main #res .rr{padding
 .evs .ev i{font:600 15px/1.5 var(--fb)!important;font-style:normal!important}
 @media(max-width:760px){.evs .ev{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.evs .ev:nth-child(2){border-top:1px solid var(--line2)!important}}
 /* csúszkák: a szavazatsáv, amit húzni lehet */
-.sl input[type=range],.pct input[type=range],.opt input[type=range]{-webkit-appearance:none;appearance:none;height:22px!important;margin:0;background:var(--s3);overflow:hidden;cursor:ew-resize;border-radius:0}
-.sl input[type=range]::-webkit-slider-thumb,.pct input[type=range]::-webkit-slider-thumb,.opt input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:22px;border:0;border-radius:0;background:var(--ink);box-shadow:-1004px 0 0 1000px var(--c,var(--line2))}
-.sl input[type=range]::-moz-range-thumb,.pct input[type=range]::-moz-range-thumb,.opt input[type=range]::-moz-range-thumb{width:8px;height:22px;border:0;border-radius:0;background:var(--ink)}
-.sl input[type=range]::-moz-range-progress,.pct input[type=range]::-moz-range-progress,.opt input[type=range]::-moz-range-progress{height:22px;background:var(--c,var(--line2))}
-.sl .nv input,.pct .num{border-radius:0!important}
+.sl input[type=range],.pct input[type=range],.opt input[type=range],.pi input[type=range]{-webkit-appearance:none;appearance:none;height:22px!important;margin:0;background:var(--s3);overflow:hidden;cursor:ew-resize;border-radius:0}
+.sl input[type=range]::-webkit-slider-thumb,.pct input[type=range]::-webkit-slider-thumb,.opt input[type=range]::-webkit-slider-thumb,.pi input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:22px;border:0;border-radius:0;background:var(--ink);box-shadow:-1004px 0 0 1000px var(--c,var(--line2))}
+.sl input[type=range]::-moz-range-thumb,.pct input[type=range]::-moz-range-thumb,.opt input[type=range]::-moz-range-thumb,.pi input[type=range]::-moz-range-thumb{width:8px;height:22px;border:0;border-radius:0;background:var(--ink)}
+.sl input[type=range]::-moz-range-progress,.pct input[type=range]::-moz-range-progress,.opt input[type=range]::-moz-range-progress,.pi input[type=range]::-moz-range-progress{height:22px;background:var(--c,var(--line2))}
+.sl .nv input,.pct .num,.pi input[type=number]{border-radius:0!important}
 .sl label,.sl .nv input{font-size:16px!important}
 /* a sötét jelöltszín számként világosabb */
 #r2 b[style*="color"],#r2 [style*="color"]{color:color-mix(in oklab,var(--c,#9ADCF0) 60%,#fff)!important}
@@ -290,3 +290,15 @@ h2[id],section[id]{scroll-margin-top:110px}
 @media(max-width:640px){.seat .lb span:first-child{transform:translateX(calc(-100% - 6px))!important}.seat .lb span:last-child{transform:none!important;margin-left:-4px}}
 .strip button{opacity:1!important;filter:none!important;color:#fff!important}.strip button small{color:#fff!important;opacity:.92}.strip button:not([aria-pressed="true"]):not(.on){filter:saturate(.75) brightness(.78)!important}
 .news [role="group"],.news .nf,.news .nfil{gap:0 20px!important}
+/* párbajjátékok teljes szélességben */
+.tp{max-width:none!important}.tp .tpp button,.tpp .tpc{min-height:230px}
+.tp .tph{font-size:16.5px!important}
+.tpvs{font-size:34px!important}
+main.jw>div:first-child:not(.jh){border-radius:0!important;border:0!important;border-top:3px solid var(--line2)!important;background:none!important;max-width:none!important;margin-inline:0!important;padding:16px 0 0!important;font-size:17px!important}
+input[type=checkbox]{accent-color:var(--blue);width:20px;height:20px;color-scheme:dark}
+.wb .t,.wg .t,.kb button,.tile{border-radius:2px!important}
+.tl,.kr button,.res .wd span,.dist i,.ex i{border-radius:2px!important}.kr button{height:52px;font-size:18px}
+.tpo{min-height:220px!important}.tpo>b:first-child,.tpo b.nm{font-size:clamp(32px,3.6vw,54px)!important}
+@media(max-width:560px){.tpo{min-height:0!important}.tpvs{font-size:22px!important}}
+@media(max-width:560px){.jh .modes{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%}.jh .modes>*{justify-content:center;text-align:center}
+.kr{gap:4px!important}.kr button.w{flex:0 0 58px!important;max-width:none!important;font-size:12.5px!important;padding:0!important}.kr button{font-size:17px}}
