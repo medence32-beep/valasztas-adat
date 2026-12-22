@@ -1146,6 +1146,7 @@ html.bg3 #stage.fal3 #v5cam>canvas,html.bg3 #stage.fal3 #v5cam>.bgi{display:none
 html.bg3 #stage.fal3 #v5 .scr{display:block!important;position:absolute;left:0;top:0;width:1920px;height:1080px;transform:var(--m3)!important;transform-origin:0 0!important;overflow:visible!important;contain:none!important;background:none!important;will-change:transform}
 html.bg3 #stage.fal3 #scr *,html.bg3 #stage.fal3 #scr *::before,html.bg3 #stage.fal3 #scr *::after{will-change:auto!important;backface-visibility:visible!important}
 html.bg3 #stage.fal3 #scr .ph::after{animation:none}
+html.bg3 #stage.falv #scr #wipe{inset:122px 48px 208px;overflow:hidden}html.bg3 #stage.falv #scr #wipe .lg svg{width:78px;height:78px}html.bg3 #stage.falv #scr #wipe .lg b{font-size:88px}html.bg3 #stage>#wipe{z-index:30}
 html.bg3 [data-s=szo] .mid{gap:6px;min-height:0}html.bg3 [data-s=szo] .mid div{padding:10px 14px!important;flex:none}html.bg3 [data-s=szo] .mid .sh{height:120px;padding:4px!important}html.bg3 [data-s=szo] .mid .sh svg{height:112px;width:100%}html.bg3 [data-s=szo] .mid b{font-size:50px;margin-top:4px}html.bg3 [data-s=szo] .mid small{font-size:20px}
 html.bg3 [data-s=elem] .foot{font-size:17px;line-height:1.25;padding:6px 14px}html.bg3 .el .eh2{padding:5px 12px;font-size:20px}
 html.bg3 .scene .foot,html.bg3 .el .eh2{background:rgba(5,15,38,.8);padding:9px 14px;margin-top:0;color:#C4D0E8}
@@ -2634,9 +2635,9 @@ function msSzolo(sz){MS_SZ=sz===3?3:sz===2?2:1;const n=$("komn");if(n)n.textCont
    2022, ha így marad, út az 50%-hoz) teljes képen mennek, a többi a stúdióban. A váltás a jelenetváltás söprésének takarásában
    történik; ha a mód változik, a söprés ilyenkor a teljes képet fedi, nem csak a falat. Élő kapcsolás a falon: marad a stúdió.
    A vezérlő „Teljes kép” gombja továbbra is mindent teljes képre tesz; ?noauto=1: nincs automatikus váltás. */
-const MS_FULL=new Set(["map","vaj","var","turn","gorbe","tl","r22","elem","ut"]);let MS_WT=0;
+const BG3_=document.documentElement.classList.contains("bg3");const MS_FULL=new Set(["map","vaj","var","turn","gorbe","tl","r22","elem","ut"]);let MS_WT=0;
 function msWantSt(el){const S=$("stage");if(NOST||Q.get("nost")||document.documentElement.classList.contains("bg3"))return false;if(!Q.get("auto")||!el)return true;if(S&&S.classList.contains("elofal"))return true;return !MS_FULL.has(el.dataset.s);}
-function msPrep(el){const S=$("stage"),w=$("wipe");if(!S||!w||!el)return;if(msWantSt(el)===S.classList.contains("st"))return;
+function msPrep(el){if(BG3_&&window._ujPrep)return window._ujPrep(el);const S=$("stage"),w=$("wipe");if(!S||!w||!el)return;if(msWantSt(el)===S.classList.contains("st"))return;
   S.appendChild(w);clearTimeout(MS_WT);MS_WT=setTimeout(()=>{const sc=$("scr");if(sc&&w.parentNode!==sc)sc.appendChild(w);},1700);}
 function msStApply(){const S=$("stage");if(!S)return;S.classList.toggle("st",msWantSt(cur));}
 {const sh0=show;show=function(i){sh0(i);try{msStApply();}catch(_){}};}
@@ -2856,7 +2857,7 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import("./assets/adas/szerbstudio3d.js?v=3").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import("./assets/adas/szerbstudio3d.js?v=4").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};

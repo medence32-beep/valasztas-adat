@@ -9,7 +9,7 @@ import {RenderPass} from "../hu3d/lib/RenderPass.js";
 import {UnrealBloomPass} from "../hu3d/lib/UnrealBloomPass.js";
 import {OutputPass} from "../hu3d/lib/OutputPass.js";
 import {Reflector} from "../hu3d/lib/Reflector.js";
-import {modell,FEL,SOR} from "./belgrad-modell.js?v=1";
+import {modell,FEL,SOR} from "./belgrad-modell.js?v=2";
 const U=window._UJ,ST=document.getElementById("stage"),Q=new URLSearchParams(location.search);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
 const cv=document.createElement("canvas");cv.id="b3d";cv.width=1920;cv.height=1080;ST.prepend(cv);
@@ -205,7 +205,10 @@ function bevAuto(){const h=WINNER?"unnep":SID==="intro"?"nyit":U.ovl?U.ovl():"";
 /* előmelegítés, hogy adás közben ne akadjon */
 function warm(){MAPG.visible=PILG.visible=true;firework("#fff",V(0,12,-30));SCRG.visible=true;for(let i=0;i<2;i++)comp.render();fwStep(9);}
 let last=performance.now(),dT=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(now-dT>250){dT=now;try{data();ritkit();bevAuto();}catch(e){if(!frame.e){frame.e=1;console.warn("3D adat:",e);}}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(now-dT>250||(U.scene!==SID&&!WINNER)){dT=now;try{data();ritkit();bevAuto();}catch(e){if(!frame.e){frame.e=1;console.warn("3D adat:",e);}}}
   if(ST.classList.contains("b3off"))return;camStep(dt);studioStep(dt);anim(dt);falra(KIND===""&&SID!=="intro"&&!WINNER&&!FOT.on);beams(CT,dt);fwAuto(CT);fwStep(dt);fotoStep(dt);comp.render();}
 shot(SHOTS.wide,true);requestAnimationFrame(frame);document.documentElement.classList.add("b3ok");
+/* váltókép: falról falra csak a videófalat takarja, teljes képes jelenetnél az egész képet */
+const LAPOS=new Set(["map","res","pod","intro"]);
+window._ujPrep=el=>{const w=document.getElementById("wipe");if(!w||!el)return;const fal=!LAPOS.has(el.dataset.s)&&!!scrM;ST.classList.toggle("falv",fal);const h=fal?SCR:ST;if(w.parentNode!==h)h.appendChild(w);};
 window._b3={all:()=>({R:+C0.R.toFixed(1),R1:+C1.R.toFixed(1),zn:ZN,kind:KIND,sid:SID}),shot:(n,c)=>shot(SHOTS[n]||n,c),SHOTS:SHOTS,foto:foto,FEL:FEL,BM:BM,FOT:FOT,kesz:()=>!!MD,ugras:s=>{for(let i=0;i<s*10;i++){camStep(.1);anim(.1);}}};
