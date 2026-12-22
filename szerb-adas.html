@@ -1146,6 +1146,7 @@ html.bg3 #stage.fal3 #v5cam>canvas,html.bg3 #stage.fal3 #v5cam>.bgi{display:none
 html.bg3 #stage.fal3 #v5 .scr{display:block!important;position:absolute;left:0;top:0;width:1920px;height:1080px;transform:var(--m3)!important;transform-origin:0 0!important;overflow:visible!important;contain:none!important;background:none!important;will-change:transform}
 html.bg3 #stage.fal3 #scr *,html.bg3 #stage.fal3 #scr *::before,html.bg3 #stage.fal3 #scr *::after{will-change:auto!important;backface-visibility:visible!important}
 html.bg3 #stage.fal3 #scr .ph::after{animation:none}
+html.bg3 [data-s=szo] .mid{gap:6px;min-height:0}html.bg3 [data-s=szo] .mid div{padding:10px 14px!important;flex:none}html.bg3 [data-s=szo] .mid .sh{height:120px;padding:4px!important}html.bg3 [data-s=szo] .mid .sh svg{height:112px;width:100%}html.bg3 [data-s=szo] .mid b{font-size:50px;margin-top:4px}html.bg3 [data-s=szo] .mid small{font-size:20px}
 html.bg3 [data-s=elem] .foot{font-size:17px;line-height:1.25;padding:6px 14px}html.bg3 .el .eh2{padding:5px 12px;font-size:20px}
 html.bg3 .scene .foot,html.bg3 .el .eh2{background:rgba(5,15,38,.8);padding:9px 14px;margin-top:0;color:#C4D0E8}
 html.bg3 [data-s=res] .rsw,html.bg3 [data-s=pod] .duel{display:none}
@@ -2846,7 +2847,7 @@ function renderSzo(fresh){const x=szoPick();rspSet();if(!x)return;const D=$("szo
   const C=D.querySelectorAll(".cd2"),ms=fresh?1200:700;[a,b].forEach((r,i)=>countTo(C[i].querySelector("em"),r[1],2,"%",ms));
   countTo(D.querySelector(".szd"),x.d,2,"",ms);if(x.f!=null)countTo(D.querySelector(".szf"),x.f,2,"%",ms);else D.querySelector(".szf").textContent="–";
   D.querySelector(".sztag").textContent=x.d<1?"Túl szoros":"Szoros";}
-/* 3D-s Belgrád (uj, ?bg=3d): az adatokat ezen a hídon át olvassa a belgrad3d.js; az élő adásban nem fut */
+/* új 3D-s stúdió (uj, ?bg=3d): az adatokat ezen a hídon át olvassa a szerbstudio3d.js; az élő adásban nem fut */
 const BG3=UJ&&document.documentElement.classList.contains("bg3");
 if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get scene(){return cur?cur.dataset.s:"";},get zn(){return MS_ZN;},get mun(){const f=document.querySelector("#map svg.zm2 path.fo2");return f?f.dataset.o:null;},
     get win(){const W=$("win");return W.classList.contains("on")&&!W.classList.contains("duo")?(W.style.getPropertyValue("--wc")||"#fff").trim():null;},
