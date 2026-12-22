@@ -2857,7 +2857,7 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import("./assets/adas/szerbstudio3d.js?v=4").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import("./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};

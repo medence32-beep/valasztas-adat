@@ -9,7 +9,7 @@ import {RenderPass} from "../hu3d/lib/RenderPass.js";
 import {UnrealBloomPass} from "../hu3d/lib/UnrealBloomPass.js";
 import {OutputPass} from "../hu3d/lib/OutputPass.js";
 import {Reflector} from "../hu3d/lib/Reflector.js";
-import {modell,FEL,SOR} from "./belgrad-modell.js?v=2";
+import {modell,FEL,SOR} from "./belgrad-modell.js?v=3";
 const U=window._UJ,ST=document.getElementById("stage"),Q=new URLSearchParams(location.search);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
 const cv=document.createElement("canvas");cv.id="b3d";cv.width=1920;cv.height=1080;ST.prepend(cv);
@@ -182,7 +182,7 @@ setTimeout(()=>BM.tolt("hram").then(()=>melegit()).then(()=>BM.tolt("skup")).the
 /* egy kis képre előre kirajzoljuk, hogy a bevágás ne akadjon */
 function melegit(){const t=new THREE.WebGLRenderTarget(64,36),e=r.toneMapping;r.toneMapping=THREE.NoToneMapping;const v=Object.values(BM.H).map(g=>g.visible);Object.values(BM.H).forEach(g=>g.visible=true);r.setRenderTarget(t);r.render(BM.sc,BM.cam);r.setRenderTarget(null);Object.values(BM.H).forEach((g,i)=>g.visible=v[i]);r.toneMapping=e;t.dispose();}
 const css=document.createElement("style");css.textContent=`#bev{position:absolute;left:80px;bottom:276px;z-index:6;display:none;font-family:var(--f-c);text-transform:uppercase;color:#fff}
-#bev.on{display:block}#bev .a{display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 20px;background:#C8202F;font:800 28px/1 var(--f-c);letter-spacing:.6px;animation:bevA .55s .35s cubic-bezier(.2,.8,.2,1) both}
+#stage>#osm{position:absolute;left:80px;top:56px;z-index:40;font:600 17px/1.2 var(--f-b,Barlow,sans-serif);color:rgba(255,255,255,.72);text-shadow:0 1px 4px rgba(0,0,0,.7);display:none}#stage.fot>#osm{display:block}#bev.on{display:block}#bev .a{display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 20px;background:#C8202F;font:800 28px/1 var(--f-c);letter-spacing:.6px;animation:bevA .55s .35s cubic-bezier(.2,.8,.2,1) both}
 #bev .b{margin-top:0;padding:16px 30px 18px 22px;background:rgba(4,13,36,.86);border-left:8px solid #C8202F;font:800 74px/1 var(--f-c);letter-spacing:-.3px;animation:bevA .6s .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes bevA{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
 #stage.bev #scr{opacity:0!important}#stage.bev #scr,#stage.bev #tdk,#stage.bev #phs{visibility:hidden!important}#stage.fot #b3l{visibility:hidden}
@@ -190,6 +190,7 @@ const css=document.createElement("style");css.textContent=`#bev{position:absolut
 #stg3 i:nth-child(1){background:linear-gradient(90deg,#8E1220,#D4283A)}#stg3 i:nth-child(2){background:linear-gradient(90deg,#0A2A6E,#1E55C8);animation-delay:.07s}#stg3 i:nth-child(3){background:linear-gradient(90deg,#C9D6EE,#fff);animation-delay:.14s;width:70%}
 @keyframes stg3{0%{transform:translateX(-125%) skewX(-18deg)}46%,54%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(160%) skewX(-18deg)}}`;document.head.appendChild(css);
 const BV=document.createElement("div");BV.id="bev";const SG=document.createElement("div");SG.id="stg3";SG.innerHTML="<i></i><i></i><i></i>";ST.append(BV,SG);
+{const o=document.createElement("div");o.id="osm";o.textContent="Térképadat: © OpenStreetMap közreműködők";ST.appendChild(o);}
 function foto(k,d,felirat){FOT.on=k&&BM.kesz(k)?k:"";ST.classList.toggle("fot",!!FOT.on);BV.classList.toggle("on",!!(FOT.on&&felirat));if(FOT.on){BM.ind(k,d||9,U.win);if(felirat)BV.innerHTML='<div class="a">Belgrád</div><div class="b"></div>',BV.querySelector(".b").textContent=FEL[k].n;}
   comp.passes[0].scene=FOT.on?BM.sc:sc;comp.passes[0].camera=FOT.on?BM.cam:cam;r.toneMapping=FOT.on?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;comp.passes[1].strength=FOT.on?.30:.4;}
 function fotoStep(dt){if(!FOT.on)return;BM.lep(dt);r.toneMappingExposure=1;}
