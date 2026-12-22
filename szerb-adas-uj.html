@@ -42,7 +42,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   <p>Új arculat, próba. Az éles adást nem érinti, a próbaüzem számai kitaláltak.</p>
   <h2>Az este melyik részét nézed?</h2>
   <div class="g" id="fa">
-    <button type="button" data-f="teljes" aria-pressed="true">Az egész este gyorsítva (2 perc)</button>
+    <button type="button" data-f="teljes" aria-pressed="true">Az egész este gyorsítva (4 perc)</button>
     <button type="button" data-f="var">Várakozókép az adás előtt</button>
     <button type="button" data-f="szav">Délután, folyik a szavazás</button>
     <button type="button" data-f="zar">Urnazárás, visszaszámlálással</button>
@@ -63,7 +63,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 <script>
 (function(){var F=document.getElementById("f"),FA="teljes",PIN="",AR="est",KB="";
 /* fázis: [óra, a próbaüzem hányadik másodperce, megáll-e ott, egyéb] */
-var P={teljes:["2026-12-27T19:30:00+01:00",0,0,"x=1"],"var":["2026-12-27T19:12:00+01:00",26,1,"soon=1&cd="+encodeURIComponent("2026-12-27T19:45:00+01:00")],szav:["2026-12-27T13:10:00+01:00",10,1,""],zar:["2026-12-27T19:59:42+01:00",26,1,"s0=zar"],bec:["2026-12-27T21:06:00+01:00",38,1,""],elso:["2026-12-27T22:04:00+01:00",49.2,1,""],fel:["2026-12-27T22:48:00+01:00",91.5,1,""],vege:["2026-12-28T00:20:00+01:00",140,1,""]};
+var P={teljes:["2026-12-27T19:30:00+01:00",0,0,"x=.5"],"var":["2026-12-27T19:12:00+01:00",26,1,"soon=1&cd="+encodeURIComponent("2026-12-27T19:45:00+01:00")],szav:["2026-12-27T13:10:00+01:00",10,1,""],zar:["2026-12-27T19:59:42+01:00",26,1,"s0=zar"],bec:["2026-12-27T21:06:00+01:00",38,1,""],elso:["2026-12-27T22:04:00+01:00",49.2,1,""],fel:["2026-12-27T22:48:00+01:00",91.5,1,""],vege:["2026-12-28T00:20:00+01:00",140,1,""]};
 function url(){var q=["uj=1","nokep=1","nohang=1","bg=3d"];if(AR==="est")q.push("est=1");var p=P[FA];if(p){q.push("sim=1","t="+encodeURIComponent(p[0]),"simt="+p[1]);if(p[2])q.push("simall=1","nork=1","nowin=1","norev=1");if(p[3])q.push(p[3]);}return "szerb-adas.html?"+q.join("&");}
 function W(){return F.contentWindow;}
 function pin(s){try{W()._jump(s||null);}catch(e){}}

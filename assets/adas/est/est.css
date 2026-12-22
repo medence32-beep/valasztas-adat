@@ -138,6 +138,13 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 .mp .bx{background:rgba(10,15,30,.88);padding:34px 36px 38px;animation:eFel .55s var(--e) both}
 .mp small{display:block;font:560 28px/1.2 "Archivo V";color:var(--hal)}.mp h2{font:800 74px/1.02 "Archivo V";letter-spacing:-.03em;margin:6px 0 4px;white-space:nowrap;transform-origin:0 0}
 .mp .r{position:relative;height:86px;margin-top:12px;background:rgba(31,41,70,.85);display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:700 38px/1 "Archivo V"}.mp .r>*{position:relative}.mp .r s{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--c);transition:width .9s var(--e)}.mp .r .pc{font:800 48px/1 "Archivo V";letter-spacing:-.02em}
+/* a körzet összes községe egy táblában; a sárga jelölő sorról sorra lép */
+.mp.szel{left:1132px;width:716px}.mp .tb{padding:26px 28px 28px}.mp .tb h2{font-size:58px;margin:4px 0 12px}.mp .tb small{display:flex;justify-content:space-between}.mp .tb small u{text-decoration:none}
+.mp .tr{position:relative;display:grid;grid-template-columns:1fr 124px 124px 124px;column-gap:4px;height:var(--rh);align-items:center;font:640 var(--fs)/1 "Archivo V"}.mp .th{height:44px;font-size:25px;font-weight:620;color:var(--hal)}.mp .th span+span{color:#fff;text-align:center;align-self:stretch;display:flex;align-items:center;justify-content:center;border-bottom:6px solid var(--c)}
+.mp .tt{position:relative}.mp .tt .tr{animation:eTx .45s calc(var(--i)*45ms) var(--e) both;border-top:2px solid rgba(174,185,214,.16)}.mp .tt .tr>span{white-space:nowrap}.mp .tt .tr>span:first-child{padding-left:18px;min-width:0}.mp .tt b{display:inline-block;font-weight:640;transform-origin:0 50%}
+.mp .c{align-self:stretch;margin:3px 0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#DCE3F3}.mp .c.v{background:var(--c);color:#fff;font-weight:800}.mp .tt em{grid-column:2/-1;font:500 26px/1 "Archivo V";font-style:normal;color:var(--hal);text-align:center}.mp .ures{color:var(--hal)}
+.mp .mut{position:absolute;left:-10px;right:-10px;top:0;height:var(--rh);background:rgba(255,255,255,.15);border-left:10px solid var(--fel);transform:translateY(calc(var(--y,0)*var(--rh)));transition:transform .4s var(--e)}
+#b3l .mn.ak div{color:var(--fel);font-size:33px;font-weight:760}
 .mp .le{display:flex;margin-top:20px;background:rgba(10,15,30,.88)}.mp .le div{flex:1;padding:18px 0 20px 24px;border-top:10px solid var(--c);font:560 28px/1.1 "Archivo V"}.mp .le b{display:block;font:800 60px/1 "Archivo V"}
 /* 3D-feliratok */
 #b3l .b3{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;white-space:nowrap;color:#fff;font-family:"Archivo V",sans-serif;text-align:center;will-change:transform}

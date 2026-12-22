@@ -1176,7 +1176,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 
 </style>
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
-<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=4">');}}</script>
+<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=5">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
 </head>
 <body>
@@ -2223,14 +2223,19 @@ function ugTarget(p,o){if(!o)return null;const big=[],small=[];const J=x=>JSON.s
   if(Date.now()-UGLAST<45000)return null;for(const id of small)if(ok(id)&&!(UGL[id]&&Date.now()-UGL[id]<120000))return id;
   return null;}
 function ugJump(id){if(NOUG||PIN||BREAK||fix!=null||$("soon").classList.contains("on"))return;
+  if(EST&&Q.get("sim")&&UGL.res&&id!=="bec"&&!(id==="res"&&RES&&RES.st==="vege"&&!UGL.veg&&(UGL.veg=1)))return;/* gyorsított próba: az első eredmény után a rendes körforgás megy, különben mindig ugyanaz a pár kép jönne */
+  if(FOC&&FOC.tart&&id!=="bec"){if(id==="res"||id==="turn")FOC.utan=id;return;}
   const k=ACT.findIndex(e=>e.dataset.s===id);if(k<0)return;UGL[id]=UGLAST=Date.now();
-  const n=Date.now();let until=Math.ceil(n/DUR)*DUR;if(until-n<12000)until+=DUR;FOC={id,until};
-  clearTimeout(FOCT);FOCT=setTimeout(()=>{const f=FOC;FOC=null;if(!f||PIN||BREAK)return;const j=ACT.findIndex(e=>e.dataset.s===f.id);if(j<0)return;
-    /* a körforgás az ugrás utáni képernyővel folytatódik: az eltolást úgy állítjuk, hogy a következő szeletben j+1 jöjjön */
-    const S=Math.floor((f.until+5)/DUR);OFF=(((j+1-S)%ACT.length)+ACT.length)%ACT.length;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}},until-n-120);
+  const n=Date.now();let until=Math.ceil(n/DUR)*DUR;if(until-n<12000)until+=DUR;focIg(id,until);
   if(ACT[k]===cur)return;
   fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
   setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}if(FOC&&FOC.id===id){const kk=ACT.findIndex(e=>e.dataset.s===id);if(kk>=0)show(kk);}},420);}
+function focIg(id,until,tart){FOC={id,until,tart};
+  clearTimeout(FOCT);FOCT=setTimeout(()=>{const f=FOC;FOC=null;if(!f||PIN||BREAK)return;const j=ACT.findIndex(e=>e.dataset.s===f.id);if(j<0)return;
+    /* a körforgás az ugrás utáni képernyővel folytatódik: az eltolást úgy állítjuk, hogy a következő szeletben j+1 jöjjön */
+    const S=Math.floor((f.until+5)/DUR);OFF=(((j+1-S)%ACT.length)+ACT.length)%ACT.length;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}if(f.utan)ugJump(f.utan);},until-Date.now()-120);}
+/* új arculat: a térkép addig marad kint, amíg a körzet minden községe sorra nem került; a közben jött ugrás utána következik */
+function tartsd(id,k){if(PIN||BREAK||fix!=null||!cur||cur.dataset.s!==id)return 0;const n=Date.now();let u=Math.ceil(n/DUR)*DUR;if(u-n<DUR*.55)u+=DUR;u+=(k-1)*DUR;focIg(id,u,true);return u-n+400;}
 {const ar2=applyRes;applyRes=function(o){const p=RES;ar2(o);try{const id=ugTarget(p,o);if(id)ugJump(id);}catch(e){console.warn(e);}};}
 window._ugras=id=>ugJump(id);window._foc=()=>FOC&&FOC.id;
 
@@ -2863,14 +2868,14 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import(EST?"./assets/adas/est/est3d.js?v=4":"./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import(EST?"./assets/adas/est/est3d.js?v=5":"./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 /* új arculat (?est=1): saját rajzoló (assets/adas/est/est.js), az adatokat ezen át kapja; az élő adásban nem fut */
 if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogoljub Karić":"#2E7DF2"};const fest=o=>{(o&&o.jel||[]).forEach(j=>{if(CS[j[0]])j[2]=CS[j[0]];});return o;};
   JEL.forEach(j=>{if(CS[j.n])j.c=CS[j.n];});if(RES)fest(RES);const arE=applyRes;applyRes=function(o){arE(fest(o));try{window._EST&&window._EST.adat();}catch(e){console.warn(e);}};
   const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
-  window._ESTA={$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
+  window._ESTA={tart:tartsd,$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
     fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
-  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=4";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=5";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};

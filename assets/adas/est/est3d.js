@@ -89,7 +89,7 @@ Promise.all([fetch("assets/rs/okruzi.json?v=3").then(x=>x.json()),fetch("assets/
   Object.keys(a.d).forEach(n=>TILE[n]=tile(a.d[n],MAPG));const pr=a.pr;
   CITYL.forEach(c=>{const p=px((c.lo-pr[0])*pr[2]*pr[3],(pr[1]-c.la)*pr[3]);c.p=V(p[0],0,p[1]);let bd=1e9;Object.keys(TILE).forEach(n=>{const d=TILE[n].c.distanceTo(c.p);if(d<bd){bd=d;c.o=n;}});c.el=lab("vr",c.n);});warm();}).catch(e=>console.warn("térkép",e));
 /* községek: a kiemelt körzet helyére a saját községei emelkednek */
-const MUNS={};let MUN=null;function munGroup(n){if(MUNS[n])return MUNS[n];const g=new THREE.Group();MAPG.add(g);const T={};Object.keys(OP.o).filter(k=>OP.o[k]===n&&OP.d[k]).forEach(k=>{T[k]=tile(OP.d[k],g);T[k].el=lab("mn",U.hu(k));T[k].el.style.opacity=0;});return MUNS[n]={g:g,T:T,n:n};}
+const MUNS={};let MUN=null;function munGroup(n){if(MUNS[n])return MUNS[n];const g=new THREE.Group();MAPG.add(g);const T={};Object.keys(OP.o).filter(k=>OP.o[k]===n&&OP.d[k]).forEach(k=>{T[k]=tile(OP.d[k],g);T[k].el=lab("mn",k==="Novi Beograd"?"Új-Belgrád":U.hu(k));T[k].el.style.opacity=0;});return MUNS[n]={g:g,T:T,n:n};}
 
 /* ================= a jelöltek oszlopai ================= */
 const PIL=[],PILG=new THREE.Group();sc.add(PILG);const PH=14.4/100,PX=[-13.1,0,13.1],PZ=17,PD=2.6,PF=PZ+PD/2,L50={};
@@ -134,14 +134,14 @@ function data(){const o=U.RES||{},id=U.scene||"";const w=U.win;if(w&&!WINNER){WI
     if(!zn)MUN=null;
     Object.keys(TILE).forEach(n=>{const t=TILE[n],w=o.okr&&o.okr[n],p=U.okrRes(n);if(!w){t.th=.05;t.tc.set(zn?0x1A2340:0x26314F);t.nv=1;t.w="";return;}t.nv=0;const mg=p&&p[1]&&p[0][1]!=null?p[0][1]-p[1][1]:12,c=col[w]||"#55657F";if(t.w&&t.w!==w)t.pulse=1;t.w=w;
       t.th=(.3+Math.min(1,mg/45)*.95)*(zn?.35:1);if(zn&&zn!==n)t.tc.set(c).multiplyScalar(.09);/* a saját színe sötéten: nem csúszik át más jelölt színébe */else t.tc.set(mix(c,.52+.48*Math.min(1,mg/30)));});
-    Object.values(MUNS).forEach(g=>{const on=g===MUN;g.on=on;if(on)Object.keys(g.T).forEach(k=>{const t=g.T[k],p=U.opst(k);t.th=(p?.32+Math.min(1,((p[0][1]||0)-(p[1]?p[1][1]:0))/45)*.4:.15)*(mu&&mu!==k?.6:1)*(mu===k?1.5:1);t.nv=p?0:1;t.tc.set(p?mix(col[p[0][0]]||"#55657F",mu&&mu!==k?.68:1):0x2A3A5E);});else Object.values(g.T).forEach(t=>{t.th=.02;});});}
+    Object.values(MUNS).forEach(g=>{const on=g===MUN;g.on=on;if(on)Object.keys(g.T).forEach(k=>{const t=g.T[k],p=U.opst(k);t.th=(p?.32+Math.min(1,((p[0][1]||0)-(p[1]?p[1][1]:0))/45)*.4:.15)*(mu&&mu!==k?.6:1)*(mu===k?1.5:1);t.nv=p?0:1;t.tc.set(p?mix(col[p[0][0]]||"#55657F",mu&&mu!==k?.8:1):0x2A3A5E);});else Object.values(g.T).forEach(t=>{t.th=.02;});});}
   /* oszlopok */
   if(kind==="pil"){const S=U.jeloltek();S.slice(0,3).forEach((c,i)=>{const p=PIL[i];if(p.n!==c.n){p.n=c.n;p.im.material.map=ptex(c.kep);p.im.material.needsUpdate=true;p.im.userData.ar=0;p.kep=c.kep;p.el.style.setProperty("--c",c.c);}
       p.tc.set(c.c);p.th=van?Math.max(.05,c.v*PH):.02;p.el.querySelector("b").innerHTML=van?U.fmt(c.v,2)+"<i>%</i>":c.sor+"<i>"+({1:"-es",2:"-es",3:"-as"}[c.sor]||".")+"</i>";p.el.querySelector("span").textContent=c.n;p.el.querySelector("em").textContent=van?(c.sz?U.fmt(c.sz)+" szavazat":(c.k?c.k+" körzetben vezet":"")):"sorszám a szavazólapon";});L50.on=van;}}
 let REV=0;
 /* községnevek: a kiemelt mindig látszik, utána a nagyobbak; ami egymásra lógna, kimarad */
-function ritkit(){if(!MUN||!MUN.on)return;const mu=(window._EST&&window._EST.T3.mun),L=[];Object.keys(MUN.T).map(k=>[k,MUN.T[k]]).sort((a,b)=>(b[0]===mu)-(a[0]===mu)||b[1].s-a[1].s).forEach(([k,t])=>{
-    if(k!==mu&&t.s*1100/C0.R<=62){t.lb=0;return;}_v.set(t.c.x,.14+t.h,t.c.z).project(cam);if(!t.w2)t.w2=t.el.offsetWidth/2;const x=(_v.x+1)*960,y=(1-_v.y)*540,g=t.lb?2:12;
+function ritkit(){if(!MUN||!MUN.on)return;const mu=(window._EST&&window._EST.T3.mun),L=[];Object.keys(MUN.T).forEach(k=>MUN.T[k].el.classList.toggle("ak",k===mu));Object.keys(MUN.T).map(k=>[k,MUN.T[k]]).sort((a,b)=>(b[0]===mu)-(a[0]===mu)||b[1].s-a[1].s).forEach(([k,t])=>{
+    if(k!==mu&&t.s*1100/C0.R<=62){t.lb=0;return;}_v.set(t.c.x,.14+t.h,t.c.z).project(cam);if(!t.w2)t.w2=t.el.offsetWidth/2;const x=(_v.x+1)*960,y=(1-_v.y)*540,g=(t.lb?2:12)+(k===mu?t.w2*.25:0);
     if(L.some(q=>Math.abs(q[0]-x)<q[2]+t.w2+g&&Math.abs(q[1]-y)<30+g/2)){t.lb=0;return;}t.lb=1;L.push([x,y,t.w2]);});}
 function anim(dt){const k=1-Math.exp(-dt*3),kM=KIND==="map"&&!WINNER?1:0,kP=KIND==="pil"&&!WINNER?1:0;VIS.map+=(kM-VIS.map)*(1-Math.exp(-dt*2.6));VIS.pil+=(kP-VIS.pil)*(1-Math.exp(-dt*2.6));
   DISC.material.uniforms.o.value=VIS.map;MAPG.visible=VIS.map>.01;MAPG.position.y=-(1-VIS.map)*2.6;PILG.visible=VIS.pil>.01;PILG.position.y=-(1-VIS.pil)*13;lM.intensity=430*VIS.map;lP.intensity=26*VIS.pil;
