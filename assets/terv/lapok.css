@@ -305,3 +305,5 @@ input[type=checkbox]{accent-color:var(--blue);width:20px;height:20px;color-schem
 @media(min-width:861px) and (max-width:1240px){.hc.l{grid-template-columns:88px minmax(0,1fr) auto!important}.hc.r{grid-template-columns:auto minmax(0,1fr) 88px!important}.hc .ph{width:88px!important;height:88px!important}.hc .hi b{font-size:27px!important}.hc .hn b{font-size:46px!important}}
 @media(min-width:601px) and (max-width:1240px){.tch{display:grid;justify-items:start}.tch svg{max-width:520px;width:100%}}
 @media(min-width:641px) and (max-width:1240px){.eh .hj b{font-size:22px!important;white-space:nowrap}}
+footer.wrap.src{max-width:none!important;padding:34px clamp(18px,4.2vw,60px) 40px!important;margin-inline:auto;font-size:15.5px}footer.wrap.src .apkl,footer.wrap.src a[href$='.apk']{display:none!important}
+@media(min-width:1101px){.wrap.layout{grid-template-columns:minmax(0,1fr) 320px!important}.mapgrid{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important}}
