@@ -1176,7 +1176,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 
 </style>
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
-<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=3">');}}</script>
+<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=4">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
 </head>
 <body>
@@ -2863,14 +2863,14 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import(EST?"./assets/adas/est/est3d.js?v=3":"./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import(EST?"./assets/adas/est/est3d.js?v=4":"./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 /* új arculat (?est=1): saját rajzoló (assets/adas/est/est.js), az adatokat ezen át kapja; az élő adásban nem fut */
 if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogoljub Karić":"#2E7DF2"};const fest=o=>{(o&&o.jel||[]).forEach(j=>{if(CS[j[0]])j[2]=CS[j[0]];});return o;};
   JEL.forEach(j=>{if(CS[j.n])j.c=CS[j.n];});if(RES)fest(RES);const arE=applyRes;applyRes=function(o){arE(fest(o));try{window._EST&&window._EST.adat();}catch(e){console.warn(e);}};
   const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
   window._ESTA={$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
     fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
-  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=3";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=4";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};

@@ -82,7 +82,7 @@ function tile(d,parent){const sh=shapes(d),g=new THREE.ExtrudeGeometry(sh,{depth
   const p=g.attributes.position,c=new Float32Array(p.count*3);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let k=0;k<p.count;k++){const v=p.getY(k)>-.5?.62:.16;c.fill(v,k*3,k*3+3);x0=Math.min(x0,p.getX(k));x1=Math.max(x1,p.getX(k));z0=Math.min(z0,p.getZ(k));z1=Math.max(z1,p.getZ(k));}g.setAttribute("color",new THREE.BufferAttribute(c,3));
   const top=std(0x26314F,{roughness:.6}),side=bas(0x26314F,{vertexColors:true}),m=new THREE.Mesh(g,[top,side]);m.add(new THREE.LineSegments(outline(sh,.004),lineM));m.scale.y=.05;parent.add(m);
   return {m:m,top:top,side:side,h:.05,th:.05,col:new THREE.Color(0x26314F),tc:new THREE.Color(0x26314F),pulse:0,c:V((x0+x1)/2,0,(z0+z1)/2),s:Math.max(x1-x0,z1-z0)};}
-const step=(t,k,dt)=>{t.h+=(t.th-t.h)*k;t.m.scale.y=t.h;t.m.position.y=.1+t.h;t.col.lerp(t.tc,k);t.top.color.copy(t.col);t.side.color.copy(t.col);t.pulse=Math.max(0,t.pulse-dt*.7);t.top.emissive.copy(t.col).multiplyScalar(.42+t.pulse*1.4);};
+const step=(t,k,dt)=>{if(t.onv!==0&&!t.nv)t.col.copy(t.tc).multiplyScalar(.1);t.onv=t.nv?1:0;/* az üres kékből nem úszik át: a jelölt színe sötétről erősödik, így közben sem látszik másik jelölt színének */t.h+=(t.th-t.h)*k;t.m.scale.y=t.h;t.m.position.y=.1+t.h;t.col.lerp(t.tc,k);t.top.color.copy(t.col);t.side.color.copy(t.col);t.pulse=Math.max(0,t.pulse-dt*.7);t.top.emissive.copy(t.col).multiplyScalar(.42+t.pulse*1.4);};
 const mix=(c,a)=>{const n=parseInt(String(c).slice(1),16);return "rgb("+[n>>16,n>>8&255,n&255].map((v,i)=>Math.round([232,236,246][i]+(v-[232,236,246][i])*a)).join(",")+")";};/* szoros előny: világosabb árnyalat */
 const CITYL=[["Belgrád",20.4573,44.8125],["Újvidék",19.8335,45.2671],["Szabadka",19.665,46.1],["Niš",21.8958,43.3209],["Kragujevac",20.9114,44.0128],["Užice",19.8425,43.8586],["Leskovac",21.946,42.9981],["Zaječar",22.285,43.9036]].map(c=>({n:c[0],lo:c[1],la:c[2]}));
 Promise.all([fetch("assets/rs/okruzi.json?v=3").then(x=>x.json()),fetch("assets/rs/opstine.json?v=1").then(x=>x.json())]).then(([a,b])=>{MD=a;OP=b;
@@ -118,10 +118,13 @@ const _v=V(0,0,0);function place(el,p,on,dy){if(on){_v.copy(p).project(cam);el.s
 
 /* ================= a jelenetek követése ================= */
 let KIND0="x",KIND="",SID="",ZN="",WINNER=false;const VIS={map:0,pil:0,pan:0};
+let VAGID="",VAGT=0;const SOT=document.createElement("div");SOT.id="e-sot";
 function data(){const o=U.RES||{},id=U.scene||"";const w=U.win;if(w&&!WINNER){WINNER=true;fwCol=[w,w,"#FFD27A"];fwOn=CT+15;fwNext=0;BOOST=1.6;shot(Object.assign({},SHOTS.wide,{az:.1,ox:-260}),true);}if(!w&&WINNER){WINNER=false;SID="";}
   const van=(o.jel||[]).some(j=>+j[1]>0),kind=id==="map"?"map":id==="pod"?"pil":"";
-  if(!WINNER&&id!==SID){const far=(KIND!==kind)||kind==="";SID=id;KIND=kind;ZN="";
-    if(kind==="map"){shot({t:V(MX,.6,MZ+.4),az:-.08,el:.74,R:37,ox:330,oy:-20,dr:.004},far);Object.values(TILE).forEach(t=>t.h=.03);REV=CT+.4;}
+  /* 3D-s képre és 3D-s képről: a háttér egy pillanatra elsötétül, és közben vált a kamera, így nem repül át a régi tárgyakon */
+  const har=!WINNER&&id!==SID&&(kind||KIND)&&kind!==KIND;if(har&&VAGID!==id){VAGID=id;VAGT=performance.now();if(EE){if(!SOT.parentNode)EE.insertBefore(SOT,EE.querySelector("#e-sc"));SOT.className="";void SOT.offsetWidth;SOT.className="go";}}
+  if(!WINNER&&id!==SID&&!(har&&performance.now()-VAGT<190)){VAGID="";if(har){VIS.map=kind==="map"?1:0;VIS.pil=kind==="pil"?1:0;}const far=(KIND!==kind)||kind==="";SID=id;KIND=kind;ZN="";
+    if(kind==="map"){shot({t:V(MX,.6,MZ+.4),az:-.08,el:.74,R:37,ox:330,oy:-20,dr:.004},far);Object.values(TILE).forEach(t=>{t.h=.03;t.onv=1;});REV=CT+.4;}
     else if(kind==="pil"){shot({t:V(0,7.2,PF),az:.055,el:.02,R:44.6,ox:0,oy:-32,dr:-.006,k:1.3},far);PIL.forEach(p=>p.h=.01);}
     else if(id==="intro"){shot(Object.assign({},SHOTS.wide,{az:-.3,dr:.02}),true);BOOST=1;}
     else shot(PANEL[PI++%PANEL.length],KIND0!=="");KIND0=kind;}
@@ -129,9 +132,9 @@ function data(){const o=U.RES||{},id=U.scene||"";const w=U.win;if(w&&!WINNER){WI
   if(MD){const T3=window._EST&&window._EST.T3,zn=kind==="map"&&T3?T3.zn:null,mu=zn?T3.mun:null,col={};(o.jel||[]).forEach(j=>col[j[0]]=j[2]);
     if(kind==="map"&&(zn||"")!==ZN){ZN=zn||"";if(zn&&TILE[zn]){const t=TILE[zn];MUN=OP?munGroup(zn):null;shot({t:V(t.c.x,.7,t.c.z),az:(Math.random()-.5)*.5,el:.88,R:6.5+t.s*2.15,ox:330,oy:-30,dr:.012,k:1.3});}else{MUN=null;shot({t:V(MX,.6,MZ+.4),az:-.08,el:.74,R:37,ox:330,oy:-20,dr:.004,k:1.1});}}
     if(!zn)MUN=null;
-    Object.keys(TILE).forEach(n=>{const t=TILE[n],w=o.okr&&o.okr[n],p=U.okrRes(n);if(!w){t.th=.05;t.tc.set(zn?0x1A2340:0x26314F);t.w="";return;}const mg=p&&p[1]&&p[0][1]!=null?p[0][1]-p[1][1]:12,c=col[w]||"#55657F";if(t.w&&t.w!==w)t.pulse=1;t.w=w;
+    Object.keys(TILE).forEach(n=>{const t=TILE[n],w=o.okr&&o.okr[n],p=U.okrRes(n);if(!w){t.th=.05;t.tc.set(zn?0x1A2340:0x26314F);t.nv=1;t.w="";return;}t.nv=0;const mg=p&&p[1]&&p[0][1]!=null?p[0][1]-p[1][1]:12,c=col[w]||"#55657F";if(t.w&&t.w!==w)t.pulse=1;t.w=w;
       t.th=(.3+Math.min(1,mg/45)*.95)*(zn?.35:1);if(zn&&zn!==n)t.tc.set(c).multiplyScalar(.09);/* a saját színe sötéten: nem csúszik át más jelölt színébe */else t.tc.set(mix(c,.52+.48*Math.min(1,mg/30)));});
-    Object.values(MUNS).forEach(g=>{const on=g===MUN;g.on=on;if(on)Object.keys(g.T).forEach(k=>{const t=g.T[k],p=U.opst(k);t.th=(p?.32+Math.min(1,((p[0][1]||0)-(p[1]?p[1][1]:0))/45)*.4:.15)*(mu&&mu!==k?.6:1)*(mu===k?1.5:1);t.tc.set(p?mix(col[p[0][0]]||"#55657F",mu&&mu!==k?.68:1):0x2A3A5E);});else Object.values(g.T).forEach(t=>t.th=.02);});}
+    Object.values(MUNS).forEach(g=>{const on=g===MUN;g.on=on;if(on)Object.keys(g.T).forEach(k=>{const t=g.T[k],p=U.opst(k);t.th=(p?.32+Math.min(1,((p[0][1]||0)-(p[1]?p[1][1]:0))/45)*.4:.15)*(mu&&mu!==k?.6:1)*(mu===k?1.5:1);t.nv=p?0:1;t.tc.set(p?mix(col[p[0][0]]||"#55657F",mu&&mu!==k?.68:1):0x2A3A5E);});else Object.values(g.T).forEach(t=>{t.th=.02;});});}
   /* oszlopok */
   if(kind==="pil"){const S=U.jeloltek();S.slice(0,3).forEach((c,i)=>{const p=PIL[i];if(p.n!==c.n){p.n=c.n;p.im.material.map=ptex(c.kep);p.im.material.needsUpdate=true;p.im.userData.ar=0;p.kep=c.kep;p.el.style.setProperty("--c",c.c);}
       p.tc.set(c.c);p.th=van?Math.max(.05,c.v*PH):.02;p.el.querySelector("b").innerHTML=van?U.fmt(c.v,2)+"<i>%</i>":c.sor+"<i>"+({1:"-es",2:"-es",3:"-as"}[c.sor]||".")+"</i>";p.el.querySelector("span").textContent=c.n;p.el.querySelector("em").textContent=van?(c.sz?U.fmt(c.sz)+" szavazat":(c.k?c.k+" körzetben vezet":"")):"sorszám a szavazólapon";});L50.on=van;}}
