@@ -1983,9 +1983,10 @@ if(!Q.get("sim")&&AK){setTimeout(()=>{bPoll("adas");bPoll("elo");},0);setInterva
 /* a kommentátor az új hangfájlt a hang/utolso.json-ba írja (az ntfy napi kerete így csak a vezérlő gombjaié) – 6 mp-enként megnézzük */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
   if(!u||(u.t+u.sha)===UTK)return;UTK=u.t+u.sha;komU(u);}).catch(()=>{});},6000);
+const AUTOREK=EST&&!Q.get("sim")&&!Q.get("norek")&&Q.get("s")==null;/* az új arculatban a reklámokat és a bemutató videókat a program osztja be (lásd lent), a vezérlő időpontjai ilyenkor nem számítanak */
 /* ütemezett reklámok: a megadott időpontban indulnak (legfeljebb 2 perc késéssel, ha épp másik reklám megy) */
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("vm-adas-done")||"{}");}catch(_){}
-setInterval(()=>{const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
+setInterval(()=>{if(AUTOREK)return;const n=Date.now();for(const it of SCHED){if(!it||DONE[it.id]||!(n>=it.at)||n-it.at>120000)continue;
   const L=(it.list||[]).filter(k=>AD[k]);if(!L.length||BREAK)continue;DONE[it.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}adBreak(L);break;}},1000);
 window.reklam=k=>adBreak(SEQ[k]);
 /* próba: ?demo=1 (eredmények, térkép, részvétel kitalált számokkal), ?demo=2 (csak részvétel) */
@@ -2237,6 +2238,24 @@ function focIg(id,until,tart){FOC={id,until,tart};
 /* új arculat: a térkép addig marad kint, amíg a körzet minden községe sorra nem került; a közben jött ugrás utána következik */
 function tartsd(id,k){if(PIN||BREAK||fix!=null||!cur||cur.dataset.s!==id)return 0;const n=Date.now();let u=Math.ceil(n/DUR)*DUR;if(u-n<DUR*.55)u+=DUR;u+=(k-1)*DUR;focIg(id,u,true);return u-n+400;}
 {const ar2=applyRes;applyRes=function(o){const p=RES;ar2(o);try{const id=ugTarget(p,o);if(id)ugJump(id);}catch(e){console.warn(e);}};}
+/* ===== AUTOMATIKUS REKLÁM ÉS BEMUTATÓ VIDEÓK (2026-12-22) =====
+   Óránként négy blokk, véletlen időpontban és sorrendben. Minden órában lemegy mindhárom jelölt bemutatója (egyszer-egyszer, külön blokkban)
+   és mind a négy ismeretterjesztő videó, mellettük a saját reklámok. A sorsolás az órához kötött, így újratöltés után is ugyanaz a rend.
+   Nem indul nagy panel, élő kapcsolás, térkép-körbejárás vagy friss adat közben, sem 19:38 és 21:25 között; nagy hírnél a blokk azonnal véget ér. */
+let UJADAT=0;
+if(AUTOREK){const NAP0=new Date("2026-12-27T00:00:00+01:00").getTime(),PERC=6e4;let UTB=0;
+  const mag=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const kever=(L,r)=>{L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L;},GYORS={};
+  const ora=H=>{if(GYORS[H])return GYORS[H];const r=mag(20261227+H*7919),J=kever(["j_karic","j_dacic","j_saicic"],r),T=kever(["t_miert","t_igy","t_vissza","t_magyar"].filter(x=>x!=="t_igy"||H<20),r),R=kever(["app","web"],r);
+    const B=J.map((j,i)=>H===21?[T[i]].filter(Boolean):[j,T[i]].filter(Boolean));/* a 21-es csonka óra: jelölt nélkül, hogy mindhárom ugyanannyiszor szerepeljen */B[0].push(R[0]);B[1].push(R[1]);B.push([T[3],"spanyol"].filter(Boolean));const lep=H===19?9:15,kez=H===19?1:H===7?11:4,sz=H===19?3:H===7?1:8;
+    const K=kever(B,r).map((l,i)=>({id:"auto-"+H+"-"+i,t:NAP0+H*60*PERC+Math.round((kez+i*lep+r()*sz)*PERC),l:["intro"].concat(kever(l,r))}));return GYORS[H]=K;};
+  const tilos=n=>{const p=(n-NAP0)/PERC;return p<7*60+10||(p>19*60+38&&p<21*60+25);};
+  const mehet=()=>!msOvl()&&!ELO&&!PIN&&!KOMSTOP&&!(FOC&&FOC.tart)&&Date.now()-UJADAT>75e3&&Date.now()-UTB>5*PERC&&!(RES&&RES.st==="vege");
+  const kov=n=>{const H=Math.floor((n-NAP0)/36e5);return ora(H-1).concat(ora(H)).find(b=>b.t<=n&&n-b.t<13*PERC&&!DONE[b.id])||null;};
+  setInterval(()=>{const n=now().getTime();if(tilos(n)||BREAK){if(BREAK)UTB=Date.now();return;}const b=kov(n);if(!b||!mehet())return;DONE[b.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}UTB=Date.now();adBreak(b.l);},3000);
+  const nagy=o=>{const L=o&&o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null;return[o&&o.becs&&o.becs.v&&o.becs.v.length?(o.becs.f||"")+(o.becs.t||""):"",o&&o.st||"",L?L[0][0]:""].join("|");};
+  const arR=applyRes;applyRes=function(o){const p=RES,a=p?nagy(p):null,s0=p?JSON.stringify([p.rp,p.rvt,p.becs]):null;arR(o);if(p&&JSON.stringify([o&&o.rp,o&&o.rvt,o&&o.becs])!==s0){UJADAT=Date.now();if(BREAK&&a!==nagy(o))adEnd();}};
+  window._rekterv=()=>[...Array(24)].flatMap((_,H)=>ora(H)).filter(b=>!tilos(b.t)).map(b=>new Date(b.t).toLocaleTimeString("hu-HU",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})+" "+b.l.join("+")+(DONE[b.id]?" ✓":""));}
 window._ugras=id=>ugJump(id);window._foc=()=>FOC&&FOC.id;
 
 /* ===== KOMMENTÁTOR-FELIRAT (2026-12-10d): a kommentátor mondatai feliratként, a beszéddel együtt haladva.
