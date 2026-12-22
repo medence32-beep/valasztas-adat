@@ -1,5 +1,5 @@
 /* Szerb stúdió 3D – valós idejű stúdió (ívelt LED-fal, tükröződő színpad, videófal), benne a jelöltek oszlopai és a kiemelkedő térkép,
-   közte rövid bevágások valódi belgrádi fotókból (Wikimedia Commons, szerző és licenc a képernyőn).
+   közte rövid bevágások a belgrádi épületek saját 3D-modelljeivel (belgrad-modell.js).
    Csak a szerb-adas.html?uj=1&bg=3d nézetben töltődik be (szerb-adas-uj tesztoldal); az élő adásban nincs hatása.
    Az adatokat a window._UJ hídon át az adásoldal adja; ez a fájl csak rajzol. */
 import * as THREE from "../hu3d/lib/three.module.js";
@@ -9,6 +9,7 @@ import {RenderPass} from "../hu3d/lib/RenderPass.js";
 import {UnrealBloomPass} from "../hu3d/lib/UnrealBloomPass.js";
 import {OutputPass} from "../hu3d/lib/OutputPass.js";
 import {Reflector} from "../hu3d/lib/Reflector.js";
+import {modell,FEL,SOR} from "./belgrad-modell.js?v=1";
 const U=window._UJ,ST=document.getElementById("stage"),Q=new URLSearchParams(location.search);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
 const cv=document.createElement("canvas");cv.id="b3d";cv.width=1920;cv.height=1080;ST.prepend(cv);
@@ -175,62 +176,36 @@ function anim(dt){const k=1-Math.exp(-dt*3),kM=KIND==="map"&&!WINNER?1:0,kP=KIND
     p.im.position.y=PB+p.h+1.98;p.st.material.color.copy(p.col);p.im.material.opacity+=((p.im.userData.ar&&VIS.pil>.6?1:0)-p.im.material.opacity)*k;place(p.el,_t.set(p.x,.1+PILG.position.y,PZ+2.35),VIS.pil>.85,0);});
   L50.m.visible=L50.p.visible=!!L50.on;place(L50.el,_t.set(15,PB+.06+50*PH,PZ-1.3),VIS.pil>.85&&L50.on,-6);}
 const _t=V(0,0,0);
-/* ================= bevágások: valódi belgrádi fotók ================= */
-const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
-/* c: a kivágás eltolása, s: nagyítás eleje–vége, hz: a vízvonal (ez alatt hullámzik a tükörkép) */
-const FK={
- skup:{u:"e/e4/Belgrade_-_House_of_the_National_Assembly_of_the_Republic_of_Serbia_(55664682536).jpg",ar:2,n:"A szerb parlament",k:"Jorge Franganillo · CC BY 4.0",c:[[-.02,.0],[.04,.035]],s:[1.03,1.17]},
- hram:{u:"9/98/%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B3_%D0%A1%D0%B0%D0%B2%D0%B5,_%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4_(Church_of_Saint_Sava,_2023).jpg",ar:1.335,n:"A Szent Száva-templom",k:"Petar Milošević · CC BY-SA 4.0",c:[[0,.06],[0,.10]],s:[1.0,1.13]},
- gazela:{u:"f/f4/Ttvkbdfyvzip.jpg",ar:1.333,n:"A Gazela híd",k:"Imeao · CC0",c:[[-.03,.0],[.05,.03]],s:[1.12,1.2],hz:.42},
- skup2:{u:"0/06/National_Assembly_of_Serbia_building_by_night.jpg",ar:1.5,n:"A szerb parlament",k:"Skelanard · CC BY-SA 4.0",c:[[0,-.02],[0,.05]],s:[1.06,1.3]},
- kale:{u:"8/8c/Tvrdjava_nocu.jpg",ar:1.5,n:"Kalemegdan, a Győztes szobra",k:"Ivanbuki · CC BY-SA 4.0",c:[[.02,.02],[-.01,.07]],s:[1.06,1.2]},
- ada:{u:"7/73/Optkhginbsqr.jpg",ar:1.333,n:"Az Ada híd",k:"Imeao · CC0",c:[[.05,.02],[-.03,.10]],s:[1.12,1.16]},
- vodi:{u:"e/eb/Cqopexmafkon.jpg",ar:1.333,n:"A Belgrád-torony és a Száva",k:"Imeao · CC0",c:[[-.04,-.01],[.05,.02]],s:[1.12,1.2],hz:.30},
- foly:{u:"e/eb/20230422.Abschied_von_Belgrad.-015.jpg",ar:1.554,n:"A belgrádi vár",k:"Christian Gebhardt · CC BY-SA 4.0",c:[[-.04,.0],[.04,.02]],s:[1.12,1.3],hz:.52},
- tuz:{u:"1/14/Beograd_under_Fire.jpg",ar:1.333,n:"Belgrád ünnepel",k:"AlexShotss · CC BY 4.0",c:[[0,.09],[0,.115]],s:[1.02,1.1]}};
-const FSOR=["skup","hram","gazela","kale","skup2","ada","foly","vodi"],FOT={on:"",p:0,d:7,i:0,last:performance.now(),n:0};
-const fMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{m:{value:null},ar:{value:1.5},t:{value:0},s:{value:1.1},c:{value:new THREE.Vector2()},hz:{value:0}},vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
-  fragmentShader:`varying vec2 vUv;uniform sampler2D m;uniform float ar,t,s,hz;uniform vec2 c;float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
-  void main(){vec2 q=(vUv-.5)/s;if(ar<1.7778)q.y*=ar/1.7778;else q.x*=1.7778/ar;vec2 u=.5+q+c;
-   if(u.y<hz){float d=hz-u.y,a=smoothstep(0.,.05,d)*(.35+d*2.2);u.x+=(sin(u.y*300./(1.+d*7.)+t*2.1)+.6*sin(u.y*170.-t*1.4+u.x*9.))*.0013*a;u.y+=sin(u.x*38.+t*1.2+d*50.)*.0011*a;}
-   u=clamp(u,.001,.999);vec3 o=texture2D(m,u).rgb;vec3 w=vec3(.3,.6,.1);float l=dot(o,w),n=(dot(texture2D(m,u+vec2(.008,0.)).rgb,w)+dot(texture2D(m,u-vec2(.008,0.)).rgb,w)+dot(texture2D(m,u+vec2(0.,.011)).rgb,w)+dot(texture2D(m,u-vec2(0.,.011)).rgb,w))*.25;
-   o*=1.+.55*(vn(u*vec2(75.,50.)+vec2(t*.9,t*1.3))-.5)*smoothstep(.10,.4,l-n);/* csak a pontszerű fények pislákolnak */
-   o=mix(o,o*vec3(.90,.98,1.12),.6);vec2 v=vUv-.5;o*=1.-dot(v,v)*.75;o*=mix(.62,1.,smoothstep(0.,.32,vUv.y));gl_FragColor=vec4(o,1.);
-   #include <tonemapping_fragment>
-   #include <colorspace_fragment>
-  }`});
-const fSc=new THREE.Scene(),fCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);{const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fMat);m.frustumCulled=false;fSc.add(m);}
-const fL=new THREE.TextureLoader();fL.setCrossOrigin("anonymous");
-function tolt(k,cb){const f=FK[k];if(f.tx||f.hiba){cb&&cb();return;}if(f.v)return;f.v=1;const nev=f.u.slice(5);fL.load(WM+f.u+"/1920px-"+nev,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;r.initTexture(t);f.tx=t;f.ar=t.image.width/t.image.height;cb&&cb();},undefined,()=>{f.hiba=1;console.warn("bevágás: nem jött le a kép:",k);cb&&cb();});}
-/* egymás után, ráérősen töltődnek */
-setTimeout(function kov(){const k=["hram","tuz"].concat(FSOR).find(x=>!FK[x].tx&&!FK[x].hiba);if(k)tolt(k,()=>setTimeout(kov,900));},600);
+/* ================= bevágások: Belgrád 3D-ben ================= */
+const BM=modell(r,ctex),FOT={on:"",i:0,last:performance.now()};
+setTimeout(()=>BM.tolt("hram").then(()=>melegit()).then(()=>BM.tolt("skup")).then(()=>melegit()).catch(e=>console.warn("bevágás: nem jött le a modell",e)),500);
+/* egy kis képre előre kirajzoljuk, hogy a bevágás ne akadjon */
+function melegit(){const t=new THREE.WebGLRenderTarget(64,36),e=r.toneMapping;r.toneMapping=THREE.NoToneMapping;const v=Object.values(BM.H).map(g=>g.visible);Object.values(BM.H).forEach(g=>g.visible=true);r.setRenderTarget(t);r.render(BM.sc,BM.cam);r.setRenderTarget(null);Object.values(BM.H).forEach((g,i)=>g.visible=v[i]);r.toneMapping=e;t.dispose();}
 const css=document.createElement("style");css.textContent=`#bev{position:absolute;left:80px;bottom:276px;z-index:6;display:none;font-family:var(--f-c);text-transform:uppercase;color:#fff}
 #bev.on{display:block}#bev .a{display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 20px;background:#C8202F;font:800 28px/1 var(--f-c);letter-spacing:.6px;animation:bevA .55s .35s cubic-bezier(.2,.8,.2,1) both}
 #bev .b{margin-top:0;padding:16px 30px 18px 22px;background:rgba(4,13,36,.86);border-left:8px solid #C8202F;font:800 74px/1 var(--f-c);letter-spacing:-.3px;animation:bevA .6s .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes bevA{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0 0 0 0);transform:none}}
-#bevk{position:absolute;right:80px;bottom:270px;z-index:6;display:none;padding:6px 12px;background:rgba(2,8,24,.62);color:#DCE6F8;font:500 20px/1.2 var(--f-b)}#bevk.on{display:block}#stage:has(#win.on) #bevk{bottom:auto;top:26px;z-index:90}
 #stage.bev #scr{opacity:0!important}#stage.bev #scr,#stage.bev #tdk,#stage.bev #phs{visibility:hidden!important}#stage.fot #b3l{visibility:hidden}
 #stg3{position:absolute;inset:-6% -30%;z-index:60;pointer-events:none;display:none;overflow:hidden}#stg3.go{display:block}#stg3 i{position:absolute;top:0;bottom:0;left:0;width:100%;transform:translateX(-125%) skewX(-18deg);animation:stg3 1.02s cubic-bezier(.62,.04,.36,.98) both}
 #stg3 i:nth-child(1){background:linear-gradient(90deg,#8E1220,#D4283A)}#stg3 i:nth-child(2){background:linear-gradient(90deg,#0A2A6E,#1E55C8);animation-delay:.07s}#stg3 i:nth-child(3){background:linear-gradient(90deg,#C9D6EE,#fff);animation-delay:.14s;width:70%}
 @keyframes stg3{0%{transform:translateX(-125%) skewX(-18deg)}46%,54%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(160%) skewX(-18deg)}}`;document.head.appendChild(css);
-const BV=document.createElement("div");BV.id="bev";const BK=document.createElement("div");BK.id="bevk";const SG=document.createElement("div");SG.id="stg3";SG.innerHTML="<i></i><i></i><i></i>";ST.append(BV,BK,SG);
-function foto(k,d,felirat){const f=k&&FK[k];FOT.on=f&&f.tx?k:"";ST.classList.toggle("fot",!!FOT.on);BK.classList.toggle("on",!!FOT.on);BV.classList.toggle("on",!!(FOT.on&&felirat));if(FOT.on){FOT.p=0;FOT.d=d||9;fMat.uniforms.m.value=f.tx;fMat.uniforms.ar.value=f.ar;fMat.uniforms.hz.value=f.hz||0;BK.textContent="Fotó: "+f.k+" · Wikimedia Commons";if(felirat)BV.innerHTML='<div class="a">Belgrád</div><div class="b"></div>',BV.querySelector(".b").textContent=f.n;}
-  comp.passes[0].scene=FOT.on?fSc:sc;comp.passes[0].camera=FOT.on?fCam:cam;r.toneMapping=FOT.on?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;comp.passes[1].strength=FOT.on?.22:.4;}
-function fotoStep(dt){if(!FOT.on)return;const f=FK[FOT.on];FOT.p=Math.min(1.6,FOT.p+dt/FOT.d);const e=Math.min(1,FOT.p),k=e*e*(3-2*e)*.55+e*.45;fMat.uniforms.t.value=CT;fMat.uniforms.s.value=f.s[0]+(f.s[1]-f.s[0])*k;fMat.uniforms.c.value.set(f.c[0][0]+(f.c[1][0]-f.c[0][0])*k,f.c[0][1]+(f.c[1][1]-f.c[0][1])*k);r.toneMappingExposure=1;}
+const BV=document.createElement("div");BV.id="bev";const SG=document.createElement("div");SG.id="stg3";SG.innerHTML="<i></i><i></i><i></i>";ST.append(BV,SG);
+function foto(k,d,felirat){FOT.on=k&&BM.kesz(k)?k:"";ST.classList.toggle("fot",!!FOT.on);BV.classList.toggle("on",!!(FOT.on&&felirat));if(FOT.on){BM.ind(k,d||9,U.win);if(felirat)BV.innerHTML='<div class="a">Belgrád</div><div class="b"></div>',BV.querySelector(".b").textContent=FEL[k].n;}
+  comp.passes[0].scene=FOT.on?BM.sc:sc;comp.passes[0].camera=FOT.on?BM.cam:cam;r.toneMapping=FOT.on?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;comp.passes[1].strength=FOT.on?.30:.4;}
+function fotoStep(dt){if(!FOT.on)return;BM.lep(dt);r.toneMappingExposure=1;}
 let HATT="",BEVT=0;
 function csik(){SG.classList.remove("go");void SG.offsetWidth;SG.classList.add("go");setTimeout(()=>SG.classList.remove("go"),1300);}
 /* bevágás: színes csík, fotó, csík vissza */
-function bevag(ms,k){if(BEVT||HATT)return false;const L=FSOR.filter(x=>FK[x].tx);if(!k||!FK[k]||!FK[k].tx){if(!L.length)return false;k=L[FOT.i++%L.length];}ms=ms||6500;FOT.last=performance.now();csik();
+function bevag(ms,k){if(BEVT||HATT)return false;const L=SOR.filter(BM.kesz);if(!k||!FEL[k]||!BM.kesz(k)){if(!L.length)return false;k=L[FOT.i++%L.length];}ms=ms||7500;FOT.last=performance.now();csik();
   BEVT=setTimeout(()=>{if(HATT){BEVT=0;return;}ST.classList.add("bev");foto(k,ms/1000+1,true);BEVT=setTimeout(()=>{csik();BEVT=setTimeout(()=>{BEVT=0;ST.classList.remove("bev");if(!HATT)foto("");},500);},ms-500);},500);return true;}
 window._bev=k=>bevag(0,k);
 /* körforgás közben kb. 75 másodpercenként, a képernyő utolsó másodperceiben, így a bevágás végén már a következő jön */
-function bevAuto(){const h=WINNER?"tuz":SID==="intro"?"hram":U.ovl?U.ovl():"";if(h!==HATT&&(!h||FK[h].tx)){HATT=h;if(h){clearTimeout(BEVT);BEVT=0;ST.classList.remove("bev");foto(h,h==="tuz"?22:16);}else foto("");}
-  if(HATT||BEVT||!U.szabad||!U.szabad())return;const D=U.dur,m=D-Date.now()%D;if(performance.now()-FOT.last>(+Q.get("bevs")||70)*1000&&m<6200&&m>5200)bevag(m+350);}
+function bevAuto(){const h=WINNER?"unnep":SID==="intro"?"nyit":U.ovl?U.ovl():"";if(h!==HATT&&(!h||BM.kesz(h))){HATT=h;if(h){clearTimeout(BEVT);BEVT=0;ST.classList.remove("bev");foto(h,h==="unnep"?26:17);}else foto("");}
+  if(HATT||BEVT||!U.szabad||!U.szabad())return;const D=U.dur,m=D-Date.now()%D;if(performance.now()-FOT.last>(+Q.get("bevs")||70)*1000&&m<7200&&m>6200)bevag(m+350);}
 /* előmelegítés, hogy adás közben ne akadjon */
 function warm(){MAPG.visible=PILG.visible=true;firework("#fff",V(0,12,-30));SCRG.visible=true;for(let i=0;i<2;i++)comp.render();fwStep(9);}
 let last=performance.now(),dT=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(now-dT>250){dT=now;try{data();ritkit();bevAuto();}catch(e){if(!frame.e){frame.e=1;console.warn("3D adat:",e);}}}
   if(ST.classList.contains("b3off"))return;camStep(dt);studioStep(dt);anim(dt);falra(KIND===""&&SID!=="intro"&&!WINNER&&!FOT.on);beams(CT,dt);fwAuto(CT);fwStep(dt);fotoStep(dt);comp.render();}
 shot(SHOTS.wide,true);requestAnimationFrame(frame);document.documentElement.classList.add("b3ok");
-window._b3={all:()=>({R:+C0.R.toFixed(1),R1:+C1.R.toFixed(1),zn:ZN,kind:KIND,sid:SID}),shot:(n,c)=>shot(SHOTS[n]||n,c),SHOTS:SHOTS,foto:foto,FK:FK,FOT:FOT,kesz:()=>!!MD,ugras:s=>{for(let i=0;i<s*10;i++){camStep(.1);anim(.1);}}};
+window._b3={all:()=>({R:+C0.R.toFixed(1),R1:+C1.R.toFixed(1),zn:ZN,kind:KIND,sid:SID}),shot:(n,c)=>shot(SHOTS[n]||n,c),SHOTS:SHOTS,foto:foto,FEL:FEL,BM:BM,FOT:FOT,kesz:()=>!!MD,ugras:s=>{for(let i=0;i<s*10;i++){camStep(.1);anim(.1);}}};

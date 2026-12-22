@@ -1,0 +1,4 @@
+skup.*  – a szerb parlament (Dom Narodne skupštine, Belgrád) saját 3D-modellje
+hram.*  – a Szent Száva-templom (Hram Svetog Save, Belgrád) saját 3D-modellje
+Saját, eljárásosan épített modellek (Blender + saját fényszámoló); letöltött modell vagy fotó nincs bennük.
+A forráskódjuk a privát tárhelyen: vazlatok/belgrad-modell
