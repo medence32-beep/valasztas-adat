@@ -121,3 +121,4 @@
   #clist .grid{grid-template-columns:minmax(0,1fr)}
 }
 .xpage-h+.xsec{padding-top:clamp(34px,4vw,60px)!important}
+@media(max-width:640px){.kutc div{display:block!important}.kutc span{display:block;margin-top:5px}}

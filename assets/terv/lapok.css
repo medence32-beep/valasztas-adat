@@ -228,3 +228,12 @@ main>section.hero h1 img{display:none!important}
 .l-nyito .dev{display:block;min-height:0;padding:clamp(40px,5vw,76px) 0!important}.l-nyito .dev .box{max-width:calc(var(--lap) + 2*var(--szel))!important;text-align:left!important}.l-nyito .dev::before,.l-nyito .dev::after{display:none!important}.l-nyito .dev h1{font:800 clamp(56px,8.4vw,142px)/.9 var(--fd)!important;margin:18px 0 0!important}
 .l-nyito .dev .flag{margin:0!important;width:120px!important;border-radius:0!important;transform:none!important;animation:none!important;box-shadow:none!important}.l-nyito .dev .status{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.l-nyito .dev .status svg{display:none}.l-nyito .dev .box p{margin:14px 0 0!important}.l-nyito .dev .acts{justify-content:flex-start!important}.l-nyito .dev .cont{color:var(--ink2)!important}
 @media(max-width:860px){.rec{grid-template-columns:minmax(0,1fr)!important}}
+
+/* élő eredmények */
+.tc .tv i{margin:0!important}
+.hc .hn b,.jc .pct,.jg b[style*="color"],.jg [class*="p"] b{color:color-mix(in oklab,var(--c,#9ADCF0) 72%,#fff)!important}
+.l-valasztas .jg{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;gap:clamp(14px,2vw,28px)!important}
+@media(max-width:860px){.l-valasztas .jg{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}}
+@media(max-width:860px){.ev img{display:none!important}}
+.jg .jtx em{color:color-mix(in oklab,var(--c) 72%,#fff)!important;font:800 44px/1 var(--fd)!important}.jg .jtx b{font:800 32px/1 var(--fd)!important}.jg .jtx small{font-size:16px!important}
+.ev .dt b[style]{font-size:28px!important}.ev .dt b[style]+span{display:block;margin:4px 0 0}
