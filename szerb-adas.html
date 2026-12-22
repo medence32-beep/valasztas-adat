@@ -1176,7 +1176,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 
 </style>
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
-<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");}</script>
+<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=1">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
 </head>
 <body>
@@ -1375,8 +1375,10 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
   <div id="adl"><video id="adv" playsinline preload="auto"></video></div>
   <div id="wipe"><i class="w1"></i><i class="w2"></i><i class="w3"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><b>voksmérő<i>.</i></b></span></i></div>
 </div></div>
+<script>if(document.documentElement.classList.contains("est"))["tabla","rvt","hatra"].forEach(k=>document.querySelector('.scene[data-s="turn"]').insertAdjacentHTML("beforebegin",'<section class="scene" data-s="'+k+'" data-need="'+k+'"></section>'));</script>
 <script>
 (function(){"use strict";
+const EST=document.documentElement.classList.contains("est");
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
 const UJ=document.documentElement.classList.contains("uj");   /* ?uj=1: új elemek tesztje */
 const SZL={"Bogoljub Karić":1,"Ivica Dačić":2,"Radomir Saičić":3};let ZART=null;/* itt fent, mert az első képernyő már használhatja */
@@ -1503,7 +1505,7 @@ let KI=[];   /* a vezérlőben „kihagyott” képernyők: nem jönnek a körfo
 const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(!CSAK)return okReal(e);if(!CSAKS.includes(e.dataset.s))return false;
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
-const okReal=e=>{const n=e.dataset.need;if(!n)return true;if(UJ&&(n==="pod"||n==="zar"))return n==="pod"||zarAktiv();if(!RES)return false;
+const okReal=e=>{if(EST&&window._ESTOK){const v=window._ESTOK(e.dataset.s);if(v!=null)return v;}const n=e.dataset.need;if(!n)return true;if(UJ&&(n==="pod"||n==="zar"))return n==="pod"||zarAktiv();if(!RES)return false;
   if(n==="szo")return UJ&&!!szoPick();if(n==="zar")return UJ&&zarAktiv();if(n==="pod")return UJ;if(n==="vaj")return MAG.some(m=>opst(m[0]));if(n==="var")return !!(okrRes0("Grad Beograd")||opst("Novi Sad"));
   if(n==="bec")return !!(RES.becs&&RES.becs.v&&RES.becs.v.length);if(n==="res")return !!(RES.jel&&RES.jel.length&&RES.jel.some(j=>+j[1]>0));if(n==="okr")return !!(MAPD&&RES.okr&&Object.keys(RES.okr).length);if(n==="rvh")return !!(RES.rvh&&RES.rvh.length);if(n==="ut")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0);if(n==="tl")return msEv().length>=3;if(n==="gorbe")return msHist().length>=2;if(n==="elem")return !!(RES.jel&&RES.jel.length&&RES.rp!=null&&RES.rp>0&&RES.rp<99.9);return false;};
 let ACT=ALL.filter(okScene);if(!ACT.length)ACT=ALL.filter(okBase);
@@ -1690,7 +1692,7 @@ function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.
   b.okr=b.okr||{};b.okrp=b.okrp||{};b.okrf=b.okrf||{};if(!(b.rvh&&b.rvh.length)){b.rvh=[[Object.keys(R22H)[0],0]];b._rvh0=1;}/* adat előtt csak az első óra (10:00) oszlopa látszik, a többi az adatokkal együtt érkezik */return b;}
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);if(UJ&&el)el.classList.toggle("vegk",!!(RES&&RES.st==="vege"));
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
-function rerender0(id,fresh){if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
+function rerender0(id,fresh){if(EST)return;if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
 function applyRes(o){if(!o)return;RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
@@ -2099,6 +2101,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     R.innerHTML='<div class="rh"><span class="tg">Becslés</span><span>'+(b.f||"Urnazárás utáni becslés")+(b.t?" · "+b.t:"")+'</span><em>Nem végeredmény</em></div><div class="rl">'+
       B.map((r,i)=>'<div class="rr" data-i="'+i+'" style="--c:'+(jelInfo(r[0]).c||"#55657F")+'"><span class="rp">'+pic(r[0])+'</span><b>'+r[0]+'</b><span class="rb"><s></s><i style="left:'+(50/mx*100)+'%"></i></span><em>0%</em></div>').join("")+
       '</div><div class="rv"></div>';
+    if(EST&&window._EST)try{window._EST.rev(b);}catch(e){console.warn(e);}
     R.classList.remove("v");R.classList.add("on");fx("announce",1);sdVis();
     const rows=[...R.querySelectorAll(".rr")];
     rows.slice().reverse().forEach((e,k)=>{const i=+e.dataset.i,r=B[i];revT.push(setTimeout(()=>{e.classList.add("on");e.querySelector(".rb s").style.width=(r[1]/mx*100)+"%";countTo(e.querySelector("em"),r[1],1,"%",1100);if(i===0){e.classList.add("w");fx("wipe",.7);}},900+k*(i===0?1700:1200)));});
@@ -2545,7 +2548,7 @@ function winAdd(k,L,rp,vege){if(WIN_V.has(k)||Q.get("nowin"))return;if(k==="elo"
 function winPump(){if(!WIN_Q)return;const W=$("win");if($("tip").classList.contains("on")||BREAK||$("soon").classList.contains("on")||$("rev").classList.contains("on")||$("nyit").classList.contains("on")||$("zarc").classList.contains("on")||$("rk").classList.contains("on")||W.classList.contains("on")){setTimeout(winPump,2500);return;}
   const q=WIN_Q;WIN_Q=null;winShow(q.L,q.rp,q.vege);}
 function winCount(el,to,ms){const t0=performance.now();(function f(now){const t=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-t,3);el.innerHTML=fmt(to*e,2)+"<u>%</u>";if(t<1)requestAnimationFrame(f);})(t0);}
-function winShow(L,rp,vege){const W=$("win"),a=L[0],b=L[1],ja=winJel(a[0]),nm=a[0].split(" ");
+function winShow(L,rp,vege){if(EST&&window._EST)try{window._EST.win(L,rp,vege);}catch(e){console.warn(e);}const W=$("win"),a=L[0],b=L[1],ja=winJel(a[0]),nm=a[0].split(" ");
   const src=vege?"Forrás: RIK · végeredmény":"Forrás: RIK · előzetes eredmény, "+fmt(rp,1)+"% feldolgozva";W.querySelector(".wsrc").textContent=src;
   W.classList.remove("on","duo");void W.offsetWidth;
   const hx=ja.c||a[2]||"#2459A8",rgb=[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)),mix=(t,f)=>"rgb("+rgb.map(v=>Math.round(v+(t-v)*f)).join(",")+")";
@@ -2857,7 +2860,14 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import("./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import(EST?"./assets/adas/est/est3d.js?v=1":"./assets/adas/szerbstudio3d.js?v=5").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+/* új arculat (?est=1): saját rajzoló (assets/adas/est/est.js), az adatokat ezen át kapja; az élő adásban nem fut */
+if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogoljub Karić":"#2E7DF2"};const fest=o=>{(o&&o.jel||[]).forEach(j=>{if(CS[j[0]])j[2]=CS[j[0]];});return o;};
+  JEL.forEach(j=>{if(CS[j.n])j.c=CS[j.n];});if(RES)fest(RES);const arE=applyRes;applyRes=function(o){arE(fest(o));try{window._EST&&window._EST.adat();}catch(e){console.warn(e);}};
+  const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
+  window._ESTA={$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
+    fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=1";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
