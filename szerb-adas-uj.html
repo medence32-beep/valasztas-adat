@@ -18,59 +18,62 @@ if(t&&ok===jel(t)){var zs=document.getElementById("vmzs");if(zs)zs.remove(); /* 
 document.documentElement.style.display="none";
 location.replace("zar-belepes.html?vissza="+encodeURIComponent(location.pathname+location.search));
 })();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap">
 <style>
+@font-face{font-family:"Archivo V";src:url(assets/adas/est/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Archivo V";src:url(assets/adas/est/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+2000-206F}
 *{box-sizing:border-box}
-body{margin:0;background:#050B1A;color:#EEF2F9;font:500 15px/1.4 Barlow,system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}
-aside{padding:18px 16px;border-right:1px solid #22325A;background:#071026;display:flex;flex-direction:column;gap:14px;height:100vh;overflow:auto;position:sticky;top:0}
-h1{margin:0;font:800 22px/1.1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.03em}
-h1 span{display:block;color:#F5B83D;font-size:15px;letter-spacing:.08em;margin-top:4px}
-.k{font:800 13px/1 "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:#8C98B2;margin-top:6px}
-.g{display:grid;gap:6px}
-button{font:600 14.5px/1.2 Barlow;color:#EEF2F9;background:#0E1C40;border:1px solid #22325A;border-radius:8px;padding:9px 11px;text-align:left;cursor:pointer}
-button:hover{border-color:#5A6C93}button[aria-pressed="true"]{background:#F5B83D;color:#14100a;border-color:#F5B83D}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg button{text-align:center}
-p.n{margin:0;color:#8C98B2;font-size:13px;line-height:1.45}
-p.n a{color:#7EA6FF}
-main{display:grid;place-items:center;padding:20px;min-width:0}
-.fr{width:min(100%,calc((100vh - 40px) * 16 / 9));aspect-ratio:16/9;position:relative;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+body{margin:0;background:#060A16;color:#F5F7FC;font:500 15px/1.4 "Archivo V",system-ui,sans-serif;height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{background:#0A0F1E;height:100vh;overflow:auto;padding:22px 18px 40px}
+h1{margin:0;font:800 27px/1 "Archivo V";letter-spacing:-.03em}h1 i{font-style:normal;color:#FFD23F}
+p{margin:8px 0 0;color:#AEB9D6;font-size:14px}
+h2{margin:26px 0 9px;font:700 15px/1.2 "Archivo V"}
+.g{display:grid;gap:4px}.g.k{grid-template-columns:1fr 1fr}
+button{font:600 14px/1.2 "Archivo V";color:#F5F7FC;background:#1A2340;border:0;padding:10px 11px;text-align:left;cursor:pointer}
+button:hover{background:#2A3558}button:focus-visible{outline:3px solid #FFD23F;outline-offset:1px}button[aria-pressed="true"]{background:#FFD23F;color:#0A0F1E}
+main{display:grid;place-items:center;padding:18px;min-width:0;min-height:0}
+.fr{width:min(100%,calc((100vh - 36px)*16/9));aspect-ratio:16/9;position:relative;background:#000;overflow:hidden}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:800px){body{grid-template-columns:1fr}aside{height:auto;position:static}}
+@media(max-width:800px){body{grid-template-columns:1fr;height:auto}aside{height:auto;order:2}main{padding:0}}
 </style>
 </head>
 <body>
 <aside>
-  <h1>Szerb adás<span>Új elemek tesztje</span></h1>
-  <p class="n">Az élő adás <b>új 3D-s stúdióval</b>: a képernyők a videófalon vannak, a jelöltek oszlopai és a térkép a színpadon állnak. Kb. percenként rövid <b>bevágás</b> jön a szerb parlament és a Szent Száva-templom 3D-s modelljével. A „Régi” gombbal a mostani stúdióval is megnézheted. Az éles adást nem érinti.</p>
-  <div class="k">Stúdió</div>
-  <div class="seg" id="bg"><button type="button" data-b="3d" aria-pressed="true">Új 3D</button><button type="button" data-b="" aria-pressed="false">Régi</button></div>
-  <div class="seg" style="margin-top:8px"><button type="button" id="bev" style="grid-column:1/-1;flex:1">Belgrád-bevágás most</button></div>
-  <div class="k">Adatok</div>
-  <div class="seg" id="mod"><button type="button" data-m="sim" aria-pressed="true">Próbaüzem</button><button type="button" data-m="elo" aria-pressed="false">Élő adatok</button></div>
-  <div class="seg" id="seb"><button type="button" data-x="3" aria-pressed="false">Lassú</button><button type="button" data-x="8" aria-pressed="true">Gyors</button></div>
-  <div class="k">Képernyő kitűzése</div>
-  <div class="g" id="sc"><button type="button" data-s="" aria-pressed="true">Körforgás (mind)</button><button type="button" data-s="intro">Nyitókép</button><button type="button" data-s="cd">Visszaszámlálás</button><button type="button" data-s="tet">Háttér: hogyan jutottunk ide</button><button type="button" data-s="jel">A jelöltek</button><button type="button" data-s="r22">2022-es eredmény</button><button type="button" data-s="num">Számokban</button><button type="button" data-s="fig">Erre figyelünk</button><button type="button" data-s="men">Menetrend</button><button type="button" data-s="bec">Becslés</button><button type="button" data-s="res">Az állás</button><button type="button" data-s="pod">A verseny – pódium (új)</button><button type="button" data-s="zar">Urnazárás (új)</button><button type="button" data-s="szo">Szoros verseny (új)</button><button type="button" data-s="duel">Fej fej mellett</button><button type="button" data-s="ut">Út az 50%-hoz</button><button type="button" data-s="elem">Ha így marad</button><button type="button" data-s="gorbe">Számolás görbéje</button><button type="button" data-s="tl">Az este eddig</button><button type="button" data-s="map">Térkép (okos nagyítás)</button><button type="button" data-s="vaj">Vajdaság</button><button type="button" data-s="var">Nagyvárosok</button><button type="button" data-s="turn">Részvétel</button></div>
-  <div class="k">Egyéb</div>
-  <div class="g"><button type="button" id="zt">Urnazárás-próba (19:50-es órával)</button><button type="button" id="soon">Várakozókép (Mindjárt kezdünk)</button><button type="button" id="uj">Újratöltés</button></div>
-  <p class="n">A próbaüzem kitalált számokkal, gyorsítva lejátssza a választási estét. Élő adatoknál ugyanazt mutatja, mint az adás.</p>
+  <h1>Szerb adás<i>.</i></h1>
+  <p>Új arculat, próba. Az éles adást nem érinti, a próbaüzem számai kitaláltak.</p>
+  <h2>Az este melyik részét nézed?</h2>
+  <div class="g" id="fa">
+    <button type="button" data-f="teljes" aria-pressed="true">Az egész este gyorsítva (2 perc)</button>
+    <button type="button" data-f="var">Várakozókép az adás előtt</button>
+    <button type="button" data-f="szav">Délután, folyik a szavazás</button>
+    <button type="button" data-f="zar">Urnazárás, visszaszámlálással</button>
+    <button type="button" data-f="bec">Megvan az első becslés</button>
+    <button type="button" data-f="elso">Első eredmények, 8%-nál</button>
+    <button type="button" data-f="fel">Félidő, 55%-nál</button>
+    <button type="button" data-f="vege">Végeredmény</button>
+    <button type="button" data-f="elo">Élő adatok, mint az adásban</button>
+  </div>
+  <h2>Egy képernyő kitűzése</h2>
+  <div class="g k" id="sc"><button type="button" data-s="" aria-pressed="true" style="grid-column:1/-1">Mind, felváltva</button><button type="button" data-s="intro">Nyitókép</button><button type="button" data-s="cd">Visszaszámlálás</button><button type="button" data-s="jel">A jelöltek</button><button type="button" data-s="tet">Hogyan jutottunk ide</button><button type="button" data-s="r22">2022</button><button type="button" data-s="num">Számokban</button><button type="button" data-s="fig">Amire figyelünk</button><button type="button" data-s="men">Menetrend</button><button type="button" data-s="turn">Részvétel</button><button type="button" data-s="rvt">Részvétel körzetenként</button><button type="button" data-s="bec">Becslés</button><button type="button" data-s="pod">Állás, oszlopok</button><button type="button" data-s="res">Állás, sávok</button><button type="button" data-s="duel">Az első kettő</button><button type="button" data-s="ut">Lesz második forduló?</button><button type="button" data-s="elem">Ha így marad</button><button type="button" data-s="gorbe">Görbe</button><button type="button" data-s="map">Térkép</button><button type="button" data-s="tabla">Minden körzet</button><button type="button" data-s="szo">Legszorosabb</button><button type="button" data-s="hatra">Hátralévő szavazatok</button><button type="button" data-s="var">Belgrád, Újvidék</button><button type="button" data-s="vaj">Magyarlakta községek</button><button type="button" data-s="tl">Az este eddig</button></div>
+  <h2>Bejátszók, egy kattintásra</h2>
+  <div class="g k" id="be"><button type="button" data-b="rev">Becslés bemutatása</button><button type="button" data-b="rk">Rendkívüli hír</button><button type="button" data-b="win">Győztes</button><button type="button" data-b="win2">Második forduló</button><button type="button" data-b="bev">Belgrád</button><button type="button" data-b="tip">A tippünk</button><button type="button" data-b="brk">Rendkívüli csík</button><button type="button" data-b="km">Kommentár felirata</button></div>
+  <h2>Arculat</h2>
+  <div class="g k" id="ar"><button type="button" data-a="est" aria-pressed="true">Új</button><button type="button" data-a="3d" aria-pressed="false">Előző</button></div>
 </aside>
-<main><div class="fr"><iframe id="f" title="Szerb adás – új elemek tesztje" allow="autoplay"></iframe></div></main>
+<main><div class="fr"><iframe id="f" title="Szerb adás, próba" allow="autoplay"></iframe></div></main>
 <script>
-(function(){var F=document.getElementById("f"),M="sim",X=8,SOON=false,PIN="",ZT=false,BG="3d";
-function url(){var q=["uj=1","nokep=1","nohang=1"];if(BG)q.push("bg="+BG);if(M==="sim"){q.push("sim=1","x="+X,"nork=1","nowin=1");}if(SOON)q.push("soon=1");if(ZT)q.push("t="+encodeURIComponent("2026-12-27T19:50:00+01:00"));return "szerb-adas.html?"+q.join("&");}
-function load(){F.src=url();if(PIN)setTimeout(function(){pin(PIN);},M==="sim"?6000:3000);}
-function pin(s){try{F.contentWindow._jump(s||null);}catch(e){}}
+(function(){var F=document.getElementById("f"),FA="teljes",PIN="",AR="est",KB="";
+/* fázis: [óra, a próbaüzem hányadik másodperce, megáll-e ott, egyéb] */
+var P={teljes:["2026-12-27T19:30:00+01:00",0,0,"x=1"],"var":["2026-12-27T19:12:00+01:00",26,1,"soon=1&cd="+encodeURIComponent("2026-12-27T19:45:00+01:00")],szav:["2026-12-27T13:10:00+01:00",10,1,""],zar:["2026-12-27T19:59:42+01:00",26,1,"s0=zar"],bec:["2026-12-27T21:06:00+01:00",38,1,""],elso:["2026-12-27T22:04:00+01:00",49.2,1,""],fel:["2026-12-27T22:48:00+01:00",91.5,1,""],vege:["2026-12-28T00:20:00+01:00",140,1,""]};
+function url(){var q=["uj=1","nokep=1","nohang=1","bg=3d"];if(AR==="est")q.push("est=1");var p=P[FA];if(p){q.push("sim=1","t="+encodeURIComponent(p[0]),"simt="+p[1]);if(p[2])q.push("simall=1","nork=1","nowin=1","norev=1");if(p[3])q.push(p[3]);}return "szerb-adas.html?"+q.join("&");}
+function W(){return F.contentWindow;}
+function pin(s){try{W()._jump(s||null);}catch(e){}}
+function load(){F.src=url();if(PIN){var k=++KB;[2500,4500].forEach(function(t){setTimeout(function(){if(k===KB)pin(PIN);},t);});}}
 function press(box,el){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===el);});}
-document.getElementById("bev").onclick=function(){try{document.getElementById("f").contentWindow._bev();}catch(e){}};
-document.getElementById("bg").onclick=function(e){var b=e.target.closest("button");if(!b)return;BG=b.dataset.b;press(this,b);load();};
-document.getElementById("mod").onclick=function(e){var b=e.target.closest("button");if(!b)return;M=b.dataset.m;press(this,b);load();};
-document.getElementById("seb").onclick=function(e){var b=e.target.closest("button");if(!b)return;X=+b.dataset.x;press(this,b);if(M==="sim")load();};
-document.getElementById("sc").onclick=function(e){var b=e.target.closest("button");if(!b)return;PIN=b.dataset.s;press(this,b);pin(PIN);};
-document.getElementById("soon").onclick=function(){SOON=!SOON;this.setAttribute("aria-pressed",SOON);load();};
-document.getElementById("uj").onclick=load;
-document.getElementById("zt").onclick=function(){ZT=!ZT;this.setAttribute("aria-pressed",ZT);if(ZT){M="elo";press(document.getElementById("mod"),document.querySelector('#mod [data-m="elo"]'));PIN="zar";press(document.getElementById("sc"),document.querySelector('#sc [data-s="zar"]'));}load();};
+function kot(id,f){document.getElementById(id).addEventListener("click",function(e){var b=e.target.closest("button");if(b)f(b,this);});}
+kot("fa",function(b,x){FA=b.dataset.f;press(x,b);PIN="";press(document.getElementById("sc"),document.querySelector('#sc [data-s=""]'));load();});
+kot("sc",function(b,x){PIN=b.dataset.s;press(x,b);pin(PIN);});
+kot("ar",function(b,x){AR=b.dataset.a;press(x,b);load();});
+kot("be",function(b){var w=W(),k=b.dataset.b;try{if(k==="rev")w._EST?w._ESTREV():w.becslesLeleplezes();if(k==="rk")w._rk();if(k==="win")w._win();if(k==="win2")w._win(1);if(k==="bev")w._bev();if(k==="tip")w._tipp("Saičić nyer az első fordulóban","szerintünk 52–55 százalékkal");if(k==="brk")w.breaking("A választási bizottság 21:15-kor sajtótájékoztatót tart",9000);if(k==="km")w._ESTKM&&w._ESTKM();}catch(e){console.warn(e);}});
 load();})();
 </script>
 </body>

@@ -2001,7 +2001,8 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
   const OK=["Grad Beograd","Južnobački okrug","Severnobački okrug","Sremski","Mačvanski okrug","Kolubarski okrug","Šumadijski okrug","Nišavski okrug","Zlatiborski okrug","Moravički okrug","Raški okrug","Rasinski okrug","Podunavski okrug","Braničevski okrug","Pomoravski okrug","Južnobanatski okrug","Srednjebanatski okrug","Severnobanatski okrug","Zapadnobački okrug","Borski okrug","Zaječarski","Pirotski okrug","Jablanički okrug","Pčinjski okrug","Toplički okrug"];
   const LEAD=n=>{const i=OK.indexOf(n);return i%6===2?"Bogoljub Karić":i%11===7?"Ivica Dačić":"Radomir Saičić";};
   window._simT0=T0;
-  setInterval(()=>{const t=(Date.now()-T0)/1000*X;const o={};
+  const SIT=+Q.get("simt")||0,ALLO=!!Q.get("simall");/* simt: honnan induljon; simall=1: ott megáll (egy-egy fázis megnézéséhez) */
+  const lepes=t=>{const o={};
     const nh=Math.min(HRS.length,Math.floor(t/8)+1);o.rvh=HRS.slice(0,nh);o.rv=o.rvh[nh-1][1];o.rvt=o.rvh[nh-1][0];
     if(t>36)o.becs={f:"CeSID",t:"21:00",v:FIN.map(f=>[f[0],Math.round((f[1]+f[3]*.35)*10)/10])};
     if(t>42){const rp=Math.min(100,(t-42)/90*100);o.rp=rp;if(rp>=100)o.st="vege";const k=1-rp/100,tot=6500000*.579*rp/100;
@@ -2016,7 +2017,8 @@ if(Q.get("sim")){const X=+Q.get("x")||1,T0=Date.now();
         let R=P.map((r,j)=>[r[0],Math.max(.2,r[1]+Math.sin(i*1.7+j*2.1)*7+(i%9===4&&j===1?18:0))]);const sm=R.reduce((a,b)=>a+b[1],0);
         o.opst[k]=R.map(r=>[r[0],r[1]/sm*100]);o.opstf[k]=Math.min(100,(o.okrf[n]||0)*(.8+(i%7)/20));});}catch(_){}
       o.vaj=o.jel.map((r,j)=>[r[0],r[1]+(j===0?-2:j===1?1.5:.1)]);}
-    applyRes(o);},1000);}
+    applyRes(o);};
+  if(ALLO){for(let k=1;k<=14;k++)setTimeout(()=>lepes(SIT*k/14),k*60);setInterval(()=>lepes(SIT),3000);}else setInterval(()=>lepes((Date.now()-T0)/1000*X+SIT),1000);}
 const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");const fi=isNaN(+fix)?ACT.findIndex(e=>e.dataset.s===fix):+fix;if(fi>=0)show(fi);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
 else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("refs/heads/elo");

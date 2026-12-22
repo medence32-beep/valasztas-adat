@@ -6,7 +6,7 @@ const R=()=>A.RES||{},van=()=>!!(R().jel&&R().jel.some(j=>+j[1]>0)),bec=()=>!!(R
 const inf=n=>A.jelInfo(n)||{},szin=n=>{const j=(R().jel||[]).find(r=>r[0]===n);return j&&j[2]||inf(n).c||"#7584AC";};
 const pc=(c)=>'<span class="pc'+(c?" "+c:"")+'"><b></b><i>%</i></span>';
 const szam=(e,v,d,ms)=>{if(!e)return;const b=e.classList.contains("pc")?e.querySelector("b"):e;countTo(b,+v||0,d,"",ms||800);};
-const hu=k=>{if(k==="Novi Sad")return "Újvidék";const m=MAG.find(x=>x[0]===k);return m?m[1]:String(k).replace(/\s*\(.*\)$/,"");},okn=k=>OKHU[k]||k;
+const hu=k=>{if(k==="Novi Sad")return "Újvidék";if(k==="Novi Beograd")return "Új-Belgrád";const m=MAG.find(x=>x[0]===k);return m?m[1]:String(k).replace(/\s*\(.*\)$/,"");},okn=k=>OKHU[k]||k;
 const huSor=(a,b)=>a.localeCompare(b,"hu"),kerek=x=>x>=1e6?fmt(x/1e6,2)+" millió":x>=1e4?fmt(Math.round(x/1e3))+" ezer":fmt(Math.round(x/100)*100);
 /* a fényképek a fej mérete szerint igazodnak: [fej teteje, áll, fejközép] a kép arányában */
 const FEJ={"saicic-d4.png":[.123,.74,.46],"saicic-d3.png":[.07,.52,.485],"saicic.png":[.123,.74,.46],"dacic-d2.png":[.075,.69,.47],"dacic-w.png":[.075,.60,.555],"dacic.png":[.075,.60,.525],"karic-d2.png":[.065,.62,.46],"karic-w.png":[0,.42,.44],"karic.png":[.02,.76,.475]},MER={};
@@ -42,7 +42,7 @@ const C={
  elem:()=>["Mi lesz, ha így marad?","Saját számításunk a körzetek eddigi eredménye alapján, nem hivatalos előrejelzés"],
  gorbe:()=>["Így alakult az állás a számlálás közben","Vízszintesen a feldolgozottság, függőlegesen a jelöltek eredménye"],
  tl:()=>["Az este eddig",""],
- map:()=>{const c={};Object.values(R().okr||{}).forEach(w=>c[w]=(c[w]||0)+1);const L=Object.entries(c).sort((a,b)=>b[1]-a[1]),n=Object.keys(R().okr||{}).length;return [L[0]?nv(L[0][0])+" "+L[0][1]+" körzetben vezet":"Ki vezet hol?",n?n+" körzetből van adat a 30-ból":"A körzeti eredményekre várunk"];},
+ map:()=>{const c={};Object.values(R().okr||{}).forEach(w=>c[w]=(c[w]||0)+1);const L=Object.entries(c).sort((a,b)=>b[1]-a[1]),n=Object.keys(R().okr||{}).length;return [L[0]?(L.length===1&&n>1?"Mind a "+n+" körzetben "+nv(L[0][0])+" vezet":nv(L[0][0])+" "+L[0][1]+" körzetben vezet"):"Ki vezet hol?",n?n+" körzetből van adat a 30-ból":"A körzeti eredményekre várunk"];},
  vaj:()=>{const v=R().vaj&&R().vaj.length?R().vaj.slice().sort((a,b)=>b[1]-a[1]):null;return ["Így szavaztak a magyarlakta községek",v?"Vajdaságban összesen "+nv(v[0][0])+" vezet "+pt(v[0][1])+"%-kal":"Vajdaság nyolc községe"];},
  var:()=>["Belgrád és Újvidék az országhoz képest",fdt()],
  turn:()=>{const H=R().rvh||[];if(!H.length)return ["Hányan mennek el szavazni?","Az első adat 10 órakor várható"];const [h,v]=H[H.length-1],o=R22H[h];return ["Részvétel "+oraig(h)+": "+pt(v)+"%",o!=null?(Math.abs(v-o)<.05?"Ugyanannyi, mint 2022-ben":pt(Math.abs(v-o))+" százalékponttal "+(v>o?"több":"kevesebb")+", mint 2022-ben ugyanekkor"):""];},
@@ -230,6 +230,9 @@ function ketto(a,b,k){const f=(r,i)=>'<div class="pj '+(i?"j":"b")+'" style="--c
 FF.win=Object.assign((L,rp,v)=>{L[0][1]>50?gyoz(L,rp,v,"win"):ketto(L[0],L[1],"win");},FF.win);FF.rev=Object.assign(FF.r,FF.rev);
 ["rk","nyit","zarc","tip","szun","ann","soon","win","rev"].forEach(id=>{const e=A.$(id);if(!e)return;let on=false;const f=()=>{const v=e.classList.contains("on");if(v===on)return;on=v;if(id==="win")E.classList.toggle("gyz",v);if(id==="soon")E.classList.toggle("var",v);try{const o=FF[id];if(v){if(o.be)o.be();}else if(o.ki)o.ki();}catch(x){console.warn("est ff",id,x);}};new MutationObserver(f).observe(e,{attributes:true,attributeFilter:["class"]});f();});
 ["brk","fr","kom","kc"].forEach(id=>{const e=A.$(id);if(e)new MutationObserver(labj).observe(e,{attributes:true,childList:true,characterData:true,subtree:true});});
+/* próbagombok a tesztoldalhoz: becslés-bemutató kitalált számokkal, minta kommentárfelirat */
+window._ESTREV=()=>{const n=A.$("rev");FF.rev({f:"CeSID",t:"21:00",v:[["Radomir Saičić",50.3],["Ivica Dačić",19.7],["Bogoljub Karić",15]]});clearTimeout(window._ESTREV.t);window._ESTREV.t=setTimeout(()=>FF.rev.ki(),13500);};
+window._ESTKM=()=>{const K=A.$("kom"),T=["Jó estét kívánok, folytatjuk a szerb elnökválasztás eredményeivel.","Belgrádból még várjuk az adatok nagyobb részét."];K.classList.add("on","tx");T.forEach((x,i)=>setTimeout(()=>A.$("kc").textContent=x,i*3600));setTimeout(()=>K.classList.remove("on","tx"),7600);};
 window._EST={valt,adat(){okrUj();frissit(false);also();fejlec();labj();},T3,win:(...a)=>FF.win(...a),rev:b=>FF.rev(b),FF,C,J};
 A.refreshAct();setInterval(()=>{also();fejlec();labj();if(["cd","zar"].includes(MOST))ora(LAY._t);if(MOST==="men")J.men[1](LAY._t);},1000);
 const kezd=()=>{also();fejlec();if(A.cur)valt(A.cur);};(document.fonts&&document.fonts.load?Promise.race([Promise.all(['800 80px "Archivo V"','500 30px "Archivo V"'].map(f=>document.fonts.load(f,"Őűčćž Aa1"))),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(kezd,kezd);
