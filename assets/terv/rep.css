@@ -1,0 +1,67 @@
+/* Voksmérő – a Repülés stílusa minden oldalon (tesztoldalak). A többi stíluslap után töltődik be. */
+@font-face{font-family:VMH;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fo3/betu/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:VMH;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fo3/betu/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:VMD;font-weight:100 900;font-stretch:62% 125%;font-display:swap;size-adjust:71%;src:url(../fo3/betu/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:VMD;font-weight:100 900;font-stretch:62% 125%;font-display:swap;size-adjust:71%;src:url(../fo3/betu/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:VMB;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fo3/betu/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:VMB;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fo3/betu/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root,html[data-theme],html[data-theme="dark"]{--bg:#04050d!important;--paper:#04050d!important;--deep:#02030a!important;--bg2:#0b1026!important;--card:#0b1026!important;--card2:#141c40!important;--s1:#0b1026!important;--s2:#141c40!important;--s3:#24316a!important;
+--ink:#F2F5FF!important;--ink2:#B3BEDC!important;--ink3:#8A97C0!important;--line:#1a2350!important;--line2:#33427e!important;--acc:#FFB37A!important;--acc2:#FFB37A!important;--blue:#8FB4FF!important;--amber:#FFB37A!important;--red:#FF6B4A!important;--gold:#FFB37A!important;
+--fd:VMD,"Archivo",system-ui,sans-serif!important;--fb:VMB,"Archivo",system-ui,sans-serif!important;--fc:var(--fb)!important;--fm:var(--fb)!important;--n:#FFB37A;--r:14px!important;--r-lg:14px!important;--r-md:12px!important;--r-sm:8px!important}
+html{background:#04050d}body.rep{background:#04050d!important;position:relative}::selection{background:#FFB37A;color:#04050d}:focus-visible{outline-color:#FFB37A!important}
+/* jelenet */
+.t3{position:absolute;z-index:0;left:0;right:0;top:0;height:min(100svh,940px);overflow:hidden;background:#04050d}.t3 canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s}.t3.kesz canvas{opacity:1}
+.t3::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#04050d00 72%,#04050d),linear-gradient(90deg,#04050dd0,#04050d70 34%,transparent 58%)}
+.r-horizont .t3{height:min(78svh,640px)}.r-horizont .t3::after{background:linear-gradient(#04050d00 45%,#04050d 96%),linear-gradient(90deg,#04050dc8,transparent 70%)}
+.nincs3d .t3{background:radial-gradient(70vh 70vh at 74% 48%,#1b3a78,#0a1430 60%,#04050d 74%)}.nincs3d .t3 canvas{display:none}
+.t3-c{position:absolute;inset:0;pointer-events:none}.t3-n{position:absolute;left:0;top:0;margin:-38px 0 0 9px;opacity:0;transition:opacity .35s;white-space:nowrap;color:#fff!important;text-decoration:none!important;text-shadow:0 1px 10px #000,0 0 3px #000}.t3-n.lt{opacity:1;pointer-events:auto}.t3-n b{display:block;font:800 20px/1 VMH;font-stretch:112%}.t3-n span{font:600 15px/1.3 var(--fb)}.t3-n.fo b{font-size:30px;color:#FF9A7E}
+.t3-b{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .15s;background:#0b1130f2;color:#F2F5FF;padding:12px 16px;border-radius:12px;max-width:290px;font:500 15.5px/1.4 var(--fb)}.t3-b.lt{opacity:1}.t3-b b{display:block;font:750 18px/1.25 VMH;margin-bottom:2px}
+.t3-h,.t3-h *{cursor:grabbing!important;user-select:none!important}
+body.rep>*:not(.t3):not(.t3-b):not(script):not(style){position:relative;z-index:1}body.rep>.xh{position:sticky;z-index:60}body.rep>[hidden]{display:none}
+body.rep>.hf-gomb,body.rep>[style*="position:fixed"],body.rep>.fixed{position:fixed}
+/* fejléc */
+.tjel{background:none!important;border:0!important}.xh{background:linear-gradient(#04050de6,#04050d99 70%,transparent)!important;border:0!important}.xh-in{min-height:68px}.xlogo span{font:800 22px/1 VMH!important;font-stretch:112%!important}.xlogo i{color:var(--n)!important}.xlogo svg path:last-child{stroke:var(--n)!important}
+.xnav a::after{bottom:14px!important;height:2px!important;background:var(--n)!important}.xsearch{border-bottom-color:#ffffff55!important}
+@media(max-width:1120px){.xh.open{background:#070a1c!important}.xnav{background:#070a1c!important}.xnav a{font:750 23px/1.1 VMH!important}}
+/* főcímek */
+body.rep h1,.xpage-h h1,.ha-h h1,.jh h1,main>section.hero h1,.cvh h1,section.eh h1,.l-cikk main h1,.l-orszag .rh h1,.l-nyito .dev h1,.hos h1,.ush h1{font:820 clamp(40px,5.7vw,104px)/.97 VMH!important;font-stretch:120%!important;letter-spacing:-.022em!important;text-wrap:balance;overflow-wrap:normal;hyphens:manual}
+.xsh h2,.sh h2,main section>h2,.sec-h h2,.es2 .sh h2,.jat h2,.tl h2{font:800 clamp(30px,3.6vw,62px)/1 VMH!important;font-stretch:118%!important;letter-spacing:-.018em!important}
+.xpage-h p,.ha-h p,.jh p,main>section.hero .lead,.cvh p,section.eh .lead,.ush .lead{color:#D5DCF2!important;max-width:50ch!important;font-size:clamp(17px,1.3vw,21px)!important}
+/* a jelenet helye az oldal tetején */
+@media(min-width:861px){
+.r-terkep .rh,.r-terkep main>section.hero,.r-terkep .jh,.r-terkep .eh>.wrap,.r-terkep .cvh,.r-terkep .ush,.r-terkep .dev .box,.r-terkep .xpage-h{min-height:min(calc(100svh - 150px),760px)!important;display:flex!important;flex-direction:column;justify-content:center}
+.r-terkep .rh>*,.r-terkep .hero h1,.r-terkep .hero .lead,.r-terkep .hero>.wrap>div:first-child,.r-terkep .jh>*,.r-terkep .ush .wrap>*,.r-terkep .dev .box>*,.r-terkep .xpage-h h1,.r-terkep .xpage-h p{max-width:min(46vw,700px)!important}
+.r-terkep .hero>.wrap,.r-terkep .xpage-h>.xw{width:100%}
+}
+.r-horizont .jh,.r-horizont main>section.hero,.r-horizont .xpage-h{padding-top:clamp(56px,7vw,110px)!important;padding-bottom:clamp(40px,5vw,72px)!important}
+.rh::after,.l-nyito main>section.hero>.wrap::after{display:none!important}.l-nyito[style*="--k"] main>section.hero>.wrap,.l-orszag .rh{grid-template-columns:minmax(0,1fr)!important}
+main>section.hero,section.eh,.hos,.xpage-h{background:none!important;border:0!important}.tri,.hos-t{display:none!important}
+.eh,.hos{overflow:visible!important}
+/* gombok, mezők, felületek */
+.xbtn,.btn,.apdl,.apio{border-radius:99px!important;background:var(--ink)!important;color:#070a1c!important;padding:12px 26px!important}.xbtn:hover,.btn:hover,.apdl:hover{background:var(--n)!important}.xbtn.ghost,.btn.alt,.apio{background:#ffffff14!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px #ffffff66!important}.xbtn.ghost:hover,.btn.alt:hover,.apio:hover{background:#fff!important;color:#070a1c!important}
+.qbtn,.jb,.icsb,.enlnk{border-radius:99px!important;padding-inline:18px!important}.seg,.modes{border-radius:99px!important;background:#141c40!important;padding:4px!important;gap:0!important}.seg button,.modes a,.modes button,.seg a{border-radius:99px!important;background:none!important}.seg button.on,.seg button[aria-pressed="true"],.seg button[aria-selected="true"],.modes a.on,.modes button.on,.modes [aria-pressed="true"]{background:var(--ink)!important;color:#070a1c!important}
+.card,.jc,.box2{border-radius:18px!important;background:#0b1026e8!important}.chips button::after,.hf-f button::after,.subnav a::after{background:var(--n)!important}
+.xfoot{background:#02030a!important}
+.t3::after{background:linear-gradient(#04050de0,#04050d00 150px),linear-gradient(#04050d00 72%,#04050d),linear-gradient(90deg,#04050dd0,#04050d70 34%,transparent 58%)}
+body.rep section.eh,body.rep .hos,body.rep main>section.hero,body.rep .xpage-h{background:none!important}
+@media(min-width:861px){body.rep .rh>*,body.rep .ush .wrap>*,body.rep .dev .box>*,body.rep .jh>*{margin-inline:0!important;align-self:flex-start}body.rep .dev .box,body.rep .rh{align-items:flex-start}}
+.ush .ld{max-width:min(56vw,820px)!important;padding:0!important}.ush h1{font-size:clamp(36px,4.3vw,80px)!important;max-width:9.5em}.ush .lead{margin:18px 0 0!important}.ush .ldsb{margin-top:26px!important}.ush .boards>*,.ush .rh-c{background:#0b1026d9!important}
+body.rep #next.next{background:#0b1026f0!important;border:0!important;border-radius:18px!important;padding:24px 28px!important;max-width:none!important}
+.ush>.wrap{width:100%}body.rep #next.next{background:#0b1026!important}
+/* szerb oldal: a becslés doboza a térkép alá kerül, ne takarja */
+@media(min-width:861px){body.rep .ehg:has(#exitc[data-mv]){grid-template-columns:minmax(0,1fr)!important;gap:0!important}.ehg:has(#exitc[data-mv])>div:first-child{max-width:min(46vw,700px);min-height:min(calc(100svh - 260px),600px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.ehg #exitc[data-mv]{max-width:none!important;width:100%!important;padding:26px 30px!important}}
+@media(min-width:861px){.o-spanyol-valasztas .ehg{grid-template-columns:minmax(0,1fr)!important;gap:0!important}.o-spanyol-valasztas .ehg>div:first-child{max-width:min(46vw,700px);min-height:min(calc(100svh - 260px),600px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.o-spanyol-valasztas .eh>.wrap{min-height:0!important;display:block!important}.o-spanyol-valasztas .exhero{max-width:none!important;width:100%!important;padding:26px 30px!important}}
+@media(min-width:861px){.o-spanyol-valasztas .exhero:has(.exr) {columns:2;column-gap:50px}.o-spanyol-valasztas .exhero .exr{break-inside:avoid}}
+html{overflow-x:clip}.r-terkep .jh .srch{width:100%;max-width:520px!important}
+.cvh .cvt{display:block!important;max-width:min(46vw,640px)}.cvh .cvt>img{display:block;width:64px!important;height:auto;margin:0 0 18px}.cvh .cvk{font:600 16px/1.4 var(--fb)!important;color:var(--ink2)!important;margin:0 0 12px}
+.ush .board-h{flex-wrap:nowrap}.ush .score{gap:6px!important}.ush .score .who{font:600 13px/1.25 VMB!important;font-stretch:80%!important}.ush .score .num{font:800 27px/1 VMH!important;font-stretch:90%!important}.ush .score .hc{display:none!important}body.rep .ush h1{font-size:clamp(34px,3.7vw,70px)!important;max-width:none!important}.ush .score{display:flex!important;justify-content:space-between}.ush .ld-st{max-width:60ch}
+body.rep .jcand .jfej{background:radial-gradient(circle at 50% 30%,#33427e,#0b1026)!important}
+@media(max-width:860px),(max-aspect-ratio:21/20){
+.ush .ld,.cvh .cvt{max-width:none!important}.t3{height:min(86svh,760px)}body.rep .t3::after{background:linear-gradient(#04050de0,#04050d00 14%,#04050d00 44%,#04050de0 66%,#04050d)}
+.r-terkep .rh,.r-terkep main>section.hero,.r-terkep .jh,.r-terkep .eh>.wrap,.r-terkep .cvh,.r-terkep .ush,.r-terkep .dev .box,.r-terkep .xpage-h{padding-top:min(44svh,400px)!important}
+.r-horizont .t3{height:420px}.r-horizont .t3::after{background:linear-gradient(#04050d33,#04050d 92%)}
+body.rep h1,.xpage-h h1,.ha-h h1,.jh h1,main>section.hero h1,section.eh h1,.l-cikk main h1,.l-orszag .rh h1,.l-nyito .dev h1,.hos h1,.ush h1{font-size:clamp(32px,9.6vw,64px)!important}
+.xsh h2,.sh h2,main section>h2,.sec-h h2,.es2 .sh h2,.tl h2{font-size:clamp(27px,7.4vw,44px)!important}
+.seg,.modes{border-radius:22px!important}#modes.modes,#modes.modes>*{border-radius:18px!important}.hos-s{padding-top:min(44svh,400px)!important}body.rep .ush h1{font-size:clamp(32px,9vw,64px)!important}}
+#modes.modes,#modes.modes>*{border-radius:18px!important}

@@ -37,10 +37,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://flagcdn.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/terv/portal.css?v=960443">
+<link rel="stylesheet" href="assets/terv/portal.css?v=970867">
 <script src="assets/terkep-anim.js?v=4"></script>
 <style>
-:root{--mf:#193540;--mob:#B9C6E0;--mcb:#7E8FB2;--p-oth:#7C8798;--ok:#43CF8C;--live:#FF5A4E;--mix:#B4BED2;--bo:rgba(255,255,255,.62);--bc:rgba(255,255,255,.95);--bs:rgba(255,255,255,.38)}
+:root{--mf:#181F3F;--mob:#B9C6E0;--mcb:#7E8FB2;--p-oth:#7C8798;--ok:#43CF8C;--live:#FF5A4E;--mix:#B4BED2;--bo:rgba(255,255,255,.62);--bc:rgba(255,255,255,.95);--bs:rgba(255,255,255,.38)}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--mf:#DDE4EF;--mob:#56647F;--mcb:#7F8EAA;--ok:#1E8A55;--live:#D63A2F;--mix:#F1F3F8;--bo:rgba(255,255,255,.9);--bc:#fff;--bs:rgba(255,255,255,.75)}}
 :root[data-theme="light"]{--mf:#DDE4EF;--mob:#56647F;--mcb:#7F8EAA;--ok:#1E8A55;--live:#D63A2F;--mix:#F1F3F8;--bo:rgba(255,255,255,.9);--bc:#fff;--bs:rgba(255,255,255,.75)}
 .tri{height:6px;background:linear-gradient(90deg,var(--hu-r) 0 33.33%,#fff 33.33% 66.66%,var(--hu-g) 66.66%)}
@@ -415,11 +415,12 @@ body.fs-on{overflow:hidden}
 <style id="uj-lap">:root{--uj-img:url(assets/hatter/magyar.svg);--uj-a:rgba(205,42,62,.20);--uj-b:rgba(67,111,77,.30)}</style>
 <script src="assets/design/unnep.js?v=1" defer></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="assets/terv/atlasz.css?v=960443">
-<link rel="stylesheet" href="assets/terv/lapok.css?v=960443">
-<script>if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/lite/.test(document.documentElement.className)){document.documentElement.classList.add("mozg");setTimeout(function(){if(!window.TERV)document.documentElement.classList.remove("mozg")},5000)}</script><script src="assets/terv/terv.js?v=960443" defer></script>
+<link rel="stylesheet" href="assets/terv/atlasz.css?v=970867">
+<link rel="stylesheet" href="assets/terv/lapok.css?v=970867">
+<script>if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/lite/.test(document.documentElement.className)){document.documentElement.classList.add("mozg");setTimeout(function(){if(!window.TERV)document.documentElement.classList.remove("mozg")},5000)}</script><script src="assets/terv/terv.js?v=970867" defer></script>
+<link rel="stylesheet" href="assets/terv/rep.css?v=972015">
 </head>
-<body class="l-nyito ">
+<body class="l-nyito  rep r-terkep s-hu o-szimulator" data-ter3d="hu"><div class="t3" aria-hidden="true"><canvas></canvas><div class="t3-c"></div></div>
 <div class="tjel"><div class="xw"><span>Tesztoldal: új felület, valódi adatokkal.</span><a href="szimulator?eredeti" data-eredeti>Eredeti oldal</a></div></div><header class="xh"><div class="xw xh-in"><a class="xlogo" href="terv-fooldal" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a><nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')"><a href="terv-szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a><a href="terv-valasztasok">Választások</a><a href="terv-fooldal#orszagok">Országok</a><a href="terv-naptar">Naptár</a><a href="terv-szimulatorok" class=on>Szimulátorok</a><a href="terv-fooldal#jatekok">Játékok</a><a href="terv-hirek">Hírek</a></nav><form class="xsearch" id="xqs" role="search" autocomplete="off">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <label class="sr" for="xq">Ország vagy oldal keresése</label>
@@ -747,7 +748,7 @@ $("share").addEventListener("click",()=>{const s=btoa(unescape(encodeURIComponen
 b.addEventListener("click",async()=>{const hm=document.getElementById("hemi"),rows=[...document.querySelectorAll("#stb tr")].map(tr=>{const td=tr.querySelector("td.n"),tt=tr.querySelector("td.t");return td&&tt?{n:td.textContent.replace(/(bent|küszöb alatt)$/,"").trim(),c:getComputedStyle(td).getPropertyValue("--c").trim()||"#8792A8",t:+tt.textContent||0,out:tr.classList.contains("out")}:null;}).filter(Boolean);
   if(!rows.length){toast("Előbb futtasd le a szimulációt");return;}
   const S0=1080,c=document.createElement("canvas");c.width=c.height=S0;const x=c.getContext("2d"),FB='"Barlow",system-ui,sans-serif';
-  const g=x.createLinearGradient(0,0,S0,S0);g.addColorStop(0,"#081115");g.addColorStop(1,"#152D37");x.fillStyle=g;x.fillRect(0,0,S0,S0);x.fillStyle="#F3F6F2";x.fillRect(0,0,S0,10);
+  const g=x.createLinearGradient(0,0,S0,S0);g.addColorStop(0,"#070A15");g.addColorStop(1,"#121937");x.fillStyle=g;x.fillRect(0,0,S0,S0);x.fillStyle="#F3F6F2";x.fillRect(0,0,S0,10);
   x.fillStyle="#EEF2FA";x.font="800 40px "+FB;x.fillText("voksmérő",64,92);x.fillStyle="#F3F6F2";x.fillText(".",64+x.measureText("voksmérő").width,92);
   x.fillStyle="#A3B2CC";x.font="700 26px "+FB;x.textAlign="right";x.fillText("MAGYAR SZIMULÁTOR · A FORGATÓKÖNYVEM",S0-64,90);x.textAlign="left";
   const sv=hm.cloneNode(true),o=hm.querySelectorAll("*"),cl=sv.querySelectorAll("*");o.forEach((e,i)=>{const cs=getComputedStyle(e);if(cs.fill&&cs.fill!=="none")cl[i].setAttribute("fill",cs.fill);if(cs.stroke&&cs.stroke!=="none")cl[i].setAttribute("stroke",cs.stroke);cl[i].removeAttribute("class");cl[i].removeAttribute("style");});
@@ -1181,5 +1182,6 @@ setPlay(false);
 </script>
 <script src="assets/anim.js?v=3" defer></script>
 <script src="assets/app.js?v=10" defer></script>
+<script type="module" src="assets/terv/ter3d.js?v=972015"></script>
 </body>
 </html>

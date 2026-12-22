@@ -2,19 +2,19 @@
    Alapelv: a szín mindig adat. A felület sötét tengerkék, a színeket a pártok és jelöltek hozzák.
    Visszatérő jel: a szavazatsáv (.sav) – valódi eredmény arányaiban osztott csík, ez választja el a részeket. */
 :root,html[data-theme],html[data-theme="dark"]{
-  --bg:#081820!important;--paper:#081820!important;--bg2:#0E242D!important;--card:#0E242D!important;--card2:#153440!important;
-  --s1:#0E242D!important;--s2:#153440!important;--s3:#1D424F!important;--deep:#061218!important;
-  --ink:#F3F6F2!important;--ink2:#AFC4C9!important;--ink3:#84A0A7!important;--line:#1C3A45!important;--line2:#31586A!important;
+  --bg:#090D1C!important;--paper:#090D1C!important;--bg2:#0E1329!important;--card:#0E1329!important;--card2:#141B3B!important;
+  --s1:#0E1329!important;--s2:#141B3B!important;--s3:#1B2349!important;--deep:#070915!important;
+  --ink:#F3F6F2!important;--ink2:#AFC4C9!important;--ink3:#84A0A7!important;--line:#1A213F!important;--line2:#2D3762!important;
   --acc:#9ADCF0!important;--acc2:#9ADCF0!important;--blue:#9ADCF0!important;--amber:#F3F6F2!important;--red:#FF5B48!important;--green:#5FD6A0!important;--good:#5FD6A0!important;--bad:#FF7A6A!important;--warn:#F3F6F2!important;--gold:#F3F6F2!important;
   --glow:transparent!important;--shadow:none!important;--shadow2:none!important;
   --fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif!important;--fb:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;--fc:"Barlow",system-ui,sans-serif!important;--fm:"Barlow",system-ui,sans-serif!important;
   --f-display:var(--fd)!important;--f-body:var(--fb)!important;--f-cond:var(--fb)!important;--f-mono:var(--fb)!important;
   --r:4px!important;--r-lg:4px!important;--r-md:4px!important;--r-sm:4px!important;
   --szel:clamp(18px,4.2vw,64px);--lap:1360px;--xhh:60px;color-scheme:dark}
-html{scroll-padding-top:76px;background:#081820}
+html{scroll-padding-top:76px;background:#090D1C}
 body{margin:0;background:var(--bg)!important;color:var(--ink);font:17px/1.55 var(--fb);letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body *{box-sizing:border-box}
-::selection{background:#9ADCF0;color:#081820}
+::selection{background:#9ADCF0;color:#090D1C}
 :focus-visible{outline:3px solid #9ADCF0!important;outline-offset:3px;border-radius:2px}
 .xw,.wrap,main .wrap{max-width:calc(var(--lap) + 2*var(--szel))!important;margin-inline:auto!important;padding-inline:var(--szel)!important}
 h1,h2,h3{font-family:var(--fd)!important;letter-spacing:0!important;text-transform:none!important}
@@ -24,12 +24,12 @@ h1,h2,h3{font-family:var(--fd)!important;letter-spacing:0!important;text-transfo
 .skip:not(:focus){position:absolute!important;left:-999px!important}
 
 /* ---------- tesztjelzés ---------- */
-.tjel{background:#0E242D;color:var(--ink2);font:500 14px/1.4 var(--fb);border-bottom:1px solid var(--line)}
+.tjel{background:#0E1329;color:var(--ink2);font:500 14px/1.4 var(--fb);border-bottom:1px solid var(--line)}
 .tjel .xw{display:flex;gap:18px;justify-content:space-between;padding-block:7px}
 .tjel a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 
 /* ---------- fejléc ---------- */
-.xh{position:sticky;top:0;z-index:60;background:#081820!important;border-bottom:1px solid var(--line)!important;font:16px/1.4 var(--fb);backdrop-filter:none!important}
+.xh{position:sticky;top:0;z-index:60;background:#090D1C!important;border-bottom:1px solid var(--line)!important;font:16px/1.4 var(--fb);backdrop-filter:none!important}
 .xh-in{position:relative;display:flex;align-items:stretch;gap:clamp(16px,2.4vw,36px);min-height:var(--xhh)}
 .xlogo{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--ink)!important;text-decoration:none!important;flex:none}
 .xlogo svg{width:23px;height:23px;stroke-width:2.2}
@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--fd)!important;letter-spacing:0!important;text-transfo
 .xmenu span{display:block;height:2.5px;background:var(--ink);margin:4px 0;transition:transform .2s,opacity .2s}
 .xh.open .xmenu span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.xh.open .xmenu span:nth-child(2){opacity:0}.xh.open .xmenu span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media(max-width:1120px){.xmenu{display:block}
-  .xnav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#081820;border-bottom:1px solid var(--line2);padding:4px var(--szel) 18px}
+  .xnav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#090D1C;border-bottom:1px solid var(--line2);padding:4px var(--szel) 18px}
   .xh.open .xnav{display:flex}.xnav a{padding:15px 0;font:800 30px/1 var(--fd);border-bottom:1px solid var(--line)}.xnav a::after{display:none}}
 @media(max-width:640px){:root{--xhh:54px}.xsearch{width:auto;flex:1}.xlogo span{font-size:20px}.xh-in{gap:14px}}
 
@@ -80,7 +80,7 @@ h1,h2,h3{font-family:var(--fd)!important;letter-spacing:0!important;text-transfo
 .xsh>a:hover,.sh>a:hover,.nyil:hover{text-decoration-color:var(--ink)}
 
 /* ---------- gombok, beviteli mezők, választók ---------- */
-.xbtn,.btn,.apdl,.apio{display:inline-flex!important;align-items:center;gap:10px;min-height:48px;padding:11px 20px!important;border:0!important;border-radius:3px!important;background:var(--ink)!important;color:#081820!important;font:700 16.5px/1.2 var(--fb)!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important;transform:none!important;transition:background .15s}
+.xbtn,.btn,.apdl,.apio{display:inline-flex!important;align-items:center;gap:10px;min-height:48px;padding:11px 20px!important;border:0!important;border-radius:3px!important;background:var(--ink)!important;color:#090D1C!important;font:700 16.5px/1.2 var(--fb)!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important;transform:none!important;transition:background .15s}
 .xbtn:hover,.btn:hover,.apdl:hover{background:#9ADCF0!important}
 .xbtn.ghost,.btn.alt,.apio{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--line2)!important}
 .xbtn.ghost:hover,.btn.alt:hover,.apio:hover{box-shadow:inset 0 0 0 2px var(--ink)!important}
@@ -96,14 +96,14 @@ h1,h2,h3{font-family:var(--fd)!important;letter-spacing:0!important;text-transfo
 .seg,.modes{display:inline-flex;flex-wrap:wrap;gap:2px;padding:0!important;border:0!important;background:var(--line)!important;border-radius:3px!important;overflow:hidden}
 .seg button,.modes a,.modes button,.seg a{border:0!important;border-radius:0!important;background:var(--s2)!important;color:var(--ink2)!important;font:600 15px/1.2 var(--fb)!important;padding:11px 15px!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
 .seg button:hover,.modes a:hover,.modes button:hover{color:var(--ink)!important;background:var(--s3)!important}
-.seg button.on,.seg button[aria-pressed="true"],.seg button[aria-selected="true"],.modes a.on,.modes button.on,.modes [aria-pressed="true"]{background:var(--ink)!important;color:#081820!important}
+.seg button.on,.seg button[aria-pressed="true"],.seg button[aria-selected="true"],.modes a.on,.modes button.on,.modes [aria-pressed="true"]{background:var(--ink)!important;color:#090D1C!important}
 
 /* ---------- felületek ---------- */
 .card,.jc,.box2{background:var(--s1)!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
 .pill{border-radius:2px!important;letter-spacing:0!important;text-transform:none!important}
 
 /* ---------- lábléc ---------- */
-.xfoot{margin-top:clamp(40px,6vw,90px);background:#061218!important;border-top:1px solid var(--line)!important;color:var(--ink2);padding:clamp(36px,5vw,64px) 0 calc(80px + env(safe-area-inset-bottom,0px))!important;font:16px/1.5 var(--fb)}
+.xfoot{margin-top:clamp(40px,6vw,90px);background:#070915!important;border-top:1px solid var(--line)!important;color:var(--ink2);padding:clamp(36px,5vw,64px) 0 calc(80px + env(safe-area-inset-bottom,0px))!important;font:16px/1.5 var(--fb)}
 .xfoot-g{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
 .xfoot-g>.wrap{padding:0!important;margin:0!important}
 .xfoot .xlogo span{font-size:30px}.xfoot p{max-width:46ch;font-size:15.5px;margin:14px 0}
