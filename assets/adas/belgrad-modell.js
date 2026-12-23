@@ -4,7 +4,7 @@ import * as THREE from "../hu3d/lib/three.module.js";
 import {GLTFLoader} from "../hu3d/lib/GLTFLoader.js";
 import {MeshoptDecoder} from "../hu3d/lib/meshopt_decoder.module.js";
 import {Reflector} from "../hu3d/lib/Reflector.js";
-import {varosAdat} from "./belgrad-varos.js?v=1";
+import {varosAdat,SZOBA} from "./belgrad-varos.js?v=2";
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),D=Math.PI/180;let q=977;const rr=()=>{q=(q*16807)%2147483647;return q/2147483647;};
 export const FEL={
  skup1:{h:"skup",n:"A szerb parlament",a:{az:-37,el:1.2,R:156,t:[-2,29,2],f:31},b:{az:-26,el:1.6,R:126,t:[1,30,2],f:31}},
@@ -66,9 +66,26 @@ export function modell(r,ctex){
   /* modellek betöltése */
   const H={},L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),TL=new THREE.TextureLoader(),tex=u=>new Promise((j,n)=>TL.load(u,t=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;j(t);},undefined,n));
   let LT=null;
-  let KP=null;const kozos=()=>KP||(KP=(async()=>{const U="assets/adas/modell/",[g,t,l,a]=await Promise.all([L.loadAsync(U+"varos.glb?v=3"),tex(U+"varos.webp?v=3"),tex(U+"lomb.webp?v=3"),varosAdat(1,r)]);const O={};g.scene.traverse(o=>{if(o.isMesh)O[(o.name||o.parent.name).replace(/\W.*$/,"")]=o.geometry;});VT=t;LT=l;VG=O;VA=a;varos();VA.allit("skup",sc.fog);})());
+  let KP=null;const kozos=()=>KP||(KP=(async()=>{const U="assets/adas/modell/",[g,t,l,a]=await Promise.all([L.loadAsync(U+"varos.glb?v=3"),tex(U+"varos.webp?v=3"),tex(U+"lomb.webp?v=3"),varosAdat(2,r)]);const O={};g.scene.traverse(o=>{if(o.isMesh)O[(o.name||o.parent.name).replace(/\W.*$/,"")]=o.geometry;});VT=t;LT=l;VG=O;VA=a;varos();VA.allit("skup",sc.fog);})());
   const viz=m=>{m.onBeforeCompile=k=>{k.fragmentShader=k.fragmentShader.replace("#include <map_fragment>","vec4 q_=texture2D(map,vMapUv);diffuseColor.rgb*=q_.rgb*1.75;diffuseColor.a*=q_.a;");};return m;};
-  async function tolt(h){await kozos();const U="assets/adas/modell/"+h,[g,e,t,dz]=await Promise.all([L.loadAsync(U+".glb?v=3"),tex(U+"-epulet.webp?v=3"),tex(U+"-ter.webp?v=3"),fetch(U+"-disz.json?v=3").then(x=>x.json()).catch(()=>[])]);const G=new THREE.Group();
+  /* a parlament és a templom ablakai: valódi mélységű termek, függönyök, tükröződés */
+  function ablakok(h,a){const n=a.length/10,B=new THREE.InterleavedBuffer(new Float32Array(a),10),G=new THREE.BufferGeometry(),k=(s,o)=>new THREE.InterleavedBufferAttribute(B,s,o);G.setAttribute("position",k(3,0));G.setAttribute("uv",k(2,3));G.setAttribute("m",k(2,5));G.setAttribute("s",k(1,7));G.setAttribute("n",k(2,8));
+    const M=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{Z:{value:VA.szobak},tp:{value:h==="hram"?1:0}},vertexShader:"attribute vec2 m,n;attribute float s;varying vec2 u;varying vec3 w;flat varying vec2 M,N2;flat varying float S;void main(){u=uv;M=m;N2=n;S=s;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}",
+     fragmentShader:`precision highp sampler2DArray;uniform float tp;varying vec2 u;varying vec3 w;flat varying vec2 M,N2;flat varying float S;
+      float hv(float k){return fract(sin(S*.731+k*17.13)*43758.5453);}
+      ${SZOBA}
+      void main(){vec3 N=normalize(vec3(N2.x,0.,N2.y));vec3 E=normalize(w-cameraPosition);if(dot(E,N)>0.)discard;vec3 X=vec3(N.z,0.,-N.x);vec3 q=vec3(dot(E,X),E.y,max(.06,-dot(E,N)));
+       vec2 rm=vec2(max(M.x*(tp>.5?2.2:1.9),4.2),max(M.y*1.12,3.3));vec2 g=.5+(u-vec2(.5,.5))*M/rm+vec2((hv(1.)-.5)*.25*(1.-M.x/rm.x),0.);
+       float a=hv(2.),b=hv(3.);int l=tp>.5?35:M.y>5.?32:(b<.72?32+int(b*4.1):22+int((b-.72)*14.));float eg=tp>.5||M.y>5.?1.:step(a,.74);
+       float px=max(length(dFdx(u*M)),length(dFdy(u*M)));vec3 be=szoba(g,q,rm,l,max(0.,log2(px/rm.x*300.)));vec3 izz=szoba(vec2(.5),vec3(0.,0.,1.),vec2(1.),l,6.);
+       if(tp<.5&&l<26){vec3 me=vec3(1.,.80,.54);be*=me;izz*=me;}
+       int t=tp>.5||M.y>5.?0:(M.y<2.5?(b<.5?2:4):b<.62?1:b<.80?5:2);vec3 c=fuggony(u,be,izz,t,hv(5.)*.5,hv(6.),vec3(.9,.6,.32),eg);
+       vec2 e=min(u,1.-u)*M;float per=smoothstep(.02,.14,min(e.x,e.y));c*=mix(.42,1.,per);
+       if(tp>.5){vec2 k=abs(fract(u*M/vec2(.42,.42))-.5);c*=1.-.45*smoothstep(.45,.485,max(k.x,k.y))*clamp(1.4-px*18.,0.,1.);c*=vec3(.96,.92,.86);}
+       vec3 Nt=normalize(N+X*(hv(floor(u.x*2.)+floor(u.y*4.)*3.)-.5)*.05);c=c*(eg>.5?1.25:1.)+tukor(reflect(E,Nt),vec3(.5,.33,.17),px)*(.10+.9*pow(1.-clamp(-dot(E,N),0.,1.),4.))*(1.-eg*.5)*1.6;
+       c=c/(1.+c*.30);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}`});
+    const m=new THREE.Mesh(G,M);m.frustumCulled=false;return m;}
+  async function tolt(h){await kozos();const U="assets/adas/modell/"+h,[g,e,t,dz,ab]=await Promise.all([L.loadAsync(U+".glb?v=3"),tex(U+"-epulet.webp?v=3"),tex(U+"-ter.webp?v=3"),fetch(U+"-disz.json?v=3").then(x=>x.json()).catch(()=>[]),fetch(U+"-ablak.json?v=1").then(x=>x.json()).catch(()=>[])]);const G=new THREE.Group();if(ab.length)G.add(ablakok(h,ab));
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=(o.name+" "+(o.parent&&o.parent.name)).toLowerCase();o.material=/lomb/.test(n)?viz(new THREE.MeshBasicMaterial({vertexColors:true,map:LT,alphaTest:.42,side:THREE.DoubleSide})):new THREE.MeshBasicMaterial({map:/epulet/.test(n)?e:t,color:new THREE.Color(1.18,1.18,1.18),side:THREE.DoubleSide});o.frustumCulled=false;});
     G.add(g.scene);    if(dz.length){const q=new THREE.BufferGeometry(),c=[];dz.forEach(()=>{const k=rr()<.8?[1,.72,.36]:[1,.88,.66];c.push(...k);});q.setAttribute("position",new THREE.Float32BufferAttribute(dz.flat(),3));q.setAttribute("color",new THREE.Float32BufferAttribute(c,3));const P=new THREE.Points(q,new THREE.PointsMaterial({size:.55,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));P.frustumCulled=false;G.add(P);}
     if(h==="skup"){for(const s of[-1,1]){zaszlo(G,s*30,19.6,32.5,7.5,0);for(const z of[-4.4,-57.6])zaszlo(G,s*46.6,35.2,z,3.6,0);}nedves(G,280,130,19);}else nedves(G,136,190,60);

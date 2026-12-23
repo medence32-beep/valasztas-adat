@@ -7,7 +7,7 @@ import {RenderPass} from "../../hu3d/lib/RenderPass.js";
 import {UnrealBloomPass} from "../../hu3d/lib/UnrealBloomPass.js";
 import {OutputPass} from "../../hu3d/lib/OutputPass.js";
 import {Reflector} from "../../hu3d/lib/Reflector.js";
-import {modell,FEL,SOR} from "../belgrad-modell.js?v=3";
+import {modell,FEL,SOR} from "../belgrad-modell.js?v=4";
 const U=window._UJ,ST=document.getElementById("stage"),Q=new URLSearchParams(location.search);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
 const cv=document.createElement("canvas");cv.id="b3d";cv.width=1920;cv.height=1080;ST.prepend(cv);

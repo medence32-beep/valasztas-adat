@@ -1,3 +1,5 @@
 Saját készítésű 3D-modellek a szerb választási adás belgrádi bevágásaihoz (parlament, Szent Száva-templom, városképi tornyok, homlokzat-csempék).
 belgrad.bin, belgrad.json, bg-t*.webp, bg-lm.webp: az alaprajzok, emeletszámok, utcák, parkok és fák forrása az OpenStreetMap, © OpenStreetMap közreműködők, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright
 Ezekre a térképadatokból készült fájlokra szintén az ODbL vonatkozik.
+
+bg-szoba.webp, *-ablak.json: saját készítésű belső terek és ablaktáblák a házak, a parlament és a templom ablakaihoz.
