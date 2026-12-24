@@ -1,2 +1,2 @@
-MediaPipe Tasks Vision és face_landmarker.task: Google, Apache 2.0. PeerJS: MIT. Betű: Archivo, SIL OFL 1.1.
+MediaPipe Tasks Vision és face_landmarker.task: Google, Apache 2.0. PeerJS: MIT. Betűk: Big Shoulders Display, Instrument Sans (SIL OFL 1.1). maszk.bin: a MediaPipe szabványos arcmodelljéből (Apache 2.0). 3D: three.js (MIT).
 A jelszó ellenőrzője és a párosító szoba neve a jelszóból készül (PBKDF2), maga a jelszó nincs a kódban.

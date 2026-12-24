@@ -1,15 +1,21 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mogmérő: arcpárbaj 1v1</title>
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://api.github.com https://*.peerjs.com wss://*.peerjs.com http://localhost:9100 ws://localhost:9100"><meta name="robots" content="noindex"><meta name="theme-color" content="#7D0D24"><meta name="description" content="Élő arcpárbaj kamerával, egy az egy ellen."><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23C4173A' d='M0 0h19L13 32H0z'/><path fill='%231D44C9' d='M19 0h13v32H13z'/></svg>">
-<link rel="preload" href="assets/fo3/betu/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/mog/mog.css?v=3"></head>
-<body data-k="kapu"><div id="mezo" aria-hidden="true"><i class="pir"></i><i class="kek"></i></div>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://api.github.com https://*.peerjs.com wss://*.peerjs.com http://localhost:9100 ws://localhost:9100"><meta name="robots" content="noindex"><meta name="theme-color" content="#08060C"><meta name="description" content="Élő arcpárbaj kamerával, egy az egy ellen."><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23FF3B4E' d='M0 0h19L13 32H0z'/><path fill='%233E7BFF' d='M20 0h12v32H14z'/></svg>">
+<link rel="preload" href="assets/mog/betu/bs-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/mog/mog.css?v=4">
+<script type="importmap">{"imports":{"three":"./assets/hu3d/lib/three.module.js"}}</script></head>
+<body data-k="kapu">
+<div id="arena">
+ <div class="kep" id="kb"><canvas id="en" width="720" height="720"></canvas><video id="bv" autoplay playsinline muted></video></div>
+ <div class="kep" id="kj"><video id="ov" autoplay playsinline muted></video></div>
+ <canvas id="gl" aria-hidden="true"></canvas><div class="arny" aria-hidden="true"></div>
+ <div id="bvar"></div><div id="var"></div>
+ <p class="sugo" id="sugo" role="status"></p>
+ <div class="ala te"><strong id="n1"></strong><span id="e1"></span><div class="pont" id="p1"></div></div>
+ <div class="ala o"><strong id="n2"></strong><span id="e2"></span><div class="pont" id="p2"></div></div>
+</div>
 <header><b class="nev">Mogmérő</b><span id="fej"></span></header>
-<main>
-<section id="kapu"><h1>Ki mogol kit?</h1><p class="al">Két kamera, nyolc másodperc, egy győztes.</p>
- <form id="jf"><label for="jsz">Jelszó</label><div class="sor"><input id="jsz" type="password" autocomplete="off" autofocus required><button>Játszom</button><button id="nezek" class="hal">Csak nézem</button></div><p id="jh" class="hiba" role="alert"></p></form>
- <ul class="all"><li id="a1">Párosító: ellenőrzöm</li><li id="a2">Arcfelismerő: betöltöm</li></ul></section>
-<section id="ring">
- <div class="lap te"><div class="kep"><canvas id="en" width="480" height="600"></canvas><video id="bv" autoplay playsinline muted></video><div id="bvar"></div><p class="sugo" id="sugo" role="status"></p></div><div class="ala"><strong id="n1"></strong><span id="e1"></span></div><div class="pont" id="p1"></div></div>
- <div class="koz" id="koz"></div>
- <div class="lap o"><div class="kep"><video id="ov" autoplay playsinline muted></video><div id="var"></div></div><div class="ala"><strong id="n2"></strong><span id="e2"></span></div><div class="pont" id="p2"></div></div>
-</section></main><p id="nezok" role="status"></p><div id="szam" aria-live="assertive"></div>
-<script src="assets/mog/peerjs.min.js"></script><script type="module" src="assets/mog/mog.js?v=3"></script></body></html>
+<main id="kapu"><div><h1>Ki mogol kit?</h1><p class="al">Két kamera, nyolc másodperc, egy győztes.</p></div>
+ <form id="jf"><label for="jsz">Jelszó</label><input id="jsz" type="password" autocomplete="off" autofocus required><div class="sor"><button>Játszom</button><button id="nezek" class="hal">Csak nézem</button></div><p id="jh" class="hiba" role="alert"></p>
+ <ul class="all"><li id="a1">Párosító: ellenőrzöm</li><li id="a2">Arcfelismerő: betöltöm</li></ul></form></main>
+<div class="koz" id="koz"></div>
+<p id="nezok" role="status"></p><div id="szam" aria-live="assertive"></div>
+<script src="assets/mog/peerjs.min.js"></script><script type="module" src="assets/mog/mog.js?v=4"></script></body></html>
