@@ -5,6 +5,7 @@
 <meta name="description" content="Repülj végig 3D-ben 2026 választásain: a magyar, az amerikai és a spanyol eredmény körzetenként kiemelkedő térképen, és élőben a szerb elnökválasztás.">
 <link rel="canonical" href="https://voksmero.hu/repules">
 <meta property="og:type" content="website"><meta property="og:locale" content="hu_HU"><meta property="og:site_name" content="Voksmérő"><meta property="og:title" content="Repülj végig 2026 választásain 3D-ben"><meta property="og:description" content="A körzetek magassága és színe a valódi eredmény. Magyarország, USA, Spanyolország, és élőben Szerbia."><meta property="og:url" content="https://voksmero.hu/repules"><meta property="og:image" content="https://voksmero.hu/assets/og/repules.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04050d"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap"><link rel="stylesheet" href="assets/design/fejlec.css?v=1">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;overflow-x:hidden}img,svg,canvas{display:block}a{color:inherit}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button,input{font:inherit;color:inherit}
 .ugr{position:fixed;left:12px;top:-80px;z-index:99;padding:10px 16px;background:#fff;color:#000}.ugr:focus{top:12px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .valt{position:fixed;z-index:60;right:14px;bottom:14px;display:flex;align-items:center;background:#111;color:#fff;font:600 15px system-ui,sans-serif;padding:4px;border-radius:99px;box-shadow:0 0 0 1.5px #fff6}.valt span{padding:0 6px 0 12px;opacity:.75}.valt a{padding:7px 12px;text-decoration:none;border-radius:99px}.valt a:hover{background:#fff3}.valt a[aria-current]{background:#fff;color:#111}
@@ -47,7 +48,27 @@ h1,h2{font-weight:820;font-stretch:122%;line-height:.96;letter-spacing:-.022em;t
 @media(max-width:820px),(max-aspect-ratio:21/20){.ut{bottom:12px;gap:14px}.ut li button{font-size:0;width:34px;height:44px;padding:0}.ut li button::before{top:14px}.ut ol::before,.ut ol::after{top:20px}.ut button b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ut .ind{min-height:46px;padding:0 18px;font-size:16px}.al>div,.al.veg>div{padding-bottom:92px}.dat{margin-bottom:8px;font-size:16px}.ker input{width:112px}.fej{gap:14px}}
 </style></head><body>
 <a class="ugr" href="#tartalom">Ugrás a tartalomra</a>
-<div class="sz"><canvas id="gomb" aria-hidden="true"></canvas></div><div id="cimkek"></div><div id="bub" role="status"></div><header class="fej"><a class="logo" href="./" aria-label="Voksmérő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4"/></svg><span>voksmérő</span></a><nav aria-label="Fő menü"><a href="szerb-valasztas">Szerbia 2026</a><a href="valasztasok">Választások</a><a href="naptar">Naptár</a><a href="szimulatorok">Szimulátorok</a><a href="./#jatekok">Játékok</a><a href="hirek">Hírek</a></nav><details class="men"><summary>Menü</summary><div><a href="szerb-valasztas">Szerbia 2026</a><a href="valasztasok">Választások</a><a href="naptar">Naptár</a><a href="szimulatorok">Szimulátorok</a><a href="./#jatekok">Játékok</a><a href="hirek">Hírek</a></div></details><div class="ker" data-kereso><input type="search" placeholder="Keresés" aria-label="Ország vagy oldal keresése" autocomplete="off"><ul hidden></ul></div></header>
+<div class="sz"><canvas id="gomb" aria-hidden="true"></canvas></div><div id="cimkek"></div><div id="bub" role="status"></div><header class="xh">
+  <div class="xw xh-in">
+    <a class="xlogo" href="./" aria-label="Voksmérő kezdőlap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8h4" stroke="#F5B83D"/></svg><span>voksmérő<i>.</i></span></a>
+    <nav class="xnav" aria-label="Fő navigáció" onclick="if(event.target.closest('a'))this.closest('.xh').classList.remove('open')">
+      <a href="./#orszagok">Országok</a>
+      <a href="szerb-valasztas"><i class="xdot"></i>Szerbia 2026</a>
+      <a href="valasztasok">Választások</a>
+      <a href="naptar">Naptár</a>
+      <a href="szimulatorok">Szimulátorok</a>
+      <a href="./#jatekok" >Játékok</a>
+    </nav>
+    <form class="xsearch" id="xqs" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <label class="sr" for="xq">Ország vagy oldal keresése</label>
+      <input id="xq" type="search" placeholder="Ország vagy oldal…" aria-expanded="false" aria-controls="xsug">
+      <div class="xsug" id="xsug" role="listbox" hidden></div>
+    </form>
+    <button class="xmenu" type="button" aria-label="Menü" aria-expanded="false" onclick="var h=this.closest('.xh');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <button class="ibtn" id="theme" type="button" aria-label="Téma" hidden></button>
+  </div>
+</header>
 <main id="tartalom">
 <section class="al" data-al="nyito"><div><h1>Repülj végig az év választásain</h1><p class="le">Görgess, vagy indítsd el, és elviszünk minden helyszínre. A körzetek magassága és színe a valódi eredmény.</p></div></section>
 <section class="al" data-al="hu"><div><p class="dat">2026. április 12.</p><h2>Magyarország</h2><p class="le">A Tisza 141 mandátummal kétharmados többséget szerzett. Minél magasabb egy körzet, annál nagyobb volt a győztes előnye.</p><div class="er"><div style="--c:#3B82F6;--w:53.18%"><span>Tisza</span><b>53,18%</b><i></i></div><div style="--c:#F28C1A;--w:38.61%"><span>Fidesz–KDNP</span><b>38,61%</b><i></i></div><div style="--c:#74A83A;--w:5.63%"><span>Mi Hazánk</span><b>5,63%</b><i></i></div></div><div class="gb"><a class="g k" href="magyarorszag">Részletes eredmények</a></div></div></section>
@@ -60,6 +81,7 @@ h1,h2{font-weight:820;font-stretch:122%;line-height:.96;letter-spacing:-.022em;t
 <ul><li><a href="magyarorszag">Magyarország</a></li><li><a href="szerbia">Szerbia</a></li><li><a href="spanyolorszag">Spanyolország</a></li><li><a href="nemetorszag">Németország</a></li><li><a href="ausztria">Ausztria</a></li><li><a href="szlovakia">Szlovákia</a></li><li><a href="romania">Románia</a></li><li><a href="egyesult-allamok">Egyesült Államok</a></li></ul>
 <ul><li><a href="modszertan">Rólunk és módszertan</a></li><li><a href="adatvedelem">Adatvédelem</a></li><li><a href="impresszum">Impresszum</a></li><li><a href="https://www.facebook.com/voksmero" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@voksmero.hu" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@voksmero_elo" rel="noopener">YouTube</a></li></ul></div></footer>
 <script src="assets/orszagok.js?v=15"></script><script src="assets/hirek.js?v=2"></script><script src="assets/fo3/kozos.js?v=2"></script>
+<script src="assets/design/keret.js?v=9" defer></script><script src="assets/design/unnep.js?v=1" defer></script>
 <script>
 (function(){var A=[].slice.call(document.querySelectorAll("[data-al]")),B=[].slice.call(document.querySelectorAll(".ut li button")),I=document.querySelector(".ind"),ol=document.querySelector(".ut ol"),ut=document.querySelector(".ut"),raf=0,H=document.documentElement;
 function Y(i){var r=A[i].getBoundingClientRect();return i===0?0:Math.max(0,r.top+scrollY+r.height/2-innerHeight/2);}
