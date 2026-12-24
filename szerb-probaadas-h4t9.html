@@ -1390,7 +1390,7 @@ addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeo
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
 const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
 let SIMORA=null;/* csak a próbaüzemben (est): az óra is a gyorsított estével halad */
-/* PRÓBA: ma ugyanennyi óra = a választás napján ugyanennyi óra (pontosan 5 nap) */const PROBA_OFF=(5*864e5);
+/* PRÓBA: ma ugyanennyi óra = a választás napján ugyanennyi óra (pontosan 5 nap) */const PROBA_OFF=248100000;
 const now=()=>new Date(SIMORA!=null?SIMORA:tfix?tfix+(Date.now()-t0real):Date.now()+PROBA_OFF);
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
@@ -2000,7 +2000,7 @@ if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić
     jel:[["Radomir Saičić",52.10,"#B8452A",1302700],["Ivica Dačić",18.40,"#9E1B32",460100],["Bogoljub Karić",13.20,"#2459A8",330060]]});}
 if(Q.get("demo")==="2")applyRes({rv:31.40,rvt:"14:00"});
 /* ---- PRÓBAADÁS: előre kisorsolt, kitalált eredmények a „proba” ágról (r6/index.json: [valós idő ms, fájl]) ---- */
-(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r6/";let IX=null,CURF="",FUT=false;
+(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r7/";let IX=null,CURF="",FUT=false;
   function tick(){if(!IX||FUT)return;const n=tfix?now().getTime()-PROBA_OFF:Date.now();let f=null;for(const e of IX)if(e[0]<=n)f=e[1];else break;if(!f||f===CURF)return;FUT=true;
     fetch(PB+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{FUT=false;if(o){CURF=f;applyRes(o);}}).catch(()=>{FUT=false;});}
   function idx(){fetch(PB+"index.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.s){IX=j.s;tick();}else setTimeout(idx,15000);}).catch(()=>setTimeout(idx,15000));}
@@ -2109,7 +2109,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     if(t)frShow(t);}
   /* ---- becslés-leleplezés ---- */
   let revT=[];
-  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-probarev6-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
+  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-prev-r7-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
     revT.forEach(clearTimeout);revT=[];const R=$("rev"),B=b.v.slice().sort((x,y)=>y[1]-x[1]),mx=Math.max(60,B[0][1]+8);
     R.innerHTML='<div class="rh"><span class="tg">Becslés</span><span>'+(b.f||"Urnazárás utáni becslés")+(b.t?" · "+b.t:"")+'</span><em>Nem végeredmény</em></div><div class="rl">'+
       B.map((r,i)=>'<div class="rr" data-i="'+i+'" style="--c:'+(jelInfo(r[0]).c||"#55657F")+'"><span class="rp">'+pic(r[0])+'</span><b>'+r[0]+'</b><span class="rb"><s></s><i style="left:'+(50/mx*100)+'%"></i></span><em>0%</em></div>').join("")+
@@ -2520,7 +2520,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
 /* ===== ELSŐ EREDMÉNYEK (2026-12-13) =====
    Az első hivatalos részeredménynél a kommentár azonnal megáll (akkor is, ha épp az elemző beszél), és a műsorvezető
    előre felolvasott mondata szól: megérkeztek az első eredmények. Csak egyszer, csak az első eredményeknél. */
-{let ELSOL=null;const KEY="vm-probaelso6-"+(Q.get("sim")?"sim":"2026-12-27");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
+{let ELSOL=null;const KEY="vm-pelso-r7-"+(Q.get("sim")?"sim":"2026-12-27");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
   const elsoLoad=()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/elso.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null)
     .then(j=>{if(j&&Array.isArray(j.l))ELSOL=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{});
   elsoLoad();setInterval(elsoLoad,300000);
