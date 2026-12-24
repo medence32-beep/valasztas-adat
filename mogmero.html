@@ -1,0 +1,15 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mogmérő: arcpárbaj 1v1</title>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com http://localhost:9100 ws://localhost:9100"><meta name="robots" content="noindex"><meta name="theme-color" content="#7D0D24"><meta name="description" content="Élő arcpárbaj kamerával, egy az egy ellen."><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23C4173A' d='M0 0h19L13 32H0z'/><path fill='%231D44C9' d='M19 0h13v32H13z'/></svg>">
+<link rel="preload" href="assets/fo3/betu/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/mog/mog.css?v=1"></head>
+<body data-k="kapu"><div id="mezo" aria-hidden="true"><i class="pir"></i><i class="kek"></i></div>
+<header><b class="nev">Mogmérő</b><span id="fej"></span></header>
+<main>
+<section id="kapu"><h1>Ki mogol kit?</h1><p class="al">Két kamera, nyolc másodperc, egy győztes.</p>
+ <form id="jf"><label for="jsz">Jelszó</label><div class="sor"><input id="jsz" type="password" autocomplete="off" autofocus required><button>Belépek</button></div><p id="jh" class="hiba" role="alert"></p></form>
+ <ul class="all"><li id="a1">Párosító: ellenőrzöm</li><li id="a2">Arcfelismerő: betöltöm</li></ul></section>
+<section id="ring">
+ <div class="lap te"><div class="kep"><canvas id="en" width="480" height="600"></canvas><p class="sugo" id="sugo" role="status"></p></div><div class="ala"><strong id="n1"></strong><span id="e1"></span></div><div class="pont" id="p1"></div></div>
+ <div class="koz" id="koz"></div>
+ <div class="lap o"><div class="kep"><video id="ov" autoplay playsinline muted></video><div id="var"></div></div><div class="ala"><strong id="n2"></strong><span id="e2"></span></div><div class="pont" id="p2"></div></div>
+</section></main><div id="szam" aria-live="assertive"></div>
+<script src="assets/mog/peerjs.min.js"></script><script type="module" src="assets/mog/mog.js?v=1"></script></body></html>

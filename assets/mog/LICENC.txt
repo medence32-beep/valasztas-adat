@@ -1,0 +1,2 @@
+MediaPipe Tasks Vision és face_landmarker.task: Google, Apache 2.0. PeerJS: MIT. Betű: Archivo, SIL OFL 1.1.
+A jelszó ellenőrzője és a párosító szoba neve a jelszóból készül (PBKDF2), maga a jelszó nincs a kódban.
