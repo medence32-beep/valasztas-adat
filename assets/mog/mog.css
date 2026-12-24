@@ -17,14 +17,14 @@ body:not([data-k=kapu]):not([data-k=nez]) #kb,.bvan #kb,.van #kj{visibility:visi
 .arny{position:absolute;inset:auto 0 0;height:min(58%,520px);background:linear-gradient(transparent,rgba(8,6,12,.62) 45%,rgba(8,6,12,.94));pointer-events:none}[data-k=kapu] .arny{height:75%}
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--sz) 40px;background:linear-gradient(rgba(8,6,12,.75),transparent);pointer-events:none}
 .nev{font:900 30px/1 Nagy;letter-spacing:.005em}#fej{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}#fej i{font-style:normal;color:var(--ha)}
-h1{font:900 clamp(86px,11.6vw,215px)/.8 Nagy;letter-spacing:-.015em;white-space:nowrap}
+h1{font:900 clamp(86px,10.6vw,205px)/.8 Nagy;letter-spacing:-.015em;white-space:nowrap}
 button{font:700 17px/1.1 Kis;color:var(--e);background:var(--cs);border:0;border-radius:999px;padding:17px 28px;cursor:pointer;transition:background .15s,box-shadow .15s}button:hover{background:#fff;box-shadow:0 0 0 5px rgba(244,240,245,.2)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default;box-shadow:none}
 button.hal{background:rgba(244,240,245,.13);color:var(--cs)}button.hal:hover{background:rgba(244,240,245,.24);box-shadow:none}
 :focus-visible{outline:3px solid var(--cs);outline-offset:3px}
 input{font:600 19px/1 Kis;color:var(--cs);background:rgba(8,6,12,.6);border:0;box-shadow:inset 0 0 0 1.5px rgba(244,240,245,.38);border-radius:14px;padding:17px 18px;min-width:0;width:100%}input:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--cs)}
 label{display:block;font-weight:600;margin-bottom:8px}
 #kapu{display:none;position:relative;min-height:100dvh;padding:90px var(--sz) max(34px,env(safe-area-inset-bottom));align-items:flex-end;justify-content:space-between;gap:40px}[data-k=kapu] #kapu{display:flex}
-.al{font-size:clamp(18px,1.7vw,25px);margin-top:22px;color:var(--cs)}#jf{width:min(100%,400px);flex:none}.sor{display:flex;gap:10px;margin-top:10px}.sor button{flex:1;padding-inline:12px}.hiba{min-height:1.5em;margin-top:10px;font-weight:600;color:#FFB4B4}
+.al{font-size:clamp(18px,1.7vw,25px);margin-top:22px;color:var(--cs)}#jf{flex:0 1 400px;min-width:290px}.sor{display:flex;gap:10px;margin-top:10px}.sor button{flex:1;padding-inline:12px}.hiba{min-height:1.5em;margin-top:10px;font-weight:600;color:#FFB4B4}
 .all{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--ha)}.all li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#655c70;margin-right:8px}.all li.jo::before{background:#5BE39A}.all li.rossz::before{background:#FF8A7A}
 /* nevek és pontok a két sarokban */
 .ala{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));display:grid;gap:0 12px;max-width:31vw}.te{left:var(--sz)}.o{right:var(--sz);text-align:right}
@@ -49,7 +49,7 @@ summary{cursor:pointer;font-weight:600;padding:4px;list-style-position:inside;co
 #szam{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:900 min(96vw,92vh)/.8 Nagy;text-shadow:0 0 90px rgba(8,6,12,.75)}#szam:empty{display:none}#szam span{animation:be .9s cubic-bezier(.15,.9,.3,1) both}@keyframes be{0%{transform:scale(1.5);opacity:0}22%{transform:none;opacity:1}70%{opacity:1}100%{opacity:0}}
 @media(min-width:861px){.g:has(details[open])>:is(h2,p){display:none}#arena:has(~.koz details[open]) .arny{height:88%}}
 @media(max-width:860px){
- #kapu{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:22px}#jf{width:100%;max-width:480px}h1{font-size:clamp(54px,18.6vw,150px)}.al{margin-top:12px}
+ #kapu{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:22px}#jf{flex:none;width:100%;max-width:480px}h1{font-size:clamp(54px,18.6vw,150px)}.al{margin-top:12px}
  body:not([data-k=kapu]) #arena{bottom:var(--dh,300px)}.koz{left:0;right:0;transform:none;bottom:0;width:auto;padding:16px var(--sz) max(18px,env(safe-area-inset-bottom));background:var(--e);gap:10px}.koz h2{font-size:clamp(44px,13vw,64px)}.koz .g{gap:10px}
  #fej i{display:none}.ala{bottom:10px;max-width:47vw}.ala strong{font-size:27px}.ala span{font-size:15px}.pont{font-size:clamp(66px,20vw,110px);margin-bottom:6px}.arny{height:52%}.te{left:12px}.o{right:12px}
  #var,#bvar{bottom:12px;max-width:45vw;right:12px}#bvar{left:12px}#var p{font-size:14px;line-height:1.35}.sugo{left:12px;top:70px;max-width:45vw;font-size:27px}
