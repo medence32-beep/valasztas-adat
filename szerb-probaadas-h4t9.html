@@ -1396,7 +1396,7 @@ const now=()=>new Date(SIMORA!=null?SIMORA:tfix?tfix+(Date.now()-t0real):Date.no
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
 const fmt=(x,d)=>Number(x).toLocaleString("hu-HU",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
+const R22H={"10:00":9.59,"12:00":20.52,"14:00":31.56,"16:00":41.56,"18:00":50.82,"20:00":58.62}; /* 20:00: a 2022-es végleges részvétel (a RIK akkor urnazáráskor nem közölt külön adatot) */
 /* jelöltek: a jelöltállítás után frissül; fotó: assets/rs/<k>, hivatalos: ok:1 */
 const JEL=[
   {n:"Radomir Saičić",d:"saicic-d4.png?v=1",v:[],w:"saicic-d3.png?v=3",k:"saicic.png?v=7",ok:1,s:"akadémikus, a Diáklista jelöltje",c:"#B8452A"},
@@ -2861,7 +2861,7 @@ function renderZar(fresh){const E=$("zarsc");if(!E)return;const o=RES||{};
   if(fresh||!E.childElementCount){const P=MAPD?Object.keys(MAPD.d).map((n,i)=>'<path style="--i:'+i+'" d="'+MAPD.d[n]+'"/>').join(""):"";
     E.innerHTML='<div class="zm">'+(P?'<svg viewBox="'+MAPD.vb.join(" ")+'">'+P+'</svg>':'')+'<div class="zl">Mind a 30 körzetben egyszerre zárnak</div></div>'+
       '<div class="zr2"><div class="ck2"><small class="zk2">Urnazárásig</small><b class="zc2">–</b></div><div><small>Választópolgár</small><b>6 448 062</b></div><div><small class="zrk">Részvétel</small><b class="zrv">–</b></div><div><small>Első becslések</small><b>21 óra körül</b></div></div>';}
-  const rv=(o.rvh&&o.rvh.length&&!o._rvh0)?o.rvh[o.rvh.length-1]:null,R22={"10:00":9.59,"12:00":20.52,"14:00":29.98,"16:00":41.56,"18:00":50.82,"20:00":58.62};
+  const rv=(o.rvh&&o.rvh.length&&!o._rvh0)?o.rvh[o.rvh.length-1]:null,R22={"10:00":9.59,"12:00":20.52,"14:00":31.56,"16:00":41.56,"18:00":50.82,"20:00":58.62};
   const k=E.querySelector(".zrk"),v=E.querySelector(".zrv");if(rv&&+rv[1]>0){k.textContent="Részvétel "+rv[0]+"-kor"+(R22[rv[0]]!=null?" · 2022: "+fmt(R22[rv[0]],2)+"%":"");v.textContent=fmt(+rv[1],2)+"%";}else{k.textContent="Részvétel 2022-ben";v.textContent="58,62%";}
   clearInterval(ZART);const tick=()=>{const ms=ZAR-now(),c=E.querySelector(".zc2"),kk=E.querySelector(".zk2"),bx=E.querySelector(".ck2");if(!c)return;
     if(ms>0){const m=Math.floor(ms/6e4),ss=Math.floor(ms/1e3)%60;c.textContent=m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0")+":"+String(ss).padStart(2,"0"):m+":"+String(ss).padStart(2,"0");kk.textContent="Urnazárásig";bx.classList.remove("z");}

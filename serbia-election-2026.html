@@ -565,7 +565,7 @@ const f1=x=>(Math.round(x*100)/100).toFixed(2),f2=f1;
 const fi=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
 const NYIT=new Date("2026-12-27T07:00:00+01:00"),KD=new Date("2026-12-27T20:00:00+01:00"),NAPV=new Date("2026-12-28T08:00:00+01:00");
-const P22={"10":9.59,"14":29.8,"18":50.82,"vege":58.62},R22H={"10:00":9.59,"12:00":20.52,"14:00":29.8,"16:00":41.56,"18:00":50.82};
+const P22={"10":9.59,"14":31.56,"18":50.82,"vege":58.62},R22H={"10:00":9.59,"12:00":20.52,"14:00":31.56,"16:00":41.56,"18:00":50.82};
 /* jelöltek – ugyanaz a lista, mint az adásban; a jelöltállítás (dec. 6.) után frissül */
 const JL=[
   {n:"Radomir Saičić",k:"saicic.png?v=7",s:"academic, Student List candidate",c:"#B8452A"},
@@ -981,7 +981,7 @@ function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){retu
 function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function hhmm(iso){try{return new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
 const nf=v=>Number(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
-const P22={"10":9.59,"14":29.8,"18":50.82};
+const P22={"10":9.59,"14":31.56,"18":50.82};
 const demo=new URLSearchParams(location.search).get("demo");
 window.rsHirek=function(E){
   if(!E)return;window._rsE=E;
