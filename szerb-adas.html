@@ -754,7 +754,7 @@ path.fl{animation:fp .9s ease-out}@keyframes fp{0%{filter:brightness(1.8)}100%{f
 #elo.fal .ev{display:none}
 /* a YouTube saját feliratai (cím, csatorna, logó) a kép szélén vannak: a lejátszót kicsit nagyobbra vesszük, a széleket levágjuk; egér nem ér hozzá */
 #elo .ev,.elow{overflow:hidden;background:#000}.elow{position:absolute;inset:0;pointer-events:none}
-.elow iframe{position:absolute;left:-11%;top:-11%;width:122%;height:122%;border:0;background:#000;pointer-events:none;opacity:0;transition:opacity .7s}
+.elow iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000;pointer-events:none;opacity:0;transition:opacity .7s}
 .elow.kesz iframe{opacity:1}
 .elow .elk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font:800 34px/1 var(--f-c);letter-spacing:3px;text-transform:uppercase;transition:opacity .5s}
 .elow.kesz .elk{opacity:0}
@@ -1630,7 +1630,7 @@ window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
 function go(i,force){if(BREAK||PIN||(FOC&&!force))return;if(ACT[i]===cur&&!force&&!UPD)return;fx("wipe",.7);try{msPrep(ACT[i]);}catch(_){}const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
   setTimeout(()=>{if(UPD&&!BREAK&&komCsend()){reloadNow();return;}show(i);},420);}
 /* 2026-12-27: új változatra csak akkor töltünk újra, amikor a kommentátor épp nem beszél (különben a mondat közepén elvágnánk, és elölről kezdené); 4 perc után mindenképp */
-let UPDT=0;function komCsend(){if(!UPDT)UPDT=Date.now();return (!KOMP&&!KOMQ.length&&!KOMSTOP)||Date.now()-UPDT>240000;}
+let UPDT=0;function komCsend(){if(ELO&&Date.now()-(UPDT||Date.now())<18e5)return false;/* élő kapcsolás közben nem töltünk újra */if(!UPDT)UPDT=Date.now();return (!KOMP&&!KOMQ.length&&!KOMSTOP)||Date.now()-UPDT>240000;}
 function next(){FOC=null;OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
 function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
 /* Új változat: percenként megnézzük, változott-e az oldal; ha igen, a következő váltáskor, az áttűnés takarásában töltünk újra */
@@ -1927,6 +1927,7 @@ let REKKI=true;/* adas.json „ads”: false → nincs automatikus reklám- és 
 function applyState(c,delaySoon){REKKI=c.ads===false;if(REKKI&&BREAK&&BRK&&BRK.auto)adEnd();if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
+  try{applyMond(c.mond);}catch(_){}
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
   TIPP=c.tipp&&c.tipp.x?c.tipp:null;if(TIPP&&TIPP.most&&TIPP.most!==window._tipM){const kor=Date.now()-TIPP.most;window._tipM=TIPP.most;if(kor<60000)tipShow();}
   if(c.feny&&c.feny.t&&c.feny.t!==window._fenyT){window._fenyT=c.feny.t;const kor=Date.now()-c.feny.t;try{if(c.feny.m==="ki"){if(kor<6*3600e3)fenyKi(kor<60000);}else fenyBe(kor<60000);}catch(e){console.warn(e);}}
@@ -2243,7 +2244,7 @@ function ugJump(id){if(NOUG||PIN||BREAK||fix!=null||$("soon").classList.contains
   const n=Date.now();let until=Math.ceil(n/DUR)*DUR;if(until-n<12000)until+=DUR;focIg(id,until);
   if(ACT[k]===cur)return;
   fx("wipe",.7);const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
-  setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}if(FOC&&FOC.id===id){const kk=ACT.findIndex(e=>e.dataset.s===id);if(kk>=0)show(kk);}},420);}
+  setTimeout(()=>{if(UPD&&!BREAK&&!ELO){reloadNow();return;}if(FOC&&FOC.id===id){const kk=ACT.findIndex(e=>e.dataset.s===id);if(kk>=0)show(kk);}},420);}
 function focIg(id,until,tart){FOC={id,until,tart};
   clearTimeout(FOCT);FOCT=setTimeout(()=>{const f=FOC;FOC=null;if(!f||PIN||BREAK)return;const j=ACT.findIndex(e=>e.dataset.s===f.id);if(j<0)return;
     /* a körforgás az ugrás utáni képernyővel folytatódik: az eltolást úgy állítjuk, hogy a következő szeletben j+1 jöjjön */
@@ -2500,6 +2501,13 @@ setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, ak
   const lep=()=>{if(BEM!==my)return;KOMQ.length=0;if(KOMP&&Date.now()-t0<30000){setTimeout(lep,300);return;}KOMSTOP=true;
     h.then(b=>ac().decodeAudioData(b)).then(buf=>{if(BEM!==my)return;const a=ac(),q=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;q.buffer=buf;q.connect(g);g.connect(MASTER);KOMDUCK=true;bedSync();
       try{capStart(e.b,buf.duration,buf);}catch(_){}try{msSzolo(1);}catch(_){}q.onended=()=>setTimeout(megy,250);q.start(a.currentTime+.4);}).catch(megy);};lep();};}
+/* egyszeri bemondás a vezérlésből: {x: szöveg, t: idő}; a műsorvezető hangján, a kapcsolás vagy az éppen folyó mondat után */
+let MONDT=0;try{MONDT=+sessionStorage.getItem("vm-mond")||0;}catch(_){}
+function applyMond(m){if(!m||!m.x||!(m.t>MONDT)||Date.now()-m.t>240000)return;MONDT=m.t;try{sessionStorage.setItem("vm-mond",m.t);}catch(_){}
+  const h=fetch(FURL+"/bemond?x="+encodeURIComponent(m.x),{cache:"no-store"}).then(r=>r.ok?r.arrayBuffer():Promise.reject(0)),t0=Date.now();h.catch(()=>{});
+  const lep=()=>{if(ELO||BREAK){if(Date.now()-t0<240000)setTimeout(lep,500);return;}if(KOMP&&Date.now()-t0<30000){setTimeout(lep,250);return;}KOMSTOP=true;
+    const vege=()=>{KOMSTOP=false;KOMDUCK=false;try{capStop();}catch(_){}try{bedSync();}catch(_){}};
+    h.then(b=>ac().decodeAudioData(b)).then(buf=>{const a=ac(),q=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;q.buffer=buf;q.connect(g);g.connect(MASTER);KOMDUCK=true;bedSync();try{capStart(m.x,buf.duration,buf);}catch(_){}q.onended=()=>setTimeout(vege,300);q.start(a.currentTime+.3);setTimeout(()=>{if(KOMSTOP)vege();},buf.duration*1000+4000);}).catch(vege);};setTimeout(lep,400);}
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
 /* ---- reklám előtt a kommentátor bejelenti a szünetet és ajánlja a voksmero.hu-t ----
    A kommentátor-program induláskor felolvastat néhány kész mondatot, és a hang/promo.json-ba teszi; a reklám indításakor
