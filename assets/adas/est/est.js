@@ -215,7 +215,7 @@ function okrUj(){const o=R().okrp||{},f=R().okrf||{};Object.keys(o).forEach(k=>{
 /* ---------- körforgás: mi kerülhet képernyőre ---------- */
 const ELOTT=new Set(["cd","men","fig","num","tet","jel","r22"]);
 window._ESTOK=id=>{const v=van(),n=A.now(),z=n>=ZAR;if(id==="intro")return !v&&!bec();if(id==="cd")return !z&&!v&&!zarA();if(ELOTT.has(id))return !v&&!(bec()&&id!=="jel")&&(id!=="men"||!z);
-  if(id==="zar")return zarA();if(id==="pod")return v;if(id==="elem"&&vege())return false;if(id==="tabla")return Object.keys(R().okrp||{}).length>=3;if(id==="rvt")return Object.keys(R().okrv||{}).length>=6;if(id==="hatra")return v&&!vege()&&(+R().rp||0)>=5&&(+R().rp||0)<97&&!!A.BIR;if(id==="szo")return v&&szoros().length>0;if(id==="bec")return bec()&&!(v&&(+R().rp||0)>=15);return null;};
+  if(id==="zar")return zarA();if(id==="pod")return v;if(id==="elem"&&vege())return false;if(id==="tabla")return Object.keys(R().okrp||{}).length>=3;if(id==="rvt")return Object.keys(R().okrv||{}).length>=6;if(id==="hatra")return v&&!vege()&&(+R().rp||0)>=5&&(+R().rp||0)<97&&!!A.BIR;if(id==="szo")return v&&szoros().length>0;if(id==="bec")return !!bec()&&!vege();return null;};
 const zarA=()=>{const n=A.now();return !van()&&n>=ZAR-15*6e4&&n<ZAR+20*6e4;};
 
 /* ---------- nagy bejátszók ---------- */
