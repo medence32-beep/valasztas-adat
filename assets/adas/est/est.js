@@ -193,7 +193,7 @@ function fejlec(){const n=A.now(),d=A.isDay(),p=E.querySelector("#e-top .ph");le
   if(van())b=vege()?"Végeredmény":"Előzetes eredmény";else if(bec())b="Becslés, nem hivatalos";else if(d&&n>=ZAR)b="Bezártak az urnák";else if(d&&n>=NYIT)b="Folyik a szavazás";else b="2026. december 27.";
   const h=a+'<em>'+b+'</em>';if(p.innerHTML!==h)p.innerHTML=h;}
 const SVB=SV.querySelector(".bl"),SVJ=SV.querySelector(".jk"),SVA=SV.querySelector(".ar");let SVI=-1,SVT=0,SVK="";
-function blokk(k,h,c){if(SVK===k)return false;SVK=k;const o=SVB.querySelector(".q:not(.el)"),n=el("div","q ki0",h);n.style.setProperty("--c",c||"#46557F");SVB.append(n);void n.offsetWidth;n.classList.remove("ki0");if(o){o.classList.add("el");setTimeout(()=>o.remove(),520);}return true;}
+function blokk(k,h,c){if(SVK===k)return false;SVK=k;const o=SVB.querySelector(".q:not(.el)"),n=el("div","q ki0",h);n.style.setProperty("--c",c||"#46557F");SVB.append(n);void n.offsetWidth;/* hosszú körzetnév: kisebb betűvel, hogy a százalék ne lógjon ki */{const b=n.querySelector("div b");if(b){let f=parseFloat(getComputedStyle(b).fontSize)||28;b.style.whiteSpace="nowrap";while(f>16&&n.scrollWidth>SVB.clientWidth+1){f-=1;b.style.fontSize=f+"px";}}}n.classList.remove("ki0");if(o){o.classList.add("el");setTimeout(()=>o.remove(),520);}return true;}
 function also(){const o=R(),n=A.now(),L=van()?el2().slice(0,3):bec()?A.becTop(o).slice(0,3):jelSor(),b=!van()&&bec(),ures=!van()&&!bec();SV.classList.toggle("bcs",b);
   /* a teljes szélesség = 100% */
   const rvl=o.rvh&&o.rvh.length?o.rvh[o.rvh.length-1]:o.rv!=null?[o.rvt||"",o.rv]:null,AR=ures?(rvl?[["rv",rvl[1],"#fff"]]:[]):L.map(r=>[r[0],r[1],szin(r[0])]),sg=AR.map(x=>x[0]).join("|");
