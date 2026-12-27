@@ -1667,14 +1667,15 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(f
 setInterval(()=>{if(fix==null&&!PIN&&!FOC&&!BREAK&&!document.hidden&&ACT[slotIdx()]!==cur&&(Date.now()%DUR)>1500)show(slotIdx());},1000);
 /* „Mindjárt kezdünk” + visszaszámláló */
 let SOON=null;
-function applySoon(o){SOON=o&&o.on?o:null;const el=$("soon");
+/* auto: a kezdés időpontjában magától eltűnik (kicsit később, hogy az intró alatt váltson) */
+function applySoon(o){SOON=o&&o.on&&!(o.auto&&o.at&&o.at<=now().getTime())?o:null;const el=$("soon");
   /* az első állapotnál (betöltéskor) nincs áttűnés, hogy a „Mindjárt kezdünk” mögül ne látsszon ki az adás */
   if(!window._soon0){window._soon0=1;el.style.transition="none";el.classList.toggle("on",!!SOON);void el.offsetWidth;setTimeout(()=>{el.style.transition="";},50);}
   else el.classList.toggle("on",!!SOON);
   if(!Q.get("sim"))try{SOON?localStorage.setItem("vm-adas-soon",JSON.stringify(SOON)):localStorage.removeItem("vm-adas-soon");}catch(_){}
   soonTick();}
 function soonTick(){const sc=$("sc"),so=$("soon");if(!SOON||!SOON.at){sc.classList.remove("on");so.classList.remove("cd");return;}
-  const t=SOON.at-now().getTime();if(t<=0){sc.classList.remove("on");so.classList.remove("cd");return;}so.classList.add("cd");
+  const t=SOON.at-now().getTime();if(t<=0){if(SOON.auto&&t<-1200){applySoon(null);return;}sc.classList.remove("on");so.classList.remove("cd");return;}so.classList.add("cd");
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
   const c=(v,l,k)=>'<div class="u'+(k||"")+'"><b>'+v+'</b><small>'+l+'</small></div>';
   $("scd").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+c(p2(x),"mp"," s");sc.classList.add("on");}
