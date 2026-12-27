@@ -2462,7 +2462,7 @@ function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
   if(!src)return;ELO=e;
   const w=document.createElement("div");w.className="elow elofr";w.innerHTML='<div class="elk">Kapcsoljuk</div>';
   const fr=document.createElement("iframe");fr.src=src;w.appendChild(fr);fr.addEventListener("load",()=>setTimeout(()=>w.classList.add("kesz"),3500),{once:true});setTimeout(()=>w.classList.add("kesz"),9000);fr.allow="autoplay; encrypted-media; picture-in-picture";fr.title=e.c||"Élő kapcsolás";fr.referrerPolicy="strict-origin-when-cross-origin";
-  if(e.y&&e.fo!==0)fordKezd(e,fr,w);box.querySelector(".ec").textContent=e.c||"Élő kapcsolás";box.querySelector(".ef").textContent=e.f||"";
+  if(e.y&&e.fo!==0)fordKezd(e,fr,w);box.querySelector(".elt .r1 b").textContent=e.rec?"Felvétel":"Élő";box.querySelector(".ec").textContent=e.c||"Élő kapcsolás";box.querySelector(".ef").textContent=e.f||"";
   if(e.m==="fal"&&$("scr")&&S.classList.contains("st")){$("scr").appendChild(w);box.classList.add("fal");S.classList.add("elofal");}
   else box.querySelector(".ev").appendChild(w);
   try{komStop(true);}catch(_){}
@@ -2479,7 +2479,8 @@ function fordKezd(e,fr,w){const f=FORD={n:null,q:[],megy:false,hiba:0,src:null,d
   const cmd=(fn,a)=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||[]}),"*");}catch(_){}};
   f.uz=ev=>{if(ev.source!==fr.contentWindow)return;let d=null;try{d=typeof ev.data==="string"?JSON.parse(ev.data):ev.data;}catch(_){return;}const i=d&&d.info;if(!i||typeof i!=="object")return;
     if(i.duration)f.d=i.duration;if(typeof i.playerState==="number"){f.al=i.playerState;if(i.playerState===0&&!f.veg&&Date.now()-f.t0>20000)f.veg=Date.now();if(i.playerState===1)f.veg=0;}
-    if(!f.seek&&f.al===1&&f.d>FKES+20&&i.videoData&&i.videoData.isLive){f.seek=true;cmd("seekTo",[f.d-FKES,true]);}};
+    /* felvétel (e.rec): a kép az elején megáll, és FKES mp múlva indul, hogy a fordítással együtt menjen */if(e.rec&&!f.seek&&f.al===1){f.seek=true;cmd("seekTo",[0,true]);cmd("pauseVideo");setTimeout(()=>{if(FORD===f)cmd("playVideo");},18000);}
+    if(!e.rec&&!f.seek&&f.al===1&&f.d>FKES+20&&i.videoData&&i.videoData.isLive){f.seek=true;cmd("seekTo",[f.d-FKES,true]);}};
   addEventListener("message",f.uz);
   const start=()=>fetch(FURL+"/start?v="+e.y,{cache:"no-store"}).then(r=>r.json()).then(j=>{if(FORD===f){if(f.n===null)f.n=j.n||0;f.hiba=0;}}).catch(()=>{if(FORD===f&&++f.hiba>=4&&f.n===null){cmd("unMute");cmd("setVolume",[100]);h.style.display="none";}});
   start();
