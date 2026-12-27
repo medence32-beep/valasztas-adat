@@ -1675,7 +1675,7 @@ function applySoon(o){SOON=o&&o.on&&!(o.auto&&o.at&&o.at<=now().getTime())?o:nul
   if(!Q.get("sim"))try{SOON?localStorage.setItem("vm-adas-soon",JSON.stringify(SOON)):localStorage.removeItem("vm-adas-soon");}catch(_){}
   soonTick();}
 function soonTick(){const sc=$("sc"),so=$("soon");if(!SOON||!SOON.at){sc.classList.remove("on");so.classList.remove("cd");return;}
-  const t=SOON.at-now().getTime();if(t<=0){if(SOON.auto&&t<-1200){applySoon(null);return;}sc.classList.remove("on");so.classList.remove("cd");return;}so.classList.add("cd");
+  const t=SOON.at-now().getTime();if(t<=0){if(SOON.auto){if(!SOON.ind){SOON.ind=1;if(t>-20000&&!BREAK)adBreak(SEQ.musor);setTimeout(()=>applySoon(null),400);}return;}sc.classList.remove("on");so.classList.remove("cd");return;}so.classList.add("cd");
   const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),x=Math.floor(t%6e4/1e3),p2=n=>String(n).padStart(2,"0");
   const c=(v,l,k)=>'<div class="u'+(k||"")+'"><b>'+v+'</b><small>'+l+'</small></div>';
   $("scd").innerHTML=(d?c(d,"nap"):"")+c(p2(h),"óra")+c(p2(m),"perc")+c(p2(x),"mp"," s");sc.classList.add("on");}
@@ -1914,7 +1914,8 @@ window._res=o=>applyRes(o);/* próbaüzemhez: adat közvetlen átadása */
 /* próbaüzem: képernyő kitűzése (név) vagy vissza a körforgásra (null) – újraindítás nélkül */
 window._jump=n=>{PIN=n||null;refreshAct();if(PIN){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0&&ACT[k]!==cur&&!BREAK){fx("wipe",.7);try{msPrep(ACT[k]);}catch(_){}const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(()=>show(k),420);}return k>=0;}
   if(!BREAK)go(slotIdx(),true);return true;};
-function applyState(c,delaySoon){if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
+let REKKI=true;/* adas.json „ads”: false → nincs automatikus reklám- és videóblokk (amíg az állapot nem jött meg, addig sincs) */
+function applyState(c,delaySoon){REKKI=c.ads===false;if(REKKI&&BREAK&&BRK&&BRK.auto)adEnd();if(delaySoon)setTimeout(()=>applySoon(c.soon),800);else applySoon(c.soon);
   if(c.snd){SND.bed=c.snd.bed!==false;SND.fx=c.snd.fx!==false;SND.kom=c.snd.kom!==false;SND.mus=Number.isInteger(c.snd.mus)?c.snd.mus:null;bedSync();}
   HLX=c.hl||null;setHl();document.querySelector(".low .hl").classList.toggle("off",!!c.hloff);CTK=Array.isArray(c.tk)&&c.tk.length?c.tk:null;tkRefresh();applyBrk(c.brk);
   const ak=c.ann?JSON.stringify(c.ann):"";if(ak!==window._annK){window._annK=ak;applyAnn(c.ann);}
@@ -2253,9 +2254,9 @@ if(AUTOREK){const NAP0=new Date("2026-12-27T00:00:00+01:00").getTime(),PERC=6e4;
     const B=J.map((j,i)=>H===21?[T[i]].filter(Boolean):[j,T[i]].filter(Boolean));/* a 21-es csonka óra: jelölt nélkül, hogy mindhárom ugyanannyiszor szerepeljen */B[0].push(R[0]);B[1].push(R[1]);B.push([T[3],"spanyol"].filter(Boolean));const lep=H===19?9:15,kez=H===19?1:H===7?11:4,sz=H===19?3:H===7?1:8;
     const K=kever(B,r).map((l,i)=>({id:"auto-"+H+"-"+i,t:NAP0+H*60*PERC+Math.round((kez+i*lep+r()*sz)*PERC),l:["intro"].concat(kever(l,r))}));return GYORS[H]=K;};
   const tilos=n=>{const p=(n-NAP0)/PERC;return p<7*60+10||(p>19*60+38&&p<21*60+25);};
-  const mehet=()=>!msOvl()&&!ELO&&!PIN&&!KOMSTOP&&!(FOC&&FOC.tart)&&Date.now()-UJADAT>75e3&&Date.now()-UTB>5*PERC&&!(RES&&RES.st==="vege");
+  const mehet=()=>!REKKI&&!SOON&&!msOvl()&&!ELO&&!PIN&&!KOMSTOP&&!(FOC&&FOC.tart)&&Date.now()-UJADAT>75e3&&Date.now()-UTB>5*PERC&&!(RES&&RES.st==="vege");
   const kov=n=>{const H=Math.floor((n-NAP0)/36e5);return ora(H-1).concat(ora(H)).find(b=>b.t<=n&&n-b.t<13*PERC&&!DONE[b.id])||null;};
-  setInterval(()=>{const n=now().getTime();if(tilos(n)||BREAK){if(BREAK)UTB=Date.now();return;}const b=kov(n);if(!b||!mehet())return;DONE[b.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}UTB=Date.now();adBreak(b.l);},3000);
+  setInterval(()=>{const n=now().getTime();if(tilos(n)||BREAK){if(BREAK)UTB=Date.now();return;}const b=kov(n);if(!b||!mehet())return;DONE[b.id]=1;try{localStorage.setItem("vm-adas-done",JSON.stringify(DONE));}catch(_){}UTB=Date.now();adBreak(b.l);if(BRK){BRK.auto=1;keepBrk();}},3000);
   const nagy=o=>{const L=o&&o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null;return[o&&o.becs&&o.becs.v&&o.becs.v.length?(o.becs.f||"")+(o.becs.t||""):"",o&&o.st||"",L?L[0][0]:""].join("|");};
   const arR=applyRes;applyRes=function(o){const p=RES,a=p?nagy(p):null,s0=p?JSON.stringify([p.rp,p.rvt,p.becs]):null;arR(o);if(p&&JSON.stringify([o&&o.rp,o&&o.rvt,o&&o.becs])!==s0){UJADAT=Date.now();if(BREAK&&a!==nagy(o))adEnd();}};
   window._rekterv=()=>[...Array(24)].flatMap((_,H)=>ora(H)).filter(b=>!tilos(b.t)).map(b=>new Date(b.t).toLocaleTimeString("hu-HU",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})+" "+b.l.join("+")+(DONE[b.id]?" ✓":""));}
