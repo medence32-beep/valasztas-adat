@@ -2456,7 +2456,7 @@ function rkCheck(p,o){if(!p||!o)return;const L=o.jel&&o.jel.length?o.jel.slice()
 let ELO=null;
 function eloSrc(e){if(!e)return null;if(e.y&&/^[\w-]{11}$/.test(e.y))return "https://www.youtube-nocookie.com/embed/"+e.y+"?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"+(e.fo===0?"":"&mute=1&enablejsapi=1&origin="+encodeURIComponent(location.origin));
   if(e.u&&/^https:\/\//.test(e.u))return e.u;return null;}
-function eloMute(on){try{if(MASTER&&AC)MASTER.gain.setTargetAtTime(on?0:1,AC.currentTime,.25);}catch(_){}}
+function eloMute(on){try{if(MASTER&&AC)MASTER.gain.setTargetAtTime(on?(FORD&&FORD.zene?.6:0):1,AC.currentTime,on&&FORD&&FORD.zene?1.2:.25);}catch(_){}}
 function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
   document.querySelectorAll(".elofr").forEach(x=>x.remove());clearInterval(ELOT);box.querySelector(".elt").classList.remove("kis");box.classList.remove("on","fal");S.classList.remove("elofal");ELO=null;eloMute(false);fordVege();
   if(!src)return;ELO=e;
@@ -2488,7 +2488,7 @@ function fordKezd(e,fr,w){const f=FORD={n:null,q:[],megy:false,hiba:0,src:null,d
     try{const b=await a.decodeAudioData(await(x.p||fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer())));if(FORD!==f)return;const s=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s.buffer=b;s.connect(g);g.connect(a.destination);f.src=s;
       h.querySelector("p").textContent=x.hu;h.classList.add("on");clearTimeout(f.ht);s.onended=()=>{f.megy=false;f.src=null;fetch(FURL+"/ment?n="+x.n).catch(()=>{});if(!f.q.length)f.ht=setTimeout(()=>h.classList.remove("on"),2500);jatsz();};s.start();}
     catch(_){f.megy=false;setTimeout(jatsz,300);}};
-  let k=0;f.i=setInterval(()=>{if(FORD!==f)return;k++;cmd2();if(f.n===null){if(k%4===0&&f.hiba<30)start();return;}
+  let k=0;f.i=setInterval(()=>{if(FORD!==f)return;k++;cmd2();/* ha nem beszélnek (taps, ünneplés), halkan szól a zene, hogy ne legyen csend */{const el=f.megy||f.q.length;if(el)f.utb=Date.now();const z=!el&&f.n!==null&&Date.now()-(f.utb||f.t0)>5000;if(z!==!!f.zene){f.zene=z;eloMute(true);}}if(f.n===null){if(k%4===0&&f.hiba<30)start();return;}
     if(f.veg&&Date.now()-f.veg>22000&&!f.q.length&&!f.megy){applyElo(null);return;}
     fetch(FURL+"/kov?n="+f.n,{cache:"no-store"}).then(r=>r.json()).then(l=>{f.kh=0;if(FORD!==f)return;l.forEach(x=>{if(x.n<=f.n)return;f.n=x.n;x.p=fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer());x.p.catch(()=>{});f.q.push(x);});jatsz();}).catch(()=>{if((f.kh=(f.kh||0)+1)>12){f.n=null;f.kh=0;}});},700);
   function cmd2(){if(k<40||k%20===0)try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*");}catch(_){}}}
