@@ -1504,7 +1504,7 @@ const okrRes0=n=>{const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice(
 /* kitűzött képernyő akkor is megjelenik, ha még nincs hozzá adat (üres állapotban, „Még nincs eredmény” jelzéssel) */
 /* „Csak eredmények”: csak az eredmény-képernyők; amelyiknek van adata, az megy, ha egyiknek sincs, mind (üresen, „Még nincs eredmény” jelzéssel) */
 let KI=[];   /* a vezérlőben „kihagyott” képernyők: nem jönnek a körforgásban (kitűzve viszont megjelennek) */
-const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(!CSAK)return okReal(e);if(!CSAKS.includes(e.dataset.s))return false;
+const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(!CSAK||!(RES&&RES.jel&&RES.jel.some(j=>+j[1]>0)))return okReal(e);/* eredmény előtt a „Csak eredmények” mód még nem szűkít: üres eredményképek ne forogjanak */if(!CSAKS.includes(e.dataset.s))return false;
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{if(EST&&window._ESTOK){const v=window._ESTOK(e.dataset.s);if(v!=null)return v;}const n=e.dataset.need;if(!n)return true;if(UJ&&(n==="pod"||n==="zar"))return n==="pod"||zarAktiv();if(!RES)return false;
