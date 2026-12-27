@@ -2487,6 +2487,13 @@ function fordKezd(e,fr,w){const f=FORD={n:null,q:[],megy:false,hiba:0,src:null,d
     fetch(FURL+"/kov?n="+f.n,{cache:"no-store"}).then(r=>r.json()).then(l=>{f.kh=0;if(FORD!==f)return;l.forEach(x=>{if(x.n<=f.n)return;f.n=x.n;x.p=fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer());x.p.catch(()=>{});f.q.push(x);});jatsz();}).catch(()=>{if((f.kh=(f.kh||0)+1)>12){f.n=null;f.kh=0;}});},700);
   function cmd2(){if(k<40||k%20===0)try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*");}catch(_){}}}
 setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
+/* a kapcsolás előtt a műsorvezető bemondja, mi következik (elo.b a vezérlő-állapotban); a hangot a fordító készíti, és csak utána vált a kép */
+{const ae0=applyElo;let BEM=null;applyElo=function(e){if(!e||!e.b||!e.y||e.fo===0||ELO){if(BEM){BEM=null;KOMSTOP=false;}return ae0(e);}
+  const my=BEM={},megy=()=>{if(BEM!==my)return;BEM=null;KOMSTOP=false;KOMDUCK=false;try{capStop();}catch(_){}ae0(e);},t0=Date.now();setTimeout(megy,50000);
+  const h=fetch(FURL+"/bemond?x="+encodeURIComponent(e.b),{cache:"no-store"}).then(r=>r.ok?r.arrayBuffer():Promise.reject(0));h.catch(()=>{});
+  const lep=()=>{if(BEM!==my)return;KOMQ.length=0;if(KOMP&&Date.now()-t0<30000){setTimeout(lep,300);return;}KOMSTOP=true;
+    h.then(b=>ac().decodeAudioData(b)).then(buf=>{if(BEM!==my)return;const a=ac(),q=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;q.buffer=buf;q.connect(g);g.connect(MASTER);KOMDUCK=true;bedSync();
+      try{capStart(e.b,buf.duration,buf);}catch(_){}try{msSzolo(1);}catch(_){}q.onended=()=>setTimeout(megy,250);q.start(a.currentTime+.4);}).catch(megy);};lep();};}
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
 /* ---- reklám előtt a kommentátor bejelenti a szünetet és ajánlja a voksmero.hu-t ----
    A kommentátor-program induláskor felolvastat néhány kész mondatot, és a hang/promo.json-ba teszi; a reklám indításakor
