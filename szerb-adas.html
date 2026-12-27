@@ -1575,7 +1575,8 @@ function bedSync(){const a=ac();if(!a)return;bedTick();
 /* ---- kommentátor: a gépeden futó kommentátor-program hangfájlt tölt fel, és „hang <commit> <útvonal>” üzenetet küld ----
    Csak friss (90 mp-nél újabb) üzenetet játszunk le; reklám alatt várakozik; közben a háttérzene lehalkul. */
 var FENYKI=false;
-const KOMQ=[],KOMS=new Set();let KOMCUT=0,KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0,KOMSRC=null,KOMG=null,KOMSTOP=false,ELSO_T=0;
+const KOMQ=[],KOMS=new Set();let KOMID=0;/* ami egyszer elhangzott, az újratöltés után se hangozzon el még egyszer */try{(JSON.parse(sessionStorage.getItem("vm-koms")||"[]")||[]).forEach(k=>KOMS.add(k));}catch(_){}
+let KOMCUT=0,KOMP=false,KOMDUCK=false,KOMJ=0,KOMHOLD=0,KOMSRC=null,KOMG=null,KOMSTOP=false,ELSO_T=0;
 /* a kommentár azonnali leállítása (reklám, első eredmények): halk lekeverés, a sor törlése */
 /* a felolvasó néha megakad egy mondat közben: a hosszú belső csendeket lejátszás előtt természetes hosszúra rövidítjük */
 const KOMT=new WeakMap();
@@ -1596,7 +1597,7 @@ function komTomor(buf){if(!buf||Q.get("notomor"))return buf;if(KOMT.has(buf))ret
         if(cut&&o-(s1-s0)-F>=0){for(let k=1;k<=F;k++)dst[o-(s1-s0)-k]*=k/F;}prevEnd=s1;});}
     KOMT.set(buf,out);return out;}catch(e){console.warn("komTomor",e);return buf;}}
 window._tomor=komTomor;
-function komStop(clear){if(clear)KOMQ.length=0;const s_=KOMSRC,g=KOMG;KOMSRC=null;KOMG=null;if(s_){s_.onended=null;try{const a=AC;g.gain.setTargetAtTime(0,a.currentTime,.05);s_.stop(a.currentTime+.3);}catch(_){try{s_.stop();}catch(__){}}}
+function komStop(clear){KOMID++;if(clear)KOMQ.length=0;const s_=KOMSRC,g=KOMG;KOMSRC=null;KOMG=null;if(s_){s_.onended=null;try{const a=AC;g.gain.setTargetAtTime(0,a.currentTime,.05);s_.stop(a.currentTime+.3);}catch(_){try{s_.stop();}catch(__){}}}
   KOMP=false;KOMDUCK=false;clearTimeout(KOMHOLD);KOMHOLD=0;try{capStop();}catch(_){}}
 /* „hangjon”: a kommentátor már gyártja a következő mondatot – két mondat között ne jöjjön vissza a zene */
 function komJon(t){if(Date.now()/1000-t<150)KOMJ=Math.max(KOMJ,t);}
@@ -1604,7 +1605,7 @@ function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTi
 function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
 function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
   KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
-function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);if(Date.now()/1000-t>150)return;
+function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);try{sessionStorage.setItem("vm-koms",JSON.stringify([...KOMS].slice(-40)));}catch(_){}if(Date.now()/1000-t>150)return;
   if(BREAK||KOMSTOP||FENYKI)return;
   /* 2026-12-14: közbevágás (friss adat): ami épp szól, elhalkul, a sor kiürül, és azonnal ez jön; a friss adat előtt készült töltelék már nem megy ki */
   if(kz===1){komStop(true);KOMCUT=0;}else if(KOMCUT&&t*1000<KOMCUT)return;                           /* reklám alatt készült mondat: már nem aktuális */
@@ -1614,11 +1615,11 @@ function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))retu
 let KOMFR=0;function komU(u){if(!u)return;/* friss hír közbevágása: a kép se maradjon le a hangtól */try{if((Array.isArray(u.l)?u.l:[u]).some(x=>x&&x.k===1&&+x.t>KOMFR)){KOMFR=Date.now()/1000;loadRes("refs/heads/elo");}}catch(_){}
   (Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
-  if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
-  try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
+  if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;const id_=++KOMID;/* betöltés közben indult másik: ez már nem szólalhat meg, különben ketten beszélnének egyszerre */
+  try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(id_!==KOMID)return;if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
     if(KOMQ[0]&&!KOMQ[0].p)KOMQ[0].p=loadBuf(KOMQ[0].url),KOMQ[0].p.catch(()=>{});
-    KOMSRC=s_;KOMG=g;clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{if(KOMSRC===s_){KOMSRC=null;KOMG=null;}KOMP=false;try{capStop();}catch(_){}komAfter(it.t);setTimeout(komNext,KOMQ.length?120:600);};s_.start(a.currentTime+.12);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(it.sz);}catch(_){}}
-  catch(_){KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
+    KOMSRC=s_;KOMG=g;clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{if(KOMSRC===s_){KOMSRC=null;KOMG=null;}KOMP=false;try{capStop();}catch(_){}komAfter(it.t);setTimeout(komNext,KOMQ.length?(KOMQ[0].sz!==it.sz?380:140):600);/* beszélőváltásnál egy lélegzetnyi szünet, hogy ne vágjanak egymás szavába */};s_.start(a.currentTime+.12);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(it.sz);}catch(_){}}
+  catch(_){if(id_!==KOMID)return;KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
 /* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();}).catch(()=>{});});
 window._kom=(a,b,t)=>{komAdd(a,b,t);};window._komU=komU;window._komState=()=>[KOMP,KOMDUCK,KOMQ.length];
@@ -1626,7 +1627,9 @@ function unmuteAd(){const v=$("adv");if(BREAK&&v.muted&&!Q.get("nohang")){v.mute
 ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{ac();bedSync();unmuteAd();},{passive:true}));
 window._audio=()=>{ac();bedSync();unmuteAd();return AC?AC.state:"nincs";};
 function go(i,force){if(BREAK||PIN||(FOC&&!force))return;if(ACT[i]===cur&&!force&&!UPD)return;fx("wipe",.7);try{msPrep(ACT[i]);}catch(_){}const w=$("wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
-  setTimeout(()=>{if(UPD&&!BREAK){reloadNow();return;}show(i);},420);}
+  setTimeout(()=>{if(UPD&&!BREAK&&komCsend()){reloadNow();return;}show(i);},420);}
+/* 2026-12-27: új változatra csak akkor töltünk újra, amikor a kommentátor épp nem beszél (különben a mondat közepén elvágnánk, és elölről kezdené); 4 perc után mindenképp */
+let UPDT=0;function komCsend(){if(!UPDT)UPDT=Date.now();return (!KOMP&&!KOMQ.length&&!KOMSTOP)||Date.now()-UPDT>240000;}
 function next(){FOC=null;OFF++;try{localStorage.setItem("vm-adas-off",String(OFF));}catch(_){}go(slotIdx(),true);}
 function tickSched(){clearTimeout(window._rot);window._rot=setTimeout(()=>{go(slotIdx());tickSched();},DUR-Date.now()%DUR+30);}
 /* Új változat: percenként megnézzük, változott-e az oldal; ha igen, a következő váltáskor, az áttűnés takarásában töltünk újra */
