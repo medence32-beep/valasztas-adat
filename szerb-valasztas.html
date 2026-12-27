@@ -173,6 +173,7 @@
 .pt td.w{font-weight:800;color:var(--ink);box-shadow:inset 3px 0 0 var(--c)}
 .pt tr{cursor:pointer}.pt tbody tr:hover td{background:var(--bg2)}
 .pt td.wn{font-family:var(--f-body);font-weight:700;text-align:left}.pt td.wn i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.kszv{margin-top:16px;padding:18px 20px}.ksz{overflow-x:auto;margin-top:8px}.ksz table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.ksz th,.ksz td{padding:8px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.ksz th:first-child{text-align:left;font-weight:700}.ksz thead th{border-top:0;font-weight:700;color:var(--ink2)}.ksz thead th[style]{border-bottom:3px solid var(--c)}.ksz td b{display:block}.ksz td small{color:var(--ink3)}.ksz td.e{box-shadow:inset 3px 0 0 var(--c)}@media(max-width:560px){.kszv{padding:14px 12px}.ksz table{font-size:13px}.ksz th,.ksz td{padding:7px 4px}.ksz th:first-child{white-space:normal}.ksz thead th:last-child{font-size:0}.ksz thead th:last-child::after{content:"Kész";font-size:13px}.ksz td:last-child{font-size:12px}}
 .vb{display:grid;gap:6px;margin-top:10px}.vb div{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}.vb span{font-weight:700;overflow:hidden;text-overflow:ellipsis}.vb em{display:block;height:8px;border-radius:4px;background:var(--c)}.vb b{text-align:right;font:700 12.5px var(--f-mono);white-space:nowrap}
 .seo h2{margin:0 0 12px;font:900 clamp(24px,3.2vw,34px)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .seo h3{margin:22px 0 6px;font:800 13px var(--f-cond);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
@@ -494,6 +495,7 @@ img.fej{background:transparent!important;object-fit:cover}
     </div>
     <div class="card det" id="det"><h3>Kiválasztva</h3><div class="dn">Szerbia</div><p id="dtx">Kattints egy körzetre. A „Közelkép” gombbal a kiválasztott körzet községei is megjelennek. A választás estéjén a körzetek a vezető jelölt színét kapják – minél nagyobb a fölény, annál erősebbet.</p><div id="dch"></div><div class="mlg" id="mlg"></div></div>
   </div>
+  <div class="card kszv" id="kszv" hidden></div>
   <p class="rn" id="msrc">Forrás: Köztársasági Választási Bizottság (RIK). Térkép: Szerbia közigazgatási körzetei és községei (GeoSrbija / RGZ). 2022: a Statisztikai Hivatal (RZS) végleges adatai.</p>
 </div></section>
 
@@ -754,8 +756,8 @@ const MHU={"Subotica":"Szabadka","Kanjiža":"Magyarkanizsa","Senta":"Zenta","Ada
   "Novi Sad":"Újvidék","Sombor":"Zombor","Zrenjanin":"Nagybecskerek","Kikinda":"Nagykikinda","Novi Kneževac":"Törökkanizsa","Temerin":"Temerin","Pančevo":"Pancsova","Vršac":"Versec",
   "Bela Crkva":"Fehértemplom","Novi Bečej":"Törökbecse","Kovin":"Kevevára","Srbobran":"Szenttamás","Vrbas":"Verbász","Odžaci":"Hódság","Apatin":"Apatin","Kula":"Kúla","Žabalj":"Zsablya",
   "Titel":"Titel","Bač":"Bács","Sremska Mitrovica":"Szávaszentdemeter","Sremski Karlovci":"Karlóca","Plandište":"Zichyfalva","Sečanj":"Torontálszécsány","Nova Crnja":"Magyarcsernye","Žitište":"Begaszentgyörgy"};
-const okr=n=>{const D=E.raw,r=D.okrp&&D.okrp[n];if(r&&r.length)return r.slice().sort((a,b)=>b[1]-a[1]);const w=D.okr&&D.okr[n];return w?[[w,null]]:null;};
-const ops=n=>{const D=E.raw,r=D.opst&&D.opst[n];return r&&r.length?r.slice().sort((a,b)=>b[1]-a[1]):null;};
+const okr=n=>{const D=E.raw,r=D.okrp&&D.okrp[n];if(r&&r.length)return r.map(x=>[x[0],x[1],null,x[2]]).sort((a,b)=>b[1]-a[1]);const w=D.okr&&D.okr[n];return w?[[w,null]]:null;};
+const ops=n=>{const D=E.raw,r=D.opst&&D.opst[n];return r&&r.length?r.map(x=>[x[0],x[1],null,x[2]]).sort((a,b)=>b[1]-a[1]):null;};
 const shade=(c,p)=>{const o=p==null?1:Math.max(.42,Math.min(1,.42+(p-22)/36*.58));return [c,o];};
 const mnev=n=>MHU[n]?MHU[n]+" ("+n+")":n;
 function drawMap(){B=(MAPD.vb||[0,0,688,1000]).slice();svg.setAttribute("viewBox",B.join(" "));
@@ -925,7 +927,12 @@ const SRC=["https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/
 const API="https://api.github.com/repos/medence32-beep/valasztas-adat/contents/"+FN+"?ref=elo";
 let AET="",AMAR=60,ARESET=0,ALAST=0;
 function apply(j){if(!j)throw 0;if(E&&E.upd&&j.upd&&j.upd<E.upd)return;E=conv(j);all();}
-function all(){turnout();results();paintMap();vaj();cands();}
+/* szavazatszámok körzetenként (okrp harmadik mezője) */
+function kszav(){const D=E.raw,B=$("kszv"),P=D.okrp||{},K=Object.keys(P).filter(n=>P[n]&&P[n][0]&&P[n][0][2]!=null);if(!B)return;if(!K.length){B.hidden=true;return;}
+  const J=(E.nat||[]).map(r=>r[0]).slice(0,3),fi0=v=>Number(v).toLocaleString("hu-HU"),nv=n=>OKHU[n]||n;K.sort((a,b)=>nv(a).localeCompare(nv(b),"hu"));
+  B.innerHTML='<div class="kh"><h3>Szavazatok körzetenként</h3><small class="rn">a feldolgozott szavazókörökből</small></div><div class="ksz"><table><thead><tr><th>Körzet</th>'+J.map(n=>'<th style="--c:'+cl(n)+'">'+esc(last(n))+'</th>').join("")+'<th>Feldolgozva</th></tr></thead><tbody>'+
+    K.map(n=>{const m={};P[n].forEach(x=>m[x[0]]=x);const f=D.okrf&&D.okrf[n];return '<tr><th scope="row">'+esc(nv(n))+'</th>'+J.map(j=>{const x=m[j];return '<td'+(P[n][0][0]===j?' class="e" style="--c:'+cl(j)+'"':'')+'>'+(x?'<b>'+fi0(x[2])+'</b><small>'+f1(x[1])+'%</small>':'–')+'</td>';}).join("")+'<td>'+(f!=null?f1(f)+'%':'–')+'</td></tr>';}).join("")+'</tbody></table></div>';B.hidden=false;}
+function all(){turnout();results();paintMap();vaj();kszav();cands();}
 function loadRaw(){let i=0;(function next(){if(i>=SRC.length)return;fetch(SRC[i++]+"?_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(apply).catch(next);})();}
 function load(){if(Q.get("demo"))return;const now=Date.now()/1000,koz=AMAR>0?Math.max(14,(ARESET-now)/AMAR):1e9;
   if(AMAR<=0&&now>ARESET)AMAR=1;if(now-ALAST<koz||AMAR<=0){loadRaw();return;}
