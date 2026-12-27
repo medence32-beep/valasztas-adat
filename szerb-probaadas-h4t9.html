@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- PRÓBAADÁS: gépi másolat a szerb-adas.html-ből (oldal.py), kitalált eredményekkel; kézzel ne szerkeszd -->
 <script>/* alapból az új arculat; a régihez: ?regi=1 */if(!/[?&](est|regi)=/.test(location.search))history.replaceState(null,"",location.pathname+(location.search?location.search+"&":"?")+"uj=1&bg=3d&est=1"+location.hash);</script>
+<script>/* 2026-12-27: alapból az új arculat (térkép, 3D-s Belgrád); a régi: ?regi=1 */if(!/[?&](est|regi)=/.test(location.search))history.replaceState(null,"",location.pathname+(location.search?location.search+"&":"?")+"uj=1&bg=3d&est=1"+location.hash);</script>
 <script src="assets/zar.js?v=1"></script>
 <style id="vmzs">html{visibility:hidden!important;background:#061632}</style><noscript><style>body{display:none!important}</style></noscript>
 <script>/* belépés: csak a tulajdonos GitHub-kulcsával (ugyanaz, mint a vezérlőben és a statisztikánál) */
@@ -1390,7 +1391,7 @@ addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeo
 const TZ="Europe/Budapest",ZAR=new Date("2026-12-27T20:00:00+01:00"),NYIT=new Date("2026-12-27T07:00:00+01:00");
 const t0real=Date.now(),tfix=Q.get("t")?new Date(Q.get("t")).getTime():null;
 let SIMORA=null;/* csak a próbaüzemben (est): az óra is a gyorsított estével halad */
-/* PRÓBA: ma ugyanennyi óra = a választás napján ugyanennyi óra (pontosan 5 nap) */const PROBA_OFF=65280000;
+/* PRÓBA: ma ugyanennyi óra = a választás napján ugyanennyi óra (pontosan 5 nap) */const PROBA_OFF=62580000;
 const now=()=>new Date(SIMORA!=null?SIMORA:tfix?tfix+(Date.now()-t0real):Date.now()+PROBA_OFF);
 const isDay=()=>now().toLocaleDateString("sv-SE",{timeZone:TZ})==="2026-12-27";
 const p2=n=>String(n).padStart(2,"0");
@@ -1613,7 +1614,8 @@ function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))retu
   if(ELSO_T&&e===0&&t*1000<ELSO_T+90000)return;              /* az első eredmények előtt készült, eredmény nélküli mondat */const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
-function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
+let KOMFR=0;function komU(u){if(!u)return;/* friss hír közbevágása: a kép se maradjon le a hangtól */try{if((Array.isArray(u.l)?u.l:[u]).some(x=>x&&x.k===1&&+x.t>KOMFR)){KOMFR=Date.now()/1000;loadRes("refs/heads/elo");}}catch(_){}
+  (Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
   try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
@@ -2000,7 +2002,7 @@ if(Q.get("demo")==="1"){const ok={};const N=["Radomir Saičić","Bogoljub Karić
     jel:[["Radomir Saičić",52.10,"#B8452A",1302700],["Ivica Dačić",18.40,"#9E1B32",460100],["Bogoljub Karić",13.20,"#2459A8",330060]]});}
 if(Q.get("demo")==="2")applyRes({rv:31.40,rvt:"14:00"});
 /* ---- PRÓBAADÁS: előre kisorsolt, kitalált eredmények a „proba” ágról (r6/index.json: [valós idő ms, fájl]) ---- */
-(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r8/";let IX=null,CURF="",FUT=false;
+(function(){if(Q.get("sim")||Q.get("demo"))return;const PB="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/proba/r9/";let IX=null,CURF="",FUT=false;
   function tick(){if(!IX||FUT)return;const n=tfix?now().getTime()-PROBA_OFF:Date.now();let f=null;for(const e of IX)if(e[0]<=n)f=e[1];else break;if(!f||f===CURF)return;FUT=true;
     fetch(PB+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{FUT=false;if(o){CURF=f;applyRes(o);}}).catch(()=>{FUT=false;});}
   function idx(){fetch(PB+"index.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.s){IX=j.s;tick();}else setTimeout(idx,15000);}).catch(()=>setTimeout(idx,15000));}
@@ -2034,7 +2036,7 @@ const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");const fi=isNaN(+fix)?ACT.findIndex(e=>e.dataset.s===fix):+fix;if(fi>=0)show(fi);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
 else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("refs/heads/elo");
     /* tartalék: ha az értesítő kiesik, a választás estéjén 45 mp-enként, máskor 5 percenként olvassuk az eredményt */
-    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("refs/heads/elo");poll();},est?45000:300000);})();}
+    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("refs/heads/elo");poll();},est?8000:300000);})();}
   else{/* próbaüzemben is halljuk a kommentátort (a vezérlő parancsait viszont nem vesszük át) */
     try{const es=new EventSource("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC/sse?since=3m");es.onmessage=e=>{let o={};try{o=JSON.parse(e.data);}catch(_){return;}
       const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec((o.message||"").trim());if(h)komAdd(h[1],h[2],o.time||Date.now()/1000);const mm=(o.message||"").trim();if(mm==="hangjon")komJon(o.time||Date.now()/1000);if(mm==="hangmegse")komMegse(o.time||Date.now()/1000);};}catch(_){}}
@@ -2109,7 +2111,7 @@ if(Q.get("ad"))setTimeout(()=>adBreak(SEQ[Q.get("ad")]),800);
     if(t)frShow(t);}
   /* ---- becslés-leleplezés ---- */
   let revT=[];
-  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-prev-r8-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
+  function revShow(b){if(!b||!b.v||!b.v.length||BREAK||Q.get("norev"))return;try{const k="vm-prev-r9-"+(b.f||"")+(b.t||"");if(!Q.get("sim")&&!Q.get("rev")){if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}}catch(_){}
     revT.forEach(clearTimeout);revT=[];const R=$("rev"),B=b.v.slice().sort((x,y)=>y[1]-x[1]),mx=Math.max(60,B[0][1]+8);
     R.innerHTML='<div class="rh"><span class="tg">Becslés</span><span>'+(b.f||"Urnazárás utáni becslés")+(b.t?" · "+b.t:"")+'</span><em>Nem végeredmény</em></div><div class="rl">'+
       B.map((r,i)=>'<div class="rr" data-i="'+i+'" style="--c:'+(jelInfo(r[0]).c||"#55657F")+'"><span class="rp">'+pic(r[0])+'</span><b>'+r[0]+'</b><span class="rb"><s></s><i style="left:'+(50/mx*100)+'%"></i></span><em>0%</em></div>').join("")+
@@ -2520,7 +2522,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
 /* ===== ELSŐ EREDMÉNYEK (2026-12-13) =====
    Az első hivatalos részeredménynél a kommentár azonnal megáll (akkor is, ha épp az elemző beszél), és a műsorvezető
    előre felolvasott mondata szól: megérkeztek az első eredmények. Csak egyszer, csak az első eredményeknél. */
-{let ELSOL=null;const KEY="vm-pelso-r8-"+(Q.get("sim")?"sim":"2026-12-27");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
+{let ELSOL=null;const KEY="vm-pelso-r9-"+(Q.get("sim")?"sim":"2026-12-27");let volt=false;try{volt=localStorage.getItem(KEY)==="1";}catch(_){}
   const elsoLoad=()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/elso.json?t="+Math.floor(Date.now()/3e5),{cache:"no-store"}).then(r=>r.ok?r.json():null)
     .then(j=>{if(j&&Array.isArray(j.l))ELSOL=j.l.filter(x=>x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[\w.-]+\.mp3$/.test(x.path||""));}).catch(()=>{});
   elsoLoad();setInterval(elsoLoad,300000);
