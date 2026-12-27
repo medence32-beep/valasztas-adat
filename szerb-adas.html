@@ -1367,7 +1367,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
     <div class="ma">
       <div>Ma este</div>
       <div><b>20:00</b><span>Bezárnak a szavazóhelyiségek</span></div>
-      <div><b>21:00</b><span>Első becslések (CeSID, Ipsos)</span></div>
+      <div><b>21:30</b><span>A CRTA esti tájékoztatója</span></div>
       <div><b>22:00-tól</b><span>Folyamatosan érkeznek az eredmények</span></div>
       <div><b>Egész este</b><span>Körzetek, Vajdaság, részvétel élőben</span></div>
     </div>
@@ -1410,8 +1410,8 @@ const rol=n=>{const v=String(n).split(" ").pop(),m=v.toLowerCase().match(/[aáo�
 jstApply(JEL,JST);const JSIG=jstSig(JEL);
 const HIV=JEL.length&&JEL.every(j=>j.ok),SZAM=["nulla","Egy","Két","Három","Négy","Öt","Hat","Hét","Nyolc","Kilenc","Tíz","Tizenegy","Tizenkét","Tizenhárom","Tizennégy","Tizenöt"];
 const R22=[["Aleksandar Vučić","Szerb Haladó Párt (SNS)",58.59,"#2F6FC7"],["Zdravko Ponoš","Egyesülve Szerbia győzelméért",18.39,"#D9A21B"],["Miloš Jovanović","NADA-koalíció",5.95,"#8E44AD"],["Boško Obradović","Patrióta Blokk",4.35,"#4A90C2"],["Milica Đurđević Stamenkovski","Zavetnici",4.23,"#2C5F8A"],["Többi jelölt és érvénytelen","",8.49,"#55657F"]];
-const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:00","Első becslések (CeSID, Ipsos)"],["22:00","Folyamatos részeredmények"]];
-const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Az első becsléseket a CeSID és az Ipsos 21 óra körül közli","Eredmények, térkép és részvétel: voksmero.hu"];
+const MEN=[["7:00","Kinyitnak a szavazóhelyiségek"],["10:00","Első részvételi adat"],["14:00","Részvétel délután kettőig"],["18:00","Részvétel este hatig"],["20:00","Bezárnak az urnák"],["21:30","A CRTA esti tájékoztatója"],["22:00","Folyamatos részeredmények"]];
+const TK=["Szerbia december 27-én új elnököt választ","A szavazóhelyiségek 7 és 20 óra között vannak nyitva","Az első fordulóban az nyer, aki a szavazatok több mint felét megszerzi","2022-ben Aleksandar Vučić 58,59%-kal nyert","Mintavételes eredménybecslést a CRTA megfigyelői ígértek estére","Eredmények, térkép és részvétel: voksmero.hu"];
 const HL={intro:"Választási est a voksmero.hu-n",cd:"Az urnák 20 órakor zárnak",tet:"Vučić lemondása után új államfőt választanak",jel:HIV?(SZAM[JEL.length]||JEL.length)+" jelölt indul az elnöki posztért":(SZAM[JEL.filter(j=>j.ok).length]||"Nulla")+" hivatalos jelölt, "+JEL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" és ")+" még döntenek",r22:"2022-ben Vučić 58,59%-kal nyert az első fordulóban",num:"Mintegy 6,5 millió választópolgár dönthet",fig:"Ha senki nem szerez 50%-ot, második forduló jön",men:"Az első becslések 21 óra körül várhatók",elem:"Ha így marad: becslés a végeredményre a körzetek alapján",gorbe:"Így változott az állás a számolás során",tl:"Az este eddig: a választási nap fő pillanatai"};
 const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
 try{const t=document.getElementById("jelt");if(t)t.textContent=(SZAM[JEL.length]||JEL.length)+" jelölt indul";}catch(_){}
@@ -1468,7 +1468,7 @@ function tick(){const n=now();nxTick(n);try{phase(n);}catch(_){}$("clk").textCon
 function factsSet(){const S=stg(),o=S.o,n=S.n,nv=x=>x.split(" ").pop();let a;
   if(S.van){const L=sorted();a=[[fmt(+o.rp||0,1)+"%",S.vege?"feldolgozva: végeredmény":"feldolgozva (RIK)"],[nv(L[0][0])+" "+fmt(L[0][1],1)+"%",S.vege?"nyert":"vezet"],[L[0][1]>50?"50% fölött":"50% alatt",L[0][1]>50?(S.vege?"első fordulós győzelem":"ha így marad, nincs második forduló"):(S.vege?"második forduló jön":"ha így marad, második forduló jön")]];}
   else if(S.bec){const B=becTop(o);a=[[nv(B[0][0])+" "+fmt(B[0][1],1)+"%",(o.becs.f||"becslés")+" szerint vezet"],[n>=new Date("2026-12-27T22:00:00+01:00")?"Hamarosan":"22 óra körül","első hivatalos részeredmények (RIK)"],["50% + 1 szavazat","kell az első fordulós győzelemhez"]];}
-  else a=[[n>=new Date("2026-12-27T21:00:00+01:00")?"Hamarosan":"21 óra körül","első becslések (CeSID, Ipsos)"],["22 órától","folyamatos részeredmények (RIK)"],["50% + 1 szavazat","kell az első fordulós győzelemhez"]];
+  else a=[["21:30","a CRTA esti tájékoztatója"],["22 órától","folyamatos részeredmények (RIK)"],["50% + 1 szavazat","kell az első fordulós győzelemhez"]];
   const h=a.map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join(""),F=$("facts");if(F&&F.dataset.k!==h){F.dataset.k=h;F.innerHTML=h;}}
 setInterval(tick,1000);tick();
 let tx=0,tw=0,TKK="",PEND=null;function tset(a){const el=$("tk");el.innerHTML=a.map(x=>"<span>"+x+"</span>").join("");el.innerHTML+=el.innerHTML;tw=el.scrollWidth/2;TKK=a.join("|");}
@@ -2896,7 +2896,7 @@ if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogolj
   const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
   window._ESTA={tart:tartsd,$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
     fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
-  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=6";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=7";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
