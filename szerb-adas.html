@@ -1179,6 +1179,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
 <script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=5">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
+<style>#eloh{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:1500px;z-index:3;padding:16px 34px 20px;background:rgba(10,15,30,.86);color:#fff;text-align:center;opacity:0;transition:opacity .3s;border-radius:4px}#eloh.on{opacity:1}#eloh small{display:block;font:560 22px/1.2 "Archivo V",sans-serif;color:#AEB9D6;margin-bottom:6px}#eloh p{margin:0;font:640 38px/1.28 "Archivo V",sans-serif;text-wrap:balance}#stage:not(.alki) #eloh{bottom:200px}</style>
 </head>
 <body>
 
@@ -2448,21 +2449,43 @@ function rkCheck(p,o){if(!p||!o)return;const L=o.jel&&o.jel.length?o.jel.slice()
    a hírsáv marad; „A stúdió falán”: a stúdió LED-falán megy, a kamera közelin áll. Amíg tart, a háttérzene, a hanghatások
    és a kommentátor elhallgat. */
 let ELO=null;
-function eloSrc(e){if(!e)return null;if(e.y&&/^[\w-]{11}$/.test(e.y))return "https://www.youtube-nocookie.com/embed/"+e.y+"?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3";
+function eloSrc(e){if(!e)return null;if(e.y&&/^[\w-]{11}$/.test(e.y))return "https://www.youtube-nocookie.com/embed/"+e.y+"?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"+(e.fo===0?"":"&mute=1&enablejsapi=1&origin="+encodeURIComponent(location.origin));
   if(e.u&&/^https:\/\//.test(e.u))return e.u;return null;}
 function eloMute(on){try{if(MASTER&&AC)MASTER.gain.setTargetAtTime(on?0:1,AC.currentTime,.25);}catch(_){}}
 function applyElo(e){const box=$("elo"),S=$("stage"),src=eloSrc(e);
-  document.querySelectorAll(".elofr").forEach(x=>x.remove());clearInterval(ELOT);box.querySelector(".elt").classList.remove("kis");box.classList.remove("on","fal");S.classList.remove("elofal");ELO=null;eloMute(false);
+  document.querySelectorAll(".elofr").forEach(x=>x.remove());clearInterval(ELOT);box.querySelector(".elt").classList.remove("kis");box.classList.remove("on","fal");S.classList.remove("elofal");ELO=null;eloMute(false);fordVege();
   if(!src)return;ELO=e;
   const w=document.createElement("div");w.className="elow elofr";w.innerHTML='<div class="elk">Kapcsoljuk</div>';
   const fr=document.createElement("iframe");fr.src=src;w.appendChild(fr);fr.addEventListener("load",()=>setTimeout(()=>w.classList.add("kesz"),3500),{once:true});setTimeout(()=>w.classList.add("kesz"),9000);fr.allow="autoplay; encrypted-media; picture-in-picture";fr.title=e.c||"Élő kapcsolás";fr.referrerPolicy="strict-origin-when-cross-origin";
-  box.querySelector(".ec").textContent=e.c||"Élő kapcsolás";box.querySelector(".ef").textContent=e.f||"";
+  if(e.y&&e.fo!==0)fordKezd(e,fr,w);box.querySelector(".ec").textContent=e.c||"Élő kapcsolás";box.querySelector(".ef").textContent=e.f||"";
   if(e.m==="fal"&&$("scr")&&S.classList.contains("st")){$("scr").appendChild(w);box.classList.add("fal");S.classList.add("elofal");}
   else box.querySelector(".ev").appendChild(w);
   try{komStop(true);}catch(_){}
   void box.offsetWidth;box.classList.add("on");eloMute(true);
   const elt=box.querySelector(".elt");let n=0;ELOT=setInterval(()=>{n++;const k=n%12;elt.classList.toggle("kis",!(k<2));},5000);}
 let ELOT=0;
+/* ---- élő kapcsolás magyarul (2026-12-27): a szerb hang nem megy ki; a gépen futó fordító (http://localhost:8779, FORDITO.bat) leírja, lefordítja és
+   felolvastatja, itt sorban lejátsszuk, felirattal. A kép FKES mp-cel az élő mögött megy, hogy nagyjából együtt legyen a fordítással.
+   Ha a fordító nem fut, az eredeti hang szól. A közvetítés végén magától visszajövünk a stúdióba. ---- */
+let FORD=null;const FKES=22,FURL="http://localhost:8779";
+function fordVege(){const f=FORD;if(!f)return;FORD=null;clearInterval(f.i);removeEventListener("message",f.uz);try{f.src&&f.src.stop();}catch(_){}const h=$("eloh");if(h)h.remove();document.getElementById("stage").classList.remove("b3off");fetch(FURL+"/stop").catch(()=>{});}
+function fordKezd(e,fr,w){const f=FORD={n:null,q:[],megy:false,hiba:0,src:null,d:0,al:-1,veg:0,seek:false,t0:Date.now()};
+  const h=document.createElement("div");h.id="eloh";h.innerHTML="<small>Gépi fordítás</small><p></p>";$("elo").appendChild(h);document.getElementById("stage").classList.add("b3off");
+  const cmd=(fn,a)=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||[]}),"*");}catch(_){}};
+  f.uz=ev=>{if(ev.source!==fr.contentWindow)return;let d=null;try{d=typeof ev.data==="string"?JSON.parse(ev.data):ev.data;}catch(_){return;}const i=d&&d.info;if(!i||typeof i!=="object")return;
+    if(i.duration)f.d=i.duration;if(typeof i.playerState==="number"){f.al=i.playerState;if(i.playerState===0&&!f.veg&&Date.now()-f.t0>20000)f.veg=Date.now();if(i.playerState===1)f.veg=0;}
+    if(!f.seek&&f.al===1&&f.d>FKES+20&&i.videoData&&i.videoData.isLive){f.seek=true;cmd("seekTo",[f.d-FKES,true]);}};
+  addEventListener("message",f.uz);
+  const start=()=>fetch(FURL+"/start?v="+e.y,{cache:"no-store"}).then(r=>r.json()).then(j=>{if(FORD===f){if(f.n===null)f.n=j.n||0;f.hiba=0;}}).catch(()=>{if(FORD===f&&++f.hiba>=4&&f.n===null){cmd("unMute");cmd("setVolume",[100]);h.style.display="none";}});
+  start();
+  const jatsz=async()=>{if(f.megy||!f.q.length||FORD!==f)return;const a=ac();if(!a||a.state!=="running")return;f.megy=true;const x=f.q.shift();
+    try{const b=await a.decodeAudioData(await(x.p||fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer())));if(FORD!==f)return;const s=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s.buffer=b;s.connect(g);g.connect(a.destination);f.src=s;
+      h.querySelector("p").textContent=x.hu;h.classList.add("on");clearTimeout(f.ht);s.onended=()=>{f.megy=false;f.src=null;fetch(FURL+"/ment?n="+x.n).catch(()=>{});if(!f.q.length)f.ht=setTimeout(()=>h.classList.remove("on"),2500);jatsz();};s.start();}
+    catch(_){f.megy=false;setTimeout(jatsz,300);}};
+  let k=0;f.i=setInterval(()=>{if(FORD!==f)return;k++;cmd2();if(f.n===null){if(k%4===0&&f.hiba<30)start();return;}
+    if(f.veg&&Date.now()-f.veg>22000&&!f.q.length&&!f.megy){applyElo(null);return;}
+    fetch(FURL+"/kov?n="+f.n,{cache:"no-store"}).then(r=>r.json()).then(l=>{f.kh=0;if(FORD!==f)return;l.forEach(x=>{if(x.n<=f.n)return;f.n=x.n;x.p=fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer());x.p.catch(()=>{});f.q.push(x);});jatsz();}).catch(()=>{if((f.kh=(f.kh||0)+1)>12){f.n=null;f.kh=0;}});},700);
+  function cmd2(){if(k<40||k%20===0)try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*");}catch(_){}}}
 setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
 /* ---- reklám előtt a kommentátor bejelenti a szünetet és ajánlja a voksmero.hu-t ----
