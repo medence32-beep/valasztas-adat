@@ -1,0 +1,42 @@
+name: rs-teszt letöltés
+on: {push: {branches: [rs-teszt]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          mkdir o; i=0
+          while read -r u; do i=$((i+1)); c=$(curl -sL -m 25 --compressed -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36" -o o/$i.html -w "%{http_code} %{size_download} %{time_total}" "$u"); echo "$i $c $u"; done <<'L' | tee o/lista.txt
+          https://www.rik.parlament.gov.rs/sekcija/34/saopstenja-za-javnost.php
+          https://www.rik.parlament.gov.rs/vest/811061/prva-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/vest/811175/druga-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/vest/811184/treca-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/vest/811193/cetvrta-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/vest/811262/peta-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/vest/811265/sesta-redovna-konferencija-za-medije-republicke-izborne-komisije.php
+          https://www.rik.parlament.gov.rs/
+          https://www.rik.parlament.gov.rs/sekcija/56/konferencije-za-medije.php
+          https://www.rik.parlament.gov.rs/542645/rezultati/
+          https://www.rts.rs/vesti/rss.html
+          https://www.rts.rs/vesti/predsednicki-izbori-2026.html
+          https://www.rts.rs/lat/vesti/izbori-2026/6069281/izbori-2026-glasanje-vanredni-parlament-narodna-skupstina.html
+          https://www.danas.rs/feed/
+          https://n1info.rs/feed/
+          https://nova.rs/feed/
+          https://www.b92.net/rss/b92/info
+          https://www.rtv.rs/sr_lat/rss
+          https://www.rtv.rs/sr_lat/izbori-2026
+          https://www.dnevnik.rs/izbori-2026
+          https://www.dnevnik.rs/rss.xml
+          https://www.politika.rs/rss
+          https://www.telegraf.rs/rss
+          https://www.021.rs/rss/svevesti
+          https://www.blic.rs/rss/danasnje-vesti
+          https://www.kurir.rs/rss
+          https://insajder.net/feed
+          https://www.rts.rs/
+          https://www.rtv.rs/sr_ci/izbori-2026/parlamentarni-izbori/predsednik-rik-biracka-mesta-su-otvorena-na-vreme-na-pojedinim-bilo-kasnjenja-zbog-velikih-guzvi_1754076.html
+          L
+      - uses: actions/upload-artifact@v4
+        with: {name: o, path: o}
