@@ -2919,7 +2919,7 @@ function renderSzo(fresh){const x=szoPick();rspSet();if(!x)return;const D=$("szo
 const BG3=UJ&&document.documentElement.classList.contains("bg3");
 if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get scene(){return cur?cur.dataset.s:"";},get zn(){return MS_ZN;},get mun(){const f=document.querySelector("#map svg.zm2 path.fo2");return f?f.dataset.o:null;},
     get win(){const W=$("win");return W.classList.contains("on")&&!W.classList.contains("duo")?(W.style.getPropertyValue("--wc")||"#fff").trim():null;},
-    dur:DUR,ovl(){return $("nyit").classList.contains("on")?"nyit":$("zarc").classList.contains("on")?"zar":"";},szabad(){return !msOvl()&&!KOMP&&!PIN&&fix==null&&!FOC&&!BREAK&&!!cur&&cur.dataset.s!=="map"&&!$("adl").classList.contains("on");},
+    dur:DUR,ovl(){return $("nyit").classList.contains("on")?"nyit":$("zarc").classList.contains("on")?"zar":"";},szabad(){return !ELO&&!msOvl()&&!KOMP&&!PIN&&fix==null&&!FOC&&!BREAK&&!!cur&&cur.dataset.s!=="map"&&!$("adl").classList.contains("on");},
     okrRes:okrRes0,opst:opst,fmt:fmt,hu:k=>{if(k==="Novi Sad")return "Újvidék";const m=MAG.find(x=>x[0]===k);return m?m[1]:(k.replace(/\s*\(.*\)$/,""));},
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
