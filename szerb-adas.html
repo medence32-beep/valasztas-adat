@@ -1179,7 +1179,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
 <script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=5">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
-<style>#eloh{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:1500px;z-index:3;padding:16px 34px 20px;background:rgba(10,15,30,.86);color:#fff;text-align:center;opacity:0;transition:opacity .3s;border-radius:4px}#eloh.on{opacity:1}#eloh small{display:block;font:560 22px/1.2 "Archivo V",sans-serif;color:#AEB9D6;margin-bottom:6px}#eloh p{margin:0;font:640 38px/1.28 "Archivo V",sans-serif;text-wrap:balance}html.est #eloh{bottom:150px}#stage.b3off #e-in{visibility:hidden}</style>
+<style>#stage.b3off #e-be{display:none!important}#eloh{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:1500px;z-index:3;padding:16px 34px 20px;background:rgba(10,15,30,.86);color:#fff;text-align:center;opacity:0;transition:opacity .3s;border-radius:4px}#eloh.on{opacity:1}#eloh small{display:block;font:560 22px/1.2 "Archivo V",sans-serif;color:#AEB9D6;margin-bottom:6px}#eloh p{margin:0;font:640 38px/1.28 "Archivo V",sans-serif;text-wrap:balance}html.est #eloh{bottom:150px}#stage.b3off #e-in{visibility:hidden}</style>
 </head>
 <body>
 
@@ -1613,7 +1613,7 @@ function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))retu
   if(ELSO_T&&e===0&&t*1000<ELSO_T+90000)return;              /* az első eredmények előtt készült, eredmény nélküli mondat */const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
-let KOMFR=0;function komU(u){if(!u)return;/* friss hír közbevágása: a kép se maradjon le a hangtól */try{if((Array.isArray(u.l)?u.l:[u]).some(x=>x&&x.k===1&&+x.t>KOMFR)){KOMFR=Date.now()/1000;loadRes("refs/heads/elo");}}catch(_){}
+let KOMFR=0;function komU(u){if(!u)return;/* friss hír közbevágása: a kép se maradjon le a hangtól */try{if((Array.isArray(u.l)?u.l:[u]).some(x=>x&&x.k===1&&+x.t>KOMFR)){KOMFR=Date.now()/1000;resFriss();loadRes("refs/heads/elo");}}catch(_){}
   (Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;const id_=++KOMID;/* betöltés közben indult másik: ez már nem szólalhat meg, különben ketten beszélnének egyszerre */
@@ -1720,7 +1720,12 @@ function rsRow(){const el=$("rs"),o=RES||{};
     const b=el.querySelector(".p b"),old=b.dataset.v;countTo(b,o.rv,2,"%");if(old!=null&&+old!==o.rv)flash(el.querySelector(".p"));}
   else{el.dataset.k="";el.innerHTML="";}}
 const RSFN=Q.get("proba")?"rs-proba.json":"rs-elo.json";   /* ?proba=1: a feldolgozó próbája az október 25-i adatokkal */
-function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+ref+"/"+RSFN+(ref==="elo"?"?t="+Date.now():""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyRes).catch(()=>{});}
+function loadRes(ref){fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+ref+"/"+RSFN+(ref==="elo"?"?t="+Date.now():""),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(resIn).catch(()=>{});}
+/* a GitHub gyorsítótára percekig régi változatot is adhat: a már látottnál régebbi adat nem írhatja felül a frisset */
+let RUPD=0;function resIn(o){if(!o)return;if(o.upd){if(o.upd<RUPD)return;RUPD=o.upd;}applyRes(o);}
+/* gyorsítótár nélkül, a GitHub API-n (kulcs nélkül óránként 60 lekérés a keret, ezen a vezérlő-lekérdezéssel osztozunk) */
+function resFriss(){if(CREM<4&&!AK)return;const h={Accept:"application/vnd.github.raw+json"};if(AK)h.Authorization="Bearer "+AK;
+  fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/"+RSFN+"?ref=elo",{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining");if(m!=null&&!AK)CREM=+m;return r.ok?r.json():null;}).then(resIn).catch(()=>{});}
 
 /* ---- élő eredmény-képernyők rajzolása ---- */
 const ezer=x=>fmt(Math.round(x),0);
@@ -1971,7 +1976,7 @@ function cfgPoll(api){if(fix!=null)return;
     fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/adas.json?ref=adas",{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining");if(m!=null)CREM=+m;
       if(r.status===304||!r.ok)return null;CET=r.headers.get("etag")||"";return r.json();}).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
   else fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/adas.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});}
-if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);setInterval(()=>cfgPoll(true),60000);}
+if(!Q.get("sim")){setInterval(()=>cfgPoll(false),15000);{let k=0;setTimeout(resFriss,3000);setInterval(()=>{if(k++%2)resFriss();else cfgPoll(true);},60000);}}
 /* B terv: „adás-kulcs”. Ha az OBS-ben az adás címe végére egyszer odaírod: #kulcs=<GitHub-kulcs> (csak olvasási, a nyilvános
    tárakhoz – semmilyen jog nem kell hozzá), az adás ezt a gépen megjegyzi, és bejelentkezve 4 mp-enként rákérdez a GitHubra, változott-e
    a vezérlő állapota, a kommentátor vagy az eredmény. Bejelentkezve a „nem változott” (304) válasz nem fogy a keretből, így ez folyamatosan
@@ -1987,7 +1992,7 @@ function bPoll(ag){if(!AK||fix!=null)return;const b=BT[ag],h={Accept:"applicatio
     const R="https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/";
     fetch(R+"adas.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{if(c)cfgIn(c);}).catch(()=>{});
     if(!elso&&!Q.get("nohang"))fetch(R+"hang/utolso.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(komU).catch(()=>{});}).catch(()=>{});}
-if(!Q.get("sim")&&AK){setTimeout(()=>{bPoll("adas");bPoll("elo");},0);setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
+if(!Q.get("sim")&&AK){setTimeout(()=>{bPoll("adas");bPoll("elo");},0);setInterval(()=>bPoll("adas"),4000);setInterval(()=>{const n=now();if(n>=new Date(ZAR.getTime()-13*36e5)&&n<new Date(ZAR.getTime()+12*36e5))bPoll("elo");},5000);}
 /* a kommentátor az új hangfájlt a hang/utolso.json-ba írja (az ntfy napi kerete így csak a vezérlő gombjaié) – 6 mp-enként megnézzük */
 let UTK="";setInterval(()=>{if(Q.get("nohang")||!SND.kom)return;fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/adas/hang/utolso.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(u=>{
   if(!u||(u.t+u.sha)===UTK)return;UTK=u.t+u.sha;komU(u);}).catch(()=>{});},6000);
