@@ -1611,7 +1611,8 @@ function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))retu
   if(ELSO_T&&e===0&&t*1000<ELSO_T+90000)return;              /* az első eredmények előtt készült, eredmény nélküli mondat */const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
-function komU(u){if(!u)return;(Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
+let KOMFR=0;function komU(u){if(!u)return;/* friss hír közbevágása: a kép se maradjon le a hangtól */try{if((Array.isArray(u.l)?u.l:[u]).some(x=>x&&x.k===1&&+x.t>KOMFR)){KOMFR=Date.now()/1000;loadRes("refs/heads/elo");}}catch(_){}
+  (Array.isArray(u.l)?u.l:[u]).forEach(x=>{if(x&&/^[0-9a-f]{40}$/.test(x.sha||"")&&/^hang\/[A-Za-z0-9._-]+\.mp3$/.test(x.path||""))komAdd(x.sha,x.path,+x.t||Date.now()/1000,x.x,x.sz,x.e===0||x.e===1?x.e:undefined,x.k===1?1:0);});}
 async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI){setTimeout(komNext,1000);return;}const it=KOMQ.shift();if(Date.now()/1000-it.t>180){komNext();return;}
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;
   try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
@@ -2026,7 +2027,7 @@ const fix=Q.get("s");
 if(fix!=null){document.querySelectorAll(".in,.br i,.ph").forEach(e=>e.style.animation="none");const fi=isNaN(+fix)?ACT.findIndex(e=>e.dataset.s===fix):+fix;if(fi>=0)show(fi);if(Q.get("w"))setTimeout(()=>{$("wipe").classList.add("go");$("wipe").querySelectorAll("i,.lg").forEach(e=>{e.style.animationPlayState="paused";e.style.animationDelay="-"+(+Q.get("w"))+"s";});},300);}
 else{show(slotIdx());tickSched();ac();if(!Q.get("sim")){ctl();chk();setInterval(chk,60000);loadRes("refs/heads/elo");
     /* tartalék: ha az értesítő kiesik, a választás estéjén 45 mp-enként, máskor 5 percenként olvassuk az eredményt */
-    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("refs/heads/elo");poll();},est?45000:300000);})();}
+    (function poll(){const n=now(),est=n>=new Date(ZAR.getTime()-18e5)&&n<new Date(ZAR.getTime()+10*36e5);setTimeout(()=>{loadRes("refs/heads/elo");poll();},est?8000:300000);})();}
   else{/* próbaüzemben is halljuk a kommentátort (a vezérlő parancsait viszont nem vesszük át) */
     try{const es=new EventSource("https://ntfy.sh/voksmero-adas-7V12KDauEMwSl9RC/sse?since=3m");es.onmessage=e=>{let o={};try{o=JSON.parse(e.data);}catch(_){return;}
       const h=/^hang ([0-9a-f]{40}) (hang\/[A-Za-z0-9._-]+\.mp3)$/.exec((o.message||"").trim());if(h)komAdd(h[1],h[2],o.time||Date.now()/1000);const mm=(o.message||"").trim();if(mm==="hangjon")komJon(o.time||Date.now()/1000);if(mm==="hangmegse")komMegse(o.time||Date.now()/1000);};}catch(_){}}
@@ -2895,7 +2896,7 @@ if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogolj
   const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
   window._ESTA={tart:tartsd,$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
     fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
-  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=5";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=6";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
