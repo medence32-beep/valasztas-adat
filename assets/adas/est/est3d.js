@@ -7,7 +7,7 @@ import {RenderPass} from "../../hu3d/lib/RenderPass.js";
 import {UnrealBloomPass} from "../../hu3d/lib/UnrealBloomPass.js";
 import {OutputPass} from "../../hu3d/lib/OutputPass.js";
 import {Reflector} from "../../hu3d/lib/Reflector.js";
-import {modell,FEL,SOR} from "../belgrad-modell.js?v=4";
+import {modell,FEL,SOR} from "../belgrad-modell.js?v=5";
 const U=window._UJ,ST=document.getElementById("stage"),Q=new URLSearchParams(location.search);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
 const cv=document.createElement("canvas");cv.id="b3d";cv.width=1920;cv.height=1080;ST.prepend(cv);
@@ -17,7 +17,7 @@ r.setPixelRatio(1);r.setSize(1920,1080,false);r.outputColorSpace=THREE.SRGBColor
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,16/9,.1,900);cam.layers.enable(1);
 sc.background=new THREE.Color(0x060A16);sc.fog=new THREE.Fog(0x060A16,60,150);
 const hemi=new THREE.HemisphereLight(0x4060A0,0x101018,.5);sc.add(hemi);const sun=new THREE.DirectionalLight(0xBFD0FF,.35);sun.position.set(10,14,18);sc.add(sun);
-const comp=new EffectComposer(r,new THREE.WebGLRenderTarget(1920,1080,{type:THREE.HalfFloatType,samples:4}));comp.setSize(1920,1080);comp.addPass(new RenderPass(sc,cam));
+const comp=new EffectComposer(r,new THREE.WebGLRenderTarget(1920,1080,{type:THREE.HalfFloatType,samples:Q.get("terhel")==="0"?4:2}));comp.setSize(1920,1080);comp.addPass(new RenderPass(sc,cam));
 comp.addPass(new UnrealBloomPass(new THREE.Vector2(960,540),.34,.6,.88));comp.addPass(new OutputPass());
 const ctex=(w,h,f)=>{const k=document.createElement("canvas");k.width=w;k.height=h;f(k.getContext("2d"),w,h);const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
 let q=4211;const rr=()=>{q=(q*16807)%2147483647;return q/2147483647;};
@@ -176,8 +176,15 @@ function bevAuto(){const h=WINNER?"unnep":SID==="intro"?"nyit":U.ovl?U.ovl():"";
 /* előmelegítés, hogy adás közben ne akadjon */
 function warm(){MAPG.visible=PILG.visible=true;firework("#fff",V(0,12,-30));for(let i=0;i<2;i++)comp.render();fwStep(9);}
 let last=performance.now(),dT=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(now-dT>250||(U.scene!==SID&&!WINNER)){dT=now;try{data();ritkit();bevAuto();}catch(e){if(!frame.e){frame.e=1;console.warn("3D adat:",e);}}}
+/* TERHELÉS (2026-12-27): adás közben ugyanaz a videokártya készíti a beszédet is, ezért a 3D egyenletes 30 képkockával megy (a feliratok, sávok 60-nal),
+   és ha így sem bírja, lépcsőnként kisebb felbontásban rajzol (1600×900, majd 1280×720; a vászon mérete a képen nem változik). ?terhel=0: a régi, teljes terhelés */
+const TH={on:Q.get("terhel")!=="0",sz:0,n:0,lassu:0,t0:performance.now()+15000,M:[[1920,1080],[1600,900],[1280,720]]};
+function thAllit(i){TH.sz=i;const m=TH.M[i];r.setSize(m[0],m[1],false);comp.setSize(m[0],m[1]);try{sessionStorage.setItem("vm-3dsz",String(i));}catch(_){}}
+function thMer(ms,now){if(now<TH.t0||ms>1500)return;TH.n++;if(ms>44)TH.lassu++;if(TH.n<240)return;const a=TH.lassu/TH.n;TH.n=TH.lassu=0;if(a>.12&&TH.sz<2){thAllit(TH.sz+1);TH.t0=now+4000;}}
+TH.allit=thAllit;
+if(TH.on){let i=0;try{i=+sessionStorage.getItem("vm-3dsz")||0;}catch(_){}if(i>0&&i<3)thAllit(i);}
+function frame(now){requestAnimationFrame(frame);if(TH.on){if(now-last<24)return;thMer(now-last,now);}const dt=Math.min(.1,(now-last)/1000);last=now;if(now-dT>250||(U.scene!==SID&&!WINNER)){dT=now;try{data();ritkit();bevAuto();}catch(e){if(!frame.e){frame.e=1;console.warn("3D adat:",e);}}}
   if(ST.classList.contains("b3off"))return;camStep(dt);studioStep(dt);anim(dt);beams(CT,dt);fwAuto(CT);fwStep(dt);fotoStep(dt);comp.render();}
 shot(SHOTS.wide,true);requestAnimationFrame(frame);document.documentElement.classList.add("b3ok");
 window._ujPrep=()=>{};
-window._b3={all:()=>({R:+C0.R.toFixed(1),R1:+C1.R.toFixed(1),zn:ZN,kind:KIND,sid:SID}),shot:(n,c)=>shot(SHOTS[n]||n,c),SHOTS:SHOTS,foto:foto,FEL:FEL,BM:BM,FOT:FOT,kesz:()=>!!MD,ugras:s=>{for(let i=0;i<s*10;i++){camStep(.1);anim(.1);}}};
+window._b3={TH:TH,all:()=>({R:+C0.R.toFixed(1),R1:+C1.R.toFixed(1),zn:ZN,kind:KIND,sid:SID}),shot:(n,c)=>shot(SHOTS[n]||n,c),SHOTS:SHOTS,foto:foto,FEL:FEL,BM:BM,FOT:FOT,kesz:()=>!!MD,ugras:s=>{for(let i=0;i<s*10;i++){camStep(.1);anim(.1);}}};
