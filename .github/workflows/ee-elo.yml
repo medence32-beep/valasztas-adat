@@ -1,0 +1,72 @@
+name: Észt élő eredmények
+
+# Az észt parlamenti választás napján (2027. márc. 7.) percenként lehozza az észt választási szolgálat nyilvános
+# eredményfájljait (opendata.valimised.ee, kulcs nélkül), és az „elo” ág ee-elo.json fájljába írja. Ezt olvassa a valasztas-adas?o=ee.
+# Próba („mod: proba”, vagy ennek a fájlnak a módosítása): egyszer lefut a 2023-as eredményekkel, kimenete az ee-proba.json, az élő adáshoz nem nyúl.
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "Mód"
+        type: choice
+        options: ["proba", "eles"]
+        default: "proba"
+  push:
+    branches: [main]
+    paths: [".github/workflows/ee-elo.yml"]
+  schedule:
+    # márc. 7-én 9 órától másnap hajnalig húszpercenként próbál indulni; ha már fut egy, a következő csak annak a vége után jön
+    - cron: "*/20 8-23 7 3 *"
+    - cron: "*/20 0-2 8 3 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ee-elo-${{ (github.event_name == 'schedule' || inputs.mod == 'eles') && 'eles' || 'proba' }}
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          persist-credentials: false
+      - name: Frissítés
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD: ${{ (github.event_name == 'schedule' || inputs.mod == 'eles') && 'eles' || 'proba' }}
+          EE_TAR: /tmp/ee
+        run: |
+          cat > /tmp/feltolt.py <<'PY'
+          import base64, json, os, sys, urllib.error, urllib.request
+          f, repo, tok = sys.argv[1], os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+          url = "https://api.github.com/repos/%s/contents/%s" % (repo, os.path.basename(f))
+          H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "ee-elo"}
+          def req(m, u, d=None):
+              with urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(d).encode() if d else None, method=m, headers=H), timeout=30) as x: return json.load(x)
+          d = {"message": "élő adatok (Észtország)", "branch": "elo", "content": base64.b64encode(open(f, "rb").read()).decode()}
+          try: d["sha"] = req("GET", url + "?ref=elo")["sha"]
+          except urllib.error.HTTPError as e:
+              if e.code != 404: raise
+          print("feltöltve:", os.path.basename(f), req("PUT", url, d)["commit"]["sha"])
+          PY
+          S=tools/adas-orszagok/ee_elo.py
+          if [ "$MOD" = "proba" ]; then
+            rm -f /tmp/ee-proba.json; python3 $S RK_2023 /tmp/ee-proba.json; python3 /tmp/feltolt.py /tmp/ee-proba.json
+            echo "A 2027-es mappa állapota:"; python3 $S RK_2027 /tmp/ee-elo.json || echo "kilépési kód: $? (3 = még nincs adat)"
+            exit 0
+          fi
+          [ "$(TZ=Europe/Budapest date +%Y)" = "2027" ] || { echo "nem a választás éve"; exit 0; }
+          curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/elo/ee-elo.json?t=$(date +%s)" -o /tmp/ee-elo.json || rm -f /tmp/ee-elo.json
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if python3 $S RK_2027 /tmp/ee-elo.json; then python3 /tmp/feltolt.py /tmp/ee-elo.json || rm -f /tmp/ee-elo.json; fi   # sikertelen feltöltés: a következő körben újra
+            if grep -q '"st":"vege"' /tmp/ee-elo.json 2>/dev/null; then echo "megvan a végeredmény"; break; fi
+            sleep 60
+          done
