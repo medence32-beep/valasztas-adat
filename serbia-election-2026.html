@@ -912,7 +912,6 @@ function vaj(){const D=E.raw,op=n=>D.opst&&D.opst[n],lst=(r,top)=>{r=r.slice().s
 /* ---------- jelöltek ---------- */
 function cands(){const res={};(E.nat||[]).forEach(r=>res[r[0]]=r[2]);const has=Object.keys(res).length,J=JL.slice();if(has)J.sort((a,b)=>(res[b.n]||0)-(res[a.n]||0));
   $("jelsub").textContent=HIV?"Candidates confirmed by the Republic Electoral Commission"+(JL.every(j=>j.sor)?", in ballot order":""):JL.filter(j=>j.ok).length+" candidates confirmed, decision pending on "+JL.filter(j=>!j.ok).map(j=>rol(j.n)).join(" and ")+" · ballot order to be drawn by lot";
-  if(JST&&JST.kik_indulnak){const p=$("kikind");if(p)p.innerHTML="<b>Kik indulnak?</b> "+esc(JST.kik_indulnak);}
   $("jg").innerHTML=J.map(j=>'<div class="jc" style="--c:'+j.c+'"><div class="jph"><img src="assets/rs/'+j.k+'" alt="'+esc(j.n)+'" loading="lazy"></div><div class="jtx"><b>'+esc(j.n)+'</b><small>'+esc(j.s)+'</small>'+(res[j.n]!=null?'<em>'+f1(res[j.n])+'%</em>':'')+'</div></div>').join("");}
 
 /* ---------- élő adatok betöltése (mint a spanyolnál: GitHub API, tartaléknak a raw) ---------- */
