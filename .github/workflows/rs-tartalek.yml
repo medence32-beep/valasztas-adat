@@ -1,0 +1,57 @@
+name: Szerb élő eredmények – tartalék
+
+# Az rs-elo.yml mellett futó második, független lekérő (macOS-gép, más hálózat). Otthoni gép nem kell hozzá.
+#  - Magától is lehozza a RIK adatait. Csak akkor ír az „elo” ágra, ha az oldal legalább egy perce lemaradt.
+#  - Két-három percenként ellenőrzi: ha az rs-elo.yml nem fut, elindítja. (Az rs-elo.yml ugyanígy figyeli ezt.)
+# Próba: „mod: proba” – egyetlen kör, úgy tesz, mintha az oldal lemaradt volna; a kimenet rs-tartalek-proba.json.
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "Mód"
+        type: choice
+        options: ["eles", "proba"]
+        default: "eles"
+      perc:
+        description: "Meddig fusson (perc, legfeljebb 345)"
+        default: "340"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rs-tartalek-${{ inputs.mod || 'eles' }}
+  cancel-in-progress: false
+
+jobs:
+  tartalek:
+    runs-on: macos-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Forráskód (privát tárhely)
+        uses: actions/checkout@v4
+        with:
+          repository: medence32-beep/voksmero-forras
+          token: ${{ secrets.FORRAS_TOKEN }}
+          path: _forras
+      - name: Eszközök bekötése
+        run: ln -sfn _forras/tools tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Figyelés
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD: ${{ inputs.mod || 'eles' }}
+          PERC: ${{ inputs.perc || '340' }}
+        run: python3 -u tools/rs_tartalek.py
+      - name: Következő futás (ha még tart a választási este)
+        if: always() && (inputs.mod || 'eles') == 'eles'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 tools/rs_elo.py --aktiv; then gh workflow run rs-tartalek.yml --ref main -f mod=eles -f perc=340; fi

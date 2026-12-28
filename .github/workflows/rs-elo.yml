@@ -89,6 +89,11 @@ jobs:
               if [ -n "$sha" ] && [ "$MOD" = "eles" ] && [ $(( $(date +%s) - ${utolsojel:-0} )) -ge 60 ]; then for h in ntfy.sh ntfy.adminforge.de ntfy.envs.net; do curl -sf -m 8 -d "rs $sha" "https://$h/voksmero-adas-7V12KDauEMwSl9RC" >/dev/null && break; done || true; utolsojel=$(date +%s); fi
             fi
             if [ "$MOD" = "proba" ]; then break; fi
+            # a tartalék lekérő (rs-tartalek.yml) és ez a futás egymást figyeli: ha a másik nem fut, elindítjuk
+            if [ $(( $(date +%s) - ${orzes:-0} )) -ge 150 ]; then orzes=$(date +%s)
+              n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow rs-tartalek.yml --limit 8 --json status --jq '[.[] | select(.status != "completed")] | length' || echo x)
+              if [ "$n" = "0" ] && python3 tools/rs_elo.py --aktiv; then gh workflow run rs-tartalek.yml -R "$GITHUB_REPOSITORY" --ref main -f mod=eles -f perc=340 && echo "ŐRSZEM: tartalék elindítva" || true; fi
+            fi
             sleep 20
           done
       - name: Következő futás (ha még tart a választási este)
