@@ -86,8 +86,8 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 .jl .s small{display:block;font:600 38px/1.05 "Archivo V"}.jl .s b{display:block;font:800 88px/1 "Archivo V";letter-spacing:-.03em}.jl .s span{display:block;font:500 29px/1.25 "Archivo V";margin-top:14px;color:#E4E9F6}
 /* --- visszaszámlálás --- */
 .cd{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;gap:0}
-.cd div{width:480px;text-align:center}.cd b{display:block;font:820 330px/.9 "Archivo V";letter-spacing:-.06em}.cd small{display:block;font:560 36px/1 "Archivo V";color:var(--hal);margin-top:18px}
-.cd i{font:700 220px/1 "Archivo V";font-style:normal;color:var(--fel);align-self:flex-start;margin-top:18px;width:0;display:flex;justify-content:center}
+.cd div{width:440px;text-align:center}.cd div.e{width:230px}.cd b{display:block;font:820 330px/.9 "Archivo V";letter-spacing:-.06em;font-variant-numeric:tabular-nums}.cd small{display:block;font:560 36px/1 "Archivo V";color:var(--hal);margin-top:18px}
+.cd i{font:700 220px/1 "Archivo V";font-style:normal;color:var(--fel);align-self:flex-start;margin-top:18px;width:70px;display:flex;justify-content:center}
 .hr{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .hr div{border-left:6px solid rgba(255,255,255,.28);padding:4px 24px}.hr b{display:block;font:760 48px/1.1 "Archivo V";letter-spacing:-.02em}.hr span{font:500 30px/1.25 "Archivo V";color:var(--hal);display:block;margin-top:6px}
 /* --- lépések, kérdések, számok --- */
@@ -99,11 +99,11 @@ html.est #b3l{position:absolute;inset:0;z-index:2;pointer-events:none}
 .nm4{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:72px}
 .nm4 div{border-top:3px solid rgba(255,255,255,.2);padding-top:30px}.nm4 div>b{display:block;font:820 168px/.92 "Archivo V";letter-spacing:-.055em}.nm4 div>b i{font-style:normal;font-size:.5em;font-weight:640;letter-spacing:-.02em;margin-left:.12em}.nm4 span{display:block;font:560 36px/1.25 "Archivo V";margin-top:16px;color:#DCE3F3}
 /* --- menetrend --- */
-.mr{position:absolute;left:0;right:0;top:150px;display:grid;grid-template-columns:repeat(7,1fr)}
+.mr{position:absolute;left:0;right:0;top:150px;display:grid;grid-template-columns:repeat(8,1fr)}
 .mr::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:rgba(255,255,255,.18)}
 .mr::after{content:"";position:absolute;left:0;top:0;height:10px;width:var(--p,0%);background:#fff}
 .mr div{padding:52px 20px 0 0;position:relative}.mr div::before{content:"";position:absolute;left:0;top:-12px;width:10px;height:34px;background:#8C99BC;z-index:2}.mr .v::before{background:#fff}.mr .m::before{background:var(--fel);height:54px;top:-22px}
-.mr b{display:block;font:800 74px/1 "Archivo V";letter-spacing:-.035em}.mr span{display:block;font:500 34px/1.25 "Archivo V";color:#DCE3F3;margin-top:18px}.mr .v b,.mr .v span{color:var(--hal)}.mr .m b{color:var(--fel)}
+.mr b{display:block;font:800 66px/1 "Archivo V";letter-spacing:-.035em}.mr span{display:block;font:500 31px/1.25 "Archivo V";color:#DCE3F3;margin-top:18px}.mr .v b,.mr .v span{color:var(--hal)}.mr .m b{color:var(--fel)}
 /* --- részvétel --- */
 .rv{position:absolute;left:0;bottom:56px;top:40px;width:1180px;display:flex;gap:26px;align-items:flex-end;border-bottom:4px solid rgba(255,255,255,.5)}
 .rv .h{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;gap:6px;max-width:210px}
@@ -232,7 +232,7 @@ html.est #elo .elt{left:72px;top:48px;font-family:"Archivo V"}html.est #elo .elt
 #e-be{position:absolute;left:72px;bottom:172px;z-index:9;display:none}#est.bev #e-be{display:block}#e-be small{display:block;font:640 40px/1 "Archivo V";color:var(--fel);animation:eTx .6s .3s var(--e) both}#e-be b{display:block;font:840 124px/1 "Archivo V";letter-spacing:-.045em;margin-top:12px;text-shadow:0 4px 40px rgba(10,15,30,.7);animation:eTx .6s .4s var(--e) both}
 #est.bev #e-sc,#est.bev #e-in,#est.gyz #e-sc,#est.gyz #e-in,#est.gyz #e-top,#est.var>*{visibility:hidden!important}#est.bev #e-fa{background:linear-gradient(0deg,rgba(10,15,30,.85),rgba(10,15,30,0) 45%)}
 #e-sot{position:absolute;inset:0;z-index:3;background:var(--ink);opacity:0;pointer-events:none}#e-sot.go{animation:eSot .8s both}@keyframes eSot{0%{opacity:0}22%{opacity:1}36%{opacity:1}100%{opacity:0}}
-#e-osm{position:absolute;right:72px;bottom:190px;font:500 24px/1 "Archivo V";color:rgba(255,255,255,.78);text-shadow:0 1px 6px #0A0F1E;display:none;z-index:9}#stage.fot #e-osm{display:block}
+#e-osm{position:absolute;right:72px;bottom:190px;font:500 24px/1 "Archivo V";color:rgba(255,255,255,.78);text-shadow:0 1px 6px #0A0F1E;display:none;z-index:9}#stage.fot #e-osm{display:block}#stage.fot #est.bev #e-osm{top:104px;bottom:auto}
 #stg3{position:absolute;inset:0;z-index:50;display:none}#stg3.go{display:block}#stg3 i{position:absolute;top:0;bottom:0;width:961px;background:var(--ink)}#stg3 i:nth-child(1){left:0;animation:eS1 1.14s cubic-bezier(.75,0,.2,1) both}#stg3 i:nth-child(2){right:0;animation:eS2 1.14s cubic-bezier(.75,0,.2,1) both}#stg3 u{position:absolute;left:956px;top:0;bottom:0;width:8px;background:var(--fel);animation:eS3 1.14s both}
 @keyframes eS1{0%,100%{transform:translateX(-100%)}42%,54%{transform:none}}@keyframes eS2{0%,100%{transform:translateX(100%)}42%,54%{transform:none}}@keyframes eS3{0%{transform:scaleY(0)}30%,60%{transform:none}100%{transform:scaleY(0)}}
 /* rétegsorrend: 3D (0), fátyol (1), 3D-feliratok (2), jelenet (3), vonal (5), élő kapcsolás (10), felső sor (11), közlősáv (12), eredménysáv (13) */

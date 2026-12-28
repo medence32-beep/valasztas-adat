@@ -1177,7 +1177,7 @@ html.bg3 #nyit{background:radial-gradient(70% 80% at 50% 40%,rgba(14,46,110,.45)
 
 </style>
 <script>try{if(sessionStorage.getItem("vm-upd"))document.documentElement.style.background="#1546A0";}catch(_){}</script>
-<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=6">');}}</script>
+<script>/* új elemek tesztje: ?uj=1 → html.uj (állásjelző sáv, szoros-képernyő, urnazárás-visszaszámláló); az élő adásban nincs hatása */if(/[?&]uj=1(&|$)/.test(location.search)){document.documentElement.classList.add("uj");/* &bg=3d: 3D-s Belgrád a stúdió helyett */if(/[?&]bg=3d(&|$)/.test(location.search))document.documentElement.classList.add("bg3");/* &est=1: teljesen új arculat (assets/adas/est) */if(/[?&]est=1(&|$)/.test(location.search)){document.documentElement.classList.add("est","bg3");document.querySelector("head>style:not([id])").media="not all";document.write('<link rel="stylesheet" href="assets/adas/est/est.css?v=7">');}}</script>
 <script>/* design-teszt: ?tema=b → az „Adatfal” stílus (assets/adas/b-tema.css, b-tema.js); az élő adásban nincs hatása */if(/[?&]tema=b(&|$)/.test(location.search)){document.write('<link rel="stylesheet" href="assets/adas/b-tema.css?v=1">');document.documentElement.classList.add("tb");}</script>
 <style>#stage.b3off #e-be{display:none!important}#eloh{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:1500px;z-index:3;padding:16px 34px 20px;background:rgba(10,15,30,.86);color:#fff;text-align:center;opacity:0;transition:opacity .3s;border-radius:4px}#eloh.on{opacity:1}#eloh small{display:block;font:560 22px/1.2 "Archivo V",sans-serif;color:#AEB9D6;margin-bottom:6px}#eloh p{margin:0;font:640 38px/1.28 "Archivo V",sans-serif;text-wrap:balance}html.est #eloh{bottom:150px}#stage.b3off #e-in{visibility:hidden}</style>
 </head>
@@ -1505,7 +1505,7 @@ const okrRes0=n=>{const r=RES&&RES.okrp&&RES.okrp[n];return r&&r.length?r.slice(
 /* kitűzött képernyő akkor is megjelenik, ha még nincs hozzá adat (üres állapotban, „Még nincs eredmény” jelzéssel) */
 /* „Csak eredmények”: csak az eredmény-képernyők; amelyiknek van adata, az megy, ha egyiknek sincs, mind (üresen, „Még nincs eredmény” jelzéssel) */
 let KI=[];   /* a vezérlőben „kihagyott” képernyők: nem jönnek a körforgásban (kitűzve viszont megjelennek) */
-const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(CSAK&&!vanJel()&&vanBecs())return ["bec","jel","turn"].includes(e.dataset.s)&&okReal(e);/* becslés van, eredmény még nincs: csak a becslés, a jelöltek és a részvétel */if(!CSAK||!vanJel())return okReal(e);/* eredmény előtt a „Csak eredmények” mód még nem szűkít: üres eredményképek ne forogjanak */if(!CSAKS.includes(e.dataset.s))return false;
+const okScene=e=>{if(PIN&&e.dataset.s===PIN)return true;if(KI.includes(e.dataset.s))return false;if(CSAK&&!vanJel()&&vanBecs())return ["bec","jel","turn"].includes(e.dataset.s)&&okReal(e);/* becslés van, eredmény még nincs: csak a becslés, a jelöltek és a részvétel */if(!CSAK||!vanJel())return okReal(e);/* eredmény előtt a „Csak eredmények” mód még nem szűkít: üres eredményképek ne forogjanak */if(!CSAKS.includes(e.dataset.s)&&!(e.dataset.s==="turn"&&RES&&RES.rvt==="20:00"))return false;
   return okReal(e)||!ALL.some(x=>CSAKS.includes(x.dataset.s)&&okReal(x));};
 const okBase=e=>(PIN&&e.dataset.s===PIN)||okReal(e);
 const okReal=e=>{if(EST&&window._ESTOK){const v=window._ESTOK(e.dataset.s);if(v!=null)return v;}const n=e.dataset.need;if(!n)return true;if(UJ&&(n==="pod"||n==="zar"))return n==="pod"||zarAktiv();if(!RES)return false;
@@ -1600,6 +1600,18 @@ function komTomor(buf){if(!buf||Q.get("notomor"))return buf;if(KOMT.has(buf))ret
 window._tomor=komTomor;
 function komStop(clear){KOMID++;if(clear)KOMQ.length=0;const s_=KOMSRC,g=KOMG;KOMSRC=null;KOMG=null;if(s_){s_.onended=null;try{const a=AC;g.gain.setTargetAtTime(0,a.currentTime,.05);s_.stop(a.currentTime+.3);}catch(_){try{s_.stop();}catch(__){}}}
   KOMP=false;KOMDUCK=false;clearTimeout(KOMHOLD);KOMHOLD=0;try{capStop();}catch(_){}}
+/* 2026-12-28: a friss hír nem a szó közepén vág közbe: a most szóló mondat (legfeljebb 9 mp) még befejeződik, és csak utána jön a következő.
+   A mondatvégeket a hangfájl szüneteiből számoljuk (mondVeg); ha a mondat túl hosszú, az utolsó belátható szünetnél vágunk. */
+let KOMVEG=null,KOMT0=0,ADASVEGE=false;
+function mondVeg(x,buf){try{const S=capSpeech(buf);if(!S||S.tot<10)return null;const W=String(x||"").replace(/\s+/g," ").trim().split(" ").filter(Boolean),tot=W.reduce((a,w)=>a+w.length+1,0),L=[];let acc=0;
+    W.forEach(w=>{acc+=w.length+1;if(!/[.!?…]["”»]?$/.test(w)||/^\d+\.$/.test(w)||acc>=tot)return;const want=acc/tot*S.tot;let k=0;while(k<S.n&&S.cum[k+1]<=want)k++;const t=k*.02;let b=null;S.pauses.forEach(q=>{if(Math.abs(q-t)<1.3&&(b==null||Math.abs(q-t)<Math.abs(b-t)))b=q;});if(b!=null)L.push(b-.06);});
+    return {m:L,p:S.pauses.map(q=>q-.06),d:buf.duration};}catch(_){return null;}}
+function komVag(kov){const a=AC;KOMQ.length=0;if(!KOMP||!KOMSRC||!a||!KOMVEG){komStop(true);if(kov)kov();return;}
+  const most=a.currentTime-KOMT0,ok=t=>t>most+.12&&t<=most+9;let v=KOMVEG.m.find(ok);if(v==null&&ok(KOMVEG.d))v=KOMVEG.d;if(v==null){const P=KOMVEG.p.filter(ok);v=P.length?P[P.length-1]:null;}
+  if(v==null){komStop(true);if(kov)kov();return;}
+  /* a vágás a hang órájához van kötve, így akkor is pontos, ha a gép épp leterhelt; a sorban következő az onended után indul */
+  const q=KOMSRC,g=KOMG,ve=KOMT0+v,o=q.onended;try{g.gain.setValueAtTime(g.gain.value,Math.max(a.currentTime,ve-.03));g.gain.linearRampToValueAtTime(0,ve+.02);q.stop(ve+.03);}catch(_){}
+  if(kov)q.onended=()=>{q.onended=null;if(o)o.call(q);kov();};}
 /* „hangjon”: a kommentátor már gyártja a következő mondatot – két mondat között ne jöjjön vissza a zene */
 function komJon(t){if(Date.now()/1000-t<150)KOMJ=Math.max(KOMJ,t);}
 function komMegse(t){if(t>=KOMJ){KOMJ=0;if(KOMDUCK&&!KOMP&&!KOMQ.length){clearTimeout(KOMHOLD);komRelease();}}}
@@ -1607,9 +1619,9 @@ function komRelease(){KOMHOLD=0;if(KOMP)return;KOMDUCK=false;bedSync();}
 function komAfter(t){clearTimeout(KOMHOLD);const nowS=Date.now()/1000,more=KOMJ>t&&nowS-KOMJ<150;
   KOMHOLD=setTimeout(komRelease,more?Math.max(4000,(KOMJ+150-nowS)*1000):4000);}
 function komAdd(sha,path,t,x,sz,e,kz){const k=sha+path+"|"+t;if(KOMS.has(k))return;KOMS.add(k);try{sessionStorage.setItem("vm-koms",JSON.stringify([...KOMS].slice(-40)));}catch(_){}if(Date.now()/1000-t>150)return;
-  if(BREAK||KOMSTOP||FENYKI)return;
+  if(BREAK||KOMSTOP||FENYKI||ADASVEGE||(ELO&&kz!==1))return;   /* élő kapcsolás alatt érkező szöveg: mire visszajövünk, már elavult */
   /* 2026-12-14: közbevágás (friss adat): ami épp szól, elhalkul, a sor kiürül, és azonnal ez jön; a friss adat előtt készült töltelék már nem megy ki */
-  if(kz===1){komStop(true);KOMCUT=0;}else if(KOMCUT&&t*1000<KOMCUT)return;                           /* reklám alatt készült mondat: már nem aktuális */
+  if(kz===1){komVag(null);KOMCUT=0;}else if(KOMCUT&&t*1000<KOMCUT)return;                           /* reklám alatt készült mondat: már nem aktuális */
   if(ELSO_T&&e===0&&t*1000<ELSO_T+90000)return;              /* az első eredmények előtt készült, eredmény nélküli mondat */const it={url:"https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+sha+"/"+path,t,x:typeof x==="string"?x.slice(0,2000):"",sz:+sz===3?3:+sz===2?2:1};
   if(AC&&(KOMP||KOMQ.length)){it.p=loadBuf(it.url);it.p.catch(()=>{});}KOMQ.push(it);komNext();}
 /* hang/utolso.json: a legfrissebb hang, és „l” alatt az utolsó néhány (folyamatos beszédnél egymás után többet is küld a program) */
@@ -1619,7 +1631,7 @@ async function komNext(){if(KOMP||!KOMQ.length)return;if(BREAK||KOMSTOP||FENYKI)
   if(!SND.kom){komNext();return;}const a=ac();if(!a||a.state!=="running"){KOMQ.unshift(it);setTimeout(komNext,1000);return;}KOMP=true;const id_=++KOMID;/* betöltés közben indult másik: ez már nem szólalhat meg, különben ketten beszélnének egyszerre */
   try{const buf=komTomor(await(it.p||loadBuf(it.url)));if(id_!==KOMID)return;if(BREAK||KOMSTOP||!KOMP){KOMP=false;setTimeout(komNext,800);return;}const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);try{const an=komAn();if(an)g.connect(an);}catch(_){}
     if(KOMQ[0]&&!KOMQ[0].p)KOMQ[0].p=loadBuf(KOMQ[0].url),KOMQ[0].p.catch(()=>{});
-    KOMSRC=s_;KOMG=g;clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();s_.onended=()=>{if(KOMSRC===s_){KOMSRC=null;KOMG=null;}KOMP=false;try{capStop();}catch(_){}komAfter(it.t);setTimeout(komNext,KOMQ.length?(KOMQ[0].sz!==it.sz?380:140):600);/* beszélőváltásnál egy lélegzetnyi szünet, hogy ne vágjanak egymás szavába */};s_.start(a.currentTime+.12);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(it.sz);}catch(_){}}
+    KOMSRC=s_;KOMG=g;clearTimeout(KOMHOLD);KOMHOLD=0;KOMDUCK=true;bedSync();KOMT0=a.currentTime+.12;KOMVEG=mondVeg(it.x,buf);s_.onended=()=>{if(KOMSRC===s_){KOMSRC=null;KOMG=null;}KOMP=false;try{capStop();}catch(_){}komAfter(it.t);setTimeout(komNext,KOMQ.length?(KOMQ[0].sz!==it.sz?380:140):600);/* beszélőváltásnál egy lélegzetnyi szünet, hogy ne vágjanak egymás szavába */};s_.start(a.currentTime+.12);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(it.sz);}catch(_){}}
   catch(_){if(id_!==KOMID)return;KOMP=false;komAfter(it.t);setTimeout(komNext,500);}}
 /* ha a böngésző nem engedi magától a hangot, kiírjuk, hogy koppintson; visszatéréskor (pl. telefon feloldása) újraindítjuk */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().then(()=>{bedSync();}).catch(()=>{});});
@@ -1701,7 +1713,7 @@ function phRes(R0){const b=Object.assign({},R0||{});if(!(b.jel&&b.jel.length))b.
 function rerender(id,fresh){if(id==="bec")renderBec(fresh);const el=ALL.find(e=>e.dataset.s===id),real=!el||okReal(el);if(el)el.classList.toggle("nodata",!real);if(UJ&&el)el.classList.toggle("vegk",!!(RES&&RES.st==="vege"));
   if(real)return rerender0(id,fresh);const R0=RES;RES=phRes(R0);try{rerender0(id,fresh);}finally{RES=R0;}}
 function rerender0(id,fresh){if(EST)return;if(id==="pod")renderPod(fresh);if(id==="zar")renderZar(fresh);if(id==="szo")renderSzo(fresh);if(id==="vaj")renderVaj(fresh);if(id==="var")renderVar(fresh);if(id==="res")renderRes(fresh);if(id==="duel")renderDuel(fresh);if(id==="ut")renderUt(fresh);if(id==="elem")renderElem(fresh);if(id==="gorbe")renderGorbe(fresh);if(id==="tl")renderTl(fresh);if(id==="map")renderMap(fresh);if(id==="turn")renderTurn(fresh);}
-function applyRes(o){if(!o)return;RES=o;refreshAct();
+function applyRes(o){if(!o)return;if(o.rvt==="20:00"&&+o.rv>0&&Array.isArray(o.rvh)&&!o.rvh.some(x=>x&&x[0]==="20:00"))o.rvh=o.rvh.concat([["20:00",+o.rv]]);/* a záró részvétel is kerüljön az oszlopok közé */RES=o;refreshAct();
   try{if(fix!=null&&isNaN(+fix)&&(!cur||cur.dataset.s!==fix)){const k=ACT.findIndex(e=>e.dataset.s===fix);if(k>=0){show(k);return;}}}catch(_){}
   if(PIN&&(!cur||cur.dataset.s!==PIN)){const k=ACT.findIndex(e=>e.dataset.s===PIN);if(k>=0){show(k);rsRow();return;}}
   /* a belépő animáció alatt nem rajzolunk újra, utána helyben frissülnek a számok és a sávok */
@@ -2489,13 +2501,13 @@ function fordKezd(e,fr,w){const f=FORD={n:null,q:[],megy:false,hiba:0,src:null,d
     try{const b=await a.decodeAudioData(await(x.p||fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer())));if(FORD!==f)return;const s=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s.buffer=b;s.connect(g);g.connect(a.destination);f.src=s;
       h.querySelector("p").textContent=x.hu;h.classList.add("on");clearTimeout(f.ht);s.onended=()=>{f.megy=false;f.src=null;fetch(FURL+"/ment?n="+x.n).catch(()=>{});if(!f.q.length)f.ht=setTimeout(()=>h.classList.remove("on"),2500);jatsz();};s.start();}
     catch(_){f.megy=false;setTimeout(jatsz,300);}};
-  let k=0;f.i=setInterval(()=>{if(FORD!==f)return;k++;cmd2();/* ha nem beszélnek (taps, ünneplés), halkan szól a zene, hogy ne legyen csend */{const el=f.megy||f.q.length;if(el)f.utb=Date.now();const z=!el&&f.n!==null&&Date.now()-(f.utb||f.t0)>5000;if(z!==!!f.zene){f.zene=z;eloMute(true);}}if(f.n===null){if(k%4===0&&f.hiba<30)start();return;}
+  let k=0;f.i=setInterval(()=>{if(FORD!==f)return;k++;cmd2();/* ha nem beszélnek (taps, ünneplés), halkan szól a zene, hogy ne legyen csend */{const el=f.megy||f.q.length;if(el){f.utb=Date.now();f.volt=1;}{const c=$("elo").querySelector(".ef");if(c&&!e.rec){const t=!f.volt&&Date.now()-f.t0>25000?"Hamarosan kezdődik":e.f||"";if(c.textContent!==t)c.textContent=t;}}const z=!el&&f.n!==null&&Date.now()-(f.utb||f.t0)>5000;if(z!==!!f.zene){f.zene=z;eloMute(true);}}if(f.n===null){if(k%4===0&&f.hiba<30)start();return;}
     if(f.veg&&Date.now()-f.veg>22000&&!f.q.length&&!f.megy){applyElo(null);return;}
     fetch(FURL+"/kov?n="+f.n,{cache:"no-store"}).then(r=>r.json()).then(l=>{f.kh=0;if(FORD!==f)return;l.forEach(x=>{if(x.n<=f.n)return;f.n=x.n;x.p=fetch(FURL+"/hang/"+x.n+".mp3").then(r=>r.arrayBuffer());x.p.catch(()=>{});f.q.push(x);});jatsz();}).catch(()=>{if((f.kh=(f.kh||0)+1)>12){f.n=null;f.kh=0;}});},700);
   function cmd2(){if(k<40||k%20===0)try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:1}),"*");}catch(_){}}}
 setInterval(()=>{if(ELO)eloMute(true);},2000); /* ha közben indul el a hang, akkor is csendben maradjon */
 /* a kapcsolás előtt a műsorvezető bemondja, mi következik (elo.b a vezérlő-állapotban); a hangot a fordító készíti, és csak utána vált a kép */
-{const ae0=applyElo;let BEM=null;applyElo=function(e){if(!e||!e.b||!e.y||e.fo===0||ELO){if(BEM){BEM=null;KOMSTOP=false;}return ae0(e);}
+{const ae0=applyElo;let BEM=null;const BEMV={};applyElo=function(e){if(e&&e.b){const t=BEMV[e.b];if(t&&Date.now()-t<6e5){e=Object.assign({},e);delete e.b;}else BEMV[e.b]=Date.now();}if(!e||!e.b||!e.y||e.fo===0||ELO){if(BEM){BEM=null;KOMSTOP=false;}return ae0(e);}
   const my=BEM={},megy=()=>{if(BEM!==my)return;BEM=null;KOMSTOP=false;KOMDUCK=false;try{capStop();}catch(_){}ae0(e);},t0=Date.now();setTimeout(megy,50000);
   const h=fetch(FURL+"/bemond?x="+encodeURIComponent(e.b),{cache:"no-store"}).then(r=>r.ok?r.arrayBuffer():Promise.reject(0));h.catch(()=>{});
   const lep=()=>{if(BEM!==my)return;KOMQ.length=0;if(KOMP&&Date.now()-t0<30000){setTimeout(lep,300);return;}KOMSTOP=true;
@@ -2506,7 +2518,7 @@ let MONDT=0;try{MONDT=+sessionStorage.getItem("vm-mond")||0;}catch(_){}
 function applyMond(m){if(!m||!m.x||!(m.t>MONDT)||Date.now()-m.t>240000)return;MONDT=m.t;try{sessionStorage.setItem("vm-mond",m.t);}catch(_){}
   const h=fetch(FURL+"/bemond?x="+encodeURIComponent(m.x),{cache:"no-store"}).then(r=>r.ok?r.arrayBuffer():Promise.reject(0)),t0=Date.now();h.catch(()=>{});
   const lep=()=>{if(ELO||BREAK){if(Date.now()-t0<240000)setTimeout(lep,500);return;}if(KOMP&&Date.now()-t0<30000){setTimeout(lep,250);return;}KOMSTOP=true;
-    const vege=()=>{KOMSTOP=false;KOMDUCK=false;try{capStop();}catch(_){}try{bedSync();}catch(_){}};
+    const bucsu=/jó éjszakát|adásunk (ezzel )?vég/i.test(m.x);ADASVEGE=bucsu;const vege=()=>{KOMSTOP=false;if(bucsu){KOMQ.length=0;}KOMDUCK=false;try{capStop();}catch(_){}try{bedSync();}catch(_){}};
     h.then(b=>ac().decodeAudioData(b)).then(buf=>{const a=ac(),q=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;q.buffer=buf;q.connect(g);g.connect(MASTER);KOMDUCK=true;bedSync();try{capStart(m.x,buf.duration,buf);}catch(_){}q.onended=()=>setTimeout(vege,300);q.start(a.currentTime+.3);setTimeout(()=>{if(KOMSTOP)vege();},buf.duration*1000+4000);}).catch(vege);};setTimeout(lep,400);}
 window._elo=(y,m)=>applyElo(y?{y,c:"Radomir Saičić sajtótájékoztatója",f:"Belgrád · Forrás: YouTube",m:m||"full"}:null);
 /* ---- reklám előtt a kommentátor bejelenti a szünetet és ajánlja a voksmero.hu-t ----
@@ -2580,9 +2592,9 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
   window._elso=()=>elsoGo(RES&&RES.jel&&RES.jel.length?RES:{rp:1.2,jel:[["Radomir Saičić",48.2],["Bogoljub Karić",30.1]]});}
 /* ===== FRISS ADAT (2026-12-14): nagy változásnál (új részvételi adat, becslés, vezetőváltás, végeredmény) a töltelék-kommentár azonnal elhallgat;
    a kommentátor a hírt közbevágással mondja be (k=1). Az első eredményeknél az „elso” blokk intézi. */
-{const sig=o=>{if(!o)return "";const L=o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null;return [o.rvt||"",o.becs&&o.becs.v&&o.becs.v.length?(o.becs.f||"")+(o.becs.t||""):"",o.st||"",L?L[0][0]:""].join("|");};
+{let RVO="";const sig=o=>{if(!o)return "";if(o.rvt)RVO=o.rvt;const L=o.jel&&o.jel.length?o.jel.slice().sort((a,b)=>b[1]-a[1]):null;return [RVO,o.becs&&o.becs.v&&o.becs.v.length?(o.becs.f||"")+(o.becs.t||""):"",o.st||"",L?L[0][0]:""].join("|");};
   const ar9=applyRes;applyRes=function(o){const p=RES;ar9(o);try{if(!p||BREAK||KOMSTOP)return;const a=sig(p),b=sig(o);
-      const L0=p.jel&&p.jel.length,L1=o&&o.jel&&o.jel.length;if(a!==b&&!(!L0&&L1)&&(KOMP||KOMQ.length)){komStop(true);KOMCUT=Date.now();setTimeout(()=>{if(KOMCUT&&Date.now()-KOMCUT>=9e4)KOMCUT=0;},9e4);}}catch(e){console.warn(e);}};}
+      const L0=p.jel&&p.jel.length,L1=o&&o.jel&&o.jel.length;if(a!==b&&!(!L0&&L1)&&(KOMP||KOMQ.length)){komVag(null);KOMCUT=Date.now();setTimeout(()=>{if(KOMCUT&&Date.now()-KOMCUT>=9e4)KOMCUT=0;},9e4);}}catch(e){console.warn(e);}};}
 /* ===== URNAZÁRÁS HANGJA (2026-12-14) =====
    A kommentátor induláskor előre legyártja: hang/zar5.json (5 perccel előtte), zar1.json (1 perccel előtte), zaras.json (amikor bezártak).
    Az adás pontosan időzítve játssza le őket; a 10 mp-es visszaszámlálás alatt a kommentár hallgat. Próba: window._kesz("zaras") */
@@ -2592,10 +2604,10 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
   kload();setInterval(kload,120000);
   let ZHOLD=false;const done={};
   function keszGo(n){const L=KL[n],a=AC;if(BREAK||ELO||FENYKI||!SND.kom||!L||!L.length||!a||a.state!=="running")return false;
-    try{komStop(true);}catch(_){}KOMSTOP=true;const it=L[Math.floor(Math.random()*L.length)];let kesz=false;
+    KOMSTOP=true;const varj=new Promise(r=>komVag(r));/* a most szóló mondat még befejeződik */const it=L[Math.floor(Math.random()*L.length)];let kesz=false;
     const tovabb=()=>{if(kesz)return;kesz=true;KOMSTOP=ZHOLD;try{capStop();}catch(_){}komAfter(Date.now()/1000);setTimeout(komNext,300);};
-    setTimeout(tovabb,20000);
-    loadBuf("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+it.sha+"/"+it.path).then(buf=>{if(kesz)return;const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
+    setTimeout(tovabb,28000);
+    Promise.all([loadBuf("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/"+it.sha+"/"+it.path),varj]).then(([buf])=>{if(kesz)return;const s_=a.createBufferSource(),g=a.createGain();g.gain.value=1.15;s_.buffer=buf;s_.connect(g);g.connect(MASTER);
       KOMDUCK=true;bedSync();s_.start(a.currentTime+.05);try{capStart(it.x,buf.duration,buf);}catch(_){}try{msSzolo(1);}catch(_){}s_.onended=()=>setTimeout(tovabb,250);}).catch(tovabb);return true;}
   setInterval(()=>{if(!isDay())return;const dt=ZAR-now();
     if(dt<=5*6e4&&dt>4*6e4+20e3&&!done.z5){done.z5=1;keszGo("zar5");}
@@ -2609,7 +2621,7 @@ window._feny=(m)=>m==="ki"?fenyKi(true):m==="intro"?(fenyAlap(.05),setTimeout(()
 (function(){if(Q.get("nokep"))return;let hiba=0,next=0,last="",lastT=0;
   function kuld(){const now=Date.now();if(now<next)return;const S=$("stage"),sc=document.querySelector("#scr .scene.on")||document.querySelector(".scene.on");
     const tipOn=$("tip").classList.contains("on");const st={s:sc?sc.dataset.s:null,cim:tipOn&&TIPP?"A voksmérő szerkesztőségének tippje (nem eredmény): "+TIPP.x+(TIPP.a?", "+TIPP.a:""):sc?(((sc.querySelector(".ph .t")||{}).textContent)||"").trim():"",foc:FOC&&FOC.id||null,
-      elo:ELO?{c:ELO.c||"",f:ELO.f||""}:null,win:$("win").classList.contains("on"),brk:!!BREAK,bl:BREAK&&BRK?BRK.list.join(","):"",fk:FENYKI,soon:$("soon").classList.contains("on"),studio:!!(S&&S.classList.contains("st")),cam:MS_CAM||""};
+      elo:ELO?{c:ELO.c||"",f:ELO.f||""}:null,win:$("win").classList.contains("on"),brk:!!BREAK,bl:BREAK&&BRK?BRK.list.join(","):"",fk:FENYKI||ADASVEGE,soon:$("soon").classList.contains("on"),studio:!!(S&&S.classList.contains("st")),cam:MS_CAM||""};
     const k=JSON.stringify(st);if(k===last&&now-lastT<10000)return;
     let sig;try{sig=AbortSignal.timeout(2500);}catch(_){}
     fetch("http://localhost:8777/kep",{method:"POST",body:k,mode:"cors",cache:"no-store",signal:sig}).then(()=>{hiba=0;last=k;lastT=now;}).catch(()=>{hiba++;next=now+Math.min(60000,4000*hiba);});}
@@ -2938,14 +2950,14 @@ if(BG3){NOST=true;const nm=x=>String(x);window._UJ={get RES(){return RES;},get s
     jeloltek(){const o=RES||{},van=(o.jel||[]).some(j=>+j[1]>0),cnt={};Object.values(o.okr||{}).forEach(w=>cnt[w]=(cnt[w]||0)+1);
       const L=van?sorted():JEL.filter(j=>j.ok!==0).map(j=>[j.n,0,j.c]).sort((a,b)=>(SZL[a[0]]||9)-(SZL[b[0]]||9));
       return L.slice(0,3).map(r=>{const j=jelInfo(r[0])||{};return {n:r[0],v:+r[1]||0,c:/^#[0-9a-f]{6}$/i.test(r[2]||"")?r[2]:(j.c||"#55657F"),sz:r[3]||0,k:cnt[r[0]]||0,sor:SZL[r[0]]||"",kep:j.d||j.k};});}};
-  import(EST?"./assets/adas/est/est3d.js?v=8":"./assets/adas/szerbstudio3d.js?v=6").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
+  import(EST?"./assets/adas/est/est3d.js?v=9":"./assets/adas/szerbstudio3d.js?v=6").catch(e=>{document.documentElement.classList.remove("bg3");NOST=false;console.warn("3D háttér nem indult, marad a stúdió:",e);});}
 /* új arculat (?est=1): saját rajzoló (assets/adas/est/est.js), az adatokat ezen át kapja; az élő adásban nem fut */
 if(EST){const CS={"Radomir Saičić":"#F0642C","Ivica Dačić":"#CC2358","Bogoljub Karić":"#2E7DF2"};const fest=o=>{(o&&o.jel||[]).forEach(j=>{if(CS[j[0]])j[2]=CS[j[0]];});return o;};
   JEL.forEach(j=>{if(CS[j.n])j.c=CS[j.n];});if(RES)fest(RES);const arE=applyRes;applyRes=function(o){arE(fest(o));try{window._EST&&window._EST.adat();}catch(e){console.warn(e);}};
   const shE=show;show=function(i){shE(i);try{window._EST&&window._EST.valt(cur.dataset.s);}catch(e){console.warn(e);}};
   window._ESTA={tart:tartsd,$,Q,JEL,SZL,R22,R22H,MEN,MAG,OKHU,ZAR,NYIT,TZ,DUR,HIV,get RES(){return RES;},get cur(){return cur?cur.dataset.s:"";},get MAPD(){return MAPD;},get OPD(){return MS_OPD;},get BIR(){return MS_BIR;},get HLX(){return HLX;},get PIN(){return PIN;},get BREAK(){return BREAK;},get TIPP(){return TIPP;},get SOON(){return SOON;},get ANNA(){return ANNA;},get CTK(){return CTK;},get KOMP(){return KOMP;},get LASTN(){return LASTN;},get zn(){return MS_ZN;},
     fmt,countTo,now,isDay,stg,sorted,becTop,opst,okrRes,okrRes0,utCalc,szoPick,szoShape,szoName,msProj,msHist,msEv,msNum,msTudta,jelInfo,KEPV,jelKep,jelKepW,fx,msHhmm,refreshAct,okBase:n=>ALL.some(e=>e.dataset.s===n&&okBase(e))};
-  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=11";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
+  const e=document.createElement("script");e.src="assets/adas/est/est.js?v=12";e.onerror=()=>console.warn("est.js nem jött le");document.body.appendChild(e);}
 if(UJ){try{msOpLoad();}catch(_){}
   let SBI=0,SBT=0,SBK="";const SBD={},SBQ=[];let SBD0=0;
   const sbCol=()=>{const c={};(RES&&RES.jel||[]).forEach(j=>c[j[0]]=j[2]||"#55657F");return c;};
