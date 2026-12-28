@@ -17,7 +17,9 @@ on:
         description: "Meddig fusson (perc, legfeljebb 345)"
         default: "340"
   schedule:
-    - cron: "40 18 27 12 *"   # dec. 27. 19:40 (magyar idő), urnazárás előtt
+    # a választás után: óránként egy rövid (3 perces) futás, hogy a hiányzó szavazókörök és a hivatalos végeredmény is megjöjjön
+    - cron: "12 * 28-31 12 *"
+    - cron: "12 */3 1-12 1 *"
 
 permissions:
   contents: write
@@ -50,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MOD: ${{ inputs.mod || 'eles' }}
-          PERC: ${{ inputs.perc || '340' }}
+          PERC: ${{ inputs.perc || (github.event_name == 'schedule' && '3') || '340' }}
         run: |
           cat > /tmp/feltolt.py <<'PY'
           import base64, json, os, sys, urllib.request
