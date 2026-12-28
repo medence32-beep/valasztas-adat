@@ -1,0 +1,295 @@
+{
+ "adat": "fr-adat.json",
+ "elo": "",
+ "orszag": "Franciaország",
+ "ev": 2027,
+ "ev_as": "2022-es",
+ "ev_hoz": "2022-höz",
+ "ev_ban": "2022-ben",
+ "rvd": 2,
+ "valasztok": 48747876,
+ "vonal": 50,
+ "forras": "Francia belügyminisztérium",
+ "terkepForras": "IGN",
+ "varosok": [
+  [
+   "Párizs",
+   2.35,
+   48.857,
+   "11"
+  ],
+  [
+   "Lyon",
+   4.835,
+   45.758,
+   "84"
+  ],
+  [
+   "Marseille",
+   5.37,
+   43.297,
+   "93"
+  ],
+  [
+   "Toulouse",
+   1.444,
+   43.605,
+   "76"
+  ],
+  [
+   "Bordeaux",
+   -0.579,
+   44.838,
+   "75"
+  ],
+  [
+   "Lille",
+   3.057,
+   50.63,
+   "32"
+  ],
+  [
+   "Nantes",
+   -1.554,
+   47.218,
+   "52"
+  ],
+  [
+   "Strasbourg",
+   7.752,
+   48.573,
+   "44"
+  ],
+  [
+   "Rennes",
+   -1.678,
+   48.117,
+   "53"
+  ]
+ ],
+ "kod": "fr1",
+ "tipus": "elnok1",
+ "elozoKulcs": "t1",
+ "cim": "Francia elnökválasztás, 1. forduló",
+ "nyit": "2027-04-11T08:00:00+02:00",
+ "zar": "2027-04-11T20:00:00+02:00",
+ "regiRv": [
+  [
+   "12:00",
+   25.48
+  ],
+  [
+   "17:00",
+   65.0
+  ],
+  [
+   "20:00",
+   73.69
+  ]
+ ],
+ "indulok": {},
+ "regiIndulok": {
+  "MACRON": {
+   "n": "Emmanuel Macron",
+   "r": "Macron",
+   "c": "#8A5BD6",
+   "s": "La République en marche"
+  },
+  "LE PEN": {
+   "n": "Marine Le Pen",
+   "r": "Le Pen",
+   "c": "#2B55B8",
+   "s": "Rassemblement national"
+  },
+  "MÉLENCHON": {
+   "n": "Jean-Luc Mélenchon",
+   "r": "Mélenchon",
+   "c": "#D3263C",
+   "s": "La France insoumise"
+  },
+  "ZEMMOUR": {
+   "n": "Éric Zemmour",
+   "r": "Zemmour",
+   "c": "#8A6242",
+   "s": "Reconquête"
+  },
+  "PÉCRESSE": {
+   "n": "Valérie Pécresse",
+   "r": "Pécresse",
+   "c": "#3FA0E0",
+   "s": "Les Républicains"
+  },
+  "JADOT": {
+   "n": "Yannick Jadot",
+   "r": "Jadot",
+   "c": "#2FA35B",
+   "s": "Zöldek (EELV)"
+  },
+  "LASSALLE": {
+   "n": "Jean Lassalle",
+   "r": "Lassalle",
+   "c": "#4FA6A0",
+   "s": "Résistons"
+  },
+  "ROUSSEL": {
+   "n": "Fabien Roussel",
+   "r": "Roussel",
+   "c": "#E4572E",
+   "s": "Francia Kommunista Párt"
+  },
+  "DUPONT-AIGNAN": {
+   "n": "Nicolas Dupont-Aignan",
+   "r": "Dupont-Aignan",
+   "m": "Dupont-A.",
+   "c": "#6C7BB5",
+   "s": "Debout la France"
+  },
+  "HIDALGO": {
+   "n": "Anne Hidalgo",
+   "r": "Hidalgo",
+   "c": "#E0609A",
+   "s": "Szocialista Párt"
+  },
+  "POUTOU": {
+   "n": "Philippe Poutou",
+   "r": "Poutou",
+   "c": "#A3324F",
+   "s": "NPA"
+  },
+  "ARTHAUD": {
+   "n": "Nathalie Arthaud",
+   "r": "Arthaud",
+   "c": "#7A2A3A",
+   "s": "Lutte ouvrière"
+  }
+ },
+ "sz": {
+  "terulet": "Régió",
+  "alegyseg": "Megye",
+  "teruletben": "területen",
+  "teruletbol": "területről",
+  "ennyibol": "20-ból",
+  "ennyiben": "Ennyi területen vezetnek",
+  "tablaCim": "Régióról régióra",
+  "rvElso": "Az első adat délben várható",
+  "rvAl": "A tengerentúli területekkel együtt",
+  "nyit": "Reggel 8-kor nyitnak a szavazóhelyiségek",
+  "zar": "Este 7-kor zárnak, a nagyvárosokban 8-kor",
+  "elso": "Este 8 után jönnek az első becslések és részeredmények",
+  "men": [
+   [
+    "8:00",
+    "Kinyitnak a szavazó­helyiségek"
+   ],
+   [
+    "12:00",
+    "Részvétel délig"
+   ],
+   [
+    "17:00",
+    "Részvétel délután ötig"
+   ],
+   [
+    "19:00",
+    "Kisebb helyeken bezárnak az urnák"
+   ],
+   [
+    "20:00",
+    "Bezárnak a nagyvárosok, jönnek az első becslések"
+   ]
+  ],
+  "introFent": "Elnökválasztás, első forduló",
+  "introNagy": "Franciaország<br>választ",
+  "datum": "2027. április 11., vasárnap",
+  "nap": "április 11-én",
+  "cd": [
+   [
+    "8-tól 20 óráig",
+    "lehet szavazni a nagyvárosokban"
+   ],
+   [
+    "50% + 1 szavazat",
+    "kell a győzelemhez az első fordulóban"
+   ],
+   [
+    "Április 25.",
+    "a második forduló napja"
+   ]
+  ],
+  "jelCim": "Ők indultak 2022-ben",
+  "jelAl": "A 2027-es hivatalos lista márciusban készül el",
+  "lepCim": "Hogyan választanak elnököt a franciák?",
+  "lep": [
+   [
+    "Előtte",
+    "500 aláírás",
+    "Az indulhat, akit legalább 500 megválasztott tisztségviselő, például polgármester támogat."
+   ],
+   [
+    "Április 11.",
+    "Első forduló",
+    "Ha senki sem kapja meg a szavazatok több mint felét, az első kettő továbbjut."
+   ],
+   [
+    "Április 25.",
+    "Második forduló",
+    "Ketten maradnak. Az lesz az elnök, aki több szavazatot kap, öt évre."
+   ]
+  ],
+  "num": [
+   [
+    "48,7",
+    "millió",
+    "választópolgár szerepelt a névjegyzékben 2022-ben"
+   ],
+   [
+    "12",
+    "",
+    "jelölt indult 2022-ben"
+   ],
+   [
+    "73,69",
+    "%",
+    "volt a részvétel 2022-ben, az első fordulóban"
+   ],
+   [
+    "101",
+    "",
+    "megyéből érkeznek az eredmények"
+   ]
+  ],
+  "fig": [
+   [
+    "Ki jut a második fordulóba?",
+    "Az első két hely ér továbbjutást, a harmadik már semmit."
+   ],
+   [
+    "Mekkora a különbség a második helyen?",
+    "2022-ben kb. 420 ezer szavazat döntött a második és a harmadik között."
+   ],
+   [
+    "Hányan mennek el?",
+    "2022-ben 73,69% szavazott az első fordulóban."
+   ],
+   [
+    "Mit hoznak a nagyvárosok?",
+    "A legnagyobb városok később zárnak, és az eredményük is később érkezik."
+   ]
+  ],
+  "elozoCim": "2022-ben Macron és Le Pen jutott tovább",
+  "elozoAl": "Elnökválasztás, első forduló, 2022. április 10.",
+  "tudta": [
+   "A tengerentúli megyék egy részében már szombaton szavaznak, hogy ne az otthoni eredmény ismeretében döntsenek.",
+   "A térkép bal szélén a tengerentúli megyék láthatók, nem méretarányosan.",
+   "A külföldön élő franciák szavazatai az országos eredményben benne vannak, a térképen nem látszanak."
+  ],
+  "rovidTer": {
+   "27": "Burgundia",
+   "93": "Provence-Azúr",
+   "84": "Auvergne-Rhône",
+   "TT": "Más tengerentúl",
+   "KF": "Külföldről",
+   "24": "Közép-Loire"
+  }
+ }
+}

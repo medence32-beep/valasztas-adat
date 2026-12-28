@@ -1,0 +1,234 @@
+{
+ "adat": "fr-adat.json",
+ "elo": "",
+ "orszag": "Franciaország",
+ "ev": 2027,
+ "ev_as": "2022-es",
+ "ev_hoz": "2022-höz",
+ "ev_ban": "2022-ben",
+ "rvd": 2,
+ "valasztok": 48747876,
+ "vonal": 50,
+ "forras": "Francia belügyminisztérium",
+ "terkepForras": "IGN",
+ "varosok": [
+  [
+   "Párizs",
+   2.35,
+   48.857,
+   "11"
+  ],
+  [
+   "Lyon",
+   4.835,
+   45.758,
+   "84"
+  ],
+  [
+   "Marseille",
+   5.37,
+   43.297,
+   "93"
+  ],
+  [
+   "Toulouse",
+   1.444,
+   43.605,
+   "76"
+  ],
+  [
+   "Bordeaux",
+   -0.579,
+   44.838,
+   "75"
+  ],
+  [
+   "Lille",
+   3.057,
+   50.63,
+   "32"
+  ],
+  [
+   "Nantes",
+   -1.554,
+   47.218,
+   "52"
+  ],
+  [
+   "Strasbourg",
+   7.752,
+   48.573,
+   "44"
+  ],
+  [
+   "Rennes",
+   -1.678,
+   48.117,
+   "53"
+  ]
+ ],
+ "kod": "fr2",
+ "tipus": "elnok2",
+ "elozoKulcs": "t2",
+ "cim": "Francia elnökválasztás, 2. forduló",
+ "nyit": "2027-04-25T08:00:00+02:00",
+ "zar": "2027-04-25T20:00:00+02:00",
+ "regiRv": [
+  [
+   "12:00",
+   26.41
+  ],
+  [
+   "17:00",
+   63.23
+  ],
+  [
+   "20:00",
+   71.99
+  ]
+ ],
+ "indulok": {},
+ "regiIndulok": {
+  "MACRON": {
+   "n": "Emmanuel Macron",
+   "r": "Macron",
+   "c": "#8A5BD6",
+   "s": "La République en marche"
+  },
+  "LE PEN": {
+   "n": "Marine Le Pen",
+   "r": "Le Pen",
+   "c": "#2B55B8",
+   "s": "Rassemblement national"
+  }
+ },
+ "sz": {
+  "terulet": "Régió",
+  "alegyseg": "Megye",
+  "teruletben": "területen",
+  "teruletbol": "területről",
+  "ennyibol": "20-ból",
+  "ennyiben": "Ennyi területen vezetnek",
+  "tablaCim": "Régióról régióra",
+  "rvElso": "Az első adat délben várható",
+  "rvAl": "A tengerentúli területekkel együtt",
+  "nyit": "Reggel 8-kor nyitnak a szavazóhelyiségek",
+  "zar": "Este 7-kor zárnak, a nagyvárosokban 8-kor",
+  "elso": "Este 8 után jönnek az első becslések és részeredmények",
+  "men": [
+   [
+    "8:00",
+    "Kinyitnak a szavazó­helyiségek"
+   ],
+   [
+    "12:00",
+    "Részvétel délig"
+   ],
+   [
+    "17:00",
+    "Részvétel délután ötig"
+   ],
+   [
+    "19:00",
+    "Kisebb helyeken bezárnak az urnák"
+   ],
+   [
+    "20:00",
+    "Bezárnak a nagyvárosok, jönnek az első becslések"
+   ]
+  ],
+  "introFent": "Elnökválasztás, második forduló",
+  "introNagy": "Franciaország<br>dönt",
+  "datum": "2027. április 25., vasárnap",
+  "nap": "április 25-én",
+  "cd": [
+   [
+    "8-tól 20 óráig",
+    "lehet szavazni a nagyvárosokban"
+   ],
+   [
+    "Két jelölt",
+    "maradt versenyben"
+   ],
+   [
+    "Öt évre",
+    "választanak elnököt"
+   ]
+  ],
+  "jelCim": "Ők ketten jutottak tovább",
+  "jelAl": "",
+  "lepCim": "Mi történik a második fordulóban?",
+  "lep": [
+   [
+    "Április 11.",
+    "Az első kettő",
+    "A második fordulóba az első forduló két legtöbb szavazatot kapott jelöltje jutott."
+   ],
+   [
+    "Április 25.",
+    "Egy szavazat dönthet",
+    "Az nyer, aki több érvényes szavazatot kap. Az üres szavazólap nem számít bele."
+   ],
+   [
+    "Utána",
+    "Ötéves megbízatás",
+    "Az eredményt az Alkotmánytanács hirdeti ki."
+   ]
+  ],
+  "num": [
+   [
+    "48,8",
+    "millió",
+    "választópolgár szerepelt a névjegyzékben 2022-ben"
+   ],
+   [
+    "58,5",
+    "%",
+    "volt Macron eredménye 2022-ben"
+   ],
+   [
+    "71,99",
+    "%",
+    "volt a részvétel 2022-ben, a második fordulóban"
+   ],
+   [
+    "101",
+    "",
+    "megyéből érkeznek az eredmények"
+   ]
+  ],
+  "fig": [
+   [
+    "Ki lesz az elnök?",
+    "Az, aki a két jelölt közül több szavazatot kap."
+   ],
+   [
+    "Kire szavaznak a kiesettek hívei?",
+    "Az első fordulóban kiesett jelöltek támogatói dönthetik el a választást."
+   ],
+   [
+    "Hányan mennek el?",
+    "2022-ben 71,99% szavazott a második fordulóban."
+   ],
+   [
+    "Mit hoznak a nagyvárosok?",
+    "A legnagyobb városok később zárnak, és az eredményük is később érkezik."
+   ]
+  ],
+  "elozoCim": "2022-ben Emmanuel Macron nyert",
+  "elozoAl": "Elnökválasztás, második forduló, 2022. április 24.",
+  "tudta": [
+   "A tengerentúli megyék egy részében már szombaton szavaznak, hogy ne az otthoni eredmény ismeretében döntsenek.",
+   "A térkép bal szélén a tengerentúli megyék láthatók, nem méretarányosan.",
+   "A külföldön élő franciák szavazatai az országos eredményben benne vannak, a térképen nem látszanak."
+  ],
+  "rovidTer": {
+   "27": "Burgundia",
+   "93": "Provence-Azúr",
+   "84": "Auvergne-Rhône",
+   "TT": "Más tengerentúl",
+   "KF": "Külföldről",
+   "24": "Közép-Loire"
+  }
+ }
+}

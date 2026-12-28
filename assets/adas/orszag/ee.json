@@ -1,0 +1,292 @@
+{
+ "kod": "ee",
+ "adat": "ee-adat.json",
+ "elo": "https://raw.githubusercontent.com/medence32-beep/valasztas-adat/refs/heads/elo/ee-elo.json",
+ "tipus": "parlament",
+ "cim": "Észt parlamenti választás",
+ "orszag": "Észtország",
+ "ev": 2027,
+ "ev_as": "2023-as",
+ "ev_hoz": "2023-hoz",
+ "ev_ban": "2023-ban",
+ "nyit": "2027-03-07T08:00:00+01:00",
+ "zar": "2027-03-07T19:00:00+01:00",
+ "szekek": 101,
+ "szekbol": "101-ből",
+ "kuszob": 5,
+ "kitevo": 0.9,
+ "vonal": 5,
+ "net": true,
+ "rvd": 1,
+ "valasztok": 966129,
+ "forras": "Észt választási szolgálat (Riigi valimisteenistus)",
+ "terkepForras": "Maa-amet, EHAK",
+ "regiRv": [
+  [
+   "11:00",
+   52.4
+  ],
+  [
+   "15:00",
+   59.9
+  ],
+  [
+   "19:00",
+   63.5
+  ]
+ ],
+ "regiMand": {
+  "REF": 37,
+  "EKRE": 17,
+  "KESK": 16,
+  "EE200": 14,
+  "SDE": 9,
+  "IE": 8
+ },
+ "indulok": {
+  "REF": {
+   "n": "Reformpárt",
+   "a": "A",
+   "r": "Reformpárt",
+   "c": "#3D6BFF",
+   "s": "Eesti Reformierakond"
+  },
+  "EKRE": {
+   "n": "EKRE",
+   "a": "Az",
+   "r": "EKRE",
+   "c": "#9A6238",
+   "s": "Észt Konzervatív Néppárt"
+  },
+  "KESK": {
+   "n": "Középpárt",
+   "a": "A",
+   "r": "Középpárt",
+   "c": "#1E9E5A",
+   "s": "Eesti Keskerakond"
+  },
+  "EE200": {
+   "n": "Eesti 200",
+   "a": "Az",
+   "r": "Eesti 200",
+   "c": "#14A7A7",
+   "s": "„Észtország 200”"
+  },
+  "SDE": {
+   "n": "Szociáldemokraták",
+   "a": "A",
+   "r": "Szocdemek",
+   "c": "#E0342F",
+   "s": "Sotsiaaldemokraatlik Erakond"
+  },
+  "IE": {
+   "n": "Isamaa",
+   "a": "Az",
+   "r": "Isamaa",
+   "c": "#4BB4E6",
+   "s": "„Haza” párt"
+  },
+  "PP": {
+   "n": "Parempoolsed",
+   "a": "A",
+   "r": "Parempoolsed",
+   "m": "Paremp.",
+   "c": "#F2702B",
+   "s": "„Jobboldaliak”"
+  },
+  "ROH": {
+   "n": "Zöldek",
+   "a": "A",
+   "r": "Zöldek",
+   "c": "#7DB53C",
+   "s": "Erakond Eestimaa Rohelised"
+  },
+  "EÜVP": {
+   "n": "Egyesült Baloldal",
+   "a": "Az",
+   "r": "Egy. Baloldal",
+   "m": "EÜVP",
+   "c": "#A61E4D",
+   "s": "Eestimaa Ühendatud Vasakpartei"
+  },
+  "ÜKSIK": {
+   "n": "Független jelöltek",
+   "a": "A",
+   "r": "függetlenek",
+   "c": "#7584AC",
+   "x": 1
+  }
+ },
+ "varosok": [
+  [
+   "Tallinn",
+   24.745,
+   59.437,
+   "0784"
+  ],
+  [
+   "Tartu",
+   26.73,
+   58.38,
+   "0793"
+  ],
+  [
+   "Narva",
+   28.1,
+   59.36,
+   "0045"
+  ],
+  [
+   "Pärnu",
+   24.5,
+   58.386,
+   "0068"
+  ],
+  [
+   "Viljandi",
+   25.59,
+   58.364,
+   "0084"
+  ],
+  [
+   "Kuressaare",
+   22.485,
+   58.253,
+   "0074"
+  ],
+  [
+   "Rakvere",
+   26.355,
+   59.347,
+   "0060"
+  ],
+  [
+   "Võru",
+   27.0,
+   57.834,
+   "0087"
+  ]
+ ],
+ "sz": {
+  "introFent": "Parlamenti választás",
+  "introNagy": "Észtország<br>választ",
+  "datum": "2027. március 7., vasárnap",
+  "nap": "március 7-én",
+  "nyit": "Reggel 8-kor nyitnak a szavazóhelyiségek, este 7-ig lehet szavazni",
+  "zar": "Este 7-kor zárnak az urnák, utána kezdődik a számlálás",
+  "elso": "Hamarosan jönnek az első részeredmények",
+  "cd": [
+   [
+    "8-tól 19 óráig",
+    "vannak nyitva a szavazóhelyiségek magyar idő szerint"
+   ],
+   [
+    "101 képviselő",
+    "kerül a tallinni parlamentbe"
+   ],
+   [
+    "51 hely",
+    "kell a többséghez"
+   ]
+  ],
+  "jelCim": "Ők indultak 2023-ban",
+  "jelAl": "A 2027-es hivatalos lista január végén készül el",
+  "lepCim": "Hogyan lesz a szavazatból parlament?",
+  "lep": [
+   [
+    "Tizenkét kerület",
+    "Egy szavazat, egy név",
+    "A választó egy jelöltre szavaz, és ezzel a jelölt pártját is támogatja."
+   ],
+   [
+    "5 százalék",
+    "Ennyi kell a bejutáshoz",
+    "Az országos listáról csak az a párt kap helyet, amely eléri az 5 százalékot."
+   ],
+   [
+    "101 hely",
+    "Többség: 51 mandátum",
+    "Általában több párt fog össze, hogy együtt meglegyen az 51 hely."
+   ]
+  ],
+  "num": [
+   [
+    "101",
+    "",
+    "képviselő kerül a parlamentbe, a Riigikoguba"
+   ],
+   [
+    "966",
+    "ezer",
+    "választópolgár szavazhatott 2023-ban"
+   ],
+   [
+    "63,5",
+    "%",
+    "volt a részvétel 2023-ban"
+   ],
+   [
+    "51",
+    "%",
+    "az interneten szavazók aránya volt 2023-ban"
+   ]
+  ],
+  "fig": [
+   [
+    "Ki lesz az első?",
+    "Többnyire a legerősebb párt kap először esélyt a kormányalakításra."
+   ],
+   [
+    "Kik érik el az 5 százalékot?",
+    "Egy-egy kis párt kiesése több helyet is átrendezhet."
+   ],
+   [
+    "Mit hoz az internet?",
+    "2023-ban papíron az EKRE, interneten a Reformpárt volt az első."
+   ],
+   [
+    "Kik érnek el együtt 51 helyet?",
+    "Az eredményekkel együtt mutatjuk, hogy melyik összeállításnak lenne többsége."
+   ]
+  ],
+  "men": [
+   [
+    "8:00",
+    "Kinyitnak a szavazó­helyiségek"
+   ],
+   [
+    "11:00",
+    "Részvétel délelőtt"
+   ],
+   [
+    "15:00",
+    "Részvétel délután"
+   ],
+   [
+    "19:00",
+    "Bezárnak az urnák, indul a számlálás"
+   ]
+  ],
+  "elozoCim": "Így végeztek a pártok 2023-ban",
+  "elozoAl": "Parlamenti választás, 2023. március 5., a részvétel 63,5% volt",
+  "terulet": "Terület",
+  "alegyseg": "Település",
+  "teruletben": "területen",
+  "teruletbol": "területről",
+  "ennyibol": "17-ből",
+  "ennyiben": "Ennyi területen vezetnek",
+  "tablaCim": "Megyéről megyére",
+  "rvElso": "Az első adat délelőtt várható",
+  "rvAl": "Az előre leadott szavazatokkal együtt",
+  "tudta": [
+   "Észtországban egy hétig lehet előre szavazni, papíron és interneten is.",
+   "Az interneten leadott szavazatot a szavazás végéig meg lehet változtatni, az utolsó számít.",
+   "Tallinnt nyolc városrészre bontva mutatjuk.",
+   "A külföldről érkező szavazatok az országos eredményben benne vannak, a térképen nem látszanak."
+  ],
+  "alegysegT": {
+   "0784": "Városrész"
+  }
+ },
+ "tobbNevelo": "az"
+}
