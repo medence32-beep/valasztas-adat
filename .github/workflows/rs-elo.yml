@@ -5,13 +5,15 @@ name: Szerb élő eredmények
 # üzenetet küld az adásnak (ntfy), így az azonnal átveszi. A kézi bevitel (adásvezérlő) az rs-kezi.json-ból jön.
 # Próba: „mod: proba” – a 2026. október 25-i parlamenti választás végleges adataival, a kimenet rs-proba.json
 # (az élő oldalakat nem érinti; megnézhető: szerb-valasztas?proba=1, szerb-adas?proba=1).
+# „mod: utan” – a választás utáni napokban negyedóránként néz rá a RIK-re, és a végén magát indítja újra jan. 6-ig
+# (a GitHub időzítője nem megbízható: dec. 28-án az óránkénti futásokból egy sem indult el).
 on:
   workflow_dispatch:
     inputs:
       mod:
         description: "Mód"
         type: choice
-        options: ["eles", "proba"]
+        options: ["eles", "utan", "proba"]
         default: "eles"
       perc:
         description: "Meddig fusson (perc, legfeljebb 345)"
@@ -96,7 +98,7 @@ jobs:
               n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow rs-tartalek.yml --limit 8 --json status --jq '[.[] | select(.status != "completed")] | length' || echo x)
               if [ "$n" = "0" ] && python3 tools/rs_elo.py --aktiv; then gh workflow run rs-tartalek.yml -R "$GITHUB_REPOSITORY" --ref main -f mod=eles -f perc=340 && echo "ŐRSZEM: tartalék elindítva" || true; fi
             fi
-            sleep 20
+            if [ "$MOD" = "utan" ]; then sleep 900; else sleep 20; fi
           done
       - name: Következő futás (ha még tart a választási este)
         if: always() && (inputs.mod || 'eles') == 'eles'
@@ -104,3 +106,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if python3 tools/rs_elo.py --aktiv; then gh workflow run rs-elo.yml --ref main -f mod=eles -f perc=340; fi
+      - name: Következő futás (a választás utáni napokban)
+        if: always() && inputs.mod == 'utan'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%Y%m%d)" -lt 20270106 ]; then gh workflow run rs-elo.yml --ref main -f mod=utan -f perc=340; fi
