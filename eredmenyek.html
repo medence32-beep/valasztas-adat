@@ -1569,9 +1569,9 @@ function updateBoards(){
   const LS={D:0,R:0,I:0};SEN.forEach(x=>{if(senCall(x[0]))return;const l=leadCls(S.senate[x[0]]);if(l)LS[l[1]]++;});
   const LH={D:0,R:0,I:0};Object.keys(S.house||{}).forEach(id=>{const d=S.house[id];if(!d||callOf(d))return;if((d.lead==="D"||d.lead==="R"||d.lead==="I")&&num(d.rep)>=1)LH[d.lead]++;});
   LH.D=Math.min(LH.D,Math.max(0,435-hd-hr-ho));LH.R=Math.min(LH.R,Math.max(0,435-hd-hr-ho-LH.D));
-  paintHemi("sen",t.d,t.i,t.r,LS.D,LS.I,LS.R); paintHemi("house",hd,ho,hr,LH.D,0,LH.R);
+  /* a demokraták 34 maradó helyéből 2 független: Sanders és King */ paintHemi("sen",t.d-2,t.i+2,t.r,LS.D,LS.I,LS.R); paintHemi("house",hd,ho,hr,LH.D,0,LH.R);
   const lt=(n)=>n>0?"+"+n+" vezet":"";
-  [["sen",LS],["house",LH]].forEach(a=>{const e1=$("ld-"+a[0]+"-d"),e2=$("ld-"+a[0]+"-r");if(e1)e1.textContent=lt(a[1].D);if(e2)e2.textContent=lt(a[1].R);});
+  [["sen",LS],["house",LH]].forEach(a=>{const e1=$("ld-"+a[0]+"-d"),e2=$("ld-"+a[0]+"-r");if(e1)e1.textContent=lt(a[1].D)||(a[0]==="sen"?"ebből 2 független":"");if(e2)e2.textContent=lt(a[1].R);});
   countTo($("n-sen-d"),t.d);countTo($("n-sen-r"),t.r);countTo($("n-sen-p"),t.pending);
   (function(){let cD=0,cR=0,lD=0,lR=0,xD=0,xR=0,n=0;Object.keys(S.house||{}).forEach(id=>{const d=S.house[id];if(!d)return;n++;const c=callOf(d);if(c==="D")cD++;else if(c==="R")cR++;else if(d.lead==="D"){lD++;if(num(d.margin)<3)xD++;}else if(d.lead==="R"){lR++;if(num(d.margin)<3)xR++;}});
     const k=cD+cR+lD+lR,miss=Math.max(0,435-n),pD=k?(cD+lD)/k:.5,mid=cD+lD+Math.round(miss*pD),lo=Math.max(0,mid-Math.round(xD/2)),hi=Math.min(435,mid+Math.round(xR/2));
@@ -2978,8 +2978,8 @@ const D=c.party==="D";el.classList.add("on");el.classList.toggle("r",!D);
 document.getElementById("cb"+(sfx?"2":"")+"-t").textContent=ttl(D);
 document.getElementById("cb"+(sfx?"2":"")+"-s").textContent=txt(c,D);
 document.getElementById("cb"+(sfx?"2":"")+"-n").innerHTML="<i>"+c.d+"</i> – <u>"+c.r+"</u>";};
-one(C.senate,"",D=>D?"A demokraták megnyerték a Szenátust":"A republikánusok megtartották a Szenátust",(c,D)=>{const w=D?c.d:c.r,l=D?c.r:c.d,left=100-c.d-c.r;return "Az eldőlt versenyek alapján "+w+" helyük van (51 kell a többséghez), az ellenfélnek "+l+"."+(left>0?" Még "+left+" hely eldöntetlen.":"")+(c.t?" Frissítve: "+c.t+".":"");});
-one(C.house,"2",D=>D?"A demokraták megnyerték a Képviselőházat":"A republikánusok megtartották a Képviselőházat",(c,D)=>"Az "+(c.src||"NBC News")+" szerint "+(D?"a demokraták":"a republikánusok")+" megszerezték a többséget. Az AP számolása szerint eddig "+c.d+" demokrata és "+c.r+" republikánus körzet dőlt el (218 kell); az AP hivatalosan még nem hívta ki."+(c.t?" Frissítve: "+c.t+".":""));}
+one(C.senate,"",D=>D?"A demokraták megnyerték a Szenátust":"A republikánusok megtartották a Szenátust",(c,D)=>{const w=D?c.d:c.r,l=D?c.r:c.d,left=100-c.d-c.r;return "Az eldőlt versenyek alapján "+w+" helyük van"+(D?", a velük tartó 2 függetlennel együtt":"")+" (51 kell a többséghez), az ellenfélnek "+l+"."+(left>0?" Még "+left+" hely eldöntetlen.":"")+(c.t?" Frissítve: "+c.t+".":"");});
+one(C.house,"2",D=>D?"A demokraták megnyerték a Képviselőházat":"A republikánusok megtartották a Képviselőházat",(c,D)=>"Az "+(c.src||"NBC News")+" szerint "+(D?"a demokraták":"a republikánusok")+" megszerezték a többséget. "+(c.d+c.r>=435?"Mind a 435 körzet eldőlt: "+c.d+" demokrata és "+c.r+" republikánus (218 kell a többséghez).":"Az AP számolása szerint eddig "+c.d+" demokrata és "+c.r+" republikánus körzet dőlt el (218 kell a többséghez).")+(c.t?" Frissítve: "+c.t+".":""));}
 function renderVotes(){
   const el=document.getElementById("votes");if(!el)return;
   const fm=n=>Math.round(n).toLocaleString("hu-HU").replace(/\u00a0/g," ");
