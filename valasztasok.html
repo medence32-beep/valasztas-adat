@@ -258,14 +258,13 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <section class="xpage-h"><div class="xw"><h1>Választások</h1><p>Minden választás, amit élőben követtünk vagy követni fogunk: eredmények, térképek, részvétel.</p></div></section>
 <section class="xsec"><div class="xw">
   <div class="xsh"><h2>Hamarosan</h2><a href="naptar">Teljes naptár</a></div>
-  <a class="xnext" href="szerb-valasztas"><span class="xa-k"><img src="https://flagcdn.com/w80/rs.png" alt=""><span>2026. december 27.</span><span class="xst">Élő eredmények</span></span>
-    <h3>Szerbia – előrehozott elnökválasztás</h3><p>A választás estéjén itt követheted az élő eredményeket körzetenként és vajdasági községenként.</p><div class="xcd" id="rscd"></div></a>
   <ul class="xupl" id="upl"></ul>
 </div></section>
 <section class="xsec"><div class="xw">
   <div class="xsh"><h2>Lezajlott választások</h2></div>
   <p style="margin:-6px 0 16px"><a href="valasztasok-2026" style="color:var(--acc);font-weight:700">2026 választásai – évértékelő: Magyarországtól Brazíliáig, időrendben →</a></p>
   <div class="xarch">
+    <a class="xa " href="szerb-valasztas"><span class="xa-k"><img src="https://flagcdn.com/w80/rs.png" alt=""><span>2026. december 27.</span></span><h3>Szerbia</h3><small>Előrehozott elnökválasztás</small><p>Radomir Saičić az első fordulóban nyert 84,79%-kal, Ivica Dačić 8,49%-ot kapott.</p><span class="xgo">Eredmények és térkép</span></a>
     <a class="xa " href="spanyol-valasztas"><span class="xa-k"><img src="https://flagcdn.com/w80/es.png" alt=""><span>2026. november 29.</span></span><h3>Spanyolország</h3><small>Előrehozott parlamenti választás</small><p>A Néppárt (PP) lett az első 32,53%-kal és 132 mandátummal; a Voxszal együtt többsége lehet.</p><span class="xgo">Eredmények és térkép</span></a>
     <a class="xa " href="zold-foki-szigetek-valasztas"><span class="xa-k"><img src="https://flagcdn.com/w80/cv.png" alt=""><span>2026. november 15.</span></span><h3>Zöld-foki-szigetek</h3><small>Elnökválasztás</small><p>José Maria Neves nyert 63,37%-kal, Joana Rosa 32,09%-ot kapott.</p><span class="xgo">Eredmények és térkép</span></a>
     <a class="xa" href="eredmenyek"><span class="xa-k"><img src="https://flagcdn.com/w80/us.png" alt=""><span>2026. november 3.</span></span><h3>Egyesült Államok</h3><small>Félidős választás: Szenátus, Képviselőház, kormányzók</small><p id="usres">Államonként, megyénként és körzetenként.</p><span class="xgo">Eredmények és térkép</span></a>
@@ -298,7 +297,7 @@ html.mob .apqr,.apqr[hidden]{display:none}
 <script>(function(){"use strict";const $=id=>document.getElementById(id),V=window.VALASZTAS,esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.style.visibility="hidden";},true);
 /* visszaszámlálás */
-const E=new Date("2026-12-27T07:00:00+01:00");function t(){const x=E-new Date(),el=$("rscd");if(x<=0){el.innerHTML="<span><b>Ma</b><small>választanak</small></span>";return;}const d=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4);el.innerHTML="<span><b>"+d+"</b><small>nap</small></span><span><b>"+h+"</b><small>óra</small></span><span><b>"+String(m).padStart(2,"0")+"</b><small>perc</small></span>";}t();setInterval(t,30000);
+
 /* következő választások a naptárból */
 const MS=["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."],n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate());
 fetch("assets/data/naptar.json?v=2").then(r=>r.json()).then(j=>{const L=j.v.filter(e=>{const [y,m,d]=e.d.split("-").map(Number);e._d=new Date(y,m-1,d);return e._d>=T&&!e.h&&e.k!=="RS";}).slice(0,6);
