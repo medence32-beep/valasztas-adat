@@ -2,6 +2,7 @@ name: Észt élő eredmények
 
 # Az észt parlamenti választás napján (2027. márc. 7.) percenként lehozza az észt választási szolgálat nyilvános
 # eredményfájljait (opendata.valimised.ee, kulcs nélkül), és az „elo” ág ee-elo.json fájljába írja. Ezt olvassa a valasztas-adas?o=ee.
+# 2026-12-28-án a próba szavazatra pontosan a hivatalos végeredményt adta.
 # Próba („mod: proba”, vagy ennek a fájlnak a módosítása): egyszer lefut a 2023-as eredményekkel, kimenete az ee-proba.json, az élő adáshoz nem nyúl.
 on:
   workflow_dispatch:
