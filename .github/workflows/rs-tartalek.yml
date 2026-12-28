@@ -1,6 +1,6 @@
 name: Szerb élő eredmények – tartalék
 
-# Az rs-elo.yml mellett futó második, független lekérő (macOS-gép, más hálózat). Otthoni gép nem kell hozzá.
+# Az rs-elo.yml mellett futó második, független lekérő (külön gép, külön IP-cím). Otthoni gép nem kell hozzá.
 #  - Magától is lehozza a RIK adatait. Csak akkor ír az „elo” ágra, ha az oldal legalább egy perce lemaradt.
 #  - Két-három percenként ellenőrzi: ha az rs-elo.yml nem fut, elindítja. (Az rs-elo.yml ugyanígy figyeli ezt.)
 # Próba: „mod: proba” – egyetlen kör, úgy tesz, mintha az oldal lemaradt volna; a kimenet rs-tartalek-proba.json.
@@ -21,12 +21,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: rs-tartalek-${{ inputs.mod || 'eles' }}
+  group: rs-tartalek2-${{ inputs.mod || 'eles' }}
   cancel-in-progress: false
 
 jobs:
   tartalek:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
