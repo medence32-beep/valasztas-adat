@@ -9,7 +9,7 @@ try{t=localStorage.getItem(KEY);ok=localStorage.getItem(OKK);kesz=sessionStorage
 function jel(x){return x?x.length+":"+x.slice(-6):"";}
 if(t&&ok===jel(t)){
   if(!kesz)fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){
-    if(r.status===401||r.status===403)return false;if(!r.ok)return null;return r.json().then(function(j){return !!(j&&j.login&&j.login.toLowerCase()===OWN);});},function(){return null;})
+    if(r.status===401)return false;if(!r.ok)return null;return r.json().then(function(j){return !!(j&&j.login&&j.login.toLowerCase()===OWN);});},function(){return null;})
   .then(function(v){if(v===false){try{localStorage.removeItem(OKK);}catch(e){}location.reload();}else if(v){try{sessionStorage.setItem(SK,"1");}catch(e){}}});
   return;}
 document.documentElement.style.display="none";

@@ -33,15 +33,21 @@ button:disabled{opacity:.6}
 const KEY="vm-gh",OKK="vm-gh-ok",OWN="medence32-beep",$=id=>document.getElementById(id);
 const jel=x=>x?x.length+":"+x.slice(-6):"";
 /* csak saját oldalra lehet visszaküldeni */
+let MIERT="";
 let vissza=new URLSearchParams(location.search).get("vissza")||"szerb-adas";
 if(!/^\/?[A-Za-z0-9._\-\/]*(\?[^#]*)?$/.test(vissza)||vissza.startsWith("//"))vissza="szerb-adas";
 async function check(t){try{const r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
-  if(r.status===401||r.status===403)return false;if(!r.ok)return null;const j=await r.json();return !!(j&&j.login&&j.login.toLowerCase()===OWN);}catch(e){return null;}}
+  if(r.status===401){MIERT="A GitHub nem fogadja el ezt a kulcsot: lejárt, törölték, vagy nem teljesen lett bemásolva."+alak(t);return false;}
+  if(!r.ok){MIERT="A GitHub most nem tudta ellenőrizni a kulcsot (hibakód: "+r.status+"). A kulcs ettől még jó lehet, próbáld újra pár perc múlva.";return null;}
+  const j=await r.json();if(j&&j.login&&j.login.toLowerCase()===OWN)return true;MIERT="Ez a kulcs működik, de másik GitHub-fiókhoz tartozik"+(j&&j.login?" ("+j.login+")":"")+". A(z) "+OWN+" fiókban készített kulcs kell.";return false;}
+  catch(e){MIERT="Nincs kapcsolat a GitHubbal. Próbáld újra.";return null;}}
+/* csak a kulcs alakját nézi, a kulcsot sehol nem írja ki */
+function alak(t){if(/\s/.test(t))return" A beírt szövegben szóköz vagy sortörés van.";if(/^github_pat_/.test(t))return t.length===93?"":" A hossza "+t.length+" karakter, pedig 93 szokott lenni.";if(/^ghp_/.test(t))return t.length===40?"":" A hossza "+t.length+" karakter, pedig 40 szokott lenni.";return" Nem úgy kezdődik, mint egy GitHub-kulcs (github_pat_…), lehet, hogy a böngésző egy másik mentett jelszót írt be.";}
 function tovabb(t){try{localStorage.setItem(KEY,t);localStorage.setItem(OKK,jel(t));}catch(_){}location.replace(vissza);}
 $("f").addEventListener("submit",async e=>{e.preventDefault();const t=$("t").value.trim();if(!t)return;$("b").disabled=true;$("e").textContent="Ellenőrzés…";
-  const v=await check(t);$("b").disabled=false;if(v)tovabb(t);else $("e").textContent=v===null?"Nincs kapcsolat a GitHubbal. Próbáld újra.":"Ez a kulcs nem érvényes, vagy nem a tulajdonosé.";});
+  const v=await check(t);$("b").disabled=false;if(v)tovabb(t);else $("e").textContent=MIERT;});
 (async()=>{let t=null;try{t=localStorage.getItem(KEY);}catch(_){}if(!t)return;$("e").textContent="Ellenőrzés…";
-  const v=await check(t);if(v)tovabb(t);else{$("e").textContent=v===null?"Nincs kapcsolat a GitHubbal. Add meg a kulcsot, vagy próbáld újra később.":"A mentett kulcs lejárt vagy érvénytelen. Add meg újra.";if(v===false)try{localStorage.removeItem(OKK);}catch(_){}}})();
+  const v=await check(t);if(v)tovabb(t);else{$("e").textContent="A böngészőben mentett kulcs: "+MIERT;if(v===false)try{localStorage.removeItem(OKK);}catch(_){}}})();
 </script>
 </body>
 </html>
