@@ -775,7 +775,7 @@ function load(){const now=Date.now()/1000,koz=AMAR>0?Math.max(14,(ARESET-now)/AM
   fetch(API,{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining"),t=r.headers.get("x-ratelimit-reset");if(m!=null)AMAR=+m;if(t)ARESET=+t;
     if(r.status===304)return null;if(!r.ok)throw 0;AET=r.headers.get("etag")||"";return r.json();}).then(j=>{if(j)apply(j);}).catch(()=>loadRaw());}
 function loop(){load();const n=new Date();setTimeout(loop,n>NYIT-36e5&&n<NAPV?15000:600000);}
-loop();paintState();prep();
+loadRaw();loop();paintState();prep();
 
 /* ---------- kutatások és becslés ---------- */
 fetch("assets/data/kutatas/es.json?_="+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).then(K=>{

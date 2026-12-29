@@ -929,7 +929,7 @@ function load(){if(Q.get("demo"))return;const now=Date.now()/1000,koz=AMAR>0?Mat
   fetch(API,{headers:h,cache:"no-store"}).then(r=>{const m=r.headers.get("x-ratelimit-remaining"),t=r.headers.get("x-ratelimit-reset");if(m!=null)AMAR=+m;if(t)ARESET=+t;
     if(r.status===304)return null;if(!r.ok)throw 0;AET=r.headers.get("etag")||"";return r.json();}).then(j=>{if(j)apply(j);}).catch(()=>loadRaw());}
 function loop(){load();const n=new Date();setTimeout(loop,(n>NYIT-36e5&&n<NAPV)||Q.get("proba")?15000:600000);}
-all();loop();
+all();if(!Q.get("demo"))loadRaw();/* the GitHub API can take 10+ s, so ask the fast address right away too */loop();
 
 /* ---------- bemutató: ?demo=1 – gyorsított választási este kitalált számokkal ---------- */
 if(Q.get("demo")){let k=0;const FIN=[["Radomir Saičić",52.4],["Ivica Dačić",17.9],["Bogoljub Karić",13.6]];
