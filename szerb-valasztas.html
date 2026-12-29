@@ -227,7 +227,7 @@
 .ks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px}.ks b{font:900 28px var(--f-display);font-variant-numeric:tabular-nums}
 .kbar{position:relative;height:14px;border-radius:7px;background:var(--bg2);display:flex;overflow:hidden}.kbar i{display:block;height:100%}.kbar u{position:absolute;left:50.29%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .kst{margin-top:8px;font:700 13.5px var(--f-body)}.kst.ok{color:var(--good)}.kst.no{color:var(--ink2)}
-.rr .v small,.rr .s small{display:block;font:600 10.5px var(--f-mono);margin-top:2px}.rr small.up{color:var(--good)}.rr small.dn{color:var(--bad)}
+.rr .v small,.rr .s small{display:block;font:600 10.5px var(--f-mono);margin-top:2px}.rr small.up{color:var(--good)}.rr.erv .pn,.rr.erv .v{color:var(--ink2);font-weight:600}.rr.erv .tr{visibility:hidden}.rr small.dn{color:var(--bad)}
 .bgt{max-width:78ch}.bgt p{margin:0 0 10px;color:var(--ink2);font-size:15.5px;line-height:1.6}
 
 .enot{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-2px 0 12px;font-size:12.5px;color:var(--ink2)}.enot span{display:inline-flex;align-items:center;gap:7px}.enot i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--f-body);background:var(--bg2);border:1px solid var(--line2);color:var(--acc)}
@@ -670,12 +670,14 @@ function prep(){if(E.nat&&E.nat.length)return;
   $("res").innerHTML='<div class="rr rh"><span></span><span></span><span class="v">%</span><span class="s">szavazat</span></div>'+JL.map(j=>'<div class="rr pre" style="--c:'+j.c+'">'+pcell(j.n)+'<span class="tr"><em style="width:0%"></em></span><span class="v">–</span><span class="s">–</span></div>').join("")+
     '<p class="rn">Az értékek az urnazárás után, a feldolgozással együtt töltődnek fel.</p>';
   r2box();}
+/* a választási bizottság az összes leadott szavazólaphoz viszonyít: ami a jelöltek összegéből 100%-ig hiányzik, az az érvénytelen lapok aránya */
+function erv(nat){const h=100-nat.reduce((a,r)=>a+r[2],0);return nat.length>=JL.length&&h>=.05&&h<15?'<div class="rr erv" style="--c:var(--ink3)"><span class="pn">Érvénytelen</span><span class="tr"></span><span class="v">'+f2(h)+'%</span><span class="s"></span></div>':"";}
 function results(){const nat=E.nat||[],rp=E.rp||0;$("rpl").textContent=f1(rp)+"% feldolgozva";$("rpb").style.width=Math.min(100,rp)+"%";
   if(E.upd){const d=new Date(E.upd);$("rupd").textContent="Frissítve: "+hm(d)+" (magyar idő) · forrás: Köztársasági Választási Bizottság";$("upd").textContent="Utolsó adat: "+hm(d)+" · az oldal magától frissül.";}
   becs();if(window.rsHirek)rsHirek(E);
   if(!nat.length){prep();duel();paintState();return;}$("cntl").textContent=E.st==="vege"?"Végeredmény":"Számlálás";
   const mx=Math.max(...nat.map(r=>r[2])),fp=flipPos();
-  $("res").innerHTML=nat.map((r,i)=>'<div class="rr" data-p="'+esc(r[0])+'" style="--c:'+cl(r[0])+'">'+(r[1]>0?pcell(r[0]).replace(/<\/span><\/span>$/,'<em class="vsz"><span class="anr" data-k="s">'+fi(r[1])+'</span> szavazat</em></span></span>'):pcell(r[0]))+'<span class="tr"><em style="width:'+(r[2]/mx*100)+'%"></em></span><span class="v"><span class="anr" data-k="p">'+f2(r[2])+'%</span>'+(i===0&&r[2]>50?'<small class="up">több mint fele</small>':'')+'</span><span class="s"><b>'+(i+1)+'.</b></span></div>').join("")+
+  $("res").innerHTML=nat.map((r,i)=>'<div class="rr" data-p="'+esc(r[0])+'" style="--c:'+cl(r[0])+'">'+(r[1]>0?pcell(r[0]).replace(/<\/span><\/span>$/,'<em class="vsz"><span class="anr" data-k="s">'+fi(r[1])+'</span> szavazat</em></span></span>'):pcell(r[0]))+'<span class="tr"><em style="width:'+(r[2]/mx*100)+'%"></em></span><span class="v"><span class="anr" data-k="p">'+f2(r[2])+'%</span>'+(i===0&&r[2]>50?'<small class="up">több mint fele</small>':'')+'</span><span class="s"><b>'+(i+1)+'.</b></span></div>').join("")+erv(nat)+
     '<p class="rn">Előzetes, nem hivatalos eredmény. Az utolsó oszlop a jelenlegi helyezés.</p>';
   animRes(nat,mx,fp);ticker(nat,rp,E.upd,E.st);summ(nat,rp,E.st);duel();r2box();cands();paintState();}
 /* második forduló doboz */
