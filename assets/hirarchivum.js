@@ -94,7 +94,7 @@ document.addEventListener("error",function(e){if(e.target&&e.target.tagName==="I
 
 /* ---------- betöltés ---------- */
 olvas();
-Promise.all([H.load(true),H.elo(false)]).then(function(r){ALL=H.fesul(r[0].h||[],r[1]);
+Promise.all([H.load(true),H.elo(false,true)]).then(function(r){ALL=H.fesul(r[0].h||[],r[1]);
   var leg=ALL[ALL.length-1];
   $("hal").innerHTML="<b>"+ALL.length+" hír</b> "+(leg?new Date(leg.ms).getFullYear()+" "+["januárja","februárja","márciusa","áprilisa","májusa","júniusa","júliusa","augusztusa","szeptembere","októbere","novembere","decembere"][new Date(leg.ms).getMonth()]+" óta":"")+": választási eredmények, közvélemény-kutatások és a választási éjszakák tudósításai. Kattints egy hírre a részletekért, vagy egy hétre a sávon.";
   frissit();

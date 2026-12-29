@@ -1917,7 +1917,7 @@ function clOthName(){const n=(OTHN[mode==="gov"?"g":"s"]||{})[zoomSt];return n||
 let CLtag="";
 async function loadCL(){
   let j=null;
-  try{const r=await fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/countylive.json?ref=main",{cache:"no-cache",headers:{Accept:"application/vnd.github.raw"}});if(r.ok){const t=r.headers.get("etag")||"";if(t&&t===CLtag)return;j=await r.json();CLtag=t;}}catch(e){}
+  try{const r=await fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/countylive.json?ref=main",{signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(4000):undefined,cache:"no-cache",headers:{Accept:"application/vnd.github.raw"}});if(r.ok){const t=r.headers.get("etag")||"";if(t&&t===CLtag)return;j=await r.json();CLtag=t;}}catch(e){}
   if(!j)j=await getJ("countylive.json");
   if(!j)return;
   const sig=j.updated||"";if(sig===CLsig)return;CL=j;CLsig=sig;

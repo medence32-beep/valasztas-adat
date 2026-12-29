@@ -594,8 +594,8 @@ render();
     const t=d.upd?new Date(d.upd).toLocaleTimeString("hu-HU",Object.assign({hour:"2-digit",minute:"2-digit"},tz)):"";
     $("ldsrc").textContent="A Belügyminisztérium "+(vege?"előzetes végeredménye":"részeredménye")+" · "+f2(d.rp)+"% feldolgozva"+(t?" · frissítve "+t:"");
     const go=document.querySelector(".lead .go a[href='spanyol-valasztas']");if(go)go.textContent="Eredmények, térkép →";}
-  if(Date.now()>E.getTime())fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/es-elo.json?ref=elo",{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"})
-    .then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json",{cache:"no-store"}).then(r=>r.json()))
+  if(Date.now()>E.getTime())fetch("https://raw.githubusercontent.com/medence32-beep/valasztas-adat/elo/es-elo.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("https://api.github.com/repos/medence32-beep/valasztas-adat/contents/es-elo.json?ref=elo",{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"}).then(r=>r.json()))
     .then(d=>setTimeout(()=>ered(d),300)).catch(()=>{});
   /* következő választások */
   const MS=["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."],n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate());
@@ -607,7 +607,7 @@ render();
     $("cvt").textContent=(d.allapot||"Eredmény")+(d.feld!=null?", "+d.feld+"% feldolgozva":"")+(d.reszv!=null?" · részvétel "+String(d.reszv).replace(".",",")+"%":"")+".";}).catch(()=>{});
 })();
 </script>
-<script src="assets/hirek.js?v=2"></script>
+<script src="assets/hirek.js?v=3"></script>
 <script>
 /* ---------- hírfolyam: szűrés, napokra bontás, korábbi hírek betöltése ---------- */
 (function(){"use strict";const H=window.VMHIREK,ul=document.getElementById("nl"),sc=document.getElementById("hfs"),end=document.getElementById("hfe"),fb=document.getElementById("hff");if(!H||!ul)return;
@@ -634,7 +634,10 @@ render();
   function ujra(){ul.innerHTML="";kesz=new Set();utNap=null;elso=true;sc.scrollTop=0;epit();rajzol(nagy()?14:6);}
   fb.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;szuro=b.dataset.f;fb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));ujra();});
   if("IntersectionObserver" in window)io=new IntersectionObserver(es=>{if(nagy()&&es.some(e=>e.isIntersecting))tobb();},{root:sc,rootMargin:"0px 0px 160px 0px"});
-  Promise.all([H.load(false).catch(()=>({h:[],n:0})),H.elo(true)]).then(([j,l])=>{LIVE=l;osszes=(j.n||0)+l.length;ALL=H.fesul(j.h||[],l);ujra();
+  /* a hírek nem várnak az élő tételre: ha az 1,2 mp alatt nem jön meg, utólag kerül be */
+  const eloP=H.elo(true).catch(()=>[]);let keso=false;
+  eloP.then(l=>{if(keso&&l.length){LIVE=l;osszes+=l.length;ALL=H.fesul(ALL,l);if(sc.scrollTop<40)ujra();}});
+  Promise.all([H.load(false).catch(()=>({h:[],n:0})),Promise.race([eloP,new Promise(r=>setTimeout(()=>{r(null);},1200))])]).then(([j,l])=>{if(!l){keso=true;l=[];}LIVE=l;osszes=(j.n||0)+l.length;ALL=H.fesul(j.h||[],l);ujra();
     if(!ALL.length)ul.innerHTML='<li class="hf-ld">A hírek most nem érhetők el. <a href="hirek">Hírarchívum</a></li>';});
   /* választási estén a szerb élő tétel percenként frissül */
   setInterval(()=>{if(document.hidden)return;H.elo(false).then(l=>{const x=l[0];if(!x)return;const r=H.prep(x),o=ul.querySelector('a[href="szerb-valasztas"] b');
